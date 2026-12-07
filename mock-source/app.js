@@ -86,15 +86,15 @@
     { text: '納付後、証明書が郵送で届きます（発送は翌日になることがあります）' }
   ];
   const documentGuides = new Map([
-    ['document-guide', { name: '登記事項証明書', index: 0, received: '名義が誰になっているかを見てください。亡くなった方の名前のままなら、名義の手続き（相続登記）が必要です', where: '法務局の窓口、またはオンライン', steps: ['請求する', '受け取る', '手元にそろったら、下の「取得した」を押す'], needed: 'この家の土地と建物の登記事項証明書', neededNote: '住所だけでは請求できないことがあります。土地の地番・建物の家屋番号が必要です（分からなければ法務局で調べられます）。オンラインの登録には、受け取れるメールアドレスも必要です。', methods: ['オンラインで請求する（郵送で届きます）', '法務局の窓口で請求する'], official: onlineClaimUrl, fee: '1通520円（手数料500円＋郵送代）',
+    ['document-guide', { requestInfo: 'property', name: '登記事項証明書', index: 0, received: '名義が誰になっているかを見てください。亡くなった方の名前のままなら、名義の手続き（相続登記）が必要です', where: '法務局の窓口、またはオンライン', steps: ['請求する', '受け取る', '手元にそろったら、下の「取得した」を押す'], needed: 'この家の土地と建物の登記事項証明書', neededNote: '住所だけでは請求できないことがあります。土地の地番・建物の家屋番号が必要です（分からなければ法務局で調べられます）。オンラインの登録には、受け取れるメールアドレスも必要です。', methods: ['オンラインで請求する（郵送で届きます）', '法務局の窓口で請求する'], official: onlineClaimUrl, fee: '1通520円（手数料500円＋郵送代）',
       onlineSteps: onlineClaimSteps('「登記事項証明書」を選び、証明書の種類を「全部事項証明書」にする。土地は所在地と地番、建物は所在地と家屋番号を入力する（所在地は下の「請求に使う情報」で確認できます）', '地番・家屋番号'),
       onlineHours: '使える時間は、平日は午前8時30分から午後11時まで、休日は午前8時30分から午後6時までです（12月29日から1月3日を除く）' }],
-    ['document-guide/tax', { name: '固定資産税の証明', index: 1, received: '物件の住所と、滞納の表示がないか見てください', where: '市役所の窓口', steps: ['窓口で請求する', '受け取る', '手元にそろったら、下の「取得した」を押す'], needed: 'この物件の固定資産税の証明', methods: ['市役所の税務担当窓口で請求する'] }],
+    ['document-guide/tax', { requestInfo: 'property', name: '固定資産税の証明', index: 1, received: '物件の住所と、滞納の表示がないか見てください', where: '市役所の窓口', steps: ['窓口で請求する', '受け取る', '手元にそろったら、下の「取得した」を押す'], needed: 'この物件の固定資産税の証明', methods: ['市役所の税務担当窓口で請求する'] }],
     ['document-guide/identity', { name: '本人確認書類', index: 2, received: 'コピーが読み取れる明るさか見てください', where: '市役所の窓口、またはコンビニ交付（マイナンバーカードがある場合）', steps: ['免許証やマイナンバーカードを用意する', 'コピーを取る', '手元にそろったら、下の「取得した」を押す'], needed: '申請者の本人確認書類', methods: ['手元の本人確認書類を用意する。再発行が必要な場合は、発行元の窓口で確認する'] }],
-    ['document-guide/map', { name: '公図・測量図', index: 3, received: '物件の場所と形が合っているか見てください', where: '法務局の窓口、またはオンライン', steps: ['請求する', '受け取る', '手元にそろったら、下の「取得した」を押す'], needed: 'この物件の公図・測量図', neededNote: '土地の地番が必要です（分からなければ法務局で調べられます）。オンラインの登録には、受け取れるメールアドレスも必要です。', methods: ['オンラインで請求する（郵送で届きます）', '法務局の窓口で請求する'], official: onlineClaimUrl, fee: '手数料の目安：オンライン請求・郵送は1件470円',
+    ['document-guide/map', { requestInfo: 'property', name: '公図・測量図', index: 3, received: '物件の場所と形が合っているか見てください', where: '法務局の窓口、またはオンライン', steps: ['請求する', '受け取る', '手元にそろったら、下の「取得した」を押す'], needed: 'この物件の公図・測量図', neededNote: '土地の地番が必要です（分からなければ法務局で調べられます）。オンラインの登録には、受け取れるメールアドレスも必要です。', methods: ['オンラインで請求する（郵送で届きます）', '法務局の窓口で請求する'], official: onlineClaimUrl, fee: '手数料の目安：オンライン請求・郵送は1件470円',
       onlineSteps: onlineClaimSteps('「地図・図面証明書」を選び、土地の地番を入力する', '地番'),
       onlineHours: '使える時間は、平日は午前8時30分から午後11時まで、休日は午前8時30分から午後6時までです（12月29日から1月3日を除く）' }],
-    ['document-guide/inheritance', { name: '相続の確認書類', index: 4, received: '亡くなった方から相続人までのつながりが、途切れていないか見てください', where: '市役所の窓口（戸籍の請求）', steps: ['窓口で戸籍を請求する', '受け取る', '手元にそろったら、下の「取得した」を押す'], needed: '亡くなった方の出生から死亡までの戸籍と、相続人全員の現在の戸籍です。あわせて、請求する方の本人確認書類（免許証など）が必要です', methods: ['市役所の戸籍担当窓口で請求する'], note: '2024年3月からは、本籍地でなくても最寄りの市役所で取れます（広域交付）', conditions: '広域交付には請求できる人・戸籍の範囲に条件があります。別戸籍の兄弟姉妹などは対象外のため、窓口で確認してください。' }]
+    ['document-guide/inheritance', { requestInfo: 'applicant', name: '相続の確認書類', index: 4, received: '亡くなった方から相続人までのつながりが、途切れていないか見てください', where: '市役所の窓口（戸籍の請求）', steps: ['窓口で戸籍を請求する', '受け取る', '手元にそろったら、下の「取得した」を押す'], needed: '亡くなった方の出生から死亡までの戸籍と、相続人全員の現在の戸籍です。あわせて、請求する方の本人確認書類（免許証など）が必要です', methods: ['市役所の戸籍担当窓口で請求する'], note: '2024年3月からは、本籍地でなくても最寄りの市役所で取れます（広域交付）', conditions: '広域交付には請求できる人・戸籍の範囲に条件があります。別戸籍の兄弟姉妹などは対象外のため、窓口で確認してください。' }]
   ]);
   documentGuides.set('document-guide/division', { name: '遺産分割協議書', index: 5, where: '相続人全員で話し合って作ります（作り方が分からなければ司法書士に相談します）', methods: ['すでに手元にある場合は、全員の署名と実印があるか確認する', 'ない場合は、相続人全員で話し合い、内容を書面にする'], needed: '相続人全員の実印と印鑑証明書、誰が相続人か分かる戸籍などの資料、手元にある相続の書類', steps: ['手元に書類があるか確認する', 'ない場合は、相続人全員で話し合って用意する', '手元にそろったら、下の「取得した」を押す'], received: '相続人全員の署名と実印があり、話し合いの内容と合っているか確認してください' });
   let currentRoute = '';
@@ -797,14 +797,23 @@
     add('h2', '手順', 'detail-heading');
     const steps = document.createElement('ol'); steps.className = 'guide-steps'; body.append(steps);
     guide.steps.forEach(step => add('li', step, '', steps));
-    const info = document.createElement('section'); info.className = 'guide-request-info'; body.append(info);
-    add('h2', '請求に使う情報', 'detail-heading', info);
-    const fields = document.createElement('dl'); fields.className = 'mypage-details'; info.append(fields);
-    [['物件の所在地', record.locationConfirmed ? propertyAddress(record.answers) : '所在地はまだ入力していません'], ['申請者の氏名', applicant.name], ['申請者の住所', applicant.address]].forEach(([name, value]) => {
-      const row = document.createElement('div'); add('dt', name, '', row); add('dd', value || '未入力', '', row); fields.append(row);
-    });
-    if (guide.onlineSteps) {
-      add('p', '地番や家屋番号は、必要に応じて固定資産税の課税明細書などで確認してください。分からない場合は法務局にご確認ください。', 'document-submission', info);
+    if (guide.requestInfo) {
+      const info = add('section', '', 'guide-request-info');
+      add('h2', '請求に使う情報', 'detail-heading', info);
+      const fields = add('dl', '', 'mypage-details', info);
+      const requestFields = [];
+      if (guide.requestInfo === 'property') {
+        requestFields.push(['物件の所在地', record.locationConfirmed ? propertyAddress(record.answers) : '所在地はまだ入力していません']);
+      }
+      requestFields.push(['申請者の氏名', applicant.name], ['申請者の住所', applicant.address]);
+      requestFields.forEach(([name, value]) => {
+        const row = add('div', '', '', fields);
+        add('dt', name, '', row);
+        add('dd', value || '未入力', '', row);
+      });
+      if (guide.onlineSteps) {
+        add('p', '地番や家屋番号は、必要に応じて固定資産税の課税明細書などで確認してください。分からない場合は法務局にご確認ください。', 'document-submission', info);
+      }
     }
     const received = document.createElement('section'); received.className = 'guide-received'; body.append(received);
     add('h2', '手元に届いたら', 'detail-heading', received);
