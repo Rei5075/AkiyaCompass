@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1334" height="240" viewBox="0 0 1334 240" role="img" aria-labelledby="title">
+  <title>Akiya Compass — 地域を示す地図ピン</title>
+  <rect x="4" y="4" width="232" height="232" rx="52" fill="#0C447C"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M120 196 C103 175 56 133 56 103 A64 64 0 0 1 184 103 C184 133 137 175 120 196 Z"/>
+    <path d="M88 124 V101 L120 75 L152 101 V124 Z"/>
+  </g>
+  <text x="280" y="159" font-family="Arial, Helvetica, sans-serif" font-size="145" font-weight="700" fill="#0C447C"><tspan>AkIya</tspan><tspan fill="#378ADD">Compass</tspan></text>
+</svg>

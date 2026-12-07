@@ -1,0 +1,105 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><title>Running browser checks</title>
+<body><pre id="results">RUNNING</pre><iframe id="frame" width="390" height="844" style="border:0"></iframe>
+<script>
+(async () => {
+  const report = document.getElementById('results');
+  const frame = document.getElementById('frame');
+  const results = [];
+  const errors = [];
+  const wait = (ms = 40) => new Promise(resolve => setTimeout(resolve, ms));
+  const assert = (condition, message) => { if (!condition) throw new Error(message); };
+  try {
+    frame.src = '../AkIya Compass.html';
+    await new Promise(resolve => frame.onload = resolve);
+    const win = frame.contentWindow;
+    const doc = frame.contentDocument;
+    win.addEventListener('error', event => errors.push(event.message));
+    const app = () => doc.getElementById('app');
+    const route = async name => { win.location.hash = name; await wait(); assert(app().children.length > 0, 'Empty route: ' + name); };
+    const find = text => Array.from(app().querySelectorAll('button,a')).find(el => el.textContent.replace(/\s+/g,'') === text.replace(/\s+/g,''));
+    const click = async text => { const el = find(text); assert(el, 'Missing button: ' + text); el.click(); await wait(); };
+    const hash = name => assert(win.location.hash === '#' + name, 'Expected ' + name + ', got ' + win.location.hash);
+    await click('はじめる（新規登録）'); hash('register');
+    await click('次へ'); hash('profile');
+    await click('登録して始める'); hash('properties');
+    await click('物件を追加する'); hash('hearing/location');
+    doc.querySelector('#address').value = '△△町 1-2-3';
+    doc.querySelector('#address').dispatchEvent(new win.Event('input', { bubbles: true }));
+    await click('次へ'); hash('hearing/inheritance');
+    await click('手続きの途中');
+    await click('次へ'); hash('hearing/building');
+    await click('ひとつ前の質問に戻る'); hash('hearing/inheritance');
+    assert(find('手続きの途中').getAttribute('aria-pressed') === 'true', 'Answer was lost on back');
+    for (const [index, name] of ['location','inheritance','building','usage'].entries()) {
+      await click(['所在地','相続状況','建物','活用希望'][index]); hash('hearing/' + name);
+      assert(app().querySelector('[aria-current="step"]').textContent === ['所在地','相続状況','建物','活用希望'][index], 'Active step mismatch');
+      const next = find('次へ');
+      const back = app().querySelector('.question-actions a');
+      assert(next.compareDocumentPosition(back) & Node.DOCUMENT_POSITION_FOLLOWING, 'Next must appear before Back');
+    }
+    await click('次へ'); hash('analyzing');
+    await wait(1800); hash('result');
+    await click('必要な書類を見る'); hash('documents');
+    app().querySelector('a[href="#document-guide"]').click(); await wait(); hash('document-guide');
+    await click('取得した（チェックを付ける）'); hash('documents');
+    assert(app().querySelector('input[type="checkbox"]').checked, 'Acquired document was not checked');
+    await click('書類を作る'); hash('create-document');
+    await click('プレビューを見る'); hash('preview');
+    await click('この内容で書類を作る'); hash('complete');
+    await click('PDFを保存する'); hash('complete');
+    await click('物件の詳細に戻る'); hash('property');
+    await route('hearing/location');
+    assert(doc.querySelector('#address').value === '△△町 1-2-3', 'Address was lost');
+    doc.querySelector('#city').value = '△△市（対応外）';
+    doc.querySelector('#city').dispatchEvent(new win.Event('change', { bubbles: true }));
+    await click('次へ'); hash('unsupported');
+    await click('所在地を入れ直す'); hash('hearing/location');
+    await route('properties');
+    await click('マイページ'); hash('mypage');
+    assert(app().querySelectorAll('input').length === 0, 'Mypage should display plain text');
+    assert(app().querySelector('.mypage-details').textContent.includes('山田 花子'), 'Registered name missing');
+    await click('編集する'); hash('mypage-edit');
+    assert(doc.querySelector('.site-header a[href="#mypage"]').getAttribute('aria-current') === 'page', 'Edit page lost active mypage navigation');
+    assert(app().querySelectorAll('input').length === 3, 'Missing edit fields');
+    assert(app().querySelector('input').value === '山田 花子', 'Edit page not prefilled');
+    app().querySelector('input').value = 'キャンセルする変更';
+    await click('キャンセル'); hash('mypage');
+    assert(app().querySelector('#mypage-save-status').hidden, 'Cancel displayed a save message');
+    await click('編集する'); hash('mypage-edit');
+    assert(app().querySelector('input').value === '山田 花子', 'Canceled edit was restored');
+    await click('保存する'); hash('mypage');
+    assert(!app().querySelector('#mypage-save-status').hidden && app().querySelector('#mypage-save-status').textContent === '保存しました', 'Missing save confirmation');
+    await click('物件一覧に戻る'); hash('properties');
+    await click('相談先'); hash('consultation');
+    await click('状況の整理に戻る'); hash('result');
+    await route('login'); await click('ログイン'); hash('properties');
+    await route('create-document');
+    await click('チャットで文章をつくる（任意）');
+    assert(app().querySelector('dialog[open]'), 'Text dialog did not open');
+    await click('この文章を使う');
+    assert(app().querySelector('textarea').value.length > 0, 'Text was not inserted');
+    results.push('PASS: registration, login, four hearing steps, step links, forward/back, answer preservation, analysis, document flow, consultation, mypage, unsupported area and inert save buttons');
+    const routes = Array.from(doc.querySelectorAll('template')).map(el => el.id.replace('screen-', '')).filter(name => !['hearing','analyzing'].includes(name)).concat(['hearing/location','hearing/inheritance','hearing/building','hearing/usage','document-guide/inheritance']);
+    for (const width of [320,390,768,1280]) {
+      frame.width = width;
+      for (const name of routes) {
+        await route(name);
+        assert(doc.documentElement.scrollWidth <= width + 1, `Horizontal overflow: ${name} @ ${width}: ${doc.documentElement.scrollWidth}`);
+        app().querySelectorAll('button,input,textarea,select,a').forEach(el => {
+          const box = el.getBoundingClientRect();
+          assert(box.right <= width + 1 && box.left >= -1, `Control outside viewport: ${name} @ ${width}: ${el.textContent}`);
+        });
+      }
+      results.push('PASS: all screens fit viewport at ' + width + 'px');
+    }
+    await route('does-not-exist'); hash('top');
+    assert(errors.length === 0, errors.join('\n'));
+    results.push('PASS: invalid URL fallback; no JavaScript errors');
+    report.textContent = results.join('\n');
+    document.title = 'PASS';
+  } catch (error) {
+    report.textContent = results.join('\n') + '\nFAIL: ' + error.stack;
+    document.title = 'FAIL';
+  }
+})();
+</script></body></html>

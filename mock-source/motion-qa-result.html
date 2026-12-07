@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>PASS</title>
+</head><body><pre id="results">PASS: login loading and home fade; bottom navigation stays fixed
+PASS: staged analysis, generation loading, SVG stroke animation and delayed action reveal
+PASS: acquisition colour, modal entry and ease-out timing
+PASS: R47 loading, green drawn check, delayed property transition and persistent completion</pre><iframe id="frame" style="border:0;width:390px;height:820px" src="../Akiya Compass 疑似モック（ラフ）.html#login"></iframe>
+<script>
+(async()=>{
+  const output=document.getElementById('results'),frame=document.getElementById('frame'),results=[];
+  const wait=duration=>new Promise(resolve=>setTimeout(resolve,duration));
+  const assert=(value,message)=>{if(!value)throw new Error(message);};
+  try {
+    const loaded=new Promise(resolve=>frame.onload=resolve);frame.src='../Akiya Compass 疑似モック（ラフ）.html#login';await loaded;
+    const w=frame.contentWindow,d=frame.contentDocument,style=element=>w.getComputedStyle(element),reduced=new URLSearchParams(location.search).has('reduced');
+    assert(w.matchMedia('(prefers-reduced-motion: reduce)').matches===reduced,'Expected system motion preference');
+    const route=async path=>{w.location.hash=path;await wait(50);};
+    const click=async text=>{const el=[...d.querySelectorAll('#app button,#app a')].find(el=>el.textContent.trim()===text);assert(el,text);el.click();await wait(50);};
+    const input=(name,value)=>{const el=d.querySelector('[name="'+name+'"]');el.value=value;el.dispatchEvent(new w.Event('input',{bubbles:true}));};
+    input('email','test@example.com');input('password','password');await click('ログイン');
+    if(!reduced){assert(d.querySelector('.is-loading:disabled'),'Login loading');assert(style(d.querySelector('.button-spinner')).animationDuration==='0.4s','400ms waiting spinner');await wait(650);}
+    assert(w.location.hash==='#properties','Login home route');
+    const content=d.querySelector('.screen-content');
+    assert(style(content).animationName===(reduced?'none':'surface-fade'),'Home fade');
+    assert(style(d.querySelector('#app > .screen')).transform==='none','Navigation has no transformed ancestor');
+    assert(d.querySelector('.property-navigation').getBoundingClientRect().bottom<=w.innerHeight+1,'Fixed bottom navigation remains in viewport');
+    results.push('PASS: login loading and home fade; bottom navigation stays fixed');
+    await route('analyzing');
+    if(!reduced){
+      assert(d.querySelectorAll('.analysis-steps .is-done').length===0,'Analysis starts pending');
+      await wait(700);assert(d.querySelectorAll('.analysis-steps .is-done').length===1,'First step checked');
+      await wait(700);assert(d.querySelectorAll('.analysis-steps .is-done').length===2,'Second step checked');
+      await wait(700);assert(d.querySelectorAll('.analysis-steps .is-done').length===3,'Third step checked');
+      assert(d.querySelector('.analysis-progress').getAttribute('aria-valuenow')==='3','Progress completed');await wait(350);
+    }
+    assert(w.location.hash==='#result','Analysis ends at result');assert(style(d.querySelector('.screen-content')).animationName===(reduced?'none':'result-enter'),'Result enters from above');
+    await route('preview');await click('この内容で書類を作る');
+    if(!reduced){assert(d.querySelector('.is-loading:disabled'),'Document generation loading');await wait(1250);}
+    assert(w.location.hash==='#complete','Generation completion');
+    const circle=d.querySelector('.completion-disc'),check=d.querySelector('.completion-check'),reveal=d.querySelector('.completion-reveal');
+    assert(style(check).stroke==='rgb(255, 255, 255)'&&style(check).strokeWidth==='3px'&&style(circle).fill==='rgb(12, 68, 124)','Logo-style navy disc and white 3px check');
+    if(!reduced){
+      assert(style(circle).animationDuration==='0.35s'&&style(check).animationDelay==='0.35s'&&style(check).animationDuration==='0.35s','Sequential 350ms circle and check');
+      assert(style(reveal).animationDelay==='0.7s'&&style(reveal).animationDuration==='0.2s'&&reveal.inert,'Actions wait for check');await wait(750);
+    }
+    assert(!reveal.inert,'Completion actions available');
+    if(reduced)assert(parseFloat(style(check).strokeDashoffset)===0,'Reduced motion keeps final check');
+    results.push('PASS: staged analysis, generation loading, SVG stroke animation and delayed action reveal');
+    await route('document-guide');await click('取得した（手元にあります）');
+    const chip=d.querySelectorAll('.document-item .status-label')[2];assert(chip.textContent==='取得済み','Acquired label');
+    assert(style(chip).animationName===(reduced?'none':'acquired-colour'),'Acquisition colour feedback');
+    if(!reduced){assert(style(chip).animationDuration==='0.2s','200ms chip colour');chip.getAnimations().forEach(animation=>animation.finish());}
+    assert(style(chip).backgroundColor==='rgb(234, 243, 222)','Acquired final colour');
+    d.querySelector('.document-info-button').click();await wait(50);const dialog=d.querySelector('dialog[open]');
+    assert(style(dialog).animationName===(reduced?'none':'screen-enter'),'Modal fade/slide');
+    if(!reduced){assert(style(dialog).animationDuration==='0.2s'&&style(dialog).animationTimingFunction==='ease-out','200ms ease-out modal');}
+    else {
+      for(const el of d.querySelectorAll('*'))assert(style(el).animationName==='none'&&style(el).transitionDuration==='0s','All motion disabled');
+    }
+    results.push('PASS: acquisition colour, modal entry and '+(reduced?'all reduced-motion overrides':'ease-out timing'));
+    await click('閉じる');await route('property-preview');await click('この内容で書類を作る');if(!reduced)await wait(1250);
+    for(const path of ['document-guide/tax','document-guide/identity','document-guide/map','document-guide/inheritance']){await route(path);await click('取得した（手元にあります）');}
+    await route('documents');await click('この物件の準備を完了にする');
+    if(!reduced){
+      assert(d.querySelector('.preparation-complete:disabled').textContent==='完了しています','R47 loading state');await wait(700);
+      const banner=d.querySelector('.document-readiness'),mark=banner.querySelector('.preparation-mark');
+      assert(banner.textContent==='準備が完了しました'&&style(banner).backgroundColor==='rgb(234, 243, 222)','R47 banner switches to completion');
+      assert(style(mark.querySelector('.completion-disc')).fill==='rgb(59, 109, 17)'&&style(mark.querySelector('.completion-disc')).animationDuration==='0.225s'&&style(mark.querySelector('.completion-check')).animationDelay==='0.225s','R47 green circle/check totals 450ms');
+      await wait(450);assert(w.location.hash==='#documents','R47 pause after check');await wait(600);
+    }
+    assert(w.location.hash==='#property'&&d.querySelector('.detail-next-title').textContent==='市役所の窓口へ提出する','R47 property submission action');
+    await route('documents');assert(d.querySelector('.document-readiness').textContent==='準備は完了しています'&&!d.querySelector('.preparation-complete'),'R47 persistent completion banner');
+    assert(style(d.querySelector('.preparation-mark .completion-check')).animationName==='none','R47 completion check does not replay');
+    results.push('PASS: R47 loading, green drawn check, delayed property transition and persistent completion'+(reduced?' without motion or wait':''));
+    output.textContent=results.join('\n');document.title='PASS';
+  } catch(error){output.textContent=results.join('\n')+'\nFAIL: '+error.stack;document.title='FAIL';}
+})();
+</script>
+</body></html>

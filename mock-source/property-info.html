@@ -1,0 +1,25 @@
+<div style="background:#fff;display:flex;flex-direction:column">
+  <div class="property-header" style="padding:0 var(--gutter);display:flex;align-items:center;gap:10px;border-bottom:1px solid #d9d9d9"><span>物件</span><b>〇〇市 △△町の家</b></div>
+  <div class="screen-content property-info-content" style="padding:12px var(--gutter)">
+    <h1 class="question-title">物件情報の入力</h1>
+    <p class="question-note">物件情報シートに使う情報です。分かる分だけで大丈夫です</p>
+    <p class="property-info-progress" data-property-info-progress aria-live="polite"></p>
+    <fieldset class="property-info-group"><legend>建物のこと</legend>
+      <fieldset class="property-info-field"><legend>構造</legend><div class="property-info-chips" data-choice-field="buildingStructure"><button class="answer-option" data-value="木造">木造</button><button class="answer-option" data-value="鉄骨造">鉄骨造</button><button class="answer-option" data-value="その他">その他</button><button class="answer-option" data-value="わからない">わからない</button></div></fieldset>
+      <fieldset class="property-info-field"><legend>階数</legend><div class="property-info-chips" data-choice-field="floors"><button class="answer-option" data-value="平屋">平屋</button><button class="answer-option" data-value="2階建て">2階建て</button><button class="answer-option" data-value="その他">その他</button></div></fieldset>
+      <div class="property-info-field"><label class="address-label">建築年<input class="address-field" type="number" inputmode="numeric" min="1" step="1" data-bind="constructionYear"></label><label class="property-info-unknown"><input type="checkbox" data-bind="constructionYearUnknown">わからない</label></div>
+      <div class="property-info-field"><label class="address-label">延床面積（㎡）<input class="address-field" type="number" inputmode="numeric" min="0" step="any" data-bind="floorArea"></label><label class="property-info-unknown"><input type="checkbox" data-bind="floorAreaUnknown">わからない</label></div>
+    </fieldset>
+    <fieldset class="property-info-group"><legend>間取りと設備</legend>
+      <label class="address-label property-info-field">間取り<input class="address-field" type="text" placeholder="例：4LDK" data-bind="layout"></label>
+      <fieldset class="property-info-field"><legend>トイレ</legend><div class="property-info-chips" data-choice-field="toilet"><button class="answer-option" data-value="水洗">水洗</button><button class="answer-option" data-value="汲み取り">汲み取り</button><button class="answer-option" data-value="わからない">わからない</button></div></fieldset>
+      <fieldset class="property-info-field"><legend>駐車場</legend><div class="property-info-chips" data-choice-field="parking"><button class="answer-option" data-value="ある">ある</button><button class="answer-option" data-value="ない">ない</button></div><label class="address-label property-parking-spaces" data-parking-spaces hidden>台数（任意）<input class="address-field" type="number" inputmode="numeric" min="1" step="1" data-bind="parkingSpaces"></label></fieldset>
+    </fieldset>
+    <fieldset class="property-info-group"><legend>状態と希望</legend>
+      <fieldset class="property-info-field"><legend>補修の要否</legend><div class="property-info-chips" data-choice-field="repairNeed"><button class="answer-option" data-value="いらない">いらない</button><button class="answer-option" data-value="少し必要">少し必要</button><button class="answer-option" data-value="大きく必要">大きく必要</button><button class="answer-option" data-value="わからない">わからない</button></div></fieldset>
+      <label class="address-label property-info-field">空き家になった時期<input class="address-field" type="text" placeholder="例：2023年ごろ" data-bind="vacantSince"></label>
+      <label class="address-label property-info-field">希望価格（任意）<input class="address-field" type="text" data-bind="askingPrice"></label>
+    </fieldset>
+    <div class="question-actions"><button class="primary-button" type="button" data-save-property-info>保存する</button></div>
+  </div>
+</div>

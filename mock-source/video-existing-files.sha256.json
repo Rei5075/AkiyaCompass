@@ -1,0 +1,3154 @@
+[
+    {
+        "path":  "README.md",
+        "hash":  "91AF9B0224FDE392E97B569F4FB99C99276C8DE5F8E6FB610FF73E8FB79E5E08"
+    },
+    {
+        "path":  "originals\\Akiya Compass 疑似モック（ラフ）.html",
+        "hash":  "83C776E777320F419F7C76C33274406B4493D4BA80750D7AD6BFF15AD53DDBCF"
+    },
+    {
+        "path":  "nginx.conf",
+        "hash":  "D0544A317D981EA6107F1934632DF442366F528AD99384C8732A82A0A281AA16"
+    },
+    {
+        "path":  "mock-source\\verify.ps1",
+        "hash":  "CE46732C052E2BA3BB7C086BE2145AD0A3BE2BAD95BA58D19776E443F6EDD77F"
+    },
+    {
+        "path":  "mock-source\\VALIDATION.md",
+        "hash":  "39F2BF029C80A38CA77B10497E9AD4BB4F6B7D0A8C35B649BBACF502D5132E14"
+    },
+    {
+        "path":  "mock-source\\top.html",
+        "hash":  "3A80D59FEEC0D95D14C98DC0F883714BADE5E1BB68BAC6F26FC9D2D751B739B3"
+    },
+    {
+        "path":  "mock-source\\tap-qa.html",
+        "hash":  "16ACA5A2916B16A4A301AB64C97F9EA910D8932FFA2D9430DABD7516817B7271"
+    },
+    {
+        "path":  "mock-source\\tap-qa-result.html",
+        "hash":  "B7316871A27F12FDA409764EDB22996D892837329D02D1F7D21E34A71ABE782B"
+    },
+    {
+        "path":  "mock-source\\tap-qa-edge.log",
+        "hash":  "9A2504AE18EF8A4C062E30988F9A908D7898ECCAFB47FE8F4A0E0562871ACE4E"
+    },
+    {
+        "path":  "mock-source\\tap-qa-before-result.html",
+        "hash":  "D97DAA8EB3F63E2B96E7FDDE789AA03077522AF66B7AD01C6EAFFF110904DE46"
+    },
+    {
+        "path":  "mock-source\\TAP-AUDIT.md",
+        "hash":  "720F6C7EA95E1796AE0BEC94E44FFAB5CECBDD19C34C617462BFE43EC924A219"
+    },
+    {
+        "path":  "mock-source\\style.css",
+        "hash":  "6DDF7B70E1A45CFA44DBCB8033569AAB0A475D16F2EE20BBFEE6DF9A67340064"
+    },
+    {
+        "path":  "mock-source\\screens.json",
+        "hash":  "E144AF4296D39494738290E3DFA509E52664DF82725DBC9843A08526EA42A72B"
+    },
+    {
+        "path":  "mock-source\\r38-top-mobile.png",
+        "hash":  "4E13FD7D9E013F8747688589D1FE5A33CE0678D2E8B82C923C79353CDA0C32C1"
+    },
+    {
+        "path":  "mock-source\\r38-top-desktop.png",
+        "hash":  "6A292399A7A18FD9353E766BE10B9F143B2404DCCDF313AE65C7D8C1A5E81C8B"
+    },
+    {
+        "path":  "mock-source\\r38-empty-mobile.png",
+        "hash":  "9BF193F110306EE4AB442066EB453753D46BD670CF1F6296B517C3459FDEC449"
+    },
+    {
+        "path":  "mock-source\\r38-detail-mobile.png",
+        "hash":  "D52A095ED7BC61F0ABA64238A816787E745BFE9A1A4A39D7E72A7D2397BDD184"
+    },
+    {
+        "path":  "mock-source\\r38-detail-desktop.png",
+        "hash":  "CD29B499B17C1E86A4C0A151993B22E315C1F8F9F099645D89DFC71F68DD7CAE"
+    },
+    {
+        "path":  "mock-source\\r38-desktop.png",
+        "hash":  "46E532D9CEE1E760D82FA569783B548F20EDC7E9651070586EB087E264DBFD90"
+    },
+    {
+        "path":  "mock-source\\r38-common-rows.png",
+        "hash":  "ADD6391F344630682D4B6F30D7FE001611F545904CF8B9DD48B63A8FD226244A"
+    },
+    {
+        "path":  "mock-source\\qa.html",
+        "hash":  "CE9504DA3E76A4E1464EE0A1719AEF28BC9C2276419601972F11BD581C68564E"
+    },
+    {
+        "path":  "mock-source\\property-list-preview.png",
+        "hash":  "99E6147A70D06FBF64633F790A54A8E7018A28D79DF7A6C1F600B2BB10B05B6B"
+    },
+    {
+        "path":  "mock-source\\motion-qa.html",
+        "hash":  "F999437C28BC0B4E37EB196FA572307FA2A1B9C1A2D39EE913A7D000DDDB86EF"
+    },
+    {
+        "path":  "mock-source\\motion-qa.cjs",
+        "hash":  "601A2576EAA12BCB227638AD2648925CFFF59C0CE247A967BEFB927A0B721656"
+    },
+    {
+        "path":  "mock-source\\motion-qa-result.html",
+        "hash":  "34C9EB1BD5D420EA19B76AAF3A84E2DC682DA90597E976573C33BA568DAAAC0E"
+    },
+    {
+        "path":  "mock-source\\motion-qa-reduced-result.html",
+        "hash":  "A3FD8B675AD2667B190860DF33842CBAB9BD49D2C0EB09382A42338AB4C655A1"
+    },
+    {
+        "path":  "mock-source\\motion-qa-reduced-edge.log",
+        "hash":  "AC7A8B817EF3E8F9351A3D31DC56EEDEA29147A9FE04229062FF74B6F40EA0AC"
+    },
+    {
+        "path":  "mock-source\\motion-qa-edge.log",
+        "hash":  "695A2B314F32D7AF7A45AFD0F55D241FFF102606435FD0992766861F1B724660"
+    },
+    {
+        "path":  "mock-source\\layout-qa.html",
+        "hash":  "EAD22BB0697BFE640712E1A6F38C77FF089FA1E670F0F6F814F5FF7CF1902322"
+    },
+    {
+        "path":  "mock-source\\layout-qa-result.html",
+        "hash":  "67CE3AB94FC0E525036C63B54226F7E2AAD42250B57C0B03DFFBD7CA9009E07E"
+    },
+    {
+        "path":  "mock-source\\layout-qa-edge.log",
+        "hash":  "B504E637337AD8BE5A417C4B3B3AD2323E66683C43B27C1722C746DBF4E4108B"
+    },
+    {
+        "path":  "mock-source\\feature-qa.cjs",
+        "hash":  "E00757943205D2FCA7F80489FF3345542FFC57F4A2E316D398603AC2CB0D2C99"
+    },
+    {
+        "path":  "mock-source\\capture-guide-images.ps1",
+        "hash":  "B9A16453E0CD5785909048921E6DB001A7207446F29B36F6F56F70E9F9AEB1CF"
+    },
+    {
+        "path":  "mock-source\\build.ps1",
+        "hash":  "8D191B08EBC2D96D12209042550A1A9AF57AE97844B76864EB47AC73A187031A"
+    },
+    {
+        "path":  "mock-source\\app.js",
+        "hash":  "B4F953E43C4BFFB626B2A17C079EBCB71017196BF3093526763456E031251C1A"
+    },
+    {
+        "path":  "mobile-splash-preview.png",
+        "hash":  "A2C03FD194F9F5597EDDC8BF84B77D81AFD23430C70CCC998FE71793F46E6B99"
+    },
+    {
+        "path":  "Dockerfile",
+        "hash":  "3C2B738E99CA02623340FC39D534A026A4503F1F260545277F58C85DC61D6B4E"
+    },
+    {
+        "path":  "compose.yaml",
+        "hash":  "2A3AD6B9352CD5EC0957CB258BA53037F87D8040654D2907AA702BFCE05C3A04"
+    },
+    {
+        "path":  "Akiya Compass 疑似モック（ラフ）.html",
+        "hash":  "CF8A2F6FA715F5FAC7C4B8463796662BC181A8CE4BECF9C3A9234F46A8892D79"
+    },
+    {
+        "path":  ".dockerignore",
+        "hash":  "BDE255EA09736901C39DE5371AAA657473BE7200A5A101BFD0B19AD5057FBF70"
+    },
+    {
+        "path":  "backups\\v5-20261122-082841\\README.md",
+        "hash":  "1C28F37039F5C2C47BB4DE64C32C5DD2BA5ADCF58DDD0155D18921A8101E04F9"
+    },
+    {
+        "path":  "assets\\logo-compass-03.svg",
+        "hash":  "3B10924C9723EAEFABABFD599CEA0A925552751F9D639B59792D46DBEB8F9458"
+    },
+    {
+        "path":  "assets\\logo-compass-03-icon.svg",
+        "hash":  "C0F2559A2E16827ED2EFCC84A0AA69FCC2BB5FAF249D60DC0D49A1AAB7D5AA95"
+    },
+    {
+        "path":  "backups\\v5-20261122-082841\\nginx.conf",
+        "hash":  "D0544A317D981EA6107F1934632DF442366F528AD99384C8732A82A0A281AA16"
+    },
+    {
+        "path":  "assets\\image-f63e239e.png",
+        "hash":  "F63E239EE9725C2EF5BBDB58458EAAC456E782BEF140654B0C42A68818370063"
+    },
+    {
+        "path":  "assets\\guide-sources.md",
+        "hash":  "5251FC2DAD4BD81719B06743A29CD468B883D2054D75AF88E702401015ED3AF1"
+    },
+    {
+        "path":  "assets\\guide-purpose-choice.png",
+        "hash":  "A2106A5F41ABEC6DAFD2EF959CBA73D819C10E434E0174F9D748BC57E0A928B5"
+    },
+    {
+        "path":  "assets\\guide-purpose-certificate.png",
+        "hash":  "E280C7D5C2C801547007DFEB66AE8A680619B88196BD017451421F67F0E036DC"
+    },
+    {
+        "path":  "assets\\guide-online-1.png",
+        "hash":  "31CCFE2296D247C72DD1DBC447B036A729F266F9DE364E61E663399D50DA9D23"
+    },
+    {
+        "path":  "assets\\bfe8326f-397b-4b03-8cdc-415f4952ad20.png",
+        "hash":  "31CCFE2296D247C72DD1DBC447B036A729F266F9DE364E61E663399D50DA9D23"
+    },
+    {
+        "path":  "assets\\akiya-compass.svg",
+        "hash":  "59D9C7AABC2F6A21482DF47363DDE8FAC692641CF6BD9889896720F634C66E72"
+    },
+    {
+        "path":  "assets\\4db4b087-4def-474d-a373-bb54030d42ef.png",
+        "hash":  "A2106A5F41ABEC6DAFD2EF959CBA73D819C10E434E0174F9D748BC57E0A928B5"
+    },
+    {
+        "path":  "assets\\24b3a8c4-6467-452e-8121-e03e985bd444.png",
+        "hash":  "E280C7D5C2C801547007DFEB66AE8A680619B88196BD017451421F67F0E036DC"
+    },
+    {
+        "path":  "backups\\pre-r44-20261123-024827\\README.md",
+        "hash":  "349C0288D810019BDDF3FF109417FA113CD82DCB774CC71C5FC97F48BA52ACD1"
+    },
+    {
+        "path":  "backups\\v5-20261122-082841\\mock-source\\verify.ps1",
+        "hash":  "BF28B250398F00ABAAA4C48342AF305AFA2145AA75A2C89838065C4CDC089F6B"
+    },
+    {
+        "path":  "backups\\v5-20261122-082841\\mock-source\\style.css",
+        "hash":  "18F425CA0C7FB6DC701E0EE788F715525F0E6DB4AC01F6215B6A5E3F480B2F47"
+    },
+    {
+        "path":  "backups\\v5-20261122-082841\\mock-source\\screens.json",
+        "hash":  "E144AF4296D39494738290E3DFA509E52664DF82725DBC9843A08526EA42A72B"
+    },
+    {
+        "path":  "backups\\v5-20261122-082841\\mock-source\\qa.html",
+        "hash":  "CE9504DA3E76A4E1464EE0A1719AEF28BC9C2276419601972F11BD581C68564E"
+    },
+    {
+        "path":  "backups\\v5-20261122-082841\\mock-source\\layout-qa.html",
+        "hash":  "5DA664AE93B1E25BC72EEDC681E4672EEC14EDB0CCB5488EF54DE8C4206F63FF"
+    },
+    {
+        "path":  "backups\\v5-20261122-082841\\mock-source\\layout-qa-result.html",
+        "hash":  "EAC2C22F0FE6470CEF9F523FE934A0B91C2A8332C2BDB5FC917A411F0AB85156"
+    },
+    {
+        "path":  "backups\\v5-20261122-082841\\mock-source\\layout-qa-edge.log",
+        "hash":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+        "path":  "backups\\v5-20261122-082841\\mock-source\\feature-qa.cjs",
+        "hash":  "4EE2EDFBA0DFCB136C9153170C748EFDFD2294C14EA96482044FBE1950AD693A"
+    },
+    {
+        "path":  "backups\\v5-20261122-082841\\mock-source\\build.ps1",
+        "hash":  "B3EAECB1B5F6334FFFD58781A995FB19909DFECCE8ED3CC05DE55872AD5E6465"
+    },
+    {
+        "path":  "backups\\v5-20261122-082841\\mock-source\\app.js",
+        "hash":  "32046020408EDFC5D8545E7E2F16B291B627C5FAF3BCE6FDFD9104D42F3AD711"
+    },
+    {
+        "path":  "backups\\v5-20261122-082841\\Dockerfile",
+        "hash":  "3C2B738E99CA02623340FC39D534A026A4503F1F260545277F58C85DC61D6B4E"
+    },
+    {
+        "path":  "backups\\v5-20261122-082841\\compose.yaml",
+        "hash":  "2A3AD6B9352CD5EC0957CB258BA53037F87D8040654D2907AA702BFCE05C3A04"
+    },
+    {
+        "path":  "backups\\pre-r44-20261123-024827\\mock-source\\verify.ps1",
+        "hash":  "51B992DC035E73AC9F4477124E6FBEDB24CD6917C1B5EA685D222FA457F69F40"
+    },
+    {
+        "path":  "backups\\pre-r44-20261123-024827\\mock-source\\top.html",
+        "hash":  "B1213BDD328656FA0F4AB3D13428BEBEB8A838BEA1838EAB831D7A4A2831F807"
+    },
+    {
+        "path":  "backups\\pre-r44-20261123-024827\\mock-source\\style.css",
+        "hash":  "A63389DC38B85A730160B996B450CF25D496537BE0A8652E241A58321A78E398"
+    },
+    {
+        "path":  "backups\\pre-r44-20261123-024827\\mock-source\\screens.json",
+        "hash":  "E144AF4296D39494738290E3DFA509E52664DF82725DBC9843A08526EA42A72B"
+    },
+    {
+        "path":  "backups\\pre-r44-20261123-024827\\mock-source\\r38-top-mobile.png",
+        "hash":  "4E13FD7D9E013F8747688589D1FE5A33CE0678D2E8B82C923C79353CDA0C32C1"
+    },
+    {
+        "path":  "backups\\pre-r44-20261123-024827\\mock-source\\r38-top-desktop.png",
+        "hash":  "6A292399A7A18FD9353E766BE10B9F143B2404DCCDF313AE65C7D8C1A5E81C8B"
+    },
+    {
+        "path":  "backups\\pre-r44-20261123-024827\\mock-source\\r38-empty-mobile.png",
+        "hash":  "9BF193F110306EE4AB442066EB453753D46BD670CF1F6296B517C3459FDEC449"
+    },
+    {
+        "path":  "backups\\pre-r44-20261123-024827\\mock-source\\r38-detail-mobile.png",
+        "hash":  "D52A095ED7BC61F0ABA64238A816787E745BFE9A1A4A39D7E72A7D2397BDD184"
+    },
+    {
+        "path":  "backups\\pre-r44-20261123-024827\\mock-source\\r38-detail-desktop.png",
+        "hash":  "CD29B499B17C1E86A4C0A151993B22E315C1F8F9F099645D89DFC71F68DD7CAE"
+    },
+    {
+        "path":  "backups\\pre-r44-20261123-024827\\mock-source\\r38-desktop.png",
+        "hash":  "46E532D9CEE1E760D82FA569783B548F20EDC7E9651070586EB087E264DBFD90"
+    },
+    {
+        "path":  "backups\\pre-r44-20261123-024827\\mock-source\\r38-common-rows.png",
+        "hash":  "ADD6391F344630682D4B6F30D7FE001611F545904CF8B9DD48B63A8FD226244A"
+    },
+    {
+        "path":  "backups\\pre-r44-20261123-024827\\mock-source\\qa.html",
+        "hash":  "CE9504DA3E76A4E1464EE0A1719AEF28BC9C2276419601972F11BD581C68564E"
+    },
+    {
+        "path":  "backups\\pre-r44-20261123-024827\\mock-source\\property-list-preview.png",
+        "hash":  "99E6147A70D06FBF64633F790A54A8E7018A28D79DF7A6C1F600B2BB10B05B6B"
+    },
+    {
+        "path":  "backups\\pre-r44-20261123-024827\\mock-source\\layout-qa.html",
+        "hash":  "598FAA87397CA573809D4903EC89B907FD91B3A136E8E8E514EDEFA9A986887E"
+    },
+    {
+        "path":  "backups\\pre-r44-20261123-024827\\mock-source\\layout-qa-result.html",
+        "hash":  "020BD23385FABA496729D5E16B0C7063A1091F53B6BED023F2059CA585FAF89F"
+    },
+    {
+        "path":  "backups\\pre-r44-20261123-024827\\mock-source\\layout-qa-edge.log",
+        "hash":  "412DE13D17C426E67E08A075E5BC6AE798D938FD4C0F51296A6677C0444E4521"
+    },
+    {
+        "path":  "backups\\pre-r44-20261123-024827\\mock-source\\feature-qa.cjs",
+        "hash":  "9C84022899C9B5F2A765362DFAE88AF11B5D1C8D035F5AA58C8C4C0B566BEAA2"
+    },
+    {
+        "path":  "backups\\pre-r44-20261123-024827\\mock-source\\build.ps1",
+        "hash":  "64DAABC7AA877843D912ADDFAAE26F286A09A3870C288BBA6261E1A09B990398"
+    },
+    {
+        "path":  "backups\\pre-r44-20261123-024827\\mock-source\\app.js",
+        "hash":  "E1A8E080525B1D39715406895185F695835A2484DB4B6FABB98454853ED5D9E4"
+    },
+    {
+        "path":  "backups\\pre-r44-20261123-024827\\Akiya Compass 疑似モック（ラフ）.html",
+        "hash":  "774C862172C76207C4D418BD4C9F297F097F8E32AB8E0E0BCA287614944E727A"
+    },
+    {
+        "path":  "backups\\pre-property-list-20261122-093946\\README.md",
+        "hash":  "E862A65366D13BAD6360D82F0F033B71907DD3EF454296B3E5B838C8EC7D4DE0"
+    },
+    {
+        "path":  "backups\\pre-six-hearing-20261123-030415\\README.md",
+        "hash":  "978C5F58B4F5E67A5F9600BCC5C7F7B1D3522F396E266DB15992ADE04A5D1CA5"
+    },
+    {
+        "path":  "backups\\pre-r47-preparation-completion-20261123-052229\\README.md",
+        "hash":  "5BCF80F822ED61A1E2B249C17E2AE6204CE53AA67B95D04C529C74F16C2E219E"
+    },
+    {
+        "path":  "backups\\pre-consultation-modes-20261122-092140\\README.md",
+        "hash":  "3D267F907BE99C6FBB5AAF968BBC898C3B40D4C5D83D38111B25F5B7DCD599E5"
+    },
+    {
+        "path":  "backups\\pre-r43-20261123-024532\\README.md",
+        "hash":  "31FA9A16376250D076D2DBA9D7E664D22F58608AB80C389082F7FAAC98947D94"
+    },
+    {
+        "path":  "backups\\pre-mobile-splash-20261123-035956\\README.md",
+        "hash":  "0251D058D54171847616B9B10B6D84B3615FD7D41FD43A1B18FAA4F7D00C0DB0"
+    },
+    {
+        "path":  "backups\\pre-property-list-20261122-093946\\mock-source\\verify.ps1",
+        "hash":  "2770617EF77A75766C6173C2BB797CA2077A7A43CF7C82E610C36AA07D2EC321"
+    },
+    {
+        "path":  "backups\\pre-property-list-20261122-093946\\mock-source\\style.css",
+        "hash":  "52DAC52FADA2BAF3DE74703F3F761EF1970E457E57C558B78C9FB989406E935C"
+    },
+    {
+        "path":  "backups\\pre-property-list-20261122-093946\\mock-source\\screens.json",
+        "hash":  "E144AF4296D39494738290E3DFA509E52664DF82725DBC9843A08526EA42A72B"
+    },
+    {
+        "path":  "backups\\pre-property-list-20261122-093946\\mock-source\\r38-desktop.png",
+        "hash":  "46E532D9CEE1E760D82FA569783B548F20EDC7E9651070586EB087E264DBFD90"
+    },
+    {
+        "path":  "backups\\pre-property-list-20261122-093946\\mock-source\\qa.html",
+        "hash":  "CE9504DA3E76A4E1464EE0A1719AEF28BC9C2276419601972F11BD581C68564E"
+    },
+    {
+        "path":  "backups\\pre-property-list-20261122-093946\\mock-source\\layout-qa.html",
+        "hash":  "C9E05D190F3CC1E1C3B58F32B1AB6D097EE934962E557DA2760ACF4B2AD503BC"
+    },
+    {
+        "path":  "backups\\pre-property-list-20261122-093946\\mock-source\\layout-qa-result.html",
+        "hash":  "2E28C038EDCFBA9B2C713388390A47BCA92010C56602B2062AC63D6D7A829840"
+    },
+    {
+        "path":  "backups\\pre-property-list-20261122-093946\\mock-source\\layout-qa-edge.log",
+        "hash":  "3CBF36396C541DA23283086B034DFBC7BC83B19CBA41F724E61377FDC59093DF"
+    },
+    {
+        "path":  "backups\\pre-property-list-20261122-093946\\mock-source\\feature-qa.cjs",
+        "hash":  "F72DA85B0D31C56E1358857A3B91F84FCCDA0FFF3F733A6C905A2597C646F905"
+    },
+    {
+        "path":  "backups\\pre-property-list-20261122-093946\\mock-source\\build.ps1",
+        "hash":  "EF96EBCDBC8BA9A6E9A1664D739488FEB04247A7E1451C843F0E524739A6DE06"
+    },
+    {
+        "path":  "backups\\pre-property-list-20261122-093946\\mock-source\\app.js",
+        "hash":  "35ADA4D0E59526BE6E5F1B7C6BD0771B2E602C1E7346BAA3F72680D66FECE3AC"
+    },
+    {
+        "path":  "backups\\pre-form-validation-20261123-033633\\README.md",
+        "hash":  "7D0B122CE5085D9013B16E4E29936E716ACA106825BC934ED769CD0A33EE4071"
+    },
+    {
+        "path":  "backups\\pre-address-input-20261123-025954\\README.md",
+        "hash":  "349C0288D810019BDDF3FF109417FA113CD82DCB774CC71C5FC97F48BA52ACD1"
+    },
+    {
+        "path":  "backups\\pre-guide-image-replacement-20261123-050631\\mock-source\\verify.ps1",
+        "hash":  "CE46732C052E2BA3BB7C086BE2145AD0A3BE2BAD95BA58D19776E443F6EDD77F"
+    },
+    {
+        "path":  "backups\\pre-guide-image-replacement-20261123-050631\\mock-source\\VALIDATION.md",
+        "hash":  "39F2BF029C80A38CA77B10497E9AD4BB4F6B7D0A8C35B649BBACF502D5132E14"
+    },
+    {
+        "path":  "backups\\pre-guide-image-replacement-20261123-050631\\mock-source\\top.html",
+        "hash":  "3A80D59FEEC0D95D14C98DC0F883714BADE5E1BB68BAC6F26FC9D2D751B739B3"
+    },
+    {
+        "path":  "backups\\pre-guide-image-replacement-20261123-050631\\mock-source\\tap-qa.html",
+        "hash":  "D1D790B782B78AA7AD64AE3C5D9986348ECAAFDE043F280334FBF9AC0EAA8828"
+    },
+    {
+        "path":  "backups\\pre-guide-image-replacement-20261123-050631\\mock-source\\tap-qa-result.html",
+        "hash":  "480EABAB0D5E5997EE3D94AC584F73FA7BFA15C7759A4E65002B44614798B859"
+    },
+    {
+        "path":  "backups\\pre-guide-image-replacement-20261123-050631\\mock-source\\tap-qa-edge.log",
+        "hash":  "406DF90BFBDF39D4CA804C98DE5D83A6E7FA7CF391FDF6C0BB160FA351C30C58"
+    },
+    {
+        "path":  "backups\\pre-guide-image-replacement-20261123-050631\\mock-source\\tap-qa-before-result.html",
+        "hash":  "D97DAA8EB3F63E2B96E7FDDE789AA03077522AF66B7AD01C6EAFFF110904DE46"
+    },
+    {
+        "path":  "backups\\pre-guide-image-replacement-20261123-050631\\mock-source\\TAP-AUDIT.md",
+        "hash":  "720F6C7EA95E1796AE0BEC94E44FFAB5CECBDD19C34C617462BFE43EC924A219"
+    },
+    {
+        "path":  "backups\\pre-guide-image-replacement-20261123-050631\\mock-source\\style.css",
+        "hash":  "198F36C969F3D940D7B61AA4A00EB16C8F444221D70822E10ED852F9725AC92E"
+    },
+    {
+        "path":  "backups\\pre-guide-image-replacement-20261123-050631\\mock-source\\screens.json",
+        "hash":  "E144AF4296D39494738290E3DFA509E52664DF82725DBC9843A08526EA42A72B"
+    },
+    {
+        "path":  "backups\\pre-guide-image-replacement-20261123-050631\\mock-source\\r38-top-mobile.png",
+        "hash":  "4E13FD7D9E013F8747688589D1FE5A33CE0678D2E8B82C923C79353CDA0C32C1"
+    },
+    {
+        "path":  "backups\\pre-guide-image-replacement-20261123-050631\\mock-source\\r38-top-desktop.png",
+        "hash":  "6A292399A7A18FD9353E766BE10B9F143B2404DCCDF313AE65C7D8C1A5E81C8B"
+    },
+    {
+        "path":  "backups\\pre-guide-image-replacement-20261123-050631\\mock-source\\r38-empty-mobile.png",
+        "hash":  "9BF193F110306EE4AB442066EB453753D46BD670CF1F6296B517C3459FDEC449"
+    },
+    {
+        "path":  "backups\\pre-guide-image-replacement-20261123-050631\\mock-source\\r38-detail-mobile.png",
+        "hash":  "D52A095ED7BC61F0ABA64238A816787E745BFE9A1A4A39D7E72A7D2397BDD184"
+    },
+    {
+        "path":  "backups\\pre-guide-image-replacement-20261123-050631\\mock-source\\r38-detail-desktop.png",
+        "hash":  "CD29B499B17C1E86A4C0A151993B22E315C1F8F9F099645D89DFC71F68DD7CAE"
+    },
+    {
+        "path":  "backups\\pre-guide-image-replacement-20261123-050631\\mock-source\\r38-desktop.png",
+        "hash":  "46E532D9CEE1E760D82FA569783B548F20EDC7E9651070586EB087E264DBFD90"
+    },
+    {
+        "path":  "backups\\pre-guide-image-replacement-20261123-050631\\mock-source\\r38-common-rows.png",
+        "hash":  "ADD6391F344630682D4B6F30D7FE001611F545904CF8B9DD48B63A8FD226244A"
+    },
+    {
+        "path":  "backups\\pre-guide-image-replacement-20261123-050631\\mock-source\\qa.html",
+        "hash":  "CE9504DA3E76A4E1464EE0A1719AEF28BC9C2276419601972F11BD581C68564E"
+    },
+    {
+        "path":  "backups\\pre-guide-image-replacement-20261123-050631\\mock-source\\property-list-preview.png",
+        "hash":  "99E6147A70D06FBF64633F790A54A8E7018A28D79DF7A6C1F600B2BB10B05B6B"
+    },
+    {
+        "path":  "backups\\pre-guide-image-replacement-20261123-050631\\mock-source\\motion-qa.html",
+        "hash":  "939880B5D639AE3EFF0630D4240574DB5B40A5E78295D7096CA417D3E5885140"
+    },
+    {
+        "path":  "backups\\pre-guide-image-replacement-20261123-050631\\mock-source\\motion-qa.cjs",
+        "hash":  "CF7F0E6C7E8AB475A16BD2E65B196C58748738D4B70344A552B1679D5215EEC9"
+    },
+    {
+        "path":  "backups\\pre-guide-image-replacement-20261123-050631\\mock-source\\motion-qa-result.html",
+        "hash":  "EB6F93128C8C03E565416B368D87D9EEA01F1E91245ACDAB2ED6C4854D7D5887"
+    },
+    {
+        "path":  "backups\\pre-guide-image-replacement-20261123-050631\\mock-source\\motion-qa-reduced-result.html",
+        "hash":  "23CC5A3C7E9D3A3D99C830049F6AF7D32490DFB5CE722E6644194BC122FAC036"
+    },
+    {
+        "path":  "backups\\pre-guide-image-replacement-20261123-050631\\mock-source\\motion-qa-reduced-edge.log",
+        "hash":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+        "path":  "backups\\pre-guide-image-replacement-20261123-050631\\mock-source\\motion-qa-edge.log",
+        "hash":  "BCC3FC7CFCC974D10EB357CC44610CAF3E7FE2B371C2CE576EB646D300AF57DD"
+    },
+    {
+        "path":  "backups\\pre-guide-image-replacement-20261123-050631\\mock-source\\layout-qa.html",
+        "hash":  "F3A67D7275C0730DDF6AFD10C27608EB3433A7289681ABEF8969A451DF394C28"
+    },
+    {
+        "path":  "backups\\pre-guide-image-replacement-20261123-050631\\mock-source\\layout-qa-result.html",
+        "hash":  "0C71081CD9D6557385C82F2944EDF754C271327F0AAD31268D73AEBE656CBCE0"
+    },
+    {
+        "path":  "backups\\pre-guide-image-replacement-20261123-050631\\mock-source\\layout-qa-edge.log",
+        "hash":  "6AE70F09DC8E91862C300ADE504239C5B0565582E18259FEF2FADDE45B49FDF6"
+    },
+    {
+        "path":  "backups\\pre-guide-image-replacement-20261123-050631\\mock-source\\feature-qa.cjs",
+        "hash":  "6FF27D29B2822B906A2BA60D753C0CF79D938D521D249AF1BE6D4F5B7F388F8E"
+    },
+    {
+        "path":  "backups\\pre-guide-image-replacement-20261123-050631\\mock-source\\capture-guide-images.ps1",
+        "hash":  "B9A16453E0CD5785909048921E6DB001A7207446F29B36F6F56F70E9F9AEB1CF"
+    },
+    {
+        "path":  "backups\\pre-guide-image-replacement-20261123-050631\\mock-source\\build.ps1",
+        "hash":  "60870F5422EA65E30F5A31E65C3D322FE086FE9D71CC4580143AFA5097A5560D"
+    },
+    {
+        "path":  "backups\\pre-guide-image-replacement-20261123-050631\\mock-source\\app.js",
+        "hash":  "9D34D31D160EA835FBDC967F5C1E94103585DCB8663E1439A3BD6A8CBC62C31C"
+    },
+    {
+        "path":  "backups\\pre-property-list-20261122-093946\\assets\\logo-compass-03.svg",
+        "hash":  "3B10924C9723EAEFABABFD599CEA0A925552751F9D639B59792D46DBEB8F9458"
+    },
+    {
+        "path":  "backups\\pre-property-list-20261122-093946\\assets\\logo-compass-03-icon.svg",
+        "hash":  "C0F2559A2E16827ED2EFCC84A0AA69FCC2BB5FAF249D60DC0D49A1AAB7D5AA95"
+    },
+    {
+        "path":  "backups\\pre-property-list-20261122-093946\\assets\\akiya-compass.svg",
+        "hash":  "59D9C7AABC2F6A21482DF47363DDE8FAC692641CF6BD9889896720F634C66E72"
+    },
+    {
+        "path":  "backups\\pre-property-list-20261122-093946\\Akiya Compass 疑似モック（ラフ）.html",
+        "hash":  "700F98A59BD499F2CDED11DFF4BAB4B704E5E7ED127E39AEBEB67F161F6BEAD2"
+    },
+    {
+        "path":  "backups\\pre-consultation-modes-20261122-092140\\mock-source\\verify.ps1",
+        "hash":  "BF28B250398F00ABAAA4C48342AF305AFA2145AA75A2C89838065C4CDC089F6B"
+    },
+    {
+        "path":  "backups\\pre-r43-20261123-024532\\mock-source\\verify.ps1",
+        "hash":  "51B992DC035E73AC9F4477124E6FBEDB24CD6917C1B5EA685D222FA457F69F40"
+    },
+    {
+        "path":  "backups\\pre-consultation-modes-20261122-092140\\mock-source\\style.css",
+        "hash":  "8801CBDE248AD365FFC14DF478E5DFA8F5259CD5765B185ADDB00E6D4EAF47D9"
+    },
+    {
+        "path":  "backups\\pre-consultation-modes-20261122-092140\\mock-source\\screens.json",
+        "hash":  "E144AF4296D39494738290E3DFA509E52664DF82725DBC9843A08526EA42A72B"
+    },
+    {
+        "path":  "backups\\pre-r43-20261123-024532\\mock-source\\top.html",
+        "hash":  "B1213BDD328656FA0F4AB3D13428BEBEB8A838BEA1838EAB831D7A4A2831F807"
+    },
+    {
+        "path":  "backups\\pre-consultation-modes-20261122-092140\\mock-source\\r38-desktop.png",
+        "hash":  "46E532D9CEE1E760D82FA569783B548F20EDC7E9651070586EB087E264DBFD90"
+    },
+    {
+        "path":  "backups\\pre-r43-20261123-024532\\mock-source\\style.css",
+        "hash":  "5D91807044E22315C1A24AFFE0CE9B3E0C1DEE4DDBA3D7A23A348F9696087071"
+    },
+    {
+        "path":  "backups\\pre-consultation-modes-20261122-092140\\mock-source\\qa.html",
+        "hash":  "CE9504DA3E76A4E1464EE0A1719AEF28BC9C2276419601972F11BD581C68564E"
+    },
+    {
+        "path":  "backups\\pre-r43-20261123-024532\\mock-source\\screens.json",
+        "hash":  "E144AF4296D39494738290E3DFA509E52664DF82725DBC9843A08526EA42A72B"
+    },
+    {
+        "path":  "backups\\pre-consultation-modes-20261122-092140\\mock-source\\layout-qa.html",
+        "hash":  "A79DE2A1F27687FCCDF2285D66462A5E1D7EB6BC3F641CDB3FE97A5DDD6A1AD7"
+    },
+    {
+        "path":  "backups\\pre-r43-20261123-024532\\mock-source\\r38-top-mobile.png",
+        "hash":  "4E13FD7D9E013F8747688589D1FE5A33CE0678D2E8B82C923C79353CDA0C32C1"
+    },
+    {
+        "path":  "backups\\pre-consultation-modes-20261122-092140\\mock-source\\layout-qa-result.html",
+        "hash":  "5E225430D82D606C4BAB1DEF399511FE6214F4D510E308CB3B001BB119296612"
+    },
+    {
+        "path":  "backups\\pre-r43-20261123-024532\\mock-source\\r38-top-desktop.png",
+        "hash":  "6A292399A7A18FD9353E766BE10B9F143B2404DCCDF313AE65C7D8C1A5E81C8B"
+    },
+    {
+        "path":  "backups\\pre-r43-20261123-024532\\mock-source\\r38-empty-mobile.png",
+        "hash":  "9BF193F110306EE4AB442066EB453753D46BD670CF1F6296B517C3459FDEC449"
+    },
+    {
+        "path":  "backups\\pre-r43-20261123-024532\\mock-source\\r38-detail-mobile.png",
+        "hash":  "D52A095ED7BC61F0ABA64238A816787E745BFE9A1A4A39D7E72A7D2397BDD184"
+    },
+    {
+        "path":  "backups\\pre-r43-20261123-024532\\mock-source\\r38-detail-desktop.png",
+        "hash":  "CD29B499B17C1E86A4C0A151993B22E315C1F8F9F099645D89DFC71F68DD7CAE"
+    },
+    {
+        "path":  "backups\\pre-r43-20261123-024532\\mock-source\\r38-desktop.png",
+        "hash":  "46E532D9CEE1E760D82FA569783B548F20EDC7E9651070586EB087E264DBFD90"
+    },
+    {
+        "path":  "backups\\pre-r43-20261123-024532\\mock-source\\r38-common-rows.png",
+        "hash":  "ADD6391F344630682D4B6F30D7FE001611F545904CF8B9DD48B63A8FD226244A"
+    },
+    {
+        "path":  "backups\\pre-r43-20261123-024532\\mock-source\\qa.html",
+        "hash":  "CE9504DA3E76A4E1464EE0A1719AEF28BC9C2276419601972F11BD581C68564E"
+    },
+    {
+        "path":  "backups\\pre-consultation-modes-20261122-092140\\mock-source\\layout-qa-edge.log",
+        "hash":  "D09A07CB800913D7DFCCDAF75303E418A13AC08C36C7567F489E063107B5EBF6"
+    },
+    {
+        "path":  "backups\\pre-r43-20261123-024532\\mock-source\\property-list-preview.png",
+        "hash":  "99E6147A70D06FBF64633F790A54A8E7018A28D79DF7A6C1F600B2BB10B05B6B"
+    },
+    {
+        "path":  "backups\\pre-r43-20261123-024532\\mock-source\\layout-qa.html",
+        "hash":  "0670D4C7F8C7FF58A17387F2DF49047C7A74925C728C75BBAABC448FBE6C4033"
+    },
+    {
+        "path":  "backups\\pre-consultation-modes-20261122-092140\\mock-source\\feature-qa.cjs",
+        "hash":  "84DAF491B7284BB9E35959710E14B062A5C7CE23D607891FA9A6D0DF9691B803"
+    },
+    {
+        "path":  "backups\\pre-r43-20261123-024532\\mock-source\\layout-qa-result.html",
+        "hash":  "0AEE75E5FD4F7DC67C75B1B41EE5DA8FB2744CBA0CB1CA78CD674AA8A599C953"
+    },
+    {
+        "path":  "backups\\pre-consultation-modes-20261122-092140\\mock-source\\build.ps1",
+        "hash":  "32F5C39C63C2DD5EB047C8CADE6B18CCA8DC53B752B386FAA4861A985E0E9E97"
+    },
+    {
+        "path":  "backups\\pre-r43-20261123-024532\\mock-source\\layout-qa-edge.log",
+        "hash":  "EDC4821060AB5D0CCB18BD4D885A509A036B96826C23F55DC92DA7B164E6C0C7"
+    },
+    {
+        "path":  "backups\\pre-consultation-modes-20261122-092140\\mock-source\\app.js",
+        "hash":  "E4708074D0128DDD2EC533EC1C9B3FC3A0922F9AE6D334F57A38879969FDA79C"
+    },
+    {
+        "path":  "backups\\pre-r43-20261123-024532\\mock-source\\feature-qa.cjs",
+        "hash":  "9C84022899C9B5F2A765362DFAE88AF11B5D1C8D035F5AA58C8C4C0B566BEAA2"
+    },
+    {
+        "path":  "backups\\pre-r43-20261123-024532\\mock-source\\build.ps1",
+        "hash":  "64DAABC7AA877843D912ADDFAAE26F286A09A3870C288BBA6261E1A09B990398"
+    },
+    {
+        "path":  "backups\\pre-r43-20261123-024532\\mock-source\\app.js",
+        "hash":  "E1A8E080525B1D39715406895185F695835A2484DB4B6FABB98454853ED5D9E4"
+    },
+    {
+        "path":  "backups\\pre-r43-20261123-024532\\Akiya Compass 疑似モック（ラフ）.html",
+        "hash":  "0752D21032B82F09A8A61BE1B9ADFEDDAD64CEFEC9ACD2489F04567E8966FC7F"
+    },
+    {
+        "path":  "backups\\pre-property-fields-tap-audit-20261123-041149\\README.md",
+        "hash":  "F84AD80AC1D43001F29A5744EDBECF285E366FDA2F9631E373BFB7C4AA06B456"
+    },
+    {
+        "path":  "backups\\pre-six-hearing-20261123-030415\\mock-source\\verify.ps1",
+        "hash":  "51B992DC035E73AC9F4477124E6FBEDB24CD6917C1B5EA685D222FA457F69F40"
+    },
+    {
+        "path":  "backups\\pre-six-hearing-20261123-030415\\mock-source\\top.html",
+        "hash":  "B1213BDD328656FA0F4AB3D13428BEBEB8A838BEA1838EAB831D7A4A2831F807"
+    },
+    {
+        "path":  "backups\\pre-six-hearing-20261123-030415\\mock-source\\style.css",
+        "hash":  "4880836DE93DD90143288A2626D6EBE356A42308CD5352C0A0BCA881FB38E261"
+    },
+    {
+        "path":  "backups\\pre-six-hearing-20261123-030415\\mock-source\\screens.json",
+        "hash":  "E144AF4296D39494738290E3DFA509E52664DF82725DBC9843A08526EA42A72B"
+    },
+    {
+        "path":  "backups\\pre-six-hearing-20261123-030415\\mock-source\\r38-top-mobile.png",
+        "hash":  "4E13FD7D9E013F8747688589D1FE5A33CE0678D2E8B82C923C79353CDA0C32C1"
+    },
+    {
+        "path":  "backups\\pre-six-hearing-20261123-030415\\mock-source\\r38-top-desktop.png",
+        "hash":  "6A292399A7A18FD9353E766BE10B9F143B2404DCCDF313AE65C7D8C1A5E81C8B"
+    },
+    {
+        "path":  "backups\\pre-six-hearing-20261123-030415\\mock-source\\r38-empty-mobile.png",
+        "hash":  "9BF193F110306EE4AB442066EB453753D46BD670CF1F6296B517C3459FDEC449"
+    },
+    {
+        "path":  "backups\\pre-six-hearing-20261123-030415\\mock-source\\r38-detail-mobile.png",
+        "hash":  "D52A095ED7BC61F0ABA64238A816787E745BFE9A1A4A39D7E72A7D2397BDD184"
+    },
+    {
+        "path":  "backups\\pre-six-hearing-20261123-030415\\mock-source\\r38-detail-desktop.png",
+        "hash":  "CD29B499B17C1E86A4C0A151993B22E315C1F8F9F099645D89DFC71F68DD7CAE"
+    },
+    {
+        "path":  "backups\\pre-six-hearing-20261123-030415\\mock-source\\r38-desktop.png",
+        "hash":  "46E532D9CEE1E760D82FA569783B548F20EDC7E9651070586EB087E264DBFD90"
+    },
+    {
+        "path":  "backups\\pre-six-hearing-20261123-030415\\mock-source\\r38-common-rows.png",
+        "hash":  "ADD6391F344630682D4B6F30D7FE001611F545904CF8B9DD48B63A8FD226244A"
+    },
+    {
+        "path":  "backups\\pre-six-hearing-20261123-030415\\mock-source\\qa.html",
+        "hash":  "CE9504DA3E76A4E1464EE0A1719AEF28BC9C2276419601972F11BD581C68564E"
+    },
+    {
+        "path":  "backups\\pre-six-hearing-20261123-030415\\mock-source\\property-list-preview.png",
+        "hash":  "99E6147A70D06FBF64633F790A54A8E7018A28D79DF7A6C1F600B2BB10B05B6B"
+    },
+    {
+        "path":  "backups\\pre-six-hearing-20261123-030415\\mock-source\\layout-qa.html",
+        "hash":  "02228E89A14A52DFA346C916B389397B2947A7A3F155A77B24520333EECA61A3"
+    },
+    {
+        "path":  "backups\\pre-six-hearing-20261123-030415\\mock-source\\layout-qa-result.html",
+        "hash":  "A3503537F6D5922FDA14943C5EEA4A87BED1717223A79886E80DE2495C2B9093"
+    },
+    {
+        "path":  "backups\\pre-six-hearing-20261123-030415\\mock-source\\layout-qa-edge.log",
+        "hash":  "4ECF827EE49EAB9B0B6856C3D7C9BF2F70DC6049CFD53882382244DEE84AB24E"
+    },
+    {
+        "path":  "backups\\pre-six-hearing-20261123-030415\\mock-source\\feature-qa.cjs",
+        "hash":  "D975E4F2794F8325DB0AE8AADE7AFD90C6132044A2785F3A1BBEEDAE5404B294"
+    },
+    {
+        "path":  "backups\\pre-six-hearing-20261123-030415\\mock-source\\build.ps1",
+        "hash":  "64DAABC7AA877843D912ADDFAAE26F286A09A3870C288BBA6261E1A09B990398"
+    },
+    {
+        "path":  "backups\\pre-six-hearing-20261123-030415\\mock-source\\app.js",
+        "hash":  "98E69195BE80AB6FCD30A87E7147C6B1A2071871E588CB1CBB3A8D0ACBA48F16"
+    },
+    {
+        "path":  "backups\\pre-six-hearing-20261123-030415\\Akiya Compass 疑似モック（ラフ）.html",
+        "hash":  "A1472856B252C9B029C444C5861CBDF70EA5E0BEA48C2154B3813BBA0160E9F9"
+    },
+    {
+        "path":  "backups\\pre-material-draft-20261123-032213\\README.md",
+        "hash":  "DD03CEAD7803B421365A8B849600B04B4AD1AD9E2C3BCEF38EDC9A1E63CEDEBE"
+    },
+    {
+        "path":  "backups\\pre-consultation-modes-20261122-092140\\assets\\akiya-compass.svg",
+        "hash":  "59D9C7AABC2F6A21482DF47363DDE8FAC692641CF6BD9889896720F634C66E72"
+    },
+    {
+        "path":  "backups\\pre-consultation-modes-20261122-092140\\Akiya Compass 疑似モック（ラフ）.html",
+        "hash":  "E50D2DF28A75187DDA555E1E445D3CBA43C3C82079BE6F67F1A7C4EB5C39BA28"
+    },
+    {
+        "path":  "backups\\pre-motion-20261123-035048\\README.md",
+        "hash":  "D4723A823C96084F1EB23E7BDBD0B224D652F6C893D7476767818C88CA3F480B"
+    },
+    {
+        "path":  "backups\\pre-material-draft-20261123-032213\\Akiya Compass 疑似モック（ラフ）.html",
+        "hash":  "D944D1637B6E00CFEB6577DB42E4CF576ECB3C152F0C2D2AC34ABD7A2B80D639"
+    },
+    {
+        "path":  "backups\\pre-form-validation-20261123-033633\\Akiya Compass 疑似モック（ラフ）.html",
+        "hash":  "C29915F80CC45A1A9C3C359D7FF06DEB2F273E12B3BECA8282E901782CBC92FE"
+    },
+    {
+        "path":  "backups\\pre-form-validation-20261123-033633\\mock-source\\app.js",
+        "hash":  "BA43EA716AB14DC96299DDEF551A9C53E2F2BDCCADA2A14DC6448816BE29CFF5"
+    },
+    {
+        "path":  "backups\\pre-mobile-splash-20261123-035956\\Akiya Compass 疑似モック（ラフ）.html",
+        "hash":  "35D56B5C1B8CDD8711E3DEFE4751830CBD5E7B64475B88E93BCC11BE22CD4983"
+    },
+    {
+        "path":  "backups\\pre-guide-image-replacement-20261123-050631\\Akiya Compass 疑似モック（ラフ）.html",
+        "hash":  "3FEEDA807408AB6FF838E87DAB55BEEB484407FA00B455FF64E6FCE81C8D63D1"
+    },
+    {
+        "path":  "backups\\pre-guide-image-replacement-20261123-050631\\assets\\akiya-compass.svg",
+        "hash":  "59D9C7AABC2F6A21482DF47363DDE8FAC692641CF6BD9889896720F634C66E72"
+    },
+    {
+        "path":  "backups\\pre-property-fields-tap-audit-20261123-041149\\Akiya Compass 疑似モック（ラフ）.html",
+        "hash":  "13FC453A6F543011D6BB37CA478281DE272C48EC63E6531887061E6C044906AE"
+    },
+    {
+        "path":  "backups\\pre-r47-preparation-completion-20261123-052229\\mock-source\\motion-qa-reduced-result.html",
+        "hash":  "23CC5A3C7E9D3A3D99C830049F6AF7D32490DFB5CE722E6644194BC122FAC036"
+    },
+    {
+        "path":  "backups\\pre-r47-preparation-completion-20261123-052229\\mock-source\\motion-qa-reduced-edge.log",
+        "hash":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+        "path":  "backups\\pre-r47-preparation-completion-20261123-052229\\mock-source\\motion-qa-edge.log",
+        "hash":  "BCC3FC7CFCC974D10EB357CC44610CAF3E7FE2B371C2CE576EB646D300AF57DD"
+    },
+    {
+        "path":  "backups\\pre-r47-preparation-completion-20261123-052229\\mock-source\\layout-qa.html",
+        "hash":  "91EEB6F19118C2703515BCB82D6B847E0164880B4E084A8A3823DFAE28D72708"
+    },
+    {
+        "path":  "backups\\pre-r47-preparation-completion-20261123-052229\\mock-source\\layout-qa-result.html",
+        "hash":  "5927BE16AAACE9E6D0DD444C68AB3F80091E7D11D73129C900714565EEE21503"
+    },
+    {
+        "path":  "backups\\pre-r47-preparation-completion-20261123-052229\\mock-source\\layout-qa-edge.log",
+        "hash":  "887A03C7C96C4FC4CB7AC41DE9183C86B548673E6BBB4F6371901D611ADF6149"
+    },
+    {
+        "path":  "backups\\pre-r47-preparation-completion-20261123-052229\\mock-source\\feature-qa.cjs",
+        "hash":  "1CA56FB9D6534C3BF4A7DE5DD56FAF3141A225797C0828004EFBC0C5672FD9A0"
+    },
+    {
+        "path":  "backups\\pre-r47-preparation-completion-20261123-052229\\mock-source\\capture-guide-images.ps1",
+        "hash":  "B9A16453E0CD5785909048921E6DB001A7207446F29B36F6F56F70E9F9AEB1CF"
+    },
+    {
+        "path":  "backups\\pre-r47-preparation-completion-20261123-052229\\mock-source\\build.ps1",
+        "hash":  "8D191B08EBC2D96D12209042550A1A9AF57AE97844B76864EB47AC73A187031A"
+    },
+    {
+        "path":  "backups\\pre-r47-preparation-completion-20261123-052229\\mock-source\\app.js",
+        "hash":  "52EFF4C3424193A0694F962F2EA7588C4CE1A8EE14A47F94DB66E7EE19717A76"
+    },
+    {
+        "path":  "backups\\pre-r47-preparation-completion-20261123-052229\\Akiya Compass 疑似モック（ラフ）.html",
+        "hash":  "73205F2745D5551F57EAA0DC20E6DD1950D9D8FE52A0B5812F0A620ED18C7923"
+    },
+    {
+        "path":  "backups\\pre-r41-2-20261123-022918\\README.md",
+        "hash":  "FD421C3B856EBCA2536FF4929EECDB9ECF635F59E210FDACDF5E38A31FA4D1CF"
+    },
+    {
+        "path":  "backups\\pre-r47-preparation-completion-20261123-052229\\mock-source\\verify.ps1",
+        "hash":  "CE46732C052E2BA3BB7C086BE2145AD0A3BE2BAD95BA58D19776E443F6EDD77F"
+    },
+    {
+        "path":  "backups\\pre-r47-preparation-completion-20261123-052229\\mock-source\\VALIDATION.md",
+        "hash":  "39F2BF029C80A38CA77B10497E9AD4BB4F6B7D0A8C35B649BBACF502D5132E14"
+    },
+    {
+        "path":  "backups\\pre-r47-preparation-completion-20261123-052229\\mock-source\\top.html",
+        "hash":  "3A80D59FEEC0D95D14C98DC0F883714BADE5E1BB68BAC6F26FC9D2D751B739B3"
+    },
+    {
+        "path":  "backups\\pre-r47-preparation-completion-20261123-052229\\mock-source\\tap-qa.html",
+        "hash":  "D1D790B782B78AA7AD64AE3C5D9986348ECAAFDE043F280334FBF9AC0EAA8828"
+    },
+    {
+        "path":  "backups\\pre-r47-preparation-completion-20261123-052229\\mock-source\\tap-qa-result.html",
+        "hash":  "480EABAB0D5E5997EE3D94AC584F73FA7BFA15C7759A4E65002B44614798B859"
+    },
+    {
+        "path":  "backups\\pre-r47-preparation-completion-20261123-052229\\mock-source\\tap-qa-edge.log",
+        "hash":  "406DF90BFBDF39D4CA804C98DE5D83A6E7FA7CF391FDF6C0BB160FA351C30C58"
+    },
+    {
+        "path":  "backups\\pre-r47-preparation-completion-20261123-052229\\mock-source\\tap-qa-before-result.html",
+        "hash":  "D97DAA8EB3F63E2B96E7FDDE789AA03077522AF66B7AD01C6EAFFF110904DE46"
+    },
+    {
+        "path":  "backups\\pre-r47-preparation-completion-20261123-052229\\mock-source\\TAP-AUDIT.md",
+        "hash":  "720F6C7EA95E1796AE0BEC94E44FFAB5CECBDD19C34C617462BFE43EC924A219"
+    },
+    {
+        "path":  "backups\\pre-r47-preparation-completion-20261123-052229\\mock-source\\style.css",
+        "hash":  "198F36C969F3D940D7B61AA4A00EB16C8F444221D70822E10ED852F9725AC92E"
+    },
+    {
+        "path":  "backups\\pre-r47-preparation-completion-20261123-052229\\mock-source\\screens.json",
+        "hash":  "E144AF4296D39494738290E3DFA509E52664DF82725DBC9843A08526EA42A72B"
+    },
+    {
+        "path":  "backups\\pre-r47-preparation-completion-20261123-052229\\mock-source\\r38-top-mobile.png",
+        "hash":  "4E13FD7D9E013F8747688589D1FE5A33CE0678D2E8B82C923C79353CDA0C32C1"
+    },
+    {
+        "path":  "backups\\pre-r47-preparation-completion-20261123-052229\\mock-source\\r38-top-desktop.png",
+        "hash":  "6A292399A7A18FD9353E766BE10B9F143B2404DCCDF313AE65C7D8C1A5E81C8B"
+    },
+    {
+        "path":  "backups\\pre-r47-preparation-completion-20261123-052229\\mock-source\\r38-empty-mobile.png",
+        "hash":  "9BF193F110306EE4AB442066EB453753D46BD670CF1F6296B517C3459FDEC449"
+    },
+    {
+        "path":  "backups\\pre-r47-preparation-completion-20261123-052229\\mock-source\\r38-detail-mobile.png",
+        "hash":  "D52A095ED7BC61F0ABA64238A816787E745BFE9A1A4A39D7E72A7D2397BDD184"
+    },
+    {
+        "path":  "backups\\pre-r47-preparation-completion-20261123-052229\\mock-source\\r38-detail-desktop.png",
+        "hash":  "CD29B499B17C1E86A4C0A151993B22E315C1F8F9F099645D89DFC71F68DD7CAE"
+    },
+    {
+        "path":  "backups\\pre-r47-preparation-completion-20261123-052229\\mock-source\\r38-desktop.png",
+        "hash":  "46E532D9CEE1E760D82FA569783B548F20EDC7E9651070586EB087E264DBFD90"
+    },
+    {
+        "path":  "backups\\pre-r47-preparation-completion-20261123-052229\\mock-source\\r38-common-rows.png",
+        "hash":  "ADD6391F344630682D4B6F30D7FE001611F545904CF8B9DD48B63A8FD226244A"
+    },
+    {
+        "path":  "backups\\pre-r47-preparation-completion-20261123-052229\\mock-source\\qa.html",
+        "hash":  "CE9504DA3E76A4E1464EE0A1719AEF28BC9C2276419601972F11BD581C68564E"
+    },
+    {
+        "path":  "backups\\pre-r47-preparation-completion-20261123-052229\\mock-source\\property-list-preview.png",
+        "hash":  "99E6147A70D06FBF64633F790A54A8E7018A28D79DF7A6C1F600B2BB10B05B6B"
+    },
+    {
+        "path":  "backups\\pre-r47-preparation-completion-20261123-052229\\mock-source\\motion-qa.html",
+        "hash":  "939880B5D639AE3EFF0630D4240574DB5B40A5E78295D7096CA417D3E5885140"
+    },
+    {
+        "path":  "backups\\pre-r47-preparation-completion-20261123-052229\\mock-source\\motion-qa.cjs",
+        "hash":  "CF7F0E6C7E8AB475A16BD2E65B196C58748738D4B70344A552B1679D5215EEC9"
+    },
+    {
+        "path":  "backups\\pre-r47-preparation-completion-20261123-052229\\mock-source\\motion-qa-result.html",
+        "hash":  "EB6F93128C8C03E565416B368D87D9EEA01F1E91245ACDAB2ED6C4854D7D5887"
+    },
+    {
+        "path":  "backups\\pre-guide-image-replacement-20261123-050631\\assets\\logo-compass-03.svg",
+        "hash":  "3B10924C9723EAEFABABFD599CEA0A925552751F9D639B59792D46DBEB8F9458"
+    },
+    {
+        "path":  "backups\\pre-guide-image-replacement-20261123-050631\\assets\\logo-compass-03-icon.svg",
+        "hash":  "C0F2559A2E16827ED2EFCC84A0AA69FCC2BB5FAF249D60DC0D49A1AAB7D5AA95"
+    },
+    {
+        "path":  "backups\\pre-guide-image-replacement-20261123-050631\\assets\\image-f63e239e.png",
+        "hash":  "F63E239EE9725C2EF5BBDB58458EAAC456E782BEF140654B0C42A68818370063"
+    },
+    {
+        "path":  "backups\\pre-guide-image-replacement-20261123-050631\\assets\\guide-sources.md",
+        "hash":  "1F7E529340AF84AC45E28B857D821F6DDE29FBA9EFC720EC940DF9F7E25178AD"
+    },
+    {
+        "path":  "backups\\pre-guide-image-replacement-20261123-050631\\assets\\guide-purpose-choice.png",
+        "hash":  "096E587C33E4FF32D379A08EAE427254802979330FE61B5B73AAFFC80420CFF7"
+    },
+    {
+        "path":  "backups\\pre-guide-image-replacement-20261123-050631\\assets\\guide-online-1.png",
+        "hash":  "95BD4FD071C20313208AC3AE0D1210F3AA48B078DAD4086F61FD12E7C1160780"
+    },
+    {
+        "path":  "backups\\pre-guide-image-replacement-20261123-050631\\assets\\bfe8326f-397b-4b03-8cdc-415f4952ad20.png",
+        "hash":  "31CCFE2296D247C72DD1DBC447B036A729F266F9DE364E61E663399D50DA9D23"
+    },
+    {
+        "path":  "backups\\pre-form-validation-20261123-033633\\mock-source\\verify.ps1",
+        "hash":  "CE46732C052E2BA3BB7C086BE2145AD0A3BE2BAD95BA58D19776E443F6EDD77F"
+    },
+    {
+        "path":  "backups\\pre-form-validation-20261123-033633\\mock-source\\top.html",
+        "hash":  "B1213BDD328656FA0F4AB3D13428BEBEB8A838BEA1838EAB831D7A4A2831F807"
+    },
+    {
+        "path":  "backups\\pre-form-validation-20261123-033633\\mock-source\\style.css",
+        "hash":  "E5AF57AAEFB9ACC8233BAC84C8B3EA1AE4F462975D62C55A789FFFC486A788B7"
+    },
+    {
+        "path":  "backups\\pre-form-validation-20261123-033633\\mock-source\\screens.json",
+        "hash":  "E144AF4296D39494738290E3DFA509E52664DF82725DBC9843A08526EA42A72B"
+    },
+    {
+        "path":  "backups\\pre-form-validation-20261123-033633\\mock-source\\r38-top-mobile.png",
+        "hash":  "4E13FD7D9E013F8747688589D1FE5A33CE0678D2E8B82C923C79353CDA0C32C1"
+    },
+    {
+        "path":  "backups\\pre-form-validation-20261123-033633\\mock-source\\r38-top-desktop.png",
+        "hash":  "6A292399A7A18FD9353E766BE10B9F143B2404DCCDF313AE65C7D8C1A5E81C8B"
+    },
+    {
+        "path":  "backups\\pre-form-validation-20261123-033633\\mock-source\\r38-empty-mobile.png",
+        "hash":  "9BF193F110306EE4AB442066EB453753D46BD670CF1F6296B517C3459FDEC449"
+    },
+    {
+        "path":  "backups\\pre-form-validation-20261123-033633\\mock-source\\r38-detail-mobile.png",
+        "hash":  "D52A095ED7BC61F0ABA64238A816787E745BFE9A1A4A39D7E72A7D2397BDD184"
+    },
+    {
+        "path":  "backups\\pre-form-validation-20261123-033633\\mock-source\\r38-detail-desktop.png",
+        "hash":  "CD29B499B17C1E86A4C0A151993B22E315C1F8F9F099645D89DFC71F68DD7CAE"
+    },
+    {
+        "path":  "backups\\pre-form-validation-20261123-033633\\mock-source\\r38-desktop.png",
+        "hash":  "46E532D9CEE1E760D82FA569783B548F20EDC7E9651070586EB087E264DBFD90"
+    },
+    {
+        "path":  "backups\\pre-form-validation-20261123-033633\\mock-source\\r38-common-rows.png",
+        "hash":  "ADD6391F344630682D4B6F30D7FE001611F545904CF8B9DD48B63A8FD226244A"
+    },
+    {
+        "path":  "backups\\pre-form-validation-20261123-033633\\mock-source\\qa.html",
+        "hash":  "CE9504DA3E76A4E1464EE0A1719AEF28BC9C2276419601972F11BD581C68564E"
+    },
+    {
+        "path":  "backups\\pre-form-validation-20261123-033633\\mock-source\\property-list-preview.png",
+        "hash":  "99E6147A70D06FBF64633F790A54A8E7018A28D79DF7A6C1F600B2BB10B05B6B"
+    },
+    {
+        "path":  "backups\\pre-form-validation-20261123-033633\\mock-source\\layout-qa.html",
+        "hash":  "53DF150E1FB60E7E7D6C680BF2FFAEC72E5FC129899D6DD5A3BAD49ABE4B4B45"
+    },
+    {
+        "path":  "backups\\pre-form-validation-20261123-033633\\mock-source\\layout-qa-result.html",
+        "hash":  "A6C4D49C99F4CC6121DA944FD635F766A46BE707FFF161116284433BE64ED6B0"
+    },
+    {
+        "path":  "backups\\pre-form-validation-20261123-033633\\mock-source\\layout-qa-edge.log",
+        "hash":  "5911E17BFE0B4225EDED61A62BD11DC05FCAE81AD18995052EEEAC1A61FC395C"
+    },
+    {
+        "path":  "backups\\pre-form-validation-20261123-033633\\mock-source\\feature-qa.cjs",
+        "hash":  "4A59D78DF5493C95C30DAF5CAE0D1760871C0342BEE41BE5CF4ED0CB0D20354C"
+    },
+    {
+        "path":  "backups\\pre-form-validation-20261123-033633\\mock-source\\build.ps1",
+        "hash":  "7141F2DFC4CB717950C4A88A3E23D94512656B44D5DE7F55F2EEF899D1CC9D4B"
+    },
+    {
+        "path":  "backups\\pre-mobile-splash-20261123-035956\\mock-source\\motion-qa.cjs",
+        "hash":  "CF7F0E6C7E8AB475A16BD2E65B196C58748738D4B70344A552B1679D5215EEC9"
+    },
+    {
+        "path":  "backups\\pre-mobile-splash-20261123-035956\\mock-source\\motion-qa-result.html",
+        "hash":  "EB6F93128C8C03E565416B368D87D9EEA01F1E91245ACDAB2ED6C4854D7D5887"
+    },
+    {
+        "path":  "backups\\pre-mobile-splash-20261123-035956\\mock-source\\motion-qa-reduced-result.html",
+        "hash":  "23CC5A3C7E9D3A3D99C830049F6AF7D32490DFB5CE722E6644194BC122FAC036"
+    },
+    {
+        "path":  "backups\\pre-mobile-splash-20261123-035956\\mock-source\\motion-qa-reduced-edge.log",
+        "hash":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+        "path":  "backups\\pre-mobile-splash-20261123-035956\\mock-source\\motion-qa-edge.log",
+        "hash":  "BCC3FC7CFCC974D10EB357CC44610CAF3E7FE2B371C2CE576EB646D300AF57DD"
+    },
+    {
+        "path":  "backups\\pre-mobile-splash-20261123-035956\\mock-source\\layout-qa.html",
+        "hash":  "C3286A01417A00C913485957848073036D4FA1AC37D46761E44610046F98287F"
+    },
+    {
+        "path":  "backups\\pre-mobile-splash-20261123-035956\\mock-source\\layout-qa-result.html",
+        "hash":  "5684A9C99EFB1FEF66CEB11E12A7678D1CCE9FB9B2CD111CA4406EA155706BE4"
+    },
+    {
+        "path":  "backups\\pre-mobile-splash-20261123-035956\\mock-source\\layout-qa-edge.log",
+        "hash":  "93D854770EAA09D1331C4220372A49D3CED44EA3292017E3D4E9390261AB5BD9"
+    },
+    {
+        "path":  "backups\\pre-mobile-splash-20261123-035956\\mock-source\\feature-qa.cjs",
+        "hash":  "2AF99F224B15CC640A7F5C5E67F4638D25F3F342115766D27A51BF831F889419"
+    },
+    {
+        "path":  "backups\\pre-mobile-splash-20261123-035956\\mock-source\\build.ps1",
+        "hash":  "7141F2DFC4CB717950C4A88A3E23D94512656B44D5DE7F55F2EEF899D1CC9D4B"
+    },
+    {
+        "path":  "backups\\pre-mobile-splash-20261123-035956\\mock-source\\app.js",
+        "hash":  "D0CC88A1F1EABED60FBC60656EA6E60FE6C646703497F845E077092651DDB60F"
+    },
+    {
+        "path":  "backups\\pre-mobile-splash-20261123-035956\\mock-source\\r38-detail-desktop.png",
+        "hash":  "CD29B499B17C1E86A4C0A151993B22E315C1F8F9F099645D89DFC71F68DD7CAE"
+    },
+    {
+        "path":  "backups\\pre-mobile-splash-20261123-035956\\mock-source\\r38-desktop.png",
+        "hash":  "46E532D9CEE1E760D82FA569783B548F20EDC7E9651070586EB087E264DBFD90"
+    },
+    {
+        "path":  "backups\\pre-mobile-splash-20261123-035956\\mock-source\\r38-common-rows.png",
+        "hash":  "ADD6391F344630682D4B6F30D7FE001611F545904CF8B9DD48B63A8FD226244A"
+    },
+    {
+        "path":  "backups\\pre-mobile-splash-20261123-035956\\mock-source\\qa.html",
+        "hash":  "CE9504DA3E76A4E1464EE0A1719AEF28BC9C2276419601972F11BD581C68564E"
+    },
+    {
+        "path":  "backups\\pre-mobile-splash-20261123-035956\\mock-source\\property-list-preview.png",
+        "hash":  "99E6147A70D06FBF64633F790A54A8E7018A28D79DF7A6C1F600B2BB10B05B6B"
+    },
+    {
+        "path":  "backups\\pre-mobile-splash-20261123-035956\\mock-source\\motion-qa.html",
+        "hash":  "939880B5D639AE3EFF0630D4240574DB5B40A5E78295D7096CA417D3E5885140"
+    },
+    {
+        "path":  "backups\\pre-mobile-splash-20261123-035956\\mock-source\\r38-top-desktop.png",
+        "hash":  "6A292399A7A18FD9353E766BE10B9F143B2404DCCDF313AE65C7D8C1A5E81C8B"
+    },
+    {
+        "path":  "backups\\pre-mobile-splash-20261123-035956\\mock-source\\r38-empty-mobile.png",
+        "hash":  "9BF193F110306EE4AB442066EB453753D46BD670CF1F6296B517C3459FDEC449"
+    },
+    {
+        "path":  "backups\\pre-mobile-splash-20261123-035956\\mock-source\\r38-detail-mobile.png",
+        "hash":  "D52A095ED7BC61F0ABA64238A816787E745BFE9A1A4A39D7E72A7D2397BDD184"
+    },
+    {
+        "path":  "backups\\pre-mobile-splash-20261123-035956\\mock-source\\r38-top-mobile.png",
+        "hash":  "4E13FD7D9E013F8747688589D1FE5A33CE0678D2E8B82C923C79353CDA0C32C1"
+    },
+    {
+        "path":  "backups\\pre-mobile-splash-20261123-035956\\mock-source\\screens.json",
+        "hash":  "E144AF4296D39494738290E3DFA509E52664DF82725DBC9843A08526EA42A72B"
+    },
+    {
+        "path":  "backups\\pre-mobile-splash-20261123-035956\\mock-source\\style.css",
+        "hash":  "AD2A4591EA15C152ED9CEF38BFE01ED81CAB0C9C2CF66F2B4187936F07429CD0"
+    },
+    {
+        "path":  "backups\\pre-property-fields-tap-audit-20261123-041149\\mock-source\\motion-qa.cjs",
+        "hash":  "CF7F0E6C7E8AB475A16BD2E65B196C58748738D4B70344A552B1679D5215EEC9"
+    },
+    {
+        "path":  "backups\\pre-property-fields-tap-audit-20261123-041149\\mock-source\\motion-qa-result.html",
+        "hash":  "EB6F93128C8C03E565416B368D87D9EEA01F1E91245ACDAB2ED6C4854D7D5887"
+    },
+    {
+        "path":  "backups\\pre-property-fields-tap-audit-20261123-041149\\mock-source\\motion-qa-reduced-result.html",
+        "hash":  "23CC5A3C7E9D3A3D99C830049F6AF7D32490DFB5CE722E6644194BC122FAC036"
+    },
+    {
+        "path":  "backups\\pre-property-fields-tap-audit-20261123-041149\\mock-source\\motion-qa-reduced-edge.log",
+        "hash":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+        "path":  "backups\\pre-property-fields-tap-audit-20261123-041149\\mock-source\\motion-qa-edge.log",
+        "hash":  "BCC3FC7CFCC974D10EB357CC44610CAF3E7FE2B371C2CE576EB646D300AF57DD"
+    },
+    {
+        "path":  "backups\\pre-property-fields-tap-audit-20261123-041149\\mock-source\\layout-qa.html",
+        "hash":  "02C606E88D4CA3583303543AEDB72E1B771C1449F7924DCC4F4CF933D45E252C"
+    },
+    {
+        "path":  "backups\\pre-property-fields-tap-audit-20261123-041149\\mock-source\\layout-qa-result.html",
+        "hash":  "3D3AD2AC52ADD738EC556FC2B8E21F104FA549D541BA22D088C108FD734B266D"
+    },
+    {
+        "path":  "backups\\pre-property-fields-tap-audit-20261123-041149\\mock-source\\layout-qa-edge.log",
+        "hash":  "6C86A3A79464CC1B35F0E8EB9092739DC9B9288B6A4FC8595307D8C2625638F0"
+    },
+    {
+        "path":  "backups\\pre-property-fields-tap-audit-20261123-041149\\mock-source\\feature-qa.cjs",
+        "hash":  "62D59D35B010760D036C36742A32F7C1EA891CA13060FCB4927F8DBDCB286172"
+    },
+    {
+        "path":  "backups\\pre-property-fields-tap-audit-20261123-041149\\mock-source\\build.ps1",
+        "hash":  "7141F2DFC4CB717950C4A88A3E23D94512656B44D5DE7F55F2EEF899D1CC9D4B"
+    },
+    {
+        "path":  "backups\\pre-property-fields-tap-audit-20261123-041149\\mock-source\\app.js",
+        "hash":  "D0CC88A1F1EABED60FBC60656EA6E60FE6C646703497F845E077092651DDB60F"
+    },
+    {
+        "path":  "backups\\pre-property-fields-tap-audit-20261123-041149\\mock-source\\r38-detail-desktop.png",
+        "hash":  "CD29B499B17C1E86A4C0A151993B22E315C1F8F9F099645D89DFC71F68DD7CAE"
+    },
+    {
+        "path":  "backups\\pre-property-fields-tap-audit-20261123-041149\\mock-source\\r38-desktop.png",
+        "hash":  "46E532D9CEE1E760D82FA569783B548F20EDC7E9651070586EB087E264DBFD90"
+    },
+    {
+        "path":  "backups\\pre-property-fields-tap-audit-20261123-041149\\mock-source\\r38-common-rows.png",
+        "hash":  "ADD6391F344630682D4B6F30D7FE001611F545904CF8B9DD48B63A8FD226244A"
+    },
+    {
+        "path":  "backups\\pre-property-fields-tap-audit-20261123-041149\\mock-source\\qa.html",
+        "hash":  "CE9504DA3E76A4E1464EE0A1719AEF28BC9C2276419601972F11BD581C68564E"
+    },
+    {
+        "path":  "backups\\pre-property-fields-tap-audit-20261123-041149\\mock-source\\property-list-preview.png",
+        "hash":  "99E6147A70D06FBF64633F790A54A8E7018A28D79DF7A6C1F600B2BB10B05B6B"
+    },
+    {
+        "path":  "backups\\pre-property-fields-tap-audit-20261123-041149\\mock-source\\motion-qa.html",
+        "hash":  "939880B5D639AE3EFF0630D4240574DB5B40A5E78295D7096CA417D3E5885140"
+    },
+    {
+        "path":  "backups\\pre-mobile-splash-20261123-035956\\mock-source\\top.html",
+        "hash":  "B1213BDD328656FA0F4AB3D13428BEBEB8A838BEA1838EAB831D7A4A2831F807"
+    },
+    {
+        "path":  "backups\\pre-property-fields-tap-audit-20261123-041149\\mock-source\\r38-top-mobile.png",
+        "hash":  "4E13FD7D9E013F8747688589D1FE5A33CE0678D2E8B82C923C79353CDA0C32C1"
+    },
+    {
+        "path":  "backups\\pre-property-fields-tap-audit-20261123-041149\\mock-source\\r38-top-desktop.png",
+        "hash":  "6A292399A7A18FD9353E766BE10B9F143B2404DCCDF313AE65C7D8C1A5E81C8B"
+    },
+    {
+        "path":  "backups\\pre-property-fields-tap-audit-20261123-041149\\mock-source\\r38-empty-mobile.png",
+        "hash":  "9BF193F110306EE4AB442066EB453753D46BD670CF1F6296B517C3459FDEC449"
+    },
+    {
+        "path":  "backups\\pre-property-fields-tap-audit-20261123-041149\\mock-source\\r38-detail-mobile.png",
+        "hash":  "D52A095ED7BC61F0ABA64238A816787E745BFE9A1A4A39D7E72A7D2397BDD184"
+    },
+    {
+        "path":  "backups\\pre-property-fields-tap-audit-20261123-041149\\mock-source\\style.css",
+        "hash":  "0EE71D12A5361E224175CFEB79B9A371A1A93A572610B3822F732232D1894529"
+    },
+    {
+        "path":  "backups\\pre-property-fields-tap-audit-20261123-041149\\mock-source\\screens.json",
+        "hash":  "E144AF4296D39494738290E3DFA509E52664DF82725DBC9843A08526EA42A72B"
+    },
+    {
+        "path":  "backups\\pre-mobile-splash-20261123-035956\\mock-source\\VALIDATION.md",
+        "hash":  "58D5F739032B6F88944447A3B8C1A5B2B3E0D8633F3C3C48DED1E2DF252F6FA4"
+    },
+    {
+        "path":  "backups\\pre-property-fields-tap-audit-20261123-041149\\mock-source\\verify.ps1",
+        "hash":  "CE46732C052E2BA3BB7C086BE2145AD0A3BE2BAD95BA58D19776E443F6EDD77F"
+    },
+    {
+        "path":  "backups\\pre-property-fields-tap-audit-20261123-041149\\mock-source\\top.html",
+        "hash":  "3A80D59FEEC0D95D14C98DC0F883714BADE5E1BB68BAC6F26FC9D2D751B739B3"
+    },
+    {
+        "path":  "backups\\pre-property-fields-tap-audit-20261123-041149\\mock-source\\VALIDATION.md",
+        "hash":  "58D5F739032B6F88944447A3B8C1A5B2B3E0D8633F3C3C48DED1E2DF252F6FA4"
+    },
+    {
+        "path":  "backups\\pre-mobile-splash-20261123-035956\\mock-source\\verify.ps1",
+        "hash":  "CE46732C052E2BA3BB7C086BE2145AD0A3BE2BAD95BA58D19776E443F6EDD77F"
+    },
+    {
+        "path":  "backups\\pre-registration-guide-image-20261123-045747\\Akiya Compass 疑似モック（ラフ）.html",
+        "hash":  "A0C52DC9FB3E3DFBF2E95EFA29245EF07B35925DB4C7C06EE49C53517348CB13"
+    },
+    {
+        "path":  "backups\\pre-address-input-20261123-025954\\mock-source\\verify.ps1",
+        "hash":  "51B992DC035E73AC9F4477124E6FBEDB24CD6917C1B5EA685D222FA457F69F40"
+    },
+    {
+        "path":  "backups\\pre-address-input-20261123-025954\\mock-source\\top.html",
+        "hash":  "B1213BDD328656FA0F4AB3D13428BEBEB8A838BEA1838EAB831D7A4A2831F807"
+    },
+    {
+        "path":  "backups\\pre-address-input-20261123-025954\\mock-source\\style.css",
+        "hash":  "4880836DE93DD90143288A2626D6EBE356A42308CD5352C0A0BCA881FB38E261"
+    },
+    {
+        "path":  "backups\\pre-address-input-20261123-025954\\mock-source\\screens.json",
+        "hash":  "E144AF4296D39494738290E3DFA509E52664DF82725DBC9843A08526EA42A72B"
+    },
+    {
+        "path":  "backups\\pre-address-input-20261123-025954\\mock-source\\r38-top-mobile.png",
+        "hash":  "4E13FD7D9E013F8747688589D1FE5A33CE0678D2E8B82C923C79353CDA0C32C1"
+    },
+    {
+        "path":  "backups\\pre-address-input-20261123-025954\\mock-source\\r38-top-desktop.png",
+        "hash":  "6A292399A7A18FD9353E766BE10B9F143B2404DCCDF313AE65C7D8C1A5E81C8B"
+    },
+    {
+        "path":  "backups\\pre-address-input-20261123-025954\\mock-source\\r38-empty-mobile.png",
+        "hash":  "9BF193F110306EE4AB442066EB453753D46BD670CF1F6296B517C3459FDEC449"
+    },
+    {
+        "path":  "backups\\pre-address-input-20261123-025954\\mock-source\\r38-detail-mobile.png",
+        "hash":  "D52A095ED7BC61F0ABA64238A816787E745BFE9A1A4A39D7E72A7D2397BDD184"
+    },
+    {
+        "path":  "backups\\pre-address-input-20261123-025954\\mock-source\\r38-detail-desktop.png",
+        "hash":  "CD29B499B17C1E86A4C0A151993B22E315C1F8F9F099645D89DFC71F68DD7CAE"
+    },
+    {
+        "path":  "backups\\pre-address-input-20261123-025954\\mock-source\\r38-desktop.png",
+        "hash":  "46E532D9CEE1E760D82FA569783B548F20EDC7E9651070586EB087E264DBFD90"
+    },
+    {
+        "path":  "backups\\pre-address-input-20261123-025954\\mock-source\\r38-common-rows.png",
+        "hash":  "ADD6391F344630682D4B6F30D7FE001611F545904CF8B9DD48B63A8FD226244A"
+    },
+    {
+        "path":  "backups\\pre-address-input-20261123-025954\\mock-source\\qa.html",
+        "hash":  "CE9504DA3E76A4E1464EE0A1719AEF28BC9C2276419601972F11BD581C68564E"
+    },
+    {
+        "path":  "backups\\pre-address-input-20261123-025954\\mock-source\\property-list-preview.png",
+        "hash":  "99E6147A70D06FBF64633F790A54A8E7018A28D79DF7A6C1F600B2BB10B05B6B"
+    },
+    {
+        "path":  "backups\\pre-address-input-20261123-025954\\mock-source\\layout-qa.html",
+        "hash":  "07635C91CDDFEFF89175B584260FB718BEEB71B684E8D4FEE298CECA9E2E26F6"
+    },
+    {
+        "path":  "backups\\pre-address-input-20261123-025954\\mock-source\\layout-qa-result.html",
+        "hash":  "64208A467B38B524E330D2AED945171BE0059DA54DCAC5254CF5BA8C8C059A30"
+    },
+    {
+        "path":  "backups\\pre-address-input-20261123-025954\\mock-source\\layout-qa-edge.log",
+        "hash":  "412787DB98FF6211CD8D53C796738D997B1A1DF93798E51CF60B28CE21ABB4AB"
+    },
+    {
+        "path":  "backups\\pre-address-input-20261123-025954\\mock-source\\feature-qa.cjs",
+        "hash":  "9C84022899C9B5F2A765362DFAE88AF11B5D1C8D035F5AA58C8C4C0B566BEAA2"
+    },
+    {
+        "path":  "backups\\pre-address-input-20261123-025954\\mock-source\\build.ps1",
+        "hash":  "64DAABC7AA877843D912ADDFAAE26F286A09A3870C288BBA6261E1A09B990398"
+    },
+    {
+        "path":  "backups\\pre-address-input-20261123-025954\\mock-source\\app.js",
+        "hash":  "E1A8E080525B1D39715406895185F695835A2484DB4B6FABB98454853ED5D9E4"
+    },
+    {
+        "path":  "backups\\pre-address-input-20261123-025954\\Akiya Compass 疑似モック（ラフ）.html",
+        "hash":  "6E8B63DCCB176F12862B80548035D8E9B19D3AA70E2F01D425BF989300DDD66C"
+    },
+    {
+        "path":  "backups\\pre-motion-20261123-035048\\mock-source\\feature-qa.cjs",
+        "hash":  "9FA2D60B5505D7F5ED3AC8569240CA39DFFAB0841DEDF26590FFEE53CCF24C0C"
+    },
+    {
+        "path":  "backups\\pre-motion-20261123-035048\\mock-source\\build.ps1",
+        "hash":  "7141F2DFC4CB717950C4A88A3E23D94512656B44D5DE7F55F2EEF899D1CC9D4B"
+    },
+    {
+        "path":  "backups\\pre-motion-20261123-035048\\mock-source\\app.js",
+        "hash":  "8F037AA87FC1A1157A55B0A39DC30F0C5145A83D9A54F7D0AC8BC93F2F3FA52E"
+    },
+    {
+        "path":  "backups\\pre-motion-20261123-035048\\Akiya Compass 疑似モック（ラフ）.html",
+        "hash":  "9832BFEF5DC4ADBEF130D9FA68FF45A04BA190B655380478983862D64229150D"
+    },
+    {
+        "path":  "backups\\pre-motion-20261123-035048\\mock-source\\layout-qa-result.html",
+        "hash":  "B31D91972498597DFDC4717E4EF06A40F8B26F33ED4CAAD599E0DAE77471547C"
+    },
+    {
+        "path":  "backups\\pre-motion-20261123-035048\\mock-source\\layout-qa-edge.log",
+        "hash":  "84B33E7B619BDD4B55E67CB873DBFEE0F2BA69A11B62F5014EA47AA287BC4F43"
+    },
+    {
+        "path":  "backups\\pre-motion-20261123-035048\\mock-source\\layout-qa.html",
+        "hash":  "C190C2AE05D1258A7EC9931985E9ED7B4999E0754D5B5191DA5C3203FB588C57"
+    },
+    {
+        "path":  "backups\\pre-motion-20261123-035048\\mock-source\\property-list-preview.png",
+        "hash":  "99E6147A70D06FBF64633F790A54A8E7018A28D79DF7A6C1F600B2BB10B05B6B"
+    },
+    {
+        "path":  "backups\\pre-motion-20261123-035048\\mock-source\\qa.html",
+        "hash":  "CE9504DA3E76A4E1464EE0A1719AEF28BC9C2276419601972F11BD581C68564E"
+    },
+    {
+        "path":  "backups\\pre-motion-20261123-035048\\mock-source\\verify.ps1",
+        "hash":  "CE46732C052E2BA3BB7C086BE2145AD0A3BE2BAD95BA58D19776E443F6EDD77F"
+    },
+    {
+        "path":  "backups\\pre-motion-20261123-035048\\mock-source\\VALIDATION.md",
+        "hash":  "58D5F739032B6F88944447A3B8C1A5B2B3E0D8633F3C3C48DED1E2DF252F6FA4"
+    },
+    {
+        "path":  "backups\\pre-motion-20261123-035048\\mock-source\\top.html",
+        "hash":  "B1213BDD328656FA0F4AB3D13428BEBEB8A838BEA1838EAB831D7A4A2831F807"
+    },
+    {
+        "path":  "backups\\pre-motion-20261123-035048\\mock-source\\style.css",
+        "hash":  "9DBC85399BE912330D24409010ABEC6CE62D845555F0435FA6B6C39FDFC130EA"
+    },
+    {
+        "path":  "backups\\pre-motion-20261123-035048\\mock-source\\screens.json",
+        "hash":  "E144AF4296D39494738290E3DFA509E52664DF82725DBC9843A08526EA42A72B"
+    },
+    {
+        "path":  "backups\\pre-motion-20261123-035048\\mock-source\\r38-top-mobile.png",
+        "hash":  "4E13FD7D9E013F8747688589D1FE5A33CE0678D2E8B82C923C79353CDA0C32C1"
+    },
+    {
+        "path":  "backups\\pre-motion-20261123-035048\\mock-source\\r38-top-desktop.png",
+        "hash":  "6A292399A7A18FD9353E766BE10B9F143B2404DCCDF313AE65C7D8C1A5E81C8B"
+    },
+    {
+        "path":  "backups\\pre-motion-20261123-035048\\mock-source\\r38-empty-mobile.png",
+        "hash":  "9BF193F110306EE4AB442066EB453753D46BD670CF1F6296B517C3459FDEC449"
+    },
+    {
+        "path":  "backups\\pre-motion-20261123-035048\\mock-source\\r38-detail-mobile.png",
+        "hash":  "D52A095ED7BC61F0ABA64238A816787E745BFE9A1A4A39D7E72A7D2397BDD184"
+    },
+    {
+        "path":  "backups\\pre-motion-20261123-035048\\mock-source\\r38-detail-desktop.png",
+        "hash":  "CD29B499B17C1E86A4C0A151993B22E315C1F8F9F099645D89DFC71F68DD7CAE"
+    },
+    {
+        "path":  "backups\\pre-motion-20261123-035048\\mock-source\\r38-desktop.png",
+        "hash":  "46E532D9CEE1E760D82FA569783B548F20EDC7E9651070586EB087E264DBFD90"
+    },
+    {
+        "path":  "backups\\pre-motion-20261123-035048\\mock-source\\r38-common-rows.png",
+        "hash":  "ADD6391F344630682D4B6F30D7FE001611F545904CF8B9DD48B63A8FD226244A"
+    },
+    {
+        "path":  "backups\\pre-r49-division-guide-20261123-053828\\README.md",
+        "hash":  "ABCEB38348B1E820AA061E410BDC3B5B746E8BEBCC0BE541B2F6BAFFC950718A"
+    },
+    {
+        "path":  "backups\\pre-r38-7-8-20261122-142223\\README.md",
+        "hash":  "42B4FEDC8FBE3FBE3344D09D398D0738B348EC28A4257CAA73775B89D735B56A"
+    },
+    {
+        "path":  "backups\\pre-r41-2-20261123-022918\\mock-source\\verify.ps1",
+        "hash":  "51B992DC035E73AC9F4477124E6FBEDB24CD6917C1B5EA685D222FA457F69F40"
+    },
+    {
+        "path":  "backups\\pre-r41-2-20261123-022918\\mock-source\\top.html",
+        "hash":  "B1213BDD328656FA0F4AB3D13428BEBEB8A838BEA1838EAB831D7A4A2831F807"
+    },
+    {
+        "path":  "backups\\pre-r41-2-20261123-022918\\mock-source\\style.css",
+        "hash":  "18EF080E9D70C389601113CD03DDE8F912178E61CF3B22E807A3BC2968A73EB7"
+    },
+    {
+        "path":  "backups\\pre-r41-2-20261123-022918\\mock-source\\screens.json",
+        "hash":  "E144AF4296D39494738290E3DFA509E52664DF82725DBC9843A08526EA42A72B"
+    },
+    {
+        "path":  "backups\\pre-r41-2-20261123-022918\\mock-source\\r38-top-mobile.png",
+        "hash":  "4E13FD7D9E013F8747688589D1FE5A33CE0678D2E8B82C923C79353CDA0C32C1"
+    },
+    {
+        "path":  "backups\\pre-r41-2-20261123-022918\\mock-source\\r38-top-desktop.png",
+        "hash":  "6A292399A7A18FD9353E766BE10B9F143B2404DCCDF313AE65C7D8C1A5E81C8B"
+    },
+    {
+        "path":  "backups\\pre-r41-2-20261123-022918\\mock-source\\r38-empty-mobile.png",
+        "hash":  "9BF193F110306EE4AB442066EB453753D46BD670CF1F6296B517C3459FDEC449"
+    },
+    {
+        "path":  "backups\\pre-r41-2-20261123-022918\\mock-source\\r38-detail-mobile.png",
+        "hash":  "D52A095ED7BC61F0ABA64238A816787E745BFE9A1A4A39D7E72A7D2397BDD184"
+    },
+    {
+        "path":  "backups\\pre-r41-2-20261123-022918\\mock-source\\r38-detail-desktop.png",
+        "hash":  "CD29B499B17C1E86A4C0A151993B22E315C1F8F9F099645D89DFC71F68DD7CAE"
+    },
+    {
+        "path":  "backups\\pre-r41-2-20261123-022918\\mock-source\\r38-desktop.png",
+        "hash":  "46E532D9CEE1E760D82FA569783B548F20EDC7E9651070586EB087E264DBFD90"
+    },
+    {
+        "path":  "backups\\pre-r41-2-20261123-022918\\mock-source\\r38-common-rows.png",
+        "hash":  "ADD6391F344630682D4B6F30D7FE001611F545904CF8B9DD48B63A8FD226244A"
+    },
+    {
+        "path":  "backups\\pre-r41-2-20261123-022918\\mock-source\\qa.html",
+        "hash":  "CE9504DA3E76A4E1464EE0A1719AEF28BC9C2276419601972F11BD581C68564E"
+    },
+    {
+        "path":  "backups\\pre-r41-2-20261123-022918\\mock-source\\property-list-preview.png",
+        "hash":  "99E6147A70D06FBF64633F790A54A8E7018A28D79DF7A6C1F600B2BB10B05B6B"
+    },
+    {
+        "path":  "backups\\pre-r41-2-20261123-022918\\mock-source\\layout-qa.html",
+        "hash":  "8457CCBA2FCB9094660404210550900612437DD15BD1EF4C0F2A29C9FEFA1E61"
+    },
+    {
+        "path":  "backups\\pre-r41-2-20261123-022918\\mock-source\\layout-qa-result.html",
+        "hash":  "000D20BA4BC4072CDFD9DBFB6CB585856F63CCD486994F2BF8C7874520599AED"
+    },
+    {
+        "path":  "backups\\pre-r41-2-20261123-022918\\mock-source\\layout-qa-edge.log",
+        "hash":  "8E75A7A1116AB3A9E34B46922D64B2D4C9C0D785676870CA0DCEAC8AB2ABE090"
+    },
+    {
+        "path":  "backups\\pre-r41-2-20261123-022918\\mock-source\\feature-qa.cjs",
+        "hash":  "9C84022899C9B5F2A765362DFAE88AF11B5D1C8D035F5AA58C8C4C0B566BEAA2"
+    },
+    {
+        "path":  "backups\\pre-r41-2-20261123-022918\\mock-source\\build.ps1",
+        "hash":  "64DAABC7AA877843D912ADDFAAE26F286A09A3870C288BBA6261E1A09B990398"
+    },
+    {
+        "path":  "backups\\pre-r41-2-20261123-022918\\mock-source\\app.js",
+        "hash":  "E1A8E080525B1D39715406895185F695835A2484DB4B6FABB98454853ED5D9E4"
+    },
+    {
+        "path":  "backups\\pre-r41-2-20261123-022918\\Akiya Compass 疑似モック（ラフ）.html",
+        "hash":  "C04E3A3C102F5FDD292F3ADEAA10332CF2D9C7E5685FB22BC24885B8099BC437"
+    },
+    {
+        "path":  "backups\\pre-material-draft-20261123-032213\\mock-source\\verify.ps1",
+        "hash":  "CE46732C052E2BA3BB7C086BE2145AD0A3BE2BAD95BA58D19776E443F6EDD77F"
+    },
+    {
+        "path":  "backups\\pre-material-draft-20261123-032213\\mock-source\\top.html",
+        "hash":  "B1213BDD328656FA0F4AB3D13428BEBEB8A838BEA1838EAB831D7A4A2831F807"
+    },
+    {
+        "path":  "backups\\pre-material-draft-20261123-032213\\mock-source\\style.css",
+        "hash":  "CE604447622AC463A9755D735B58268935E89A05FF0A454E0987B037C9F1EAA2"
+    },
+    {
+        "path":  "backups\\pre-material-draft-20261123-032213\\mock-source\\screens.json",
+        "hash":  "E144AF4296D39494738290E3DFA509E52664DF82725DBC9843A08526EA42A72B"
+    },
+    {
+        "path":  "backups\\pre-material-draft-20261123-032213\\mock-source\\r38-top-mobile.png",
+        "hash":  "4E13FD7D9E013F8747688589D1FE5A33CE0678D2E8B82C923C79353CDA0C32C1"
+    },
+    {
+        "path":  "backups\\pre-material-draft-20261123-032213\\mock-source\\r38-top-desktop.png",
+        "hash":  "6A292399A7A18FD9353E766BE10B9F143B2404DCCDF313AE65C7D8C1A5E81C8B"
+    },
+    {
+        "path":  "backups\\pre-material-draft-20261123-032213\\mock-source\\r38-empty-mobile.png",
+        "hash":  "9BF193F110306EE4AB442066EB453753D46BD670CF1F6296B517C3459FDEC449"
+    },
+    {
+        "path":  "backups\\pre-material-draft-20261123-032213\\mock-source\\r38-detail-mobile.png",
+        "hash":  "D52A095ED7BC61F0ABA64238A816787E745BFE9A1A4A39D7E72A7D2397BDD184"
+    },
+    {
+        "path":  "backups\\pre-material-draft-20261123-032213\\mock-source\\r38-detail-desktop.png",
+        "hash":  "CD29B499B17C1E86A4C0A151993B22E315C1F8F9F099645D89DFC71F68DD7CAE"
+    },
+    {
+        "path":  "backups\\pre-material-draft-20261123-032213\\mock-source\\r38-desktop.png",
+        "hash":  "46E532D9CEE1E760D82FA569783B548F20EDC7E9651070586EB087E264DBFD90"
+    },
+    {
+        "path":  "backups\\pre-material-draft-20261123-032213\\mock-source\\r38-common-rows.png",
+        "hash":  "ADD6391F344630682D4B6F30D7FE001611F545904CF8B9DD48B63A8FD226244A"
+    },
+    {
+        "path":  "backups\\pre-material-draft-20261123-032213\\mock-source\\qa.html",
+        "hash":  "CE9504DA3E76A4E1464EE0A1719AEF28BC9C2276419601972F11BD581C68564E"
+    },
+    {
+        "path":  "backups\\pre-material-draft-20261123-032213\\mock-source\\property-list-preview.png",
+        "hash":  "99E6147A70D06FBF64633F790A54A8E7018A28D79DF7A6C1F600B2BB10B05B6B"
+    },
+    {
+        "path":  "backups\\pre-material-draft-20261123-032213\\mock-source\\layout-qa.html",
+        "hash":  "59FCE0F01FEA7C9C1FB06214E1930E74E4007C9E03DDAF4DC4659D4D5A3ACDA6"
+    },
+    {
+        "path":  "backups\\pre-material-draft-20261123-032213\\mock-source\\layout-qa-result.html",
+        "hash":  "C987E9F547CCFB97860ADBD2264645364246FA7CB2C7EB7A0AF5CE765B318C21"
+    },
+    {
+        "path":  "backups\\pre-material-draft-20261123-032213\\mock-source\\layout-qa-edge.log",
+        "hash":  "6B2516952A6BC2A6EEFA038D33F23C3F469A2C1B1AA3380DE42826D5BEBC55D6"
+    },
+    {
+        "path":  "backups\\pre-material-draft-20261123-032213\\mock-source\\feature-qa.cjs",
+        "hash":  "64347868C10D10FA77F3297C88C5F637C98CA70583F73355D4648755ABCB655F"
+    },
+    {
+        "path":  "backups\\pre-material-draft-20261123-032213\\mock-source\\build.ps1",
+        "hash":  "C974A33FA0527DF01BE73799FC0207145A6A8F86CFA323ADCD246308A6D0D691"
+    },
+    {
+        "path":  "backups\\pre-material-draft-20261123-032213\\mock-source\\app.js",
+        "hash":  "94E596851BE22182B3F961A76ACA0FE040BC87498C44B186EAA365A8687FE5F5"
+    },
+    {
+        "path":  "backups\\pre-r49-division-guide-20261123-053828\\Akiya Compass 疑似モック（ラフ）.html",
+        "hash":  "5C5B244A189A7B1B291D674ABF428D6FBA1B24A4C6583A0FE307ABDB01BF6204"
+    },
+    {
+        "path":  "backups\\pre-r38-7-8-20261122-142223\\Akiya Compass 疑似モック（ラフ）.html",
+        "hash":  "20EF0D47DCFE7A37259084D9DAE1C1C700A99D306135344EB5441F9577E50E4C"
+    },
+    {
+        "path":  "backups\\pre-r48-document-row-20261123-053034\\README.md",
+        "hash":  "C0FF472D4BB9D08BC691A8862038A5FA14F3CBC958DF94E20AD5F5E583BFF13C"
+    },
+    {
+        "path":  "backups\\pre-r46-20261123-032634\\README.md",
+        "hash":  "9B3084EFEF52FA83ABF55EF4D7160921A72830AD8C128D41530DE2184F20C91A"
+    },
+    {
+        "path":  "backups\\v5-20261122-082841\\assets\\akiya-compass.svg",
+        "hash":  "59D9C7AABC2F6A21482DF47363DDE8FAC692641CF6BD9889896720F634C66E72"
+    },
+    {
+        "path":  "backups\\pre-registration-guide-image-20261123-045747\\assets\\logo-compass-03.svg",
+        "hash":  "3B10924C9723EAEFABABFD599CEA0A925552751F9D639B59792D46DBEB8F9458"
+    },
+    {
+        "path":  "backups\\pre-registration-guide-image-20261123-045747\\assets\\logo-compass-03-icon.svg",
+        "hash":  "C0F2559A2E16827ED2EFCC84A0AA69FCC2BB5FAF249D60DC0D49A1AAB7D5AA95"
+    },
+    {
+        "path":  "backups\\pre-registration-guide-image-20261123-045747\\assets\\guide-sources.md",
+        "hash":  "1F7E529340AF84AC45E28B857D821F6DDE29FBA9EFC720EC940DF9F7E25178AD"
+    },
+    {
+        "path":  "backups\\pre-registration-guide-image-20261123-045747\\assets\\guide-purpose-choice.png",
+        "hash":  "096E587C33E4FF32D379A08EAE427254802979330FE61B5B73AAFFC80420CFF7"
+    },
+    {
+        "path":  "backups\\v5-20261122-082841\\Akiya Compass 疑似モック（ラフ）.html",
+        "hash":  "E14A0FC946B9DA9D89EA172E51EBAA5746E20F427ADADBC3C19A1CB9CD088026"
+    },
+    {
+        "path":  "backups\\pre-registration-guide-image-20261123-045747\\assets\\guide-online-1.png",
+        "hash":  "95BD4FD071C20313208AC3AE0D1210F3AA48B078DAD4086F61FD12E7C1160780"
+    },
+    {
+        "path":  "backups\\v5-20261122-082841\\.dockerignore",
+        "hash":  "BDE255EA09736901C39DE5371AAA657473BE7200A5A101BFD0B19AD5057FBF70"
+    },
+    {
+        "path":  "backups\\pre-registration-guide-image-20261123-045747\\assets\\akiya-compass.svg",
+        "hash":  "59D9C7AABC2F6A21482DF47363DDE8FAC692641CF6BD9889896720F634C66E72"
+    },
+    {
+        "path":  "backups\\pre-r48-document-row-20261123-053034\\Akiya Compass 疑似モック（ラフ）.html",
+        "hash":  "813B6911DDAC530374645D84F1BF021A3E18361DC95D098BCBC02468F7837CA8"
+    },
+    {
+        "path":  "backups\\pre-registration-guide-image-20261123-045747\\mock-source\\capture-guide-images.ps1",
+        "hash":  "B9A16453E0CD5785909048921E6DB001A7207446F29B36F6F56F70E9F9AEB1CF"
+    },
+    {
+        "path":  "backups\\pre-registration-guide-image-20261123-045747\\mock-source\\build.ps1",
+        "hash":  "60870F5422EA65E30F5A31E65C3D322FE086FE9D71CC4580143AFA5097A5560D"
+    },
+    {
+        "path":  "backups\\pre-registration-guide-image-20261123-045747\\mock-source\\app.js",
+        "hash":  "7AC894541A2142358BE79D41D7711D93E817F2960CD3C10FE78035E019D85C16"
+    },
+    {
+        "path":  "backups\\pre-registration-guide-image-20261123-045747\\mock-source\\layout-qa-edge.log",
+        "hash":  "8DB934E92C31A6E6774D013C7058C0400DF561DF19A9C900C3FAED6D1BACA324"
+    },
+    {
+        "path":  "backups\\pre-registration-guide-image-20261123-045747\\mock-source\\feature-qa.cjs",
+        "hash":  "507052A3D1DF21F3CD2A8EE16125A2E23B33A8B29B1F3B413417D7F2D2B0F87E"
+    },
+    {
+        "path":  "backups\\pre-registration-guide-image-20261123-045747\\mock-source\\layout-qa-result.html",
+        "hash":  "0C71081CD9D6557385C82F2944EDF754C271327F0AAD31268D73AEBE656CBCE0"
+    },
+    {
+        "path":  "backups\\pre-registration-guide-image-20261123-045747\\mock-source\\layout-qa.html",
+        "hash":  "F3A67D7275C0730DDF6AFD10C27608EB3433A7289681ABEF8969A451DF394C28"
+    },
+    {
+        "path":  "backups\\pre-r38-3-4-20261122-100207\\README.md",
+        "hash":  "8AA7521BA3A27F4ED5DEFBFEC3435776D1C88C59C9E6678C30FBB08A3ABAF3FC"
+    },
+    {
+        "path":  "backups\\pre-r45-online-flow-20261123-043554\\README.md",
+        "hash":  "36C1E175FECF31B222A24D243E186A2737E0070F550D9337052770EB2BE2D83B"
+    },
+    {
+        "path":  "backups\\pre-registration-guide-image-20261123-045747\\mock-source\\verify.ps1",
+        "hash":  "CE46732C052E2BA3BB7C086BE2145AD0A3BE2BAD95BA58D19776E443F6EDD77F"
+    },
+    {
+        "path":  "backups\\pre-registration-guide-image-20261123-045747\\mock-source\\VALIDATION.md",
+        "hash":  "39F2BF029C80A38CA77B10497E9AD4BB4F6B7D0A8C35B649BBACF502D5132E14"
+    },
+    {
+        "path":  "backups\\pre-r41-1-20261123-020810\\README.md",
+        "hash":  "A06DC715CF37CE1BFDEE0FDC774D2AAA3BC5B98F6104395FD4FD7CE291FDCC9E"
+    },
+    {
+        "path":  "backups\\pre-registration-guide-image-20261123-045747\\mock-source\\top.html",
+        "hash":  "3A80D59FEEC0D95D14C98DC0F883714BADE5E1BB68BAC6F26FC9D2D751B739B3"
+    },
+    {
+        "path":  "backups\\pre-registration-guide-image-20261123-045747\\mock-source\\tap-qa.html",
+        "hash":  "D1D790B782B78AA7AD64AE3C5D9986348ECAAFDE043F280334FBF9AC0EAA8828"
+    },
+    {
+        "path":  "backups\\pre-registration-guide-image-20261123-045747\\mock-source\\tap-qa-result.html",
+        "hash":  "480EABAB0D5E5997EE3D94AC584F73FA7BFA15C7759A4E65002B44614798B859"
+    },
+    {
+        "path":  "backups\\pre-registration-guide-image-20261123-045747\\mock-source\\tap-qa-edge.log",
+        "hash":  "406DF90BFBDF39D4CA804C98DE5D83A6E7FA7CF391FDF6C0BB160FA351C30C58"
+    },
+    {
+        "path":  "backups\\pre-registration-guide-image-20261123-045747\\mock-source\\tap-qa-before-result.html",
+        "hash":  "D97DAA8EB3F63E2B96E7FDDE789AA03077522AF66B7AD01C6EAFFF110904DE46"
+    },
+    {
+        "path":  "backups\\pre-registration-guide-image-20261123-045747\\mock-source\\TAP-AUDIT.md",
+        "hash":  "720F6C7EA95E1796AE0BEC94E44FFAB5CECBDD19C34C617462BFE43EC924A219"
+    },
+    {
+        "path":  "backups\\pre-registration-guide-image-20261123-045747\\mock-source\\style.css",
+        "hash":  "198F36C969F3D940D7B61AA4A00EB16C8F444221D70822E10ED852F9725AC92E"
+    },
+    {
+        "path":  "backups\\pre-registration-guide-image-20261123-045747\\mock-source\\screens.json",
+        "hash":  "E144AF4296D39494738290E3DFA509E52664DF82725DBC9843A08526EA42A72B"
+    },
+    {
+        "path":  "backups\\pre-registration-guide-image-20261123-045747\\mock-source\\r38-top-mobile.png",
+        "hash":  "4E13FD7D9E013F8747688589D1FE5A33CE0678D2E8B82C923C79353CDA0C32C1"
+    },
+    {
+        "path":  "backups\\pre-registration-guide-image-20261123-045747\\mock-source\\r38-top-desktop.png",
+        "hash":  "6A292399A7A18FD9353E766BE10B9F143B2404DCCDF313AE65C7D8C1A5E81C8B"
+    },
+    {
+        "path":  "backups\\pre-registration-guide-image-20261123-045747\\mock-source\\r38-empty-mobile.png",
+        "hash":  "9BF193F110306EE4AB442066EB453753D46BD670CF1F6296B517C3459FDEC449"
+    },
+    {
+        "path":  "backups\\pre-registration-guide-image-20261123-045747\\mock-source\\r38-detail-mobile.png",
+        "hash":  "D52A095ED7BC61F0ABA64238A816787E745BFE9A1A4A39D7E72A7D2397BDD184"
+    },
+    {
+        "path":  "backups\\pre-registration-guide-image-20261123-045747\\mock-source\\r38-detail-desktop.png",
+        "hash":  "CD29B499B17C1E86A4C0A151993B22E315C1F8F9F099645D89DFC71F68DD7CAE"
+    },
+    {
+        "path":  "backups\\pre-registration-guide-image-20261123-045747\\mock-source\\r38-desktop.png",
+        "hash":  "46E532D9CEE1E760D82FA569783B548F20EDC7E9651070586EB087E264DBFD90"
+    },
+    {
+        "path":  "backups\\pre-registration-guide-image-20261123-045747\\mock-source\\r38-common-rows.png",
+        "hash":  "ADD6391F344630682D4B6F30D7FE001611F545904CF8B9DD48B63A8FD226244A"
+    },
+    {
+        "path":  "backups\\pre-registration-guide-image-20261123-045747\\mock-source\\qa.html",
+        "hash":  "CE9504DA3E76A4E1464EE0A1719AEF28BC9C2276419601972F11BD581C68564E"
+    },
+    {
+        "path":  "backups\\pre-registration-guide-image-20261123-045747\\mock-source\\property-list-preview.png",
+        "hash":  "99E6147A70D06FBF64633F790A54A8E7018A28D79DF7A6C1F600B2BB10B05B6B"
+    },
+    {
+        "path":  "backups\\pre-registration-guide-image-20261123-045747\\mock-source\\motion-qa.html",
+        "hash":  "939880B5D639AE3EFF0630D4240574DB5B40A5E78295D7096CA417D3E5885140"
+    },
+    {
+        "path":  "backups\\pre-registration-guide-image-20261123-045747\\mock-source\\motion-qa.cjs",
+        "hash":  "CF7F0E6C7E8AB475A16BD2E65B196C58748738D4B70344A552B1679D5215EEC9"
+    },
+    {
+        "path":  "backups\\pre-registration-guide-image-20261123-045747\\mock-source\\motion-qa-result.html",
+        "hash":  "EB6F93128C8C03E565416B368D87D9EEA01F1E91245ACDAB2ED6C4854D7D5887"
+    },
+    {
+        "path":  "backups\\pre-registration-guide-image-20261123-045747\\mock-source\\motion-qa-reduced-result.html",
+        "hash":  "23CC5A3C7E9D3A3D99C830049F6AF7D32490DFB5CE722E6644194BC122FAC036"
+    },
+    {
+        "path":  "backups\\pre-registration-guide-image-20261123-045747\\mock-source\\motion-qa-reduced-edge.log",
+        "hash":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+        "path":  "backups\\pre-registration-guide-image-20261123-045747\\mock-source\\motion-qa-edge.log",
+        "hash":  "BCC3FC7CFCC974D10EB357CC44610CAF3E7FE2B371C2CE576EB646D300AF57DD"
+    },
+    {
+        "path":  "backups\\pre-r41-1-20261123-020810\\Akiya Compass 疑似モック（ラフ）.html",
+        "hash":  "7BF6650A9A09F210B0F74C349E4BA50F0DE33034533A776D40FE41AF41BA967E"
+    },
+    {
+        "path":  "backups\\pre-r38-7-8-20261122-142223\\assets\\logo-compass-03.svg",
+        "hash":  "3B10924C9723EAEFABABFD599CEA0A925552751F9D639B59792D46DBEB8F9458"
+    },
+    {
+        "path":  "backups\\pre-r38-7-8-20261122-142223\\assets\\logo-compass-03-icon.svg",
+        "hash":  "C0F2559A2E16827ED2EFCC84A0AA69FCC2BB5FAF249D60DC0D49A1AAB7D5AA95"
+    },
+    {
+        "path":  "backups\\pre-r38-7-8-20261122-142223\\assets\\akiya-compass.svg",
+        "hash":  "59D9C7AABC2F6A21482DF47363DDE8FAC692641CF6BD9889896720F634C66E72"
+    },
+    {
+        "path":  "backups\\pre-r40-20261122-171012\\Akiya Compass 疑似モック（ラフ）.html",
+        "hash":  "022E50BCE12EE50F41D986CAB267FA2380075FE98AAAC0DD96D2C4EB61586264"
+    },
+    {
+        "path":  "backups\\pre-r40-20261122-171012\\README.md",
+        "hash":  "573827DB72A4858825458211B2B3370A5F0AA9230BB949C584196B2A449071F3"
+    },
+    {
+        "path":  "backups\\pre-r38-5-6-20261122-135518\\README.md",
+        "hash":  "8583FA354C1C0FF1F75E7DD5F22D7B97C8C77356DE45560474934C21DD0B8E0E"
+    },
+    {
+        "path":  "backups\\pre-r38-7-8-20261122-142223\\mock-source\\verify.ps1",
+        "hash":  "2770617EF77A75766C6173C2BB797CA2077A7A43CF7C82E610C36AA07D2EC321"
+    },
+    {
+        "path":  "backups\\pre-r38-7-8-20261122-142223\\mock-source\\style.css",
+        "hash":  "54B635A255D98A99DAC82A0BEAB411DC333760895369982709E9AE46ACA2824D"
+    },
+    {
+        "path":  "backups\\pre-r38-7-8-20261122-142223\\mock-source\\screens.json",
+        "hash":  "E144AF4296D39494738290E3DFA509E52664DF82725DBC9843A08526EA42A72B"
+    },
+    {
+        "path":  "backups\\pre-r38-7-8-20261122-142223\\mock-source\\r38-empty-mobile.png",
+        "hash":  "9BF193F110306EE4AB442066EB453753D46BD670CF1F6296B517C3459FDEC449"
+    },
+    {
+        "path":  "backups\\pre-r38-7-8-20261122-142223\\mock-source\\r38-detail-mobile.png",
+        "hash":  "D52A095ED7BC61F0ABA64238A816787E745BFE9A1A4A39D7E72A7D2397BDD184"
+    },
+    {
+        "path":  "backups\\pre-r38-7-8-20261122-142223\\mock-source\\r38-detail-desktop.png",
+        "hash":  "CD29B499B17C1E86A4C0A151993B22E315C1F8F9F099645D89DFC71F68DD7CAE"
+    },
+    {
+        "path":  "backups\\pre-r38-7-8-20261122-142223\\mock-source\\r38-desktop.png",
+        "hash":  "46E532D9CEE1E760D82FA569783B548F20EDC7E9651070586EB087E264DBFD90"
+    },
+    {
+        "path":  "backups\\pre-r38-7-8-20261122-142223\\mock-source\\qa.html",
+        "hash":  "CE9504DA3E76A4E1464EE0A1719AEF28BC9C2276419601972F11BD581C68564E"
+    },
+    {
+        "path":  "backups\\pre-r38-7-8-20261122-142223\\mock-source\\property-list-preview.png",
+        "hash":  "99E6147A70D06FBF64633F790A54A8E7018A28D79DF7A6C1F600B2BB10B05B6B"
+    },
+    {
+        "path":  "backups\\pre-r38-7-8-20261122-142223\\mock-source\\layout-qa.html",
+        "hash":  "D8A39E3414F26BF026C040AE24E6C90C0FBEE482701432DCB0D6D0F1EB495D85"
+    },
+    {
+        "path":  "backups\\pre-r38-7-8-20261122-142223\\mock-source\\layout-qa-result.html",
+        "hash":  "7B5C0AD7CC1BBD1E63AAA738A648153D782FBFD42D158E29E251A4309B51B414"
+    },
+    {
+        "path":  "backups\\pre-r38-7-8-20261122-142223\\mock-source\\layout-qa-edge.log",
+        "hash":  "955D5F99E5A818EB055E91F1FC3C12718F0C0746E4C224540D42E76339A7137F"
+    },
+    {
+        "path":  "backups\\pre-r38-7-8-20261122-142223\\mock-source\\feature-qa.cjs",
+        "hash":  "189A43E474CEF0301DDC0A09B1AF179B6E6B476F8190B1A45C933E4103CDA1A9"
+    },
+    {
+        "path":  "backups\\pre-r38-7-8-20261122-142223\\mock-source\\build.ps1",
+        "hash":  "EF96EBCDBC8BA9A6E9A1664D739488FEB04247A7E1451C843F0E524739A6DE06"
+    },
+    {
+        "path":  "backups\\pre-r38-7-8-20261122-142223\\mock-source\\app.js",
+        "hash":  "00930945C75891AA1B6C37425C8D26029B07F852F8CC9F6CE382FF0011EF4CD2"
+    },
+    {
+        "path":  "backups\\pre-r38-3-4-20261122-100207\\mock-source\\verify.ps1",
+        "hash":  "2770617EF77A75766C6173C2BB797CA2077A7A43CF7C82E610C36AA07D2EC321"
+    },
+    {
+        "path":  "backups\\pre-r38-3-4-20261122-100207\\mock-source\\style.css",
+        "hash":  "CB75EC522C850505172869A79C3469EC0A5C48ED3454A5558BC4F62F9398C009"
+    },
+    {
+        "path":  "backups\\pre-r38-3-4-20261122-100207\\mock-source\\screens.json",
+        "hash":  "E144AF4296D39494738290E3DFA509E52664DF82725DBC9843A08526EA42A72B"
+    },
+    {
+        "path":  "backups\\pre-r38-3-4-20261122-100207\\mock-source\\r38-desktop.png",
+        "hash":  "46E532D9CEE1E760D82FA569783B548F20EDC7E9651070586EB087E264DBFD90"
+    },
+    {
+        "path":  "backups\\pre-r38-3-4-20261122-100207\\mock-source\\qa.html",
+        "hash":  "CE9504DA3E76A4E1464EE0A1719AEF28BC9C2276419601972F11BD581C68564E"
+    },
+    {
+        "path":  "backups\\pre-r38-3-4-20261122-100207\\mock-source\\property-list-preview.png",
+        "hash":  "99E6147A70D06FBF64633F790A54A8E7018A28D79DF7A6C1F600B2BB10B05B6B"
+    },
+    {
+        "path":  "backups\\pre-r38-3-4-20261122-100207\\mock-source\\layout-qa.html",
+        "hash":  "AF7F46FEF2ED6639FBD1FFEE72BFAFA4FEB4C4521507BD3442CAC88D35451416"
+    },
+    {
+        "path":  "backups\\pre-r38-3-4-20261122-100207\\mock-source\\layout-qa-result.html",
+        "hash":  "48CB1661187E56252571BE262EB4F9C0E76D2E93D331CECDF093D9BBB6199A04"
+    },
+    {
+        "path":  "backups\\pre-r38-3-4-20261122-100207\\mock-source\\layout-qa-edge.log",
+        "hash":  "82E0EC9B8B911E25B3027CC5739B1F77F47AB7E4CA77D7C50A0C3E6DB9148FB3"
+    },
+    {
+        "path":  "backups\\pre-r38-3-4-20261122-100207\\mock-source\\feature-qa.cjs",
+        "hash":  "2BB85DD83C64076B426BF0894F0C9B0E6B2384F2D4725ECEB18A7C9495ACA0D1"
+    },
+    {
+        "path":  "backups\\pre-r38-3-4-20261122-100207\\mock-source\\build.ps1",
+        "hash":  "EF96EBCDBC8BA9A6E9A1664D739488FEB04247A7E1451C843F0E524739A6DE06"
+    },
+    {
+        "path":  "backups\\pre-r38-3-4-20261122-100207\\mock-source\\app.js",
+        "hash":  "49A6D0AD3617C402E4ACACF2FF226F6B84998B732593BCEF6B2E0853755621F5"
+    },
+    {
+        "path":  "backups\\pre-r49-division-guide-20261123-053828\\mock-source\\verify.ps1",
+        "hash":  "CE46732C052E2BA3BB7C086BE2145AD0A3BE2BAD95BA58D19776E443F6EDD77F"
+    },
+    {
+        "path":  "backups\\pre-r49-division-guide-20261123-053828\\mock-source\\VALIDATION.md",
+        "hash":  "39F2BF029C80A38CA77B10497E9AD4BB4F6B7D0A8C35B649BBACF502D5132E14"
+    },
+    {
+        "path":  "backups\\pre-r49-division-guide-20261123-053828\\mock-source\\top.html",
+        "hash":  "3A80D59FEEC0D95D14C98DC0F883714BADE5E1BB68BAC6F26FC9D2D751B739B3"
+    },
+    {
+        "path":  "backups\\pre-r49-division-guide-20261123-053828\\mock-source\\tap-qa.html",
+        "hash":  "16ACA5A2916B16A4A301AB64C97F9EA910D8932FFA2D9430DABD7516817B7271"
+    },
+    {
+        "path":  "backups\\pre-r49-division-guide-20261123-053828\\mock-source\\tap-qa-result.html",
+        "hash":  "B7316871A27F12FDA409764EDB22996D892837329D02D1F7D21E34A71ABE782B"
+    },
+    {
+        "path":  "backups\\pre-r49-division-guide-20261123-053828\\mock-source\\tap-qa-edge.log",
+        "hash":  "554FB1449387B1FDF9350EE07C6FF949430C3AF08BA5A4D73FAB31AA3D6F6311"
+    },
+    {
+        "path":  "backups\\pre-r49-division-guide-20261123-053828\\mock-source\\tap-qa-before-result.html",
+        "hash":  "D97DAA8EB3F63E2B96E7FDDE789AA03077522AF66B7AD01C6EAFFF110904DE46"
+    },
+    {
+        "path":  "backups\\pre-r49-division-guide-20261123-053828\\mock-source\\TAP-AUDIT.md",
+        "hash":  "720F6C7EA95E1796AE0BEC94E44FFAB5CECBDD19C34C617462BFE43EC924A219"
+    },
+    {
+        "path":  "backups\\pre-r49-division-guide-20261123-053828\\mock-source\\style.css",
+        "hash":  "6DDF7B70E1A45CFA44DBCB8033569AAB0A475D16F2EE20BBFEE6DF9A67340064"
+    },
+    {
+        "path":  "backups\\pre-r49-division-guide-20261123-053828\\mock-source\\screens.json",
+        "hash":  "E144AF4296D39494738290E3DFA509E52664DF82725DBC9843A08526EA42A72B"
+    },
+    {
+        "path":  "backups\\pre-r49-division-guide-20261123-053828\\mock-source\\r38-top-mobile.png",
+        "hash":  "4E13FD7D9E013F8747688589D1FE5A33CE0678D2E8B82C923C79353CDA0C32C1"
+    },
+    {
+        "path":  "backups\\pre-r49-division-guide-20261123-053828\\mock-source\\r38-top-desktop.png",
+        "hash":  "6A292399A7A18FD9353E766BE10B9F143B2404DCCDF313AE65C7D8C1A5E81C8B"
+    },
+    {
+        "path":  "backups\\pre-r49-division-guide-20261123-053828\\mock-source\\r38-empty-mobile.png",
+        "hash":  "9BF193F110306EE4AB442066EB453753D46BD670CF1F6296B517C3459FDEC449"
+    },
+    {
+        "path":  "backups\\pre-r49-division-guide-20261123-053828\\mock-source\\r38-detail-mobile.png",
+        "hash":  "D52A095ED7BC61F0ABA64238A816787E745BFE9A1A4A39D7E72A7D2397BDD184"
+    },
+    {
+        "path":  "backups\\pre-r49-division-guide-20261123-053828\\mock-source\\r38-detail-desktop.png",
+        "hash":  "CD29B499B17C1E86A4C0A151993B22E315C1F8F9F099645D89DFC71F68DD7CAE"
+    },
+    {
+        "path":  "backups\\pre-r49-division-guide-20261123-053828\\mock-source\\r38-desktop.png",
+        "hash":  "46E532D9CEE1E760D82FA569783B548F20EDC7E9651070586EB087E264DBFD90"
+    },
+    {
+        "path":  "backups\\pre-r49-division-guide-20261123-053828\\mock-source\\r38-common-rows.png",
+        "hash":  "ADD6391F344630682D4B6F30D7FE001611F545904CF8B9DD48B63A8FD226244A"
+    },
+    {
+        "path":  "backups\\pre-r49-division-guide-20261123-053828\\mock-source\\qa.html",
+        "hash":  "CE9504DA3E76A4E1464EE0A1719AEF28BC9C2276419601972F11BD581C68564E"
+    },
+    {
+        "path":  "backups\\pre-r49-division-guide-20261123-053828\\mock-source\\property-list-preview.png",
+        "hash":  "99E6147A70D06FBF64633F790A54A8E7018A28D79DF7A6C1F600B2BB10B05B6B"
+    },
+    {
+        "path":  "backups\\pre-r49-division-guide-20261123-053828\\mock-source\\motion-qa.html",
+        "hash":  "F999437C28BC0B4E37EB196FA572307FA2A1B9C1A2D39EE913A7D000DDDB86EF"
+    },
+    {
+        "path":  "backups\\pre-r49-division-guide-20261123-053828\\mock-source\\motion-qa.cjs",
+        "hash":  "601A2576EAA12BCB227638AD2648925CFFF59C0CE247A967BEFB927A0B721656"
+    },
+    {
+        "path":  "backups\\pre-r49-division-guide-20261123-053828\\mock-source\\motion-qa-result.html",
+        "hash":  "34C9EB1BD5D420EA19B76AAF3A84E2DC682DA90597E976573C33BA568DAAAC0E"
+    },
+    {
+        "path":  "backups\\pre-r49-division-guide-20261123-053828\\mock-source\\motion-qa-reduced-result.html",
+        "hash":  "A3FD8B675AD2667B190860DF33842CBAB9BD49D2C0EB09382A42338AB4C655A1"
+    },
+    {
+        "path":  "backups\\pre-r49-division-guide-20261123-053828\\mock-source\\motion-qa-reduced-edge.log",
+        "hash":  "AC7A8B817EF3E8F9351A3D31DC56EEDEA29147A9FE04229062FF74B6F40EA0AC"
+    },
+    {
+        "path":  "backups\\pre-r49-division-guide-20261123-053828\\mock-source\\motion-qa-edge.log",
+        "hash":  "695A2B314F32D7AF7A45AFD0F55D241FFF102606435FD0992766861F1B724660"
+    },
+    {
+        "path":  "backups\\pre-r49-division-guide-20261123-053828\\mock-source\\layout-qa.html",
+        "hash":  "EAD22BB0697BFE640712E1A6F38C77FF089FA1E670F0F6F814F5FF7CF1902322"
+    },
+    {
+        "path":  "backups\\pre-r49-division-guide-20261123-053828\\mock-source\\layout-qa-result.html",
+        "hash":  "67CE3AB94FC0E525036C63B54226F7E2AAD42250B57C0B03DFFBD7CA9009E07E"
+    },
+    {
+        "path":  "backups\\pre-r49-division-guide-20261123-053828\\mock-source\\layout-qa-edge.log",
+        "hash":  "A7FA7459AC0BEA806CE62A9D167E9628EBD758E10ECC0D8309C04F15C67864A9"
+    },
+    {
+        "path":  "backups\\pre-r49-division-guide-20261123-053828\\mock-source\\feature-qa.cjs",
+        "hash":  "BAFF8DA6B2C1A885747548511B6E1AEAC5A386A036FA8CF416C1E26935796A3B"
+    },
+    {
+        "path":  "backups\\pre-r49-division-guide-20261123-053828\\mock-source\\capture-guide-images.ps1",
+        "hash":  "B9A16453E0CD5785909048921E6DB001A7207446F29B36F6F56F70E9F9AEB1CF"
+    },
+    {
+        "path":  "backups\\pre-r49-division-guide-20261123-053828\\mock-source\\build.ps1",
+        "hash":  "8D191B08EBC2D96D12209042550A1A9AF57AE97844B76864EB47AC73A187031A"
+    },
+    {
+        "path":  "backups\\pre-r49-division-guide-20261123-053828\\mock-source\\app.js",
+        "hash":  "383852844D1ADA1163054C420A23830F536DB51A2801C7B26FA707F2FBFD20A0"
+    },
+    {
+        "path":  "backups\\pre-r48-document-row-20261123-053034\\mock-source\\feature-qa.cjs",
+        "hash":  "660D3552B41220DD8FC4A6A5B93DF02323820D9504C286384B190881BEA5B548"
+    },
+    {
+        "path":  "backups\\pre-r48-document-row-20261123-053034\\mock-source\\capture-guide-images.ps1",
+        "hash":  "B9A16453E0CD5785909048921E6DB001A7207446F29B36F6F56F70E9F9AEB1CF"
+    },
+    {
+        "path":  "backups\\pre-r48-document-row-20261123-053034\\mock-source\\build.ps1",
+        "hash":  "8D191B08EBC2D96D12209042550A1A9AF57AE97844B76864EB47AC73A187031A"
+    },
+    {
+        "path":  "backups\\pre-r48-document-row-20261123-053034\\mock-source\\app.js",
+        "hash":  "6CBABE2CAEAC8AE05263BE27C63CD8F157B62D9CDEA8999765AF41A2199545EF"
+    },
+    {
+        "path":  "backups\\pre-r48-document-row-20261123-053034\\mock-source\\layout-qa-result.html",
+        "hash":  "A97E449FFFE9E1F5A4A36FC701A0A5AE4DC15434312116D945FDB636D3461CFD"
+    },
+    {
+        "path":  "backups\\pre-r48-document-row-20261123-053034\\mock-source\\layout-qa-edge.log",
+        "hash":  "6A48A2D618A85E2FB2CB0A66B6959C48ABE73EA5AA7BD79D7986E961DCF7173D"
+    },
+    {
+        "path":  "backups\\pre-r48-document-row-20261123-053034\\mock-source\\layout-qa.html",
+        "hash":  "E2E06AF678012DF20DC1F27742B9F0CB5409BE640EE30B731065A05BCB64929F"
+    },
+    {
+        "path":  "backups\\pre-r48-document-row-20261123-053034\\mock-source\\motion-qa-edge.log",
+        "hash":  "695A2B314F32D7AF7A45AFD0F55D241FFF102606435FD0992766861F1B724660"
+    },
+    {
+        "path":  "backups\\pre-step2-second-image-20261123-051402\\Akiya Compass 疑似モック（ラフ）.html",
+        "hash":  "2FFAB5BCE233EA743A2A1C8DB500EB95C80911BE5B795136EC9288F7407D8E17"
+    },
+    {
+        "path":  "backups\\pre-r40-20261122-171012\\assets\\logo-compass-03.svg",
+        "hash":  "3B10924C9723EAEFABABFD599CEA0A925552751F9D639B59792D46DBEB8F9458"
+    },
+    {
+        "path":  "backups\\pre-r40-20261122-171012\\assets\\logo-compass-03-icon.svg",
+        "hash":  "C0F2559A2E16827ED2EFCC84A0AA69FCC2BB5FAF249D60DC0D49A1AAB7D5AA95"
+    },
+    {
+        "path":  "backups\\pre-r40-20261122-171012\\assets\\akiya-compass.svg",
+        "hash":  "59D9C7AABC2F6A21482DF47363DDE8FAC692641CF6BD9889896720F634C66E72"
+    },
+    {
+        "path":  "backups\\pre-r38-3-4-20261122-100207\\Akiya Compass 疑似モック（ラフ）.html",
+        "hash":  "26E71EBDD3712D77C623922ACD0E4141EA027A5C464A0D85B5C7C9DBFE6F5593"
+    },
+    {
+        "path":  "backups\\pre-r48-document-row-20261123-053034\\mock-source\\motion-qa.cjs",
+        "hash":  "601A2576EAA12BCB227638AD2648925CFFF59C0CE247A967BEFB927A0B721656"
+    },
+    {
+        "path":  "backups\\pre-r48-document-row-20261123-053034\\mock-source\\motion-qa-result.html",
+        "hash":  "34C9EB1BD5D420EA19B76AAF3A84E2DC682DA90597E976573C33BA568DAAAC0E"
+    },
+    {
+        "path":  "backups\\pre-r48-document-row-20261123-053034\\mock-source\\motion-qa-reduced-result.html",
+        "hash":  "A3FD8B675AD2667B190860DF33842CBAB9BD49D2C0EB09382A42338AB4C655A1"
+    },
+    {
+        "path":  "backups\\pre-r48-document-row-20261123-053034\\mock-source\\motion-qa-reduced-edge.log",
+        "hash":  "AC7A8B817EF3E8F9351A3D31DC56EEDEA29147A9FE04229062FF74B6F40EA0AC"
+    },
+    {
+        "path":  "backups\\pre-r48-document-row-20261123-053034\\mock-source\\qa.html",
+        "hash":  "CE9504DA3E76A4E1464EE0A1719AEF28BC9C2276419601972F11BD581C68564E"
+    },
+    {
+        "path":  "backups\\pre-r48-document-row-20261123-053034\\mock-source\\property-list-preview.png",
+        "hash":  "99E6147A70D06FBF64633F790A54A8E7018A28D79DF7A6C1F600B2BB10B05B6B"
+    },
+    {
+        "path":  "backups\\pre-r48-document-row-20261123-053034\\mock-source\\motion-qa.html",
+        "hash":  "F999437C28BC0B4E37EB196FA572307FA2A1B9C1A2D39EE913A7D000DDDB86EF"
+    },
+    {
+        "path":  "backups\\pre-r48-document-row-20261123-053034\\mock-source\\r38-common-rows.png",
+        "hash":  "ADD6391F344630682D4B6F30D7FE001611F545904CF8B9DD48B63A8FD226244A"
+    },
+    {
+        "path":  "backups\\pre-r48-document-row-20261123-053034\\mock-source\\r38-desktop.png",
+        "hash":  "46E532D9CEE1E760D82FA569783B548F20EDC7E9651070586EB087E264DBFD90"
+    },
+    {
+        "path":  "backups\\pre-r41-1-20261123-020810\\mock-source\\layout-qa-result.html",
+        "hash":  "CA7DB17FC862BEFF4289D5560C673D9CA047F492DC942BD6EB157FFEE5B3F008"
+    },
+    {
+        "path":  "backups\\pre-r41-1-20261123-020810\\mock-source\\layout-qa-edge.log",
+        "hash":  "5DD803698D7F4B51F5E2EB0D1097C5C6D64BE11E50FFF8445DB9998369ED9704"
+    },
+    {
+        "path":  "backups\\pre-r41-1-20261123-020810\\mock-source\\feature-qa.cjs",
+        "hash":  "9C84022899C9B5F2A765362DFAE88AF11B5D1C8D035F5AA58C8C4C0B566BEAA2"
+    },
+    {
+        "path":  "backups\\pre-r41-1-20261123-020810\\mock-source\\build.ps1",
+        "hash":  "64DAABC7AA877843D912ADDFAAE26F286A09A3870C288BBA6261E1A09B990398"
+    },
+    {
+        "path":  "backups\\pre-r41-1-20261123-020810\\mock-source\\app.js",
+        "hash":  "E1A8E080525B1D39715406895185F695835A2484DB4B6FABB98454853ED5D9E4"
+    },
+    {
+        "path":  "backups\\pre-r41-1-20261123-020810\\mock-source\\property-list-preview.png",
+        "hash":  "99E6147A70D06FBF64633F790A54A8E7018A28D79DF7A6C1F600B2BB10B05B6B"
+    },
+    {
+        "path":  "backups\\pre-r41-1-20261123-020810\\mock-source\\layout-qa.html",
+        "hash":  "7355E1E5B423942862BAEC29A54500309E08C629250E316795689C22BBA2B9CF"
+    },
+    {
+        "path":  "backups\\pre-r41-1-20261123-020810\\mock-source\\qa.html",
+        "hash":  "CE9504DA3E76A4E1464EE0A1719AEF28BC9C2276419601972F11BD581C68564E"
+    },
+    {
+        "path":  "backups\\pre-r41-1-20261123-020810\\mock-source\\r38-common-rows.png",
+        "hash":  "ADD6391F344630682D4B6F30D7FE001611F545904CF8B9DD48B63A8FD226244A"
+    },
+    {
+        "path":  "backups\\pre-r41-1-20261123-020810\\mock-source\\verify.ps1",
+        "hash":  "51B992DC035E73AC9F4477124E6FBEDB24CD6917C1B5EA685D222FA457F69F40"
+    },
+    {
+        "path":  "backups\\pre-r41-1-20261123-020810\\mock-source\\top.html",
+        "hash":  "B1213BDD328656FA0F4AB3D13428BEBEB8A838BEA1838EAB831D7A4A2831F807"
+    },
+    {
+        "path":  "backups\\pre-r41-1-20261123-020810\\mock-source\\style.css",
+        "hash":  "7090EB04C1811DFAFDA2DFE4950A87359151CF71B0AA8DD8F54B4D5413F0B881"
+    },
+    {
+        "path":  "backups\\pre-r41-1-20261123-020810\\mock-source\\screens.json",
+        "hash":  "E144AF4296D39494738290E3DFA509E52664DF82725DBC9843A08526EA42A72B"
+    },
+    {
+        "path":  "backups\\pre-r41-1-20261123-020810\\mock-source\\r38-top-mobile.png",
+        "hash":  "4E13FD7D9E013F8747688589D1FE5A33CE0678D2E8B82C923C79353CDA0C32C1"
+    },
+    {
+        "path":  "backups\\pre-r41-1-20261123-020810\\mock-source\\r38-top-desktop.png",
+        "hash":  "6A292399A7A18FD9353E766BE10B9F143B2404DCCDF313AE65C7D8C1A5E81C8B"
+    },
+    {
+        "path":  "backups\\pre-r41-1-20261123-020810\\mock-source\\r38-empty-mobile.png",
+        "hash":  "9BF193F110306EE4AB442066EB453753D46BD670CF1F6296B517C3459FDEC449"
+    },
+    {
+        "path":  "backups\\pre-r41-1-20261123-020810\\mock-source\\r38-detail-mobile.png",
+        "hash":  "D52A095ED7BC61F0ABA64238A816787E745BFE9A1A4A39D7E72A7D2397BDD184"
+    },
+    {
+        "path":  "backups\\pre-r41-1-20261123-020810\\mock-source\\r38-detail-desktop.png",
+        "hash":  "CD29B499B17C1E86A4C0A151993B22E315C1F8F9F099645D89DFC71F68DD7CAE"
+    },
+    {
+        "path":  "backups\\pre-r41-1-20261123-020810\\mock-source\\r38-desktop.png",
+        "hash":  "46E532D9CEE1E760D82FA569783B548F20EDC7E9651070586EB087E264DBFD90"
+    },
+    {
+        "path":  "backups\\pre-r48-document-row-20261123-053034\\mock-source\\verify.ps1",
+        "hash":  "CE46732C052E2BA3BB7C086BE2145AD0A3BE2BAD95BA58D19776E443F6EDD77F"
+    },
+    {
+        "path":  "backups\\pre-r48-document-row-20261123-053034\\mock-source\\VALIDATION.md",
+        "hash":  "39F2BF029C80A38CA77B10497E9AD4BB4F6B7D0A8C35B649BBACF502D5132E14"
+    },
+    {
+        "path":  "backups\\pre-r48-document-row-20261123-053034\\mock-source\\top.html",
+        "hash":  "3A80D59FEEC0D95D14C98DC0F883714BADE5E1BB68BAC6F26FC9D2D751B739B3"
+    },
+    {
+        "path":  "backups\\pre-r48-document-row-20261123-053034\\mock-source\\tap-qa.html",
+        "hash":  "16ACA5A2916B16A4A301AB64C97F9EA910D8932FFA2D9430DABD7516817B7271"
+    },
+    {
+        "path":  "backups\\pre-r48-document-row-20261123-053034\\mock-source\\tap-qa-result.html",
+        "hash":  "5BCA266F3A39644FC950338CEAD3F1C76929F1E3D0DFC9316E6AF3A2A1F773B3"
+    },
+    {
+        "path":  "backups\\pre-r48-document-row-20261123-053034\\mock-source\\tap-qa-edge.log",
+        "hash":  "2E78AE3F7720F217A8165BAACAF02A30193E5F680B31B26376D30E02AD27B4AB"
+    },
+    {
+        "path":  "backups\\pre-r48-document-row-20261123-053034\\mock-source\\tap-qa-before-result.html",
+        "hash":  "D97DAA8EB3F63E2B96E7FDDE789AA03077522AF66B7AD01C6EAFFF110904DE46"
+    },
+    {
+        "path":  "backups\\pre-r48-document-row-20261123-053034\\mock-source\\TAP-AUDIT.md",
+        "hash":  "720F6C7EA95E1796AE0BEC94E44FFAB5CECBDD19C34C617462BFE43EC924A219"
+    },
+    {
+        "path":  "backups\\pre-r48-document-row-20261123-053034\\mock-source\\style.css",
+        "hash":  "6DDF7B70E1A45CFA44DBCB8033569AAB0A475D16F2EE20BBFEE6DF9A67340064"
+    },
+    {
+        "path":  "backups\\pre-r48-document-row-20261123-053034\\mock-source\\screens.json",
+        "hash":  "E144AF4296D39494738290E3DFA509E52664DF82725DBC9843A08526EA42A72B"
+    },
+    {
+        "path":  "backups\\pre-r48-document-row-20261123-053034\\mock-source\\r38-top-mobile.png",
+        "hash":  "4E13FD7D9E013F8747688589D1FE5A33CE0678D2E8B82C923C79353CDA0C32C1"
+    },
+    {
+        "path":  "backups\\pre-r48-document-row-20261123-053034\\mock-source\\r38-top-desktop.png",
+        "hash":  "6A292399A7A18FD9353E766BE10B9F143B2404DCCDF313AE65C7D8C1A5E81C8B"
+    },
+    {
+        "path":  "backups\\pre-r48-document-row-20261123-053034\\mock-source\\r38-empty-mobile.png",
+        "hash":  "9BF193F110306EE4AB442066EB453753D46BD670CF1F6296B517C3459FDEC449"
+    },
+    {
+        "path":  "backups\\pre-r48-document-row-20261123-053034\\mock-source\\r38-detail-mobile.png",
+        "hash":  "D52A095ED7BC61F0ABA64238A816787E745BFE9A1A4A39D7E72A7D2397BDD184"
+    },
+    {
+        "path":  "backups\\pre-r48-document-row-20261123-053034\\mock-source\\r38-detail-desktop.png",
+        "hash":  "CD29B499B17C1E86A4C0A151993B22E315C1F8F9F099645D89DFC71F68DD7CAE"
+    },
+    {
+        "path":  "backups\\r38-7-20261122-142516\\Akiya Compass 疑似モック（ラフ）.html",
+        "hash":  "3DA05BF3E270F029C061CD93C2BAD7AFCF844EDECF296368D7C9FAC90FCEF595"
+    },
+    {
+        "path":  "backups\\pre-r45-online-flow-20261123-043554\\mock-source\\build.ps1",
+        "hash":  "7141F2DFC4CB717950C4A88A3E23D94512656B44D5DE7F55F2EEF899D1CC9D4B"
+    },
+    {
+        "path":  "backups\\pre-r45-online-flow-20261123-043554\\mock-source\\app.js",
+        "hash":  "15980B3001824FB901137C44F5B3B7395B5B2884ED9BDC3813824B6B48DBB6DE"
+    },
+    {
+        "path":  "backups\\pre-r45-online-flow-20261123-043554\\Akiya Compass 疑似モック（ラフ）.html",
+        "hash":  "8133ED3BFA1762BC8F04DDF85815E0AF68EE3E7CC44E97B18362E5267184D0EF"
+    },
+    {
+        "path":  "backups\\pre-r45-online-flow-20261123-043554\\mock-source\\feature-qa.cjs",
+        "hash":  "2F0B376F81C3AADE8A93856E717411EFFE093EBC4145C412BA7D00BE37B8D567"
+    },
+    {
+        "path":  "backups\\pre-r45-online-flow-20261123-043554\\mock-source\\layout-qa-edge.log",
+        "hash":  "A726D967DCE6817EB0605C22A3D1EE1DBB96365113217F4D56E5B421B0B64F54"
+    },
+    {
+        "path":  "backups\\pre-r45-online-flow-20261123-043554\\mock-source\\layout-qa-result.html",
+        "hash":  "3D3AD2AC52ADD738EC556FC2B8E21F104FA549D541BA22D088C108FD734B266D"
+    },
+    {
+        "path":  "backups\\pre-r38-5-6-20261122-135518\\Akiya Compass 疑似モック（ラフ）.html",
+        "hash":  "DF9B6C5A8D3DF1F8FAF7E4FF6D9FC184518E79D46C592E5404C6AD9344E0BB49"
+    },
+    {
+        "path":  "backups\\pre-r38-3-4-20261122-100207\\assets\\logo-compass-03.svg",
+        "hash":  "3B10924C9723EAEFABABFD599CEA0A925552751F9D639B59792D46DBEB8F9458"
+    },
+    {
+        "path":  "backups\\pre-r38-3-4-20261122-100207\\assets\\logo-compass-03-icon.svg",
+        "hash":  "C0F2559A2E16827ED2EFCC84A0AA69FCC2BB5FAF249D60DC0D49A1AAB7D5AA95"
+    },
+    {
+        "path":  "backups\\pre-r38-3-4-20261122-100207\\assets\\akiya-compass.svg",
+        "hash":  "59D9C7AABC2F6A21482DF47363DDE8FAC692641CF6BD9889896720F634C66E72"
+    },
+    {
+        "path":  "backups\\pre-step2-guide-image-20261123-050936\\Akiya Compass 疑似モック（ラフ）.html",
+        "hash":  "3685CD2E8A4FF6709841847EABA95421187F1D3399576C72935B98BA66F89035"
+    },
+    {
+        "path":  "backups\\pre-r40-20261122-171012\\mock-source\\verify.ps1",
+        "hash":  "51B992DC035E73AC9F4477124E6FBEDB24CD6917C1B5EA685D222FA457F69F40"
+    },
+    {
+        "path":  "backups\\pre-r40-20261122-171012\\mock-source\\top.html",
+        "hash":  "B1213BDD328656FA0F4AB3D13428BEBEB8A838BEA1838EAB831D7A4A2831F807"
+    },
+    {
+        "path":  "backups\\pre-r40-20261122-171012\\mock-source\\style.css",
+        "hash":  "2316EBBEE9F0BE354AD8A992E97D31574F3523CEBF994D73B1BD638663D8028C"
+    },
+    {
+        "path":  "backups\\pre-r40-20261122-171012\\mock-source\\screens.json",
+        "hash":  "E144AF4296D39494738290E3DFA509E52664DF82725DBC9843A08526EA42A72B"
+    },
+    {
+        "path":  "backups\\pre-r40-20261122-171012\\mock-source\\r38-top-mobile.png",
+        "hash":  "4E13FD7D9E013F8747688589D1FE5A33CE0678D2E8B82C923C79353CDA0C32C1"
+    },
+    {
+        "path":  "backups\\pre-r40-20261122-171012\\mock-source\\r38-top-desktop.png",
+        "hash":  "6A292399A7A18FD9353E766BE10B9F143B2404DCCDF313AE65C7D8C1A5E81C8B"
+    },
+    {
+        "path":  "backups\\pre-r40-20261122-171012\\mock-source\\r38-empty-mobile.png",
+        "hash":  "9BF193F110306EE4AB442066EB453753D46BD670CF1F6296B517C3459FDEC449"
+    },
+    {
+        "path":  "backups\\pre-r40-20261122-171012\\mock-source\\r38-detail-mobile.png",
+        "hash":  "D52A095ED7BC61F0ABA64238A816787E745BFE9A1A4A39D7E72A7D2397BDD184"
+    },
+    {
+        "path":  "backups\\pre-r40-20261122-171012\\mock-source\\r38-detail-desktop.png",
+        "hash":  "CD29B499B17C1E86A4C0A151993B22E315C1F8F9F099645D89DFC71F68DD7CAE"
+    },
+    {
+        "path":  "backups\\pre-r45-online-flow-20261123-043554\\mock-source\\verify.ps1",
+        "hash":  "CE46732C052E2BA3BB7C086BE2145AD0A3BE2BAD95BA58D19776E443F6EDD77F"
+    },
+    {
+        "path":  "backups\\pre-r40-20261122-171012\\mock-source\\r38-desktop.png",
+        "hash":  "46E532D9CEE1E760D82FA569783B548F20EDC7E9651070586EB087E264DBFD90"
+    },
+    {
+        "path":  "backups\\pre-r45-online-flow-20261123-043554\\mock-source\\VALIDATION.md",
+        "hash":  "39F2BF029C80A38CA77B10497E9AD4BB4F6B7D0A8C35B649BBACF502D5132E14"
+    },
+    {
+        "path":  "backups\\pre-r40-20261122-171012\\mock-source\\r38-common-rows.png",
+        "hash":  "ADD6391F344630682D4B6F30D7FE001611F545904CF8B9DD48B63A8FD226244A"
+    },
+    {
+        "path":  "backups\\pre-r45-online-flow-20261123-043554\\mock-source\\top.html",
+        "hash":  "3A80D59FEEC0D95D14C98DC0F883714BADE5E1BB68BAC6F26FC9D2D751B739B3"
+    },
+    {
+        "path":  "backups\\pre-r40-20261122-171012\\mock-source\\qa.html",
+        "hash":  "CE9504DA3E76A4E1464EE0A1719AEF28BC9C2276419601972F11BD581C68564E"
+    },
+    {
+        "path":  "backups\\pre-r45-online-flow-20261123-043554\\mock-source\\tap-qa.html",
+        "hash":  "D1D790B782B78AA7AD64AE3C5D9986348ECAAFDE043F280334FBF9AC0EAA8828"
+    },
+    {
+        "path":  "backups\\pre-r40-20261122-171012\\mock-source\\property-list-preview.png",
+        "hash":  "99E6147A70D06FBF64633F790A54A8E7018A28D79DF7A6C1F600B2BB10B05B6B"
+    },
+    {
+        "path":  "backups\\pre-r45-online-flow-20261123-043554\\mock-source\\tap-qa-result.html",
+        "hash":  "480EABAB0D5E5997EE3D94AC584F73FA7BFA15C7759A4E65002B44614798B859"
+    },
+    {
+        "path":  "backups\\pre-r40-20261122-171012\\mock-source\\layout-qa.html",
+        "hash":  "92B14966D0C1E72F8641BFB6103B7ABABB19E2135B5041141B1D7CE769BAAABF"
+    },
+    {
+        "path":  "backups\\pre-r45-online-flow-20261123-043554\\mock-source\\tap-qa-edge.log",
+        "hash":  "AC3509854BA6CB919F03E30553B1065743271F88F4ACA857B7A0606539803724"
+    },
+    {
+        "path":  "backups\\pre-r40-20261122-171012\\mock-source\\layout-qa-result.html",
+        "hash":  "50A0C78B1A15798FDE737C75EC8C71B011BB985E55215D40867305E98FF62CA2"
+    },
+    {
+        "path":  "backups\\pre-r45-online-flow-20261123-043554\\mock-source\\tap-qa-before-result.html",
+        "hash":  "D97DAA8EB3F63E2B96E7FDDE789AA03077522AF66B7AD01C6EAFFF110904DE46"
+    },
+    {
+        "path":  "backups\\pre-r40-20261122-171012\\mock-source\\layout-qa-edge.log",
+        "hash":  "B2463449FDEC1BF751EB4A3D4111F35F5094E0312AF6EECD9095E3BE1D611B39"
+    },
+    {
+        "path":  "backups\\pre-r45-online-flow-20261123-043554\\mock-source\\TAP-AUDIT.md",
+        "hash":  "720F6C7EA95E1796AE0BEC94E44FFAB5CECBDD19C34C617462BFE43EC924A219"
+    },
+    {
+        "path":  "backups\\pre-r40-20261122-171012\\mock-source\\feature-qa.cjs",
+        "hash":  "5526B6E24C3EF6B4EF98D94956424B0892F5216982C53AD26FC22E80025BB73F"
+    },
+    {
+        "path":  "backups\\pre-r45-online-flow-20261123-043554\\mock-source\\style.css",
+        "hash":  "198F36C969F3D940D7B61AA4A00EB16C8F444221D70822E10ED852F9725AC92E"
+    },
+    {
+        "path":  "backups\\pre-r40-20261122-171012\\mock-source\\build.ps1",
+        "hash":  "2C1DAD71256A4D188AB04A303C98D645C458904093624735FDAB197D5C373850"
+    },
+    {
+        "path":  "backups\\pre-r45-online-flow-20261123-043554\\mock-source\\screens.json",
+        "hash":  "E144AF4296D39494738290E3DFA509E52664DF82725DBC9843A08526EA42A72B"
+    },
+    {
+        "path":  "backups\\pre-r40-20261122-171012\\mock-source\\app.js",
+        "hash":  "8B62D792931177C5E506348E42274AE67052BC854EDF4D8FB6A4F52D7946BA2A"
+    },
+    {
+        "path":  "backups\\pre-r45-online-flow-20261123-043554\\mock-source\\r38-top-mobile.png",
+        "hash":  "4E13FD7D9E013F8747688589D1FE5A33CE0678D2E8B82C923C79353CDA0C32C1"
+    },
+    {
+        "path":  "backups\\pre-r45-online-flow-20261123-043554\\mock-source\\r38-top-desktop.png",
+        "hash":  "6A292399A7A18FD9353E766BE10B9F143B2404DCCDF313AE65C7D8C1A5E81C8B"
+    },
+    {
+        "path":  "backups\\pre-r45-online-flow-20261123-043554\\mock-source\\r38-empty-mobile.png",
+        "hash":  "9BF193F110306EE4AB442066EB453753D46BD670CF1F6296B517C3459FDEC449"
+    },
+    {
+        "path":  "backups\\pre-r45-online-flow-20261123-043554\\mock-source\\r38-detail-mobile.png",
+        "hash":  "D52A095ED7BC61F0ABA64238A816787E745BFE9A1A4A39D7E72A7D2397BDD184"
+    },
+    {
+        "path":  "backups\\pre-r45-online-flow-20261123-043554\\mock-source\\r38-detail-desktop.png",
+        "hash":  "CD29B499B17C1E86A4C0A151993B22E315C1F8F9F099645D89DFC71F68DD7CAE"
+    },
+    {
+        "path":  "backups\\pre-r45-online-flow-20261123-043554\\mock-source\\r38-desktop.png",
+        "hash":  "46E532D9CEE1E760D82FA569783B548F20EDC7E9651070586EB087E264DBFD90"
+    },
+    {
+        "path":  "backups\\pre-r45-online-flow-20261123-043554\\mock-source\\r38-common-rows.png",
+        "hash":  "ADD6391F344630682D4B6F30D7FE001611F545904CF8B9DD48B63A8FD226244A"
+    },
+    {
+        "path":  "backups\\pre-r45-online-flow-20261123-043554\\mock-source\\qa.html",
+        "hash":  "CE9504DA3E76A4E1464EE0A1719AEF28BC9C2276419601972F11BD581C68564E"
+    },
+    {
+        "path":  "backups\\pre-r45-online-flow-20261123-043554\\mock-source\\property-list-preview.png",
+        "hash":  "99E6147A70D06FBF64633F790A54A8E7018A28D79DF7A6C1F600B2BB10B05B6B"
+    },
+    {
+        "path":  "backups\\pre-r45-online-flow-20261123-043554\\mock-source\\motion-qa.html",
+        "hash":  "939880B5D639AE3EFF0630D4240574DB5B40A5E78295D7096CA417D3E5885140"
+    },
+    {
+        "path":  "backups\\pre-r45-online-flow-20261123-043554\\mock-source\\motion-qa.cjs",
+        "hash":  "CF7F0E6C7E8AB475A16BD2E65B196C58748738D4B70344A552B1679D5215EEC9"
+    },
+    {
+        "path":  "backups\\pre-r45-online-flow-20261123-043554\\mock-source\\motion-qa-result.html",
+        "hash":  "EB6F93128C8C03E565416B368D87D9EEA01F1E91245ACDAB2ED6C4854D7D5887"
+    },
+    {
+        "path":  "backups\\pre-r45-online-flow-20261123-043554\\mock-source\\motion-qa-reduced-result.html",
+        "hash":  "23CC5A3C7E9D3A3D99C830049F6AF7D32490DFB5CE722E6644194BC122FAC036"
+    },
+    {
+        "path":  "backups\\pre-r45-online-flow-20261123-043554\\mock-source\\motion-qa-reduced-edge.log",
+        "hash":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+        "path":  "backups\\pre-step2-guide-image-20261123-050936\\mock-source\\feature-qa.cjs",
+        "hash":  "6FF27D29B2822B906A2BA60D753C0CF79D938D521D249AF1BE6D4F5B7F388F8E"
+    },
+    {
+        "path":  "backups\\pre-r45-online-flow-20261123-043554\\mock-source\\motion-qa-edge.log",
+        "hash":  "BCC3FC7CFCC974D10EB357CC44610CAF3E7FE2B371C2CE576EB646D300AF57DD"
+    },
+    {
+        "path":  "backups\\pre-r45-online-flow-20261123-043554\\mock-source\\layout-qa.html",
+        "hash":  "02C606E88D4CA3583303543AEDB72E1B771C1449F7924DCC4F4CF933D45E252C"
+    },
+    {
+        "path":  "backups\\pre-step2-guide-image-20261123-050936\\mock-source\\capture-guide-images.ps1",
+        "hash":  "B9A16453E0CD5785909048921E6DB001A7207446F29B36F6F56F70E9F9AEB1CF"
+    },
+    {
+        "path":  "backups\\pre-step2-guide-image-20261123-050936\\mock-source\\build.ps1",
+        "hash":  "60870F5422EA65E30F5A31E65C3D322FE086FE9D71CC4580143AFA5097A5560D"
+    },
+    {
+        "path":  "backups\\pre-step2-guide-image-20261123-050936\\mock-source\\app.js",
+        "hash":  "9D34D31D160EA835FBDC967F5C1E94103585DCB8663E1439A3BD6A8CBC62C31C"
+    },
+    {
+        "path":  "backups\\pre-step2-guide-image-20261123-050936\\mock-source\\layout-qa.html",
+        "hash":  "F3A67D7275C0730DDF6AFD10C27608EB3433A7289681ABEF8969A451DF394C28"
+    },
+    {
+        "path":  "backups\\pre-step2-guide-image-20261123-050936\\mock-source\\layout-qa-result.html",
+        "hash":  "0C71081CD9D6557385C82F2944EDF754C271327F0AAD31268D73AEBE656CBCE0"
+    },
+    {
+        "path":  "backups\\pre-step2-guide-image-20261123-050936\\mock-source\\layout-qa-edge.log",
+        "hash":  "4574A518C2B497FAC12642B7AD754DA3202602F46E90BB43CBC615358046D328"
+    },
+    {
+        "path":  "backups\\pre-step2-guide-image-20261123-050936\\mock-source\\motion-qa-edge.log",
+        "hash":  "BCC3FC7CFCC974D10EB357CC44610CAF3E7FE2B371C2CE576EB646D300AF57DD"
+    },
+    {
+        "path":  "backups\\pre-step2-guide-image-20261123-050936\\mock-source\\motion-qa-reduced-edge.log",
+        "hash":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+        "path":  "backups\\pre-r38-5-6-20261122-135518\\mock-source\\layout-qa-edge.log",
+        "hash":  "F746CCF52056F98490926DFB27A6B2C6615D0A69B5708D2F2240854430600B20"
+    },
+    {
+        "path":  "backups\\pre-r38-5-6-20261122-135518\\mock-source\\feature-qa.cjs",
+        "hash":  "5372391DDD8A2DAC7FF4B3E8BBFF46B58A24DCA082B41837F552D424B9E0586E"
+    },
+    {
+        "path":  "backups\\pre-r38-5-6-20261122-135518\\mock-source\\build.ps1",
+        "hash":  "EF96EBCDBC8BA9A6E9A1664D739488FEB04247A7E1451C843F0E524739A6DE06"
+    },
+    {
+        "path":  "backups\\pre-r38-5-6-20261122-135518\\mock-source\\app.js",
+        "hash":  "61BE04BBFBBA16E8A89D07E0E6F47DA0647890EBD057B1E7A4DB3E735CDCA54A"
+    },
+    {
+        "path":  "backups\\pre-step2-second-image-20261123-051402\\mock-source\\layout-qa.html",
+        "hash":  "F3A67D7275C0730DDF6AFD10C27608EB3433A7289681ABEF8969A451DF394C28"
+    },
+    {
+        "path":  "backups\\pre-step2-second-image-20261123-051402\\mock-source\\layout-qa-result.html",
+        "hash":  "0C71081CD9D6557385C82F2944EDF754C271327F0AAD31268D73AEBE656CBCE0"
+    },
+    {
+        "path":  "backups\\pre-r38-5-6-20261122-135518\\mock-source\\layout-qa.html",
+        "hash":  "3225A14CEDF28AC558D68889172792267D0CD1DE27F62270435A62D2A2A7F3AA"
+    },
+    {
+        "path":  "backups\\pre-step2-second-image-20261123-051402\\mock-source\\layout-qa-edge.log",
+        "hash":  "2E5179A4238CA328DB3505B8C6ECB7FF6D8D2AEEA679DAB0ED9D371C2F4092A8"
+    },
+    {
+        "path":  "backups\\pre-r38-5-6-20261122-135518\\mock-source\\layout-qa-result.html",
+        "hash":  "8D41F700B1A467D39ADB3C4EF883749AE53B86ECA7F5330FBF6F93EE30EEAE29"
+    },
+    {
+        "path":  "backups\\pre-step2-second-image-20261123-051402\\mock-source\\feature-qa.cjs",
+        "hash":  "6FF27D29B2822B906A2BA60D753C0CF79D938D521D249AF1BE6D4F5B7F388F8E"
+    },
+    {
+        "path":  "backups\\pre-step2-second-image-20261123-051402\\mock-source\\capture-guide-images.ps1",
+        "hash":  "B9A16453E0CD5785909048921E6DB001A7207446F29B36F6F56F70E9F9AEB1CF"
+    },
+    {
+        "path":  "backups\\pre-r38-5-6-20261122-135518\\mock-source\\property-list-preview.png",
+        "hash":  "99E6147A70D06FBF64633F790A54A8E7018A28D79DF7A6C1F600B2BB10B05B6B"
+    },
+    {
+        "path":  "backups\\pre-step2-second-image-20261123-051402\\mock-source\\build.ps1",
+        "hash":  "60870F5422EA65E30F5A31E65C3D322FE086FE9D71CC4580143AFA5097A5560D"
+    },
+    {
+        "path":  "backups\\pre-r38-5-6-20261122-135518\\mock-source\\qa.html",
+        "hash":  "CE9504DA3E76A4E1464EE0A1719AEF28BC9C2276419601972F11BD581C68564E"
+    },
+    {
+        "path":  "backups\\pre-step2-second-image-20261123-051402\\mock-source\\app.js",
+        "hash":  "9D34D31D160EA835FBDC967F5C1E94103585DCB8663E1439A3BD6A8CBC62C31C"
+    },
+    {
+        "path":  "backups\\pre-r38-5-6-20261122-135518\\mock-source\\r38-desktop.png",
+        "hash":  "46E532D9CEE1E760D82FA569783B548F20EDC7E9651070586EB087E264DBFD90"
+    },
+    {
+        "path":  "backups\\pre-r38-5-6-20261122-135518\\mock-source\\screens.json",
+        "hash":  "E144AF4296D39494738290E3DFA509E52664DF82725DBC9843A08526EA42A72B"
+    },
+    {
+        "path":  "backups\\pre-step2-guide-image-20261123-050936\\mock-source\\verify.ps1",
+        "hash":  "CE46732C052E2BA3BB7C086BE2145AD0A3BE2BAD95BA58D19776E443F6EDD77F"
+    },
+    {
+        "path":  "backups\\pre-r38-5-6-20261122-135518\\mock-source\\r38-empty-mobile.png",
+        "hash":  "9BF193F110306EE4AB442066EB453753D46BD670CF1F6296B517C3459FDEC449"
+    },
+    {
+        "path":  "backups\\pre-step2-guide-image-20261123-050936\\mock-source\\VALIDATION.md",
+        "hash":  "39F2BF029C80A38CA77B10497E9AD4BB4F6B7D0A8C35B649BBACF502D5132E14"
+    },
+    {
+        "path":  "backups\\pre-r38-5-6-20261122-135518\\mock-source\\style.css",
+        "hash":  "E60ABF3433BE352651E7497D17B991644E30E4E5964D98E6102F4EF50D1E4447"
+    },
+    {
+        "path":  "backups\\pre-step2-guide-image-20261123-050936\\mock-source\\top.html",
+        "hash":  "3A80D59FEEC0D95D14C98DC0F883714BADE5E1BB68BAC6F26FC9D2D751B739B3"
+    },
+    {
+        "path":  "backups\\pre-step2-guide-image-20261123-050936\\mock-source\\tap-qa.html",
+        "hash":  "D1D790B782B78AA7AD64AE3C5D9986348ECAAFDE043F280334FBF9AC0EAA8828"
+    },
+    {
+        "path":  "backups\\pre-step2-guide-image-20261123-050936\\mock-source\\tap-qa-result.html",
+        "hash":  "480EABAB0D5E5997EE3D94AC584F73FA7BFA15C7759A4E65002B44614798B859"
+    },
+    {
+        "path":  "backups\\pre-step2-guide-image-20261123-050936\\mock-source\\tap-qa-edge.log",
+        "hash":  "406DF90BFBDF39D4CA804C98DE5D83A6E7FA7CF391FDF6C0BB160FA351C30C58"
+    },
+    {
+        "path":  "backups\\pre-step2-guide-image-20261123-050936\\mock-source\\tap-qa-before-result.html",
+        "hash":  "D97DAA8EB3F63E2B96E7FDDE789AA03077522AF66B7AD01C6EAFFF110904DE46"
+    },
+    {
+        "path":  "backups\\pre-r46-20261123-032634\\mock-source\\layout-qa-result.html",
+        "hash":  "E821801BA5FF50F4B71C7C73FF597BBDA5E27F34C95B5D074A68348A6F397E4F"
+    },
+    {
+        "path":  "backups\\pre-step2-guide-image-20261123-050936\\mock-source\\TAP-AUDIT.md",
+        "hash":  "720F6C7EA95E1796AE0BEC94E44FFAB5CECBDD19C34C617462BFE43EC924A219"
+    },
+    {
+        "path":  "backups\\pre-step2-guide-image-20261123-050936\\mock-source\\style.css",
+        "hash":  "198F36C969F3D940D7B61AA4A00EB16C8F444221D70822E10ED852F9725AC92E"
+    },
+    {
+        "path":  "backups\\pre-step2-guide-image-20261123-050936\\mock-source\\screens.json",
+        "hash":  "E144AF4296D39494738290E3DFA509E52664DF82725DBC9843A08526EA42A72B"
+    },
+    {
+        "path":  "backups\\pre-r46-20261123-032634\\mock-source\\layout-qa-edge.log",
+        "hash":  "5C49EA207A24ECE616BD57ECF2ACDC76C791442ACC7B35D8C975B44E137228F4"
+    },
+    {
+        "path":  "backups\\pre-step2-guide-image-20261123-050936\\mock-source\\r38-top-mobile.png",
+        "hash":  "4E13FD7D9E013F8747688589D1FE5A33CE0678D2E8B82C923C79353CDA0C32C1"
+    },
+    {
+        "path":  "backups\\pre-r46-20261123-032634\\mock-source\\feature-qa.cjs",
+        "hash":  "4A59D78DF5493C95C30DAF5CAE0D1760871C0342BEE41BE5CF4ED0CB0D20354C"
+    },
+    {
+        "path":  "backups\\pre-step2-guide-image-20261123-050936\\mock-source\\r38-top-desktop.png",
+        "hash":  "6A292399A7A18FD9353E766BE10B9F143B2404DCCDF313AE65C7D8C1A5E81C8B"
+    },
+    {
+        "path":  "backups\\pre-r46-20261123-032634\\mock-source\\build.ps1",
+        "hash":  "7141F2DFC4CB717950C4A88A3E23D94512656B44D5DE7F55F2EEF899D1CC9D4B"
+    },
+    {
+        "path":  "backups\\pre-step2-guide-image-20261123-050936\\mock-source\\r38-empty-mobile.png",
+        "hash":  "9BF193F110306EE4AB442066EB453753D46BD670CF1F6296B517C3459FDEC449"
+    },
+    {
+        "path":  "backups\\pre-r46-20261123-032634\\mock-source\\app.js",
+        "hash":  "BA43EA716AB14DC96299DDEF551A9C53E2F2BDCCADA2A14DC6448816BE29CFF5"
+    },
+    {
+        "path":  "backups\\pre-step2-guide-image-20261123-050936\\mock-source\\r38-detail-mobile.png",
+        "hash":  "D52A095ED7BC61F0ABA64238A816787E745BFE9A1A4A39D7E72A7D2397BDD184"
+    },
+    {
+        "path":  "backups\\pre-r46-20261123-032634\\Akiya Compass 疑似モック（ラフ）.html",
+        "hash":  "40A2CF92A7C66499009813EA300E5D6E5048C09FAEA1BBEA4463AD0E2D28E8E4"
+    },
+    {
+        "path":  "backups\\pre-step2-guide-image-20261123-050936\\mock-source\\r38-detail-desktop.png",
+        "hash":  "CD29B499B17C1E86A4C0A151993B22E315C1F8F9F099645D89DFC71F68DD7CAE"
+    },
+    {
+        "path":  "backups\\pre-step2-guide-image-20261123-050936\\mock-source\\r38-desktop.png",
+        "hash":  "46E532D9CEE1E760D82FA569783B548F20EDC7E9651070586EB087E264DBFD90"
+    },
+    {
+        "path":  "backups\\pre-step2-guide-image-20261123-050936\\mock-source\\r38-common-rows.png",
+        "hash":  "ADD6391F344630682D4B6F30D7FE001611F545904CF8B9DD48B63A8FD226244A"
+    },
+    {
+        "path":  "backups\\pre-r46-20261123-032634\\mock-source\\qa.html",
+        "hash":  "CE9504DA3E76A4E1464EE0A1719AEF28BC9C2276419601972F11BD581C68564E"
+    },
+    {
+        "path":  "backups\\pre-step2-guide-image-20261123-050936\\mock-source\\qa.html",
+        "hash":  "CE9504DA3E76A4E1464EE0A1719AEF28BC9C2276419601972F11BD581C68564E"
+    },
+    {
+        "path":  "backups\\pre-r46-20261123-032634\\mock-source\\property-list-preview.png",
+        "hash":  "99E6147A70D06FBF64633F790A54A8E7018A28D79DF7A6C1F600B2BB10B05B6B"
+    },
+    {
+        "path":  "backups\\pre-step2-guide-image-20261123-050936\\mock-source\\property-list-preview.png",
+        "hash":  "99E6147A70D06FBF64633F790A54A8E7018A28D79DF7A6C1F600B2BB10B05B6B"
+    },
+    {
+        "path":  "backups\\pre-r46-20261123-032634\\mock-source\\layout-qa.html",
+        "hash":  "0061CB01243275DA2C6F6E1009CF99D2C78EDDE851469B6EE145B0E43EF71C48"
+    },
+    {
+        "path":  "backups\\pre-r46-20261123-032634\\mock-source\\r38-desktop.png",
+        "hash":  "46E532D9CEE1E760D82FA569783B548F20EDC7E9651070586EB087E264DBFD90"
+    },
+    {
+        "path":  "backups\\pre-r46-20261123-032634\\mock-source\\r38-common-rows.png",
+        "hash":  "ADD6391F344630682D4B6F30D7FE001611F545904CF8B9DD48B63A8FD226244A"
+    },
+    {
+        "path":  "backups\\pre-r46-20261123-032634\\mock-source\\r38-detail-desktop.png",
+        "hash":  "CD29B499B17C1E86A4C0A151993B22E315C1F8F9F099645D89DFC71F68DD7CAE"
+    },
+    {
+        "path":  "backups\\pre-r46-20261123-032634\\mock-source\\r38-detail-mobile.png",
+        "hash":  "D52A095ED7BC61F0ABA64238A816787E745BFE9A1A4A39D7E72A7D2397BDD184"
+    },
+    {
+        "path":  "backups\\r38-3-20261122-100309\\Akiya Compass 疑似モック（ラフ）.html",
+        "hash":  "566F6DFBFAFC6E3F7F0A0ECCB159BFD92CF128D8470206736E8D7B8C978BA46D"
+    },
+    {
+        "path":  "backups\\pre-step2-guide-image-20261123-050936\\mock-source\\motion-qa-result.html",
+        "hash":  "EB6F93128C8C03E565416B368D87D9EEA01F1E91245ACDAB2ED6C4854D7D5887"
+    },
+    {
+        "path":  "backups\\pre-step2-guide-image-20261123-050936\\mock-source\\motion-qa.cjs",
+        "hash":  "CF7F0E6C7E8AB475A16BD2E65B196C58748738D4B70344A552B1679D5215EEC9"
+    },
+    {
+        "path":  "backups\\pre-step2-guide-image-20261123-050936\\mock-source\\motion-qa.html",
+        "hash":  "939880B5D639AE3EFF0630D4240574DB5B40A5E78295D7096CA417D3E5885140"
+    },
+    {
+        "path":  "backups\\pre-step2-second-image-20261123-051402\\mock-source\\property-list-preview.png",
+        "hash":  "99E6147A70D06FBF64633F790A54A8E7018A28D79DF7A6C1F600B2BB10B05B6B"
+    },
+    {
+        "path":  "backups\\pre-step2-second-image-20261123-051402\\mock-source\\motion-qa.html",
+        "hash":  "939880B5D639AE3EFF0630D4240574DB5B40A5E78295D7096CA417D3E5885140"
+    },
+    {
+        "path":  "backups\\pre-step2-second-image-20261123-051402\\mock-source\\motion-qa.cjs",
+        "hash":  "CF7F0E6C7E8AB475A16BD2E65B196C58748738D4B70344A552B1679D5215EEC9"
+    },
+    {
+        "path":  "backups\\pre-step2-second-image-20261123-051402\\mock-source\\motion-qa-result.html",
+        "hash":  "EB6F93128C8C03E565416B368D87D9EEA01F1E91245ACDAB2ED6C4854D7D5887"
+    },
+    {
+        "path":  "backups\\pre-step2-second-image-20261123-051402\\mock-source\\r38-desktop.png",
+        "hash":  "46E532D9CEE1E760D82FA569783B548F20EDC7E9651070586EB087E264DBFD90"
+    },
+    {
+        "path":  "backups\\pre-step2-second-image-20261123-051402\\mock-source\\motion-qa-reduced-result.html",
+        "hash":  "23CC5A3C7E9D3A3D99C830049F6AF7D32490DFB5CE722E6644194BC122FAC036"
+    },
+    {
+        "path":  "backups\\pre-step2-second-image-20261123-051402\\mock-source\\r38-common-rows.png",
+        "hash":  "ADD6391F344630682D4B6F30D7FE001611F545904CF8B9DD48B63A8FD226244A"
+    },
+    {
+        "path":  "backups\\pre-step2-second-image-20261123-051402\\mock-source\\motion-qa-reduced-edge.log",
+        "hash":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+        "path":  "backups\\pre-step2-second-image-20261123-051402\\mock-source\\qa.html",
+        "hash":  "CE9504DA3E76A4E1464EE0A1719AEF28BC9C2276419601972F11BD581C68564E"
+    },
+    {
+        "path":  "backups\\pre-step2-second-image-20261123-051402\\mock-source\\motion-qa-edge.log",
+        "hash":  "BCC3FC7CFCC974D10EB357CC44610CAF3E7FE2B371C2CE576EB646D300AF57DD"
+    },
+    {
+        "path":  "backups\\pre-step2-second-image-20261123-051402\\mock-source\\r38-detail-mobile.png",
+        "hash":  "D52A095ED7BC61F0ABA64238A816787E745BFE9A1A4A39D7E72A7D2397BDD184"
+    },
+    {
+        "path":  "backups\\pre-step2-second-image-20261123-051402\\mock-source\\r38-detail-desktop.png",
+        "hash":  "CD29B499B17C1E86A4C0A151993B22E315C1F8F9F099645D89DFC71F68DD7CAE"
+    },
+    {
+        "path":  "backups\\pre-r46-20261123-032634\\mock-source\\r38-empty-mobile.png",
+        "hash":  "9BF193F110306EE4AB442066EB453753D46BD670CF1F6296B517C3459FDEC449"
+    },
+    {
+        "path":  "backups\\pre-step2-second-image-20261123-051402\\mock-source\\r38-empty-mobile.png",
+        "hash":  "9BF193F110306EE4AB442066EB453753D46BD670CF1F6296B517C3459FDEC449"
+    },
+    {
+        "path":  "backups\\pre-step2-second-image-20261123-051402\\mock-source\\r38-top-desktop.png",
+        "hash":  "6A292399A7A18FD9353E766BE10B9F143B2404DCCDF313AE65C7D8C1A5E81C8B"
+    },
+    {
+        "path":  "backups\\r38-5-20261122-135958\\Akiya Compass 疑似モック（ラフ）.html",
+        "hash":  "5C4F4EA7F24AA3B158BDA45B0EC6E407EBA0254EC9B18685ECAFEF8C9A0E227A"
+    },
+    {
+        "path":  "backups\\r38-7-20261122-142516\\mock-source\\build.ps1",
+        "hash":  "2C1DAD71256A4D188AB04A303C98D645C458904093624735FDAB197D5C373850"
+    },
+    {
+        "path":  "backups\\r38-7-20261122-142516\\mock-source\\layout-qa-edge.log",
+        "hash":  "7D0D2EF77BB4EEF096CD8991C222C6384AB59B3B9A6272FF2A7224DE666356C4"
+    },
+    {
+        "path":  "backups\\r38-7-20261122-142516\\mock-source\\app.js",
+        "hash":  "87B061F457D851CA28CC4ECDDFC7D9AC92441112A0E6E24A1018F2ADEB30DAC0"
+    },
+    {
+        "path":  "backups\\r38-7-20261122-142516\\mock-source\\feature-qa.cjs",
+        "hash":  "D0B80B4166B8D9D4DD93CB23E28AE05D573371F2AEC821051A3EC984D06FEC02"
+    },
+    {
+        "path":  "backups\\r38-7-20261122-142516\\mock-source\\layout-qa-result.html",
+        "hash":  "0B4B70204F8A2A9A3FC4E9871AB4AEE0A08C1316F847DA34555EC5F186608702"
+    },
+    {
+        "path":  "backups\\r38-7-20261122-142516\\mock-source\\layout-qa.html",
+        "hash":  "712B10FA5D1C64692CFD2F1110DFFD4DC4765B3CC3340B8EBB010BD953A19574"
+    },
+    {
+        "path":  "backups\\pre-step2-guide-image-20261123-050936\\mock-source\\motion-qa-reduced-result.html",
+        "hash":  "23CC5A3C7E9D3A3D99C830049F6AF7D32490DFB5CE722E6644194BC122FAC036"
+    },
+    {
+        "path":  "backups\\pre-r46-20261123-032634\\mock-source\\r38-top-desktop.png",
+        "hash":  "6A292399A7A18FD9353E766BE10B9F143B2404DCCDF313AE65C7D8C1A5E81C8B"
+    },
+    {
+        "path":  "backups\\pre-step2-second-image-20261123-051402\\mock-source\\r38-top-mobile.png",
+        "hash":  "4E13FD7D9E013F8747688589D1FE5A33CE0678D2E8B82C923C79353CDA0C32C1"
+    },
+    {
+        "path":  "backups\\r38-7-20261122-142516\\mock-source\\property-list-preview.png",
+        "hash":  "99E6147A70D06FBF64633F790A54A8E7018A28D79DF7A6C1F600B2BB10B05B6B"
+    },
+    {
+        "path":  "backups\\pre-r38-5-6-20261122-135518\\assets\\akiya-compass.svg",
+        "hash":  "59D9C7AABC2F6A21482DF47363DDE8FAC692641CF6BD9889896720F634C66E72"
+    },
+    {
+        "path":  "backups\\pre-r46-20261123-032634\\mock-source\\r38-top-mobile.png",
+        "hash":  "4E13FD7D9E013F8747688589D1FE5A33CE0678D2E8B82C923C79353CDA0C32C1"
+    },
+    {
+        "path":  "backups\\r38-7-20261122-142516\\mock-source\\qa.html",
+        "hash":  "CE9504DA3E76A4E1464EE0A1719AEF28BC9C2276419601972F11BD581C68564E"
+    },
+    {
+        "path":  "backups\\pre-step2-second-image-20261123-051402\\mock-source\\screens.json",
+        "hash":  "E144AF4296D39494738290E3DFA509E52664DF82725DBC9843A08526EA42A72B"
+    },
+    {
+        "path":  "backups\\pre-r38-5-6-20261122-135518\\assets\\logo-compass-03.svg",
+        "hash":  "3B10924C9723EAEFABABFD599CEA0A925552751F9D639B59792D46DBEB8F9458"
+    },
+    {
+        "path":  "backups\\pre-r38-5-6-20261122-135518\\assets\\logo-compass-03-icon.svg",
+        "hash":  "C0F2559A2E16827ED2EFCC84A0AA69FCC2BB5FAF249D60DC0D49A1AAB7D5AA95"
+    },
+    {
+        "path":  "backups\\pre-step2-second-image-20261123-051402\\mock-source\\style.css",
+        "hash":  "198F36C969F3D940D7B61AA4A00EB16C8F444221D70822E10ED852F9725AC92E"
+    },
+    {
+        "path":  "backups\\pre-step2-second-image-20261123-051402\\mock-source\\TAP-AUDIT.md",
+        "hash":  "720F6C7EA95E1796AE0BEC94E44FFAB5CECBDD19C34C617462BFE43EC924A219"
+    },
+    {
+        "path":  "backups\\r38-7-20261122-142516\\mock-source\\r38-desktop.png",
+        "hash":  "46E532D9CEE1E760D82FA569783B548F20EDC7E9651070586EB087E264DBFD90"
+    },
+    {
+        "path":  "backups\\r38-7-20261122-142516\\mock-source\\r38-detail-desktop.png",
+        "hash":  "CD29B499B17C1E86A4C0A151993B22E315C1F8F9F099645D89DFC71F68DD7CAE"
+    },
+    {
+        "path":  "backups\\pre-r46-20261123-032634\\mock-source\\style.css",
+        "hash":  "2335B491CF8B41F52E2E01B051F2ADE7CCA39877315599C57F6BC77149E9377B"
+    },
+    {
+        "path":  "backups\\pre-r46-20261123-032634\\mock-source\\screens.json",
+        "hash":  "E144AF4296D39494738290E3DFA509E52664DF82725DBC9843A08526EA42A72B"
+    },
+    {
+        "path":  "backups\\pre-r46-20261123-032634\\mock-source\\top.html",
+        "hash":  "B1213BDD328656FA0F4AB3D13428BEBEB8A838BEA1838EAB831D7A4A2831F807"
+    },
+    {
+        "path":  "backups\\pre-step2-guide-image-20261123-050936\\assets\\4db4b087-4def-474d-a373-bb54030d42ef.png",
+        "hash":  "A2106A5F41ABEC6DAFD2EF959CBA73D819C10E434E0174F9D748BC57E0A928B5"
+    },
+    {
+        "path":  "backups\\pre-step2-second-image-20261123-051402\\mock-source\\tap-qa-before-result.html",
+        "hash":  "D97DAA8EB3F63E2B96E7FDDE789AA03077522AF66B7AD01C6EAFFF110904DE46"
+    },
+    {
+        "path":  "backups\\r38-7-20261122-142516\\mock-source\\r38-detail-mobile.png",
+        "hash":  "D52A095ED7BC61F0ABA64238A816787E745BFE9A1A4A39D7E72A7D2397BDD184"
+    },
+    {
+        "path":  "backups\\pre-step2-guide-image-20261123-050936\\assets\\akiya-compass.svg",
+        "hash":  "59D9C7AABC2F6A21482DF47363DDE8FAC692641CF6BD9889896720F634C66E72"
+    },
+    {
+        "path":  "backups\\pre-step2-second-image-20261123-051402\\assets\\24b3a8c4-6467-452e-8121-e03e985bd444.png",
+        "hash":  "E280C7D5C2C801547007DFEB66AE8A680619B88196BD017451421F67F0E036DC"
+    },
+    {
+        "path":  "backups\\pre-step2-second-image-20261123-051402\\assets\\4db4b087-4def-474d-a373-bb54030d42ef.png",
+        "hash":  "A2106A5F41ABEC6DAFD2EF959CBA73D819C10E434E0174F9D748BC57E0A928B5"
+    },
+    {
+        "path":  "backups\\pre-r46-20261123-032634\\mock-source\\verify.ps1",
+        "hash":  "CE46732C052E2BA3BB7C086BE2145AD0A3BE2BAD95BA58D19776E443F6EDD77F"
+    },
+    {
+        "path":  "backups\\pre-step2-guide-image-20261123-050936\\assets\\bfe8326f-397b-4b03-8cdc-415f4952ad20.png",
+        "hash":  "31CCFE2296D247C72DD1DBC447B036A729F266F9DE364E61E663399D50DA9D23"
+    },
+    {
+        "path":  "backups\\pre-step2-second-image-20261123-051402\\mock-source\\tap-qa-edge.log",
+        "hash":  "406DF90BFBDF39D4CA804C98DE5D83A6E7FA7CF391FDF6C0BB160FA351C30C58"
+    },
+    {
+        "path":  "backups\\r38-7-20261122-142516\\mock-source\\r38-empty-mobile.png",
+        "hash":  "9BF193F110306EE4AB442066EB453753D46BD670CF1F6296B517C3459FDEC449"
+    },
+    {
+        "path":  "backups\\pre-step2-second-image-20261123-051402\\assets\\akiya-compass.svg",
+        "hash":  "59D9C7AABC2F6A21482DF47363DDE8FAC692641CF6BD9889896720F634C66E72"
+    },
+    {
+        "path":  "backups\\r38-7-20261122-142516\\mock-source\\verify.ps1",
+        "hash":  "51B992DC035E73AC9F4477124E6FBEDB24CD6917C1B5EA685D222FA457F69F40"
+    },
+    {
+        "path":  "backups\\r38-7-20261122-142516\\mock-source\\top.html",
+        "hash":  "B1213BDD328656FA0F4AB3D13428BEBEB8A838BEA1838EAB831D7A4A2831F807"
+    },
+    {
+        "path":  "backups\\r38-7-20261122-142516\\mock-source\\style.css",
+        "hash":  "774B2EE22F1CE4F494BDDF177474C85E246DCA6D9F8B88874C604C202E0B54DB"
+    },
+    {
+        "path":  "backups\\r38-7-20261122-142516\\mock-source\\screens.json",
+        "hash":  "E144AF4296D39494738290E3DFA509E52664DF82725DBC9843A08526EA42A72B"
+    },
+    {
+        "path":  "backups\\pre-step2-guide-image-20261123-050936\\assets\\guide-purpose-choice.png",
+        "hash":  "096E587C33E4FF32D379A08EAE427254802979330FE61B5B73AAFFC80420CFF7"
+    },
+    {
+        "path":  "backups\\pre-step2-guide-image-20261123-050936\\assets\\guide-online-1.png",
+        "hash":  "31CCFE2296D247C72DD1DBC447B036A729F266F9DE364E61E663399D50DA9D23"
+    },
+    {
+        "path":  "backups\\pre-step2-guide-image-20261123-050936\\assets\\guide-sources.md",
+        "hash":  "89B0301B56679DD0FC0B2FB8ACE12FA74F0EBAA7DECEB5DA908480A024346716"
+    },
+    {
+        "path":  "backups\\pre-step2-guide-image-20261123-050936\\assets\\image-f63e239e.png",
+        "hash":  "F63E239EE9725C2EF5BBDB58458EAAC456E782BEF140654B0C42A68818370063"
+    },
+    {
+        "path":  "backups\\pre-step2-second-image-20261123-051402\\assets\\guide-online-1.png",
+        "hash":  "31CCFE2296D247C72DD1DBC447B036A729F266F9DE364E61E663399D50DA9D23"
+    },
+    {
+        "path":  "backups\\pre-step2-second-image-20261123-051402\\assets\\bfe8326f-397b-4b03-8cdc-415f4952ad20.png",
+        "hash":  "31CCFE2296D247C72DD1DBC447B036A729F266F9DE364E61E663399D50DA9D23"
+    },
+    {
+        "path":  "backups\\pre-step2-second-image-20261123-051402\\assets\\guide-purpose-choice.png",
+        "hash":  "A2106A5F41ABEC6DAFD2EF959CBA73D819C10E434E0174F9D748BC57E0A928B5"
+    },
+    {
+        "path":  "backups\\pre-step2-second-image-20261123-051402\\assets\\guide-sources.md",
+        "hash":  "FD5EF050EEAF853782EF80A00D50C8C2D043BF635F48D2A63ED5FE14B06C6456"
+    },
+    {
+        "path":  "backups\\pre-step2-second-image-20261123-051402\\mock-source\\tap-qa.html",
+        "hash":  "D1D790B782B78AA7AD64AE3C5D9986348ECAAFDE043F280334FBF9AC0EAA8828"
+    },
+    {
+        "path":  "backups\\pre-step2-second-image-20261123-051402\\mock-source\\tap-qa-result.html",
+        "hash":  "480EABAB0D5E5997EE3D94AC584F73FA7BFA15C7759A4E65002B44614798B859"
+    },
+    {
+        "path":  "backups\\pre-step2-guide-image-20261123-050936\\assets\\logo-compass-03-icon.svg",
+        "hash":  "C0F2559A2E16827ED2EFCC84A0AA69FCC2BB5FAF249D60DC0D49A1AAB7D5AA95"
+    },
+    {
+        "path":  "backups\\pre-step2-second-image-20261123-051402\\assets\\image-f63e239e.png",
+        "hash":  "F63E239EE9725C2EF5BBDB58458EAAC456E782BEF140654B0C42A68818370063"
+    },
+    {
+        "path":  "backups\\pre-step2-second-image-20261123-051402\\mock-source\\VALIDATION.md",
+        "hash":  "39F2BF029C80A38CA77B10497E9AD4BB4F6B7D0A8C35B649BBACF502D5132E14"
+    },
+    {
+        "path":  "backups\\pre-step2-second-image-20261123-051402\\mock-source\\top.html",
+        "hash":  "3A80D59FEEC0D95D14C98DC0F883714BADE5E1BB68BAC6F26FC9D2D751B739B3"
+    },
+    {
+        "path":  "backups\\pre-step2-second-image-20261123-051402\\mock-source\\verify.ps1",
+        "hash":  "CE46732C052E2BA3BB7C086BE2145AD0A3BE2BAD95BA58D19776E443F6EDD77F"
+    },
+    {
+        "path":  "backups\\pre-step2-guide-image-20261123-050936\\assets\\logo-compass-03.svg",
+        "hash":  "3B10924C9723EAEFABABFD599CEA0A925552751F9D639B59792D46DBEB8F9458"
+    },
+    {
+        "path":  "backups\\pre-step2-second-image-20261123-051402\\assets\\logo-compass-03-icon.svg",
+        "hash":  "C0F2559A2E16827ED2EFCC84A0AA69FCC2BB5FAF249D60DC0D49A1AAB7D5AA95"
+    },
+    {
+        "path":  "backups\\pre-step2-second-image-20261123-051402\\assets\\logo-compass-03.svg",
+        "hash":  "3B10924C9723EAEFABABFD599CEA0A925552751F9D639B59792D46DBEB8F9458"
+    },
+    {
+        "path":  "backups\\r38-3-20261122-100309\\mock-source\\verify.ps1",
+        "hash":  "2770617EF77A75766C6173C2BB797CA2077A7A43CF7C82E610C36AA07D2EC321"
+    },
+    {
+        "path":  "backups\\r38-3-20261122-100309\\mock-source\\style.css",
+        "hash":  "D1ADBF8CCF4D05D9E806CE944EED1472F3C59D3290B2DF82BAD2D744D6985148"
+    },
+    {
+        "path":  "backups\\r38-3-20261122-100309\\mock-source\\screens.json",
+        "hash":  "E144AF4296D39494738290E3DFA509E52664DF82725DBC9843A08526EA42A72B"
+    },
+    {
+        "path":  "backups\\r38-3-20261122-100309\\mock-source\\r38-desktop.png",
+        "hash":  "46E532D9CEE1E760D82FA569783B548F20EDC7E9651070586EB087E264DBFD90"
+    },
+    {
+        "path":  "backups\\r38-3-20261122-100309\\mock-source\\qa.html",
+        "hash":  "CE9504DA3E76A4E1464EE0A1719AEF28BC9C2276419601972F11BD581C68564E"
+    },
+    {
+        "path":  "backups\\r38-3-20261122-100309\\mock-source\\property-list-preview.png",
+        "hash":  "99E6147A70D06FBF64633F790A54A8E7018A28D79DF7A6C1F600B2BB10B05B6B"
+    },
+    {
+        "path":  "backups\\r38-3-20261122-100309\\mock-source\\layout-qa.html",
+        "hash":  "A5A56845011EC454C6DA91E575A8A8DE609F1DDDA76D47C348151F227047EE01"
+    },
+    {
+        "path":  "backups\\r38-3-20261122-100309\\mock-source\\layout-qa-result.html",
+        "hash":  "1B9F37431E6CB42E70E574473F972A6F43504B09D245C404AC20B172E0A92D16"
+    },
+    {
+        "path":  "backups\\r38-3-20261122-100309\\mock-source\\layout-qa-edge.log",
+        "hash":  "EFCFE4CC49452F3E752655A939A71C56011B15EF5B19C5CE02CEE600AE2C2534"
+    },
+    {
+        "path":  "backups\\r38-3-20261122-100309\\mock-source\\feature-qa.cjs",
+        "hash":  "2BB85DD83C64076B426BF0894F0C9B0E6B2384F2D4725ECEB18A7C9495ACA0D1"
+    },
+    {
+        "path":  "backups\\r38-3-20261122-100309\\mock-source\\build.ps1",
+        "hash":  "EF96EBCDBC8BA9A6E9A1664D739488FEB04247A7E1451C843F0E524739A6DE06"
+    },
+    {
+        "path":  "backups\\r38-3-20261122-100309\\mock-source\\app.js",
+        "hash":  "FFFA7D73CDE924141FC54C345C54FDBB5D4433824455AD8C4EBA3C78BE4BCB34"
+    },
+    {
+        "path":  "backups\\pre-r38-5-6-20261122-135518\\mock-source\\verify.ps1",
+        "hash":  "2770617EF77A75766C6173C2BB797CA2077A7A43CF7C82E610C36AA07D2EC321"
+    },
+    {
+        "path":  "backups\\r38-5-20261122-135958\\mock-source\\verify.ps1",
+        "hash":  "2770617EF77A75766C6173C2BB797CA2077A7A43CF7C82E610C36AA07D2EC321"
+    },
+    {
+        "path":  "backups\\r38-5-20261122-135958\\mock-source\\style.css",
+        "hash":  "40A3DEF51B6F161785305282CDBCC8F4A771C4BD40F958613032F364A21F85F7"
+    },
+    {
+        "path":  "backups\\r38-5-20261122-135958\\mock-source\\screens.json",
+        "hash":  "E144AF4296D39494738290E3DFA509E52664DF82725DBC9843A08526EA42A72B"
+    },
+    {
+        "path":  "backups\\r38-5-20261122-135958\\mock-source\\r38-empty-mobile.png",
+        "hash":  "9BF193F110306EE4AB442066EB453753D46BD670CF1F6296B517C3459FDEC449"
+    },
+    {
+        "path":  "backups\\r38-5-20261122-135958\\mock-source\\r38-desktop.png",
+        "hash":  "46E532D9CEE1E760D82FA569783B548F20EDC7E9651070586EB087E264DBFD90"
+    },
+    {
+        "path":  "backups\\r38-5-20261122-135958\\mock-source\\qa.html",
+        "hash":  "CE9504DA3E76A4E1464EE0A1719AEF28BC9C2276419601972F11BD581C68564E"
+    },
+    {
+        "path":  "backups\\r38-5-20261122-135958\\mock-source\\property-list-preview.png",
+        "hash":  "99E6147A70D06FBF64633F790A54A8E7018A28D79DF7A6C1F600B2BB10B05B6B"
+    },
+    {
+        "path":  "backups\\r38-5-20261122-135958\\mock-source\\layout-qa.html",
+        "hash":  "10C2E13F1BAE191636ED3F91440FAE40000DCBF892DDBCC3A3A7D5987AEBC24A"
+    },
+    {
+        "path":  "backups\\r38-5-20261122-135958\\mock-source\\layout-qa-result.html",
+        "hash":  "9C85775BF6D246C192B095C0DED160A88CBAE144498C3F8FA9DF8D6AD6256ACF"
+    },
+    {
+        "path":  "backups\\r38-5-20261122-135958\\mock-source\\layout-qa-edge.log",
+        "hash":  "D51432420B5501AD1F3E1119A0A3944D335E825C6F9E7D867B34D649C6B36BD2"
+    },
+    {
+        "path":  "backups\\r38-5-20261122-135958\\mock-source\\feature-qa.cjs",
+        "hash":  "189A43E474CEF0301DDC0A09B1AF179B6E6B476F8190B1A45C933E4103CDA1A9"
+    },
+    {
+        "path":  "backups\\r38-5-20261122-135958\\mock-source\\build.ps1",
+        "hash":  "EF96EBCDBC8BA9A6E9A1664D739488FEB04247A7E1451C843F0E524739A6DE06"
+    },
+    {
+        "path":  "backups\\r38-5-20261122-135958\\mock-source\\app.js",
+        "hash":  "00930945C75891AA1B6C37425C8D26029B07F852F8CC9F6CE382FF0011EF4CD2"
+    }
+]

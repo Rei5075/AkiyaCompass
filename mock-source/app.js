@@ -1,0 +1,1406 @@
+(() => {
+  'use strict';
+  const app = document.getElementById('app');
+  const steps = ['location', 'inheritance', 'building', 'usage', 'heirs', 'ownership'];
+  const labels = ['所在地', '相続状況', '建物', '活用希望', '相続人', '名義'];
+  const questions = [
+    '空き家の所在地を教えてください',
+    'ご家族の相続の手続きは、いまどの段階ですか？',
+    '建物の状態について教えてください',
+    'この空き家を、今後どのように活用したいですか？',
+    '相続人は、ほかにいますか',
+    '家の名義は、いま誰になっていますか'
+  ];
+  const choices = [[], ['手続きは終わっている', '手続きの途中', 'これから行う', 'わからない'],
+    ['そのまま使えそう', '修繕が必要', '建物の状態を確認していない', 'わからない'],
+    ['売却したい', '貸し出したい', '自分や家族で使いたい', 'まだ決めていない'],
+    ['自分だけ', 'ほかにいる', 'わからない'],
+    ['亡くなった方のまま', '自分（相続人）に変えた', 'わからない']];
+  const answers = { city: '〇〇市', address: '' };
+  const applicant = { name: '山田 花子', address: '〇〇市 △△町 1-2-3', phone: '090-0000-0000' };
+  const applicantKeys = ['name', 'address', 'phone'];
+  const touchRecord = record => { if (record) record.updatedAt = new Date().toISOString(); };
+  function lineIcon(kind, size = 24) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('width', size); svg.setAttribute('height', size); svg.setAttribute('fill', 'none'); svg.setAttribute('stroke', 'currentColor'); svg.setAttribute('stroke-width', '2'); svg.setAttribute('stroke-linecap', 'round'); svg.setAttribute('stroke-linejoin', 'round'); svg.setAttribute('aria-hidden', 'true');
+    if (kind === 'person' || kind === 'info') { const circle = document.createElementNS(svg.namespaceURI, 'circle'); circle.setAttribute('cx', '12'); circle.setAttribute('cy', kind === 'person' ? '8' : '12'); circle.setAttribute('r', kind === 'person' ? '3.5' : '9'); svg.append(circle); }
+    const paths = {
+      home: ['M3 11 L12 3 L21 11', 'M5 9.5 V20 H19 V9.5', 'M9 14 H15', 'M9 17 H13'],
+      chat: ['M4 5 H20 V16 H11 L7 20 V16 H4 Z', 'M8.5 10.5 H8.51', 'M12 10.5 H12.01', 'M15.5 10.5 H15.51'],
+      person: ['M5 20 C6 15 18 15 19 20'], dots: ['M5 12 H5.01', 'M12 12 H12.01', 'M19 12 H19.01'],
+      plus: ['M12 5v14M5 12h14'], back: ['M15 5 L8 12 L15 19'], chevron: ['M9 5 L16 12 L9 19'], info: ['M12 11v6M12 7h.01']
+    };
+    (paths[kind] || paths.chevron).forEach(d => { const path = document.createElementNS(svg.namespaceURI, 'path'); path.setAttribute('d', d); svg.append(path); });
+    return svg;
+  }
+  function closePropertyMenus() {
+    app.querySelectorAll('.property-menu').forEach(menu => { menu.hidden = true; });
+    app.querySelectorAll('.property-menu-toggle').forEach(button => button.setAttribute('aria-expanded', 'false'));
+  }
+  const usageTypes = { '売却したい': '売却', '貸し出したい': '賃貸', '自分や家族で使いたい': '自己使用', 'まだ決めていない': '未定' };
+  const propertyAddress = value => [value.city, value.address].filter(part => part && part.trim()).map(part => part.trim()).join(' ');
+  function concerns(value) {
+    const items = [];
+    if (value.inheritance === 'わからない') items.push({ text: '名義が亡くなった方のままかもしれません（相続の手続きが『わからない』と回答）', step: 'inheritance' });
+    if (['建物の状態を確認していない', 'わからない'].includes(value.building)) items.push({ text: '建物の状態が確認できていません', step: 'building' });
+    if (value.heirs === 'ほかにいる') items.push({ text: 'ほかの相続人がいます。遺産分割協議書を確認してください', step: 'heirs' });
+    return items;
+  }
+  function saveApplicant() {
+    app.querySelectorAll('input').forEach((input, index) => {
+      applicant[applicantKeys[index]] = input.value;
+    });
+    records.forEach(touchRecord);
+  }
+  const makeRecord = (id, name) => ({ id, name, updatedAt: new Date().toISOString(), completed: false, applicationCreated: false, propertyCreated: false, shared: { availableFrom: '2027年3月ごろ', note: '築40年の木造住宅です。いまは誰も住んでいなくて、荷物が少し残っています。' }, info: ['〇〇市 △△町', '売却', '相続人'], answers: { city: '〇〇市', address: '' }, fields: new Map() });
+  const records = [];
+  let activeRecord = null;
+  let nextRecordId = 1;
+  const workingRecord = () => activeRecord || detachedRecord;
+  let detachedRecord = makeRecord('empty', '');
+  const fieldsByRoute = new Map();
+  const documentExplanations = [
+    { name: '空き家バンク登録申込書', reason: '登録を申し込むための、中心の書類です', why: '空き家バンクへの登録は、この申込書を市に出すところから始まります', rule: '市の空き家バンク実施要綱' },
+    { name: '物件情報シート', reason: '物件の内容を市に伝え、掲載のもとになります', why: '申込書と一緒に出す、物件の詳しい情報です。載った情報が、そのまま市のホームページなどで公開されます', rule: '市の空き家バンク実施要綱' },
+    { name: '登記事項証明書', reason: '名義が誰か、公的に確かめるためです', why: '家と土地の名義が誰かを、国の記録で確かめます。名義が亡くなった方のままだと、登録できない市が多いです', rule: '不動産登記法（相続登記は2024年4月から義務です）' },
+    { name: '固定資産税の証明', reason: '税金の滞納がないか確かめるためです', why: '固定資産税を滞納していると、登録できない市が多いため、その確認に使います', rule: '市の空き家バンク実施要綱' },
+    { name: '本人確認書類', reason: '申込者が本人か確かめるためです', why: 'なりすましを防ぐため、申込者が本人であることを確かめます', rule: '市の空き家バンク実施要綱' },
+    { name: '公図・測量図', reason: '土地の場所と形を確かめるためです', why: '土地のおおよその位置と形が分かる地図です。隣の土地との境を確かめるもとになります', rule: '不動産登記法' },
+    { name: '相続の確認書類', reason: '相続の関係と、権利があるか確かめるためです', why: '亡くなった方と相続人の関係をたどり、登録する権利があるか確かめます。相続人が複数いる場合は、全員の同意が必要になることがあります', rule: '民法（相続）' },
+    { name: '遺産分割協議書', reason: 'ほかの相続人との話し合いの内容を確かめるためです', why: 'ほかの相続人との話し合いの結果を、全員の合意として残すためです。名義の変更（相続登記）の手続きにも使います', rule: '民法（遺産分割）' }
+  ];
+  const onlineClaimUrl = 'https://www.touki-kyoutaku-online.moj.go.jp/';
+  const onlineClaimSteps = (certificateStep, numberCaption) => [
+    {
+      text: '初めてのときは「申請者情報登録」を押し、名前・住所・メールアドレスを登録する。申請者ID（半角英数字11文字まで）とパスワード（英字・数字・記号をそれぞれ入れて8〜20文字）は自分で決める。パスワードを忘れたとき用の「質問と答え」も登録する（メールで届く認証は30分以内に行います）',
+      figure: { file: 'guide-online-1.png', caption: '図：申請システムのトップページ（「申請者情報登録」の場所）' }
+    },
+    { text: '公式トップの「かんたん登記・供託申請」を開き、「利用場面選択」で不動産の「登記事項証明書／地図・図面証明書の交付請求」を選ぶ', figures: [
+      { file: 'guide-purpose-choice.png', caption: '図：利用場面の選択（「登記事項証明書／地図・図面証明書の交付請求」を選ぶところ）' },
+      { file: 'guide-purpose-certificate.png', caption: '図：不動産の証明書請求（「この手続を選択」を押すところ）' }
+    ] },
+    { text: '質問（問診）に答え、「事前準備」の画面で、登録したIDとパスワードでログインする。途中で「電子証明書の準備」などの確認画面が出ても、証明書の請求だけなら電子証明書はいりません。そのまま閉じて進んでください' },
+    { text: certificateStep, figure: { file: 'guide-online-2.png', caption: '図：請求の入力画面（' + numberCaption + 'を入れるところ）' } },
+    { text: '受け取り方法で「郵送」を選び、請求を送信する' },
+    { text: '受付後、「処理状況の確認」で納付情報を開き、表示される収納機関番号・納付番号・確認番号を使って、ネットバンキングまたはペイジー対応ATMの「税金・各種料金の払込み」から手数料を支払う。支払いには期限があり、過ぎると請求が取り消されます。受付後は早めに支払ってください' },
+    { text: '納付後、証明書が郵送で届きます（発送は翌日になることがあります）' }
+  ];
+  const documentGuides = new Map([
+    ['document-guide', { name: '登記事項証明書', index: 0, received: '名義が誰になっているかを見てください。亡くなった方の名前のままなら、名義の手続き（相続登記）が必要です', where: '法務局の窓口、またはオンライン', steps: ['請求する', '受け取る', '手元にそろったら、下の「取得した」を押す'], needed: 'この家の土地と建物の登記事項証明書', neededNote: '住所だけでは請求できないことがあります。土地の地番・建物の家屋番号が必要です（分からなければ法務局で調べられます）。オンラインの登録には、受け取れるメールアドレスも必要です。', methods: ['オンラインで請求する（郵送で届きます）', '法務局の窓口で請求する'], official: onlineClaimUrl, fee: '1通520円（手数料500円＋郵送代）',
+      onlineSteps: onlineClaimSteps('「登記事項証明書」を選び、証明書の種類を「全部事項証明書」にする。土地は所在地と地番、建物は所在地と家屋番号を入力する（所在地は下の「請求に使う情報」で確認できます）', '地番・家屋番号'),
+      onlineHours: '使える時間は、平日は午前8時30分から午後11時まで、休日は午前8時30分から午後6時までです（12月29日から1月3日を除く）' }],
+    ['document-guide/tax', { name: '固定資産税の証明', index: 1, received: '物件の住所と、滞納の表示がないか見てください', where: '市役所の窓口', steps: ['窓口で請求する', '受け取る', '手元にそろったら、下の「取得した」を押す'], needed: 'この物件の固定資産税の証明', methods: ['市役所の税務担当窓口で請求する'] }],
+    ['document-guide/identity', { name: '本人確認書類', index: 2, received: 'コピーが読み取れる明るさか見てください', where: '市役所の窓口、またはコンビニ交付（マイナンバーカードがある場合）', steps: ['免許証やマイナンバーカードを用意する', 'コピーを取る', '手元にそろったら、下の「取得した」を押す'], needed: '申請者の本人確認書類', methods: ['手元の本人確認書類を用意する。再発行が必要な場合は、発行元の窓口で確認する'] }],
+    ['document-guide/map', { name: '公図・測量図', index: 3, received: '物件の場所と形が合っているか見てください', where: '法務局の窓口、またはオンライン', steps: ['請求する', '受け取る', '手元にそろったら、下の「取得した」を押す'], needed: 'この物件の公図・測量図', neededNote: '土地の地番が必要です（分からなければ法務局で調べられます）。オンラインの登録には、受け取れるメールアドレスも必要です。', methods: ['オンラインで請求する（郵送で届きます）', '法務局の窓口で請求する'], official: onlineClaimUrl, fee: '手数料の目安：オンライン請求・郵送は1件470円',
+      onlineSteps: onlineClaimSteps('「地図・図面証明書」を選び、土地の地番を入力する', '地番'),
+      onlineHours: '使える時間は、平日は午前8時30分から午後11時まで、休日は午前8時30分から午後6時までです（12月29日から1月3日を除く）' }],
+    ['document-guide/inheritance', { name: '相続の確認書類', index: 4, received: '亡くなった方から相続人までのつながりが、途切れていないか見てください', where: '市役所の窓口（戸籍の請求）', steps: ['窓口で戸籍を請求する', '受け取る', '手元にそろったら、下の「取得した」を押す'], needed: '亡くなった方の出生から死亡までの戸籍と、相続人全員の現在の戸籍です。あわせて、請求する方の本人確認書類（免許証など）が必要です', methods: ['市役所の戸籍担当窓口で請求する'], note: '2024年3月からは、本籍地でなくても最寄りの市役所で取れます（広域交付）', conditions: '広域交付には請求できる人・戸籍の範囲に条件があります。別戸籍の兄弟姉妹などは対象外のため、窓口で確認してください。' }]
+  ]);
+  documentGuides.set('document-guide/division', { name: '遺産分割協議書', index: 5, where: '相続人全員で話し合って作ります（作り方が分からなければ司法書士に相談します）', methods: ['すでに手元にある場合は、全員の署名と実印があるか確認する', 'ない場合は、相続人全員で話し合い、内容を書面にする'], needed: '相続人全員の実印と印鑑証明書、誰が相続人か分かる戸籍などの資料、手元にある相続の書類', steps: ['手元に書類があるか確認する', 'ない場合は、相続人全員で話し合って用意する', '手元にそろったら、下の「取得した」を押す'], received: '相続人全員の署名と実印があり、話し合いの内容と合っているか確認してください' });
+  let currentRoute = '';
+  const motionTimers = new Set(), motionFinishes = new Set();
+  let enteringHome = false, acquiredFeedback = null;
+  const reducedMotion = () => Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+  const motionLater = (callback, delay) => {
+    const id = setTimeout(() => { motionTimers.delete(id); callback(); }, delay);
+    motionTimers.add(id); return id;
+  };
+  window.matchMedia?.('(prefers-reduced-motion: reduce)').addEventListener?.('change', event => {
+    if (event.matches) [...motionFinishes].forEach(finish => finish());
+  });
+  function submitWithFeedback(button, delay, label, action) {
+    if (button.disabled) return;
+    if (reducedMotion()) { action(); return; }
+    button.disabled = true; button.classList.add('is-loading'); button.setAttribute('aria-busy', 'true'); button.setAttribute('aria-live', 'polite');
+    const spinner = lineIcon('chevron', 18); spinner.classList.add('button-spinner');
+    spinner.firstElementChild.setAttribute('d', 'M12 3a9 9 0 1 1-9 9');
+    button.replaceChildren(spinner, document.createTextNode(label));
+    const origin = currentRoute;
+    app.querySelectorAll('input, textarea').forEach(input => { input.disabled = true; });
+    let finished = false;
+    const finish = () => {
+      if (finished) return; finished = true; motionFinishes.delete(finish);
+      if (button.isConnected && currentRoute === origin) action();
+    };
+    motionFinishes.add(finish); motionLater(finish, delay);
+  }
+  function renderAnalysis() {
+    const body = app.querySelector('.screen-content'); body.replaceChildren();
+    const heading = document.createElement('h1'); heading.className = 'detail-title'; heading.textContent = '状況を整理しています'; body.append(heading);
+    const list = document.createElement('ol'); list.className = 'analysis-steps'; list.setAttribute('aria-label', '整理の進み具合');
+    const messages = ['状況を整理しています', '必要な書類を確認しています', '次にやることを決めています'];
+    messages.forEach(message => {
+      const row = document.createElement('li'), check = lineIcon('chevron');
+      check.firstElementChild.setAttribute('d', 'M5 12 L10 17 L19 7'); check.classList.add('analysis-check');
+      const text = document.createElement('span'); text.textContent = message; row.append(check, text); list.append(row);
+    }); body.append(list);
+    const progress = document.createElement('div'); progress.className = 'analysis-progress'; progress.setAttribute('role', 'progressbar'); progress.setAttribute('aria-label', '状況整理'); progress.setAttribute('aria-valuemin', '0'); progress.setAttribute('aria-valuemax', '3');
+    const fill = document.createElement('div'); progress.append(fill); body.append(progress);
+    const status = document.createElement('p'); status.className = 'analysis-status'; status.setAttribute('role', 'status'); body.append(status);
+    const advance = count => {
+      [...list.children].forEach((row, index) => { row.classList.toggle('is-done', index < count); row.setAttribute('aria-label', messages[index] + (index < count ? '（完了）' : index === count ? '（処理中）' : '（待機中）')); if (index === count) row.setAttribute('aria-current', 'step'); else row.removeAttribute('aria-current'); });
+      progress.setAttribute('aria-valuenow', String(count)); fill.style.width = count / 3 * 100 + '%';
+      status.textContent = count === 3 ? '状況の整理ができました' : messages[count];
+    };
+    let finished = false;
+    const finish = () => { if (finished) return; finished = true; motionFinishes.delete(finish); advance(3); go('result'); };
+    motionFinishes.add(finish); advance(0);
+    if (reducedMotion()) { motionLater(finish, 0); return; }
+    motionLater(() => advance(1), 700); motionLater(() => advance(2), 1400); motionLater(() => advance(3), 2100); motionLater(finish, 2400);
+  }
+  function completionMark(preparation = false, animated = true) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('viewBox', '0 0 72 72'); svg.setAttribute('width', '100'); svg.setAttribute('height', '100'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', '完了'); svg.classList.add('completion-mark');
+    const circle = document.createElementNS(svg.namespaceURI, 'circle'); circle.setAttribute('cx', '36'); circle.setAttribute('cy', '36'); circle.setAttribute('r', '33'); circle.setAttribute('pathLength', '1'); circle.classList.add('completion-disc');
+    const check = document.createElementNS(svg.namespaceURI, 'path'); check.setAttribute('d', 'M21 37 L31 47 L51 26'); check.setAttribute('pathLength', '1'); check.classList.add('completion-check'); svg.append(circle, check);
+    if (preparation) { svg.classList.add('preparation-mark'); svg.setAttribute('width', '40'); svg.setAttribute('height', '40'); svg.setAttribute('aria-label', '準備完了'); }
+    if (!animated) svg.classList.add('is-static');
+    return svg;
+  }
+  function animateCompletion() {
+    const body = app.querySelector('.screen-content'), old = body.querySelector('svg[aria-label="完了"]');
+    old.replaceWith(completionMark());
+    const reveal = [...body.children].slice(1); reveal.forEach(el => { el.classList.add('completion-reveal'); el.inert = !reducedMotion(); });
+    const finish = () => { reveal.forEach(el => { el.inert = false; }); motionFinishes.delete(finish); };
+    if (!reducedMotion()) { motionFinishes.add(finish); motionLater(finish, 700); }
+  }
+  let showMypageSaved = false;
+  let hearingEdit = null;
+
+  const normalize = text => text.replace(/\s+/g, '').trim();
+  const controls = () => Array.from(app.querySelectorAll('button, a'));
+  function go(route) {
+    if (location.hash.slice(1) === route) return;
+    location.hash = route;
+  }
+  function startProperty() {
+    const item = makeRecord('new-' + nextRecordId++, '新しい物件');
+    records.push(item); selectRecord(item); go('hearing/location');
+  }
+  function routeControl(text, route) {
+    const el = controls().find(node => normalize(node.textContent) === normalize(text));
+    if (!el) throw new Error(`Missing control: ${currentRoute}: ${text}`);
+    el.dataset.route = route;
+    if (el.tagName === 'A') el.href = '#' + route;
+    return el;
+  }
+  function rememberFields() {
+    if (!currentRoute || ['profile', 'mypage-edit', 'properties', 'create-document', 'property-info', 'documents'].includes(currentRoute)) return;
+    fieldsByRoute.set(currentRoute, Array.from(app.querySelectorAll('input, textarea, select')).map(el => ({ value: el.value, checked: el.checked })));
+  }
+  function restoreFields() {
+    const values = fieldsByRoute.get(currentRoute);
+    if (!values) return;
+    app.querySelectorAll('input, textarea, select').forEach((el, i) => {
+      if (!values[i]) return;
+      el.value = values[i].value;
+      if (el.type === 'checkbox') el.checked = values[i].checked;
+    });
+  }
+  function configureFormValidation(base) {
+    const screen = app.firstElementChild, inputs = [...screen.querySelectorAll('input')], fields = [];
+    let isProceed = () => false;
+    const add = (el, label, required = false, rule = '') => {
+      if (!el) return;
+      el.required = required; el.setAttribute('aria-required', String(required));
+      const error = document.createElement('p'); error.className = 'validation-error'; error.hidden = true;
+      error.id = 'validation-' + fields.length; error.setAttribute('aria-live', 'polite');
+      (el.closest('.property-input-unit, .parking-count') || el).after(error);
+      el.setAttribute('aria-describedby', [el.getAttribute('aria-describedby'), error.id].filter(Boolean).join(' '));
+      fields.push({ el, label, required, rule, error });
+    };
+    if (['profile', 'mypage-edit'].includes(base)) {
+      ['氏名', '現住所', '電話番号'].forEach((label, index) => { inputs[index].name = applicantKeys[index]; add(inputs[index], label, true, index === 2 ? 'phone' : ''); });
+      isProceed = target => target.matches('.applicant-save');
+    } else if (['login', 'register'].includes(base)) {
+      inputs[0].type = 'email'; inputs[0].name = 'email'; inputs[0].inputMode = 'email'; add(inputs[0], 'メールアドレス', true, 'email');
+      inputs[1].type = 'password'; inputs[1].name = 'password'; add(inputs[1], 'パスワード', true);
+      if (base === 'register') { inputs[2].type = 'password'; inputs[2].name = 'passwordConfirm'; add(inputs[2], '確認用のパスワード', true, 'passwordConfirm'); }
+      isProceed = target => target.dataset.route === (base === 'login' ? 'properties' : 'profile');
+    } else if (base === 'hearing' && currentRoute === 'hearing/location') {
+      add(screen.querySelector('#city'), '市区町村', true); add(screen.querySelector('#address'), '町名・番地');
+      isProceed = target => target.matches('.question-actions .primary-button') || target.matches('.hearing-step') && target.dataset.route !== 'hearing/location';
+    } else if (base === 'create-document') {
+      add(screen.querySelector('[name="availableFrom"]'), '利用可能時期', true); add(screen.querySelector('[name="note"]'), '特記事項');
+      isProceed = target => target.dataset.route === 'preview';
+    } else if (base === 'property-info') {
+      [['year', '建築年', 'year'], ['area', '延床面積', 'digits'], ['landArea', '土地面積', 'digits'], ['layout', '間取り'], ['parkingCount', '駐車場の台数', 'digits'], ['transport', '最寄りの駅・バス停'], ['vacantSince', '空き家になった時期'], ['price', '希望価格', 'digits'], ['notes', '特記事項']].forEach(([name, label, rule]) => add(screen.querySelector('[name="' + name + '"]'), label, false, rule));
+      isProceed = target => target.dataset.route === 'property-preview';
+    }
+    if (!fields.length) return;
+    const year = Number(new Intl.DateTimeFormat('ja-JP', { timeZone: 'Asia/Tokyo', year: 'numeric' }).formatToParts(new Date()).find(part => part.type === 'year').value);
+    const messageFor = field => {
+      const { el, label, required, rule } = field, value = el.value.trim();
+      if (el.disabled || el.closest('[hidden]')) return '';
+      if (!value) return required ? label + 'を入力してください' : '';
+      if (rule === 'phone' && (!/^[0-9-]+$/.test(value) || !/^\d{10,11}$/.test(value.replace(/-/g, '')))) return '電話番号は、数字で 10〜11 桁で入力してください';
+      if (rule === 'email' && (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) || el.validity.typeMismatch)) return 'メールアドレスは、name@example.com の形で入力してください';
+      if (rule === 'year' && (!/^\d{4}$/.test(value) || Number(value) < 1900 || Number(value) > year)) return '建築年は、1900〜' + year + '年の4桁の数字で入力してください';
+      if (rule === 'digits' && !/^\d+$/.test(value)) return label + 'は、半角の数字だけで入力してください';
+      if (rule === 'passwordConfirm' && el.value !== inputs[1].value) return '確認用のパスワードは、上と同じものを入力してください';
+      return '';
+    };
+    const touched = new Set(fields.filter(field => field.el.value.trim()).map(field => field.el));
+    let attempted = false;
+    const validate = (focus = false) => {
+      const invalid = [];
+      fields.forEach(field => {
+        const message = messageFor(field), show = Boolean(message && (attempted || touched.has(field.el)));
+        field.error.textContent = show ? message : ''; field.error.hidden = !show;
+        field.el.setAttribute('aria-invalid', String(show)); field.el.setCustomValidity(message);
+        if (message) invalid.push(field.el);
+      });
+      if (focus && invalid.length) { invalid[0].scrollIntoView({ block: 'center', behavior: reducedMotion() ? 'auto' : 'smooth' }); invalid[0].focus({ preventScroll: true }); }
+      return invalid.length === 0;
+    };
+    fields.forEach(({ el }) => {
+      ['input', 'blur'].forEach(type => el.addEventListener(type, () => { touched.add(el); validate(); }));
+    });
+    screen.addEventListener('change', () => validate());
+    screen.addEventListener('click', event => {
+      const target = event.target.closest('button, a');
+      if (target && isProceed(target)) {
+        attempted = true;
+        if (!validate(true)) { event.preventDefault(); event.stopImmediatePropagation(); }
+      }
+    }, true);
+    validate();
+  }
+  function renderHearing(step) {
+    const editing = hearingEdit && hearingEdit.route === currentRoute && hearingEdit.recordId === workingRecord().id;
+    const screen = app.firstElementChild;
+    const body = screen.querySelector('.screen-content');
+    body.replaceChildren();
+    const progress = document.createElement('nav');
+    progress.className = 'hearing-progress';
+    progress.setAttribute('aria-label', 'ヒアリングの質問');
+    labels.forEach((label, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'hearing-step' + (index < step ? ' is-past' : '');
+      button.textContent = label;
+      button.dataset.route = 'hearing/' + steps[index];
+      button.disabled = index > 1 && steps.slice(1, index).some(key => !answers[key]);
+      if (index === step) button.setAttribute('aria-current', 'step');
+      progress.append(button);
+    });
+    body.append(progress);
+    const number = document.createElement('div');
+    number.className = 'question-number';
+    number.textContent = `質問 ${step + 1} / ${steps.length}`;
+    const heading = document.createElement('h1');
+    heading.className = 'question-title';
+    heading.textContent = questions[step];
+    body.append(number, heading);
+    const options = document.createElement('div');
+    options.className = 'answer-options';
+    if (step === 0) {
+      options.innerHTML = '<label class="address-label" for="city">市区町村<input class="address-field" id="city" type="text" autocomplete="address-level2" placeholder="例：〇〇市"></label><label class="address-label" for="address">町名・番地<input class="address-field" id="address" type="text" autocomplete="off" placeholder="例：△△町 1-2-3"></label>';
+      options.querySelector('#city').value = answers.city;
+      options.querySelector('#address').value = answers.address;
+      options.addEventListener('input', () => {
+        answers.city = options.querySelector('#city').value;
+        answers.address = options.querySelector('#address').value;
+      });
+    } else {
+      options.setAttribute('role', 'group');
+      options.setAttribute('aria-label', labels[step]);
+      choices[step].forEach(choice => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'answer-option';
+        button.textContent = choice;
+        button.setAttribute('aria-pressed', String(answers[steps[step]] === choice));
+        button.addEventListener('click', () => {
+          answers[steps[step]] = choice;
+          options.querySelectorAll('button').forEach(el => el.setAttribute('aria-pressed', String(el === button)));
+          next.disabled = false;
+          if (editing) next.textContent = '結果に戻る';
+          progress.querySelectorAll('button').forEach((el, index) => { el.disabled = index > 1 && steps.slice(1, index).some(key => !answers[key]); });
+        });
+        options.append(button);
+      });
+    }
+    const note = document.createElement('p');
+    note.className = 'question-note';
+    note.textContent = step === 0 ? '分かる範囲で入力してください。' : '「わからない」「まだ決めていない」でも大丈夫です。あとで確認できます。';
+    const actions = document.createElement('div');
+    actions.className = 'question-actions';
+    const next = document.createElement('button');
+    next.type = 'button';
+    next.className = 'primary-button';
+    next.textContent = editing ? '結果に戻る' : '次へ';
+    next.disabled = step > 0 && !answers[steps[step]];
+    next.addEventListener('click', () => {
+      if (editing) { go('result'); return; }
+      if (step === 0) {
+        workingRecord().name = propertyAddress(answers) + 'の家';
+        workingRecord().locationConfirmed = true; touchRecord(workingRecord());
+      }
+      go(step === steps.length - 1 ? 'hearing/confirm' : 'hearing/' + steps[step + 1]);
+    });
+    const back = document.createElement('a');
+    back.className = 'back-link';
+    back.textContent = editing ? '結果画面に戻る' : step === 0 ? '物件一覧に戻る' : 'ひとつ前の質問に戻る';
+    back.href = '#' + (editing ? 'result' : step === 0 ? 'properties' : 'hearing/' + steps[step - 1]);
+    actions.append(next, back);
+    body.append(options, note, actions);
+  }
+
+  function showDocumentExplanation(info, trigger) {
+    const dialog = document.createElement('dialog'); dialog.className = 'document-explanation';
+    const title = document.createElement('h2'); title.id = 'document-explanation-title'; title.textContent = info.name;
+    const heading = document.createElement('h3'); heading.textContent = 'なぜ必要か';
+    const why = document.createElement('p'); why.className = 'document-explanation-why'; why.textContent = info.why;
+    const ruleLabel = document.createElement('h3'); ruleLabel.textContent = '決まり';
+    const rule = document.createElement('p'); rule.className = 'document-explanation-rule'; rule.textContent = info.rule;
+    const close = document.createElement('button'); close.type = 'button'; close.className = 'primary-button'; close.textContent = '閉じる';
+    close.addEventListener('click', () => dialog.close());
+    dialog.setAttribute('aria-labelledby', title.id);
+    dialog.addEventListener('close', () => { dialog.remove(); if (trigger.isConnected) trigger.focus(); });
+    dialog.append(title, heading, why, ruleLabel, rule, close); app.append(dialog); dialog.showModal(); close.focus();
+  }
+  function descriptionDraft(record) {
+    const details = record.details || {}, sentences = [], materials = [];
+    const known = value => typeof value === 'string' && value.trim() && value.trim() !== 'わからない' ? value.trim() : '';
+    const add = (label, value, sentence) => { materials.push({ label, value }); sentences.push(sentence); };
+    const address = record.locationConfirmed ? propertyAddress(record.answers) : '';
+    if (address) add('所在地（ヒアリングより）', address, address + 'にある家です。');
+    const structure = known(details.structure), floors = known(details.floors);
+    if (structure) add('構造', structure, structure === 'その他' ? '構造は「その他」と回答しています。' : '構造は' + structure + 'です。');
+    if (floors) add('階数', floors, floors === 'その他' ? '階数は「その他」と回答しています。' : floors + 'です。');
+    const currentYear = Number(new Intl.DateTimeFormat('ja-JP', { timeZone: 'Asia/Tokyo', year: 'numeric' }).formatToParts(new Date()).find(part => part.type === 'year').value);
+    const year = Number(details.year);
+    if (!details.yearUnknown && /^\d{4}$/.test(String(details.year || '').trim()) && year >= 1900 && year <= currentYear) {
+      add('建築年', year + '年（築約' + (currentYear - year) + '年）', year + '年築で、築約' + (currentYear - year) + '年です。');
+    }
+    const vacantSince = known(details.vacantSince);
+    if (vacantSince) add('空き家になった時期', vacantSince, '空き家になった時期は' + vacantSince + 'です。');
+    const repairs = { 'いらない': '補修は不要です。', '少し必要': '補修が少し必要です。', '大きく必要': '大きな補修が必要です。' };
+    if (repairs[details.repair]) add('補修の要否' + (record.repairEdited ? '' : '（ヒアリングより）'), details.repair, repairs[details.repair]);
+    return { text: sentences.join(''), materials };
+  }
+  function showDescriptionDraft(trigger) {
+    const draft = descriptionDraft(workingRecord()), dialog = document.createElement('dialog');
+    dialog.className = 'description-draft'; dialog.setAttribute('aria-labelledby', 'description-draft-title');
+    const title = document.createElement('h2'); title.id = 'description-draft-title'; title.textContent = '文章の下書き';
+    const text = document.createElement('p'); text.className = 'description-draft-text';
+    text.textContent = draft.text || '下書きに使える情報がまだありません。所在地や物件情報を入力してください';
+    const sources = document.createElement('section'); sources.className = 'description-draft-materials';
+    const caption = document.createElement('p'); caption.textContent = draft.materials.length ? '材料にした項目' : '材料にした項目はありません'; sources.append(caption);
+    const list = document.createElement('ul');
+    draft.materials.forEach(({ label, value }) => { const item = document.createElement('li'); item.textContent = label + '：' + value; list.append(item); });
+    sources.append(list);
+    const actions = document.createElement('div'); actions.className = 'question-actions';
+    const use = document.createElement('button'); use.type = 'button'; use.className = 'primary-button'; use.textContent = 'この文章を使う'; use.disabled = !draft.text;
+    use.addEventListener('click', () => {
+      const note = app.querySelector('textarea[name="note"]'); note.value = draft.text;
+      note.dispatchEvent(new Event('input', { bubbles: true })); dialog.close();
+    });
+    const close = document.createElement('button'); close.type = 'button'; close.className = 'back-link secondary-button'; close.textContent = '閉じる'; close.addEventListener('click', () => dialog.close());
+    actions.append(use, close); dialog.append(title, text, sources, actions);
+    dialog.addEventListener('close', () => { dialog.remove(); if (trigger.isConnected) trigger.focus(); });
+    app.append(dialog); dialog.showModal(); (draft.text ? use : close).focus();
+  }
+
+  function selectRecord(record) {
+    workingRecord().answers = { ...answers };
+    workingRecord().fields = new Map(fieldsByRoute);
+    activeRecord = record;
+    fieldsByRoute.clear();
+    record.fields.forEach((value, key) => fieldsByRoute.set(key, value));
+    Object.keys(answers).forEach(key => delete answers[key]);
+    Object.assign(answers, record.answers);
+  }
+  function confirmDeletion(record, wrapper, onDelete) {
+    const dialog = document.createElement('dialog');
+    const heading = document.createElement('h2');
+    heading.textContent = 'この物件を削除しますか？';
+    heading.id = 'delete-property-heading';
+    dialog.setAttribute('aria-labelledby', heading.id);
+    const text = document.createElement('p');
+    text.textContent = record.name + 'を削除します。入力した情報や作った書類も削除されます。元に戻せません。';
+    const remove = document.createElement('button');
+    remove.className = 'primary-button danger-button'; remove.textContent = '削除する';
+    const cancel = document.createElement('button');
+    cancel.className = 'dialog-cancel back-link secondary-button'; cancel.textContent = 'キャンセル';
+    cancel.addEventListener('click', () => dialog.close());
+    remove.addEventListener('click', () => {
+      records.splice(records.indexOf(record), 1);
+      if (activeRecord === record) {
+        activeRecord = null;
+        detachedRecord = makeRecord('empty', '');
+        detachedRecord.shared = { availableFrom: '', note: '' };
+        detachedRecord.info = ['', '', ''];
+        fieldsByRoute.clear();
+        Object.keys(answers).forEach(key => delete answers[key]);
+        Object.assign(answers, detachedRecord.answers);
+      }
+      wrapper.remove();
+      onDelete();
+      dialog.close();
+    });
+    dialog.append(heading, text, remove, cancel);
+    dialog.addEventListener('close', () => dialog.remove());
+    app.append(dialog); dialog.showModal(); cancel.focus();
+  }
+  function renameProperty(record, trigger) {
+    const dialog = document.createElement('dialog'); dialog.className = 'property-rename-dialog';
+    const heading = document.createElement('h2'); heading.id = 'rename-property-heading'; heading.textContent = '物件の名前を変える';
+    dialog.setAttribute('aria-labelledby', heading.id);
+    const label = document.createElement('label'); label.className = 'info-field'; label.textContent = '物件名';
+    const input = document.createElement('input'); input.className = 'address-field'; input.value = record.name; input.required = true; label.append(input);
+    const save = document.createElement('button'); save.type = 'button'; save.className = 'primary-button'; save.textContent = '保存する';
+    const cancel = document.createElement('button'); cancel.type = 'button'; cancel.className = 'dialog-cancel secondary-button'; cancel.textContent = 'キャンセル';
+    input.addEventListener('input', () => { save.disabled = !input.value.trim(); });
+    save.addEventListener('click', () => {
+      if (!input.value.trim()) return;
+      record.name = input.value.trim(); touchRecord(record); dialog.close(); render();
+    });
+    cancel.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => { dialog.remove(); if (trigger.isConnected) trigger.focus(); });
+    dialog.append(heading, label, save, cancel); app.append(dialog); dialog.showModal(); input.focus();
+  }
+  function propertyMenuControls(record, onDelete) {
+    const toggle = document.createElement('button'); toggle.className = 'property-menu-toggle'; toggle.append(lineIcon('dots'));
+    toggle.setAttribute('aria-label', record.name + 'のメニュー'); toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-haspopup', 'menu'); toggle.disabled = !records.includes(record);
+    const menu = document.createElement('div'); menu.className = 'property-menu'; menu.hidden = true; menu.setAttribute('role', 'menu'); menu.id = 'menu-' + record.id; toggle.setAttribute('aria-controls', menu.id);
+    const rename = document.createElement('button'); rename.className = 'property-rename'; rename.textContent = '名前を変える'; rename.setAttribute('role', 'menuitem');
+    const remove = document.createElement('button'); remove.className = 'property-delete'; remove.textContent = '削除する'; remove.setAttribute('role', 'menuitem');
+    toggle.addEventListener('click', () => { const opening = menu.hidden; closePropertyMenus(); menu.hidden = !opening; toggle.setAttribute('aria-expanded', String(opening)); });
+    rename.addEventListener('click', () => { closePropertyMenus(); renameProperty(record, toggle); });
+    remove.addEventListener('click', () => { closePropertyMenus(); toggle.focus(); onDelete(); });
+    menu.append(rename, remove); return { toggle, menu };
+  }
+
+  function checklist(record) {
+    const total = record.answers.heirs === 'ほかにいる' ? 6 : 5;
+    return Array.from({ length: total }, (_, index) => Boolean(record.acquired?.[index]));
+  }
+  function progressFor(record) {
+    const completed = [record.applicationCreated, record.propertyCreated, ...checklist(record)];
+    return { count: completed.filter(Boolean).length, total: completed.length, completed };
+  }
+  const hearingComplete = record => Boolean(record.locationConfirmed && steps.slice(1).every(key => record.answers[key]));
+  function hearingAnswerRows(record) {
+    return steps.map((key, index) => ({ label: labels[index], value: (index === 0 ? propertyAddress(record.answers) : record.answers[key]) || '未回答', route: 'hearing/' + key }));
+  }
+  function renderHearingConfirm(record) {
+    const body = app.querySelector('.screen-content'); body.replaceChildren();
+    const heading = document.createElement('h1'); heading.className = 'detail-title'; heading.textContent = 'ヒアリングの回答を確認'; body.append(heading);
+    const list = document.createElement('dl'); list.className = 'hearing-confirm-list'; body.append(list);
+    hearingAnswerRows(record).forEach(item => {
+      const row = document.createElement('div'); row.className = 'hearing-confirm-row';
+      const name = document.createElement('dt'); name.textContent = item.label;
+      const value = document.createElement('dd'); value.textContent = item.value;
+      const edit = document.createElement('button'); edit.className = 'document-action'; edit.textContent = '直す'; edit.dataset.route = item.route; edit.setAttribute('aria-label', item.label + 'を直す');
+      row.append(name, value, edit); list.append(row);
+    });
+    const proceed = document.createElement('button'); proceed.className = 'primary-button'; proceed.textContent = 'この内容で進める'; proceed.dataset.route = 'analyzing'; proceed.disabled = !hearingComplete(record); body.append(proceed);
+  }
+  function nextPropertyAction(record) {
+    if (!hearingComplete(record)) return { text: '状況を入力する', route: 'hearing/location' };
+    const actions = [
+      ['登録申込書を作る', 'create-document'], ['物件情報シートを作る', 'property-info'],
+      ['登記事項証明書を取る', 'document-guide'], ['固定資産税の証明を取る', 'document-guide/tax'],
+      ['本人確認書類をそろえる', 'document-guide/identity'], ['公図・測量図を取る', 'document-guide/map'],
+      ['相続の確認書類を取る', 'document-guide/inheritance'], ['遺産分割協議書をそろえる', 'document-guide/division']
+    ];
+    const index = progressFor(record).completed.findIndex(value => !value);
+    const [text, route] = index < 0 ? ['この物件の準備を完了にする', 'property'] : actions[index];
+    return { text, route };
+  }
+  function preparationButton(record, completed = true) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = completed ? 'primary-button preparation-complete' : 'back-link preparation-undo';
+    button.textContent = completed ? 'この物件の準備を完了にする' : '完了を取り消す';
+    button.addEventListener('click', event => {
+      if (completed && currentRoute === 'documents') {
+        event.preventDefault(); event.stopPropagation();
+        completeChecklistPreparation(record, button); return;
+      }
+      record.completed = completed;
+      touchRecord(record);
+      render();
+    });
+    return button;
+  }
+  function showPreparationStatus(status, text, animated = false) {
+    status.classList.add('preparation-status');
+    const message = document.createElement('span'); message.textContent = text;
+    status.replaceChildren(completionMark(true, animated), message);
+  }
+  function completeChecklistPreparation(record, button) {
+    const progress = progressFor(record);
+    if (record.completed || progress.count !== progress.total) return;
+    const banner = button.closest('.document-readiness');
+    const commit = () => { record.completed = true; touchRecord(record); };
+    if (reducedMotion()) { commit(); go('property'); return; }
+    submitWithFeedback(button, 700, '完了しています', () => {
+      commit();
+      const status = banner.querySelector('[role="status"]');
+      showPreparationStatus(status, '準備が完了しました', true); button.remove();
+      let finished = false;
+      const finish = () => {
+        if (finished) return; finished = true; motionFinishes.delete(finish);
+        if (currentRoute === 'documents' && workingRecord().id === record.id && banner.isConnected) go('property');
+      };
+      if (reducedMotion()) { finish(); return; }
+      motionFinishes.add(finish);
+      motionLater(finish, 450 + 600);
+    });
+  }
+  function renderPropertyDetail(record) {
+    const el = (tag, cls, text) => { const node = document.createElement(tag); node.className = cls; if (text !== undefined) node.textContent = text; return node; };
+    const body = app.querySelector('.screen-content'); body.replaceChildren();
+    const done = hearingComplete(record), progress = progressFor(record), ready = progress.count === progress.total;
+    const count = concerns(record.answers).length, action = nextPropertyAction(record);
+    const back = el('a', 'property-back detail-back'); back.href = '#properties'; back.append(lineIcon('back'), document.createTextNode('物件一覧'));
+    const header = app.querySelector('.property-header'); header.classList.add('detail-back-row'); header.replaceChildren(back);
+    const headingRow = el('div', 'detail-heading-row'), identity = el('div', 'detail-heading-identity');
+    const title = el('h1', 'detail-title', record.name);
+    const warning = el('a', 'attention-text attention-link', '要確認 ' + count + '件'); warning.href = done ? '#result' : '#hearing/location'; warning.hidden = count === 0;
+    identity.append(title, warning);
+    const menuBox = el('div', 'detail-menu');
+    const {toggle, menu} = propertyMenuControls(record, () => confirmDeletion(record, app.querySelector('.screen'), () => go('properties')));
+    menuBox.append(toggle, menu); header.append(menuBox);
+    headingRow.append(identity); body.append(headingRow);
+    if (record.completed) {
+      const banner = el('p', 'detail-completion', '準備が完了しました／あとは市役所の窓口へ提出してください'); banner.setAttribute('role', 'status'); body.append(banner);
+    }
+    const next = el('section', 'detail-next-card detail-situation'), copy = el('div', 'detail-next-copy');
+    copy.append(el('p', 'detail-next-label', '次にやること'));
+    const guide = documentGuides.get(action.route);
+    const nextTitle = record.completed ? '市役所の窓口へ提出する' : action.text;
+    const description = record.completed ? '提出は、このサービスでは行いません。市役所の窓口へご自身で提出してください'
+      : !done ? 'まだ状況を入力していません'
+      : ready ? 'すべての書類がそろいました。市役所の窓口へ提出できます'
+      : guide ? guide.where + 'で取得します' : '入力した内容から、書類を作ります';
+    copy.append(el('h2', 'detail-next-title', nextTitle), el('p', 'detail-next-note', description)); next.append(copy);
+    let nextButton;
+    if (record.completed) { nextButton = el('button', 'primary-button', '書類を見る'); nextButton.dataset.route = 'documents'; }
+    else if (ready) { nextButton = preparationButton(record); nextButton.textContent = '完了にする'; nextButton.classList.add('property-primary'); }
+    else { nextButton = el('button', 'primary-button property-primary', guide ? '取り方を見る' : !done ? '状況を入力する' : '書類を作る'); nextButton.dataset.route = action.route; }
+    next.append(nextButton); body.append(next);
+    const section = (name, cls) => { const box = el('section', 'detail-data-card ' + cls); box.append(el('h2', 'detail-data-heading', name)); body.append(box); return box; };
+    const row = (list, label, value, route, actionLabel, ariaLabel, valueClass = '', enabled = true) => {
+      const item = el('div', 'detail-data-row');
+      const term = el('dt', 'detail-data-label', label), data = el('dd', 'detail-data-value ' + valueClass, value);
+      const button = el(enabled ? 'a' : 'button', 'detail-secondary detail-row-action secondary-button', actionLabel);
+      if (enabled) button.href = '#' + route; else { button.type = 'button'; button.disabled = true; }
+      button.setAttribute('aria-label', enabled ? ariaLabel : label + 'の案内は状況入力後に表示します');
+      item.append(term, data, button); list.append(item);
+    };
+    const info = section('物件の情報', 'detail-info-card detail-hearing'), infoRows = el('dl', 'detail-data-list');
+    hearingAnswerRows(record).forEach((item, index) => {
+      row(infoRows, item.label, index === 0 && !record.locationConfirmed ? '未入力' : item.value, done ? item.route : 'hearing/location', '編集', item.label + 'を編集');
+    });
+    info.append(infoRows);
+    const documents = section('進み具合と書類', 'detail-progress-card detail-documents'), metrics = el('dl', 'detail-data-list');
+    const canViewDocuments = done || ready || record.completed;
+    row(metrics, '進み具合', progress.count + '／' + progress.total + '件', 'documents', '見る', '進み具合を見る', 'detail-progress-count', canViewDocuments);
+    row(metrics, '必要な書類', progress.total + '件（そろった書類 ' + progress.count + '件）', 'documents', '見る', 'チェックリストを見る', '', canViewDocuments);
+    row(metrics, '作成した書類', [record.applicationCreated, record.propertyCreated].filter(Boolean).length + '件', 'documents', '見る', '作成した書類を見る', 'detail-created-count', canViewDocuments);
+    row(metrics, '確認事項', count + '件', 'result', '見る', '結果を見る', 'detail-concern-count', done);
+    documents.append(metrics);
+    if (!canViewDocuments) documents.append(el('p', 'detail-documents-note', '状況を入力すると、必要な書類が分かります'));
+    const consultation = section('相談先', 'detail-consultation');
+    const consultationLink = el('a', 'detail-secondary secondary-button detail-consultation-link', 'この物件の相談先を見る'); consultationLink.href = '#consultation/property'; consultation.append(consultationLink);
+    if (record.completed) { const actions = el('div', 'detail-actions'); actions.append(preparationButton(record, false)); body.append(actions); }
+  }
+
+  function drawPropertyCard(record) {
+    const element = (tag, className, text) => { const el = document.createElement(tag); el.className = className; if (text !== undefined) el.textContent = text; return el; };
+    const card = element('a', 'property-card'); card.href = '#property';
+    card.addEventListener('click', () => selectRecord(record));
+    const body = element('div', 'property-card-body');
+    const main = element('div', 'property-card-main');
+    const top = element('div', 'property-card-top');
+    const icon = element('div', 'property-card-icon'); icon.append(lineIcon('home', 32));
+    const heading = element('div', 'property-card-heading');
+    heading.append(element('h2', 'property-card-title', record.name));
+    const identity = element('div', 'property-card-identity'); identity.append(heading);
+    const count = concerns(record.answers).length;
+    const address = record.locationConfirmed ? propertyAddress(record.answers) : '';
+    identity.append(element('p', 'property-card-address', address || '所在地はまだ入力していません'));
+    top.append(icon, identity); main.append(top);
+    const progress = progressFor(record);
+    if (count || progress.count === progress.total) {
+      const chips = element('div', 'property-card-chips');
+      if (count) chips.append(element('span', 'property-card-alert attention-text', '要確認 ' + count + '件'));
+      if (progress.count === progress.total) chips.append(element('span', 'status-label status-complete', '書類がそろいました'));
+      main.append(chips);
+    }
+    body.classList.toggle('is-ready', progress.count === progress.total);
+    const row = element('div', 'property-card-progress');
+    const bar = element('div', 'property-card-progress-bar');
+    bar.setAttribute('role', 'progressbar'); bar.setAttribute('aria-label', '書類の進み具合');
+    bar.setAttribute('aria-valuemin', '0'); bar.setAttribute('aria-valuemax', String(progress.total)); bar.setAttribute('aria-valuenow', String(progress.count));
+    const fill = element('div', 'property-card-progress-fill'); fill.style.width = (progress.count / progress.total * 100) + '%'; bar.append(fill);
+    row.append(bar, element('span', 'property-card-progress-label', '進み具合　' + progress.count + '／' + progress.total + '件')); main.append(row);
+    main.append(element('p', 'property-updated', '最終更新：' + new Intl.DateTimeFormat('ja-JP', { timeZone: 'Asia/Tokyo', year: 'numeric', month: 'long', day: 'numeric' }).format(new Date(record.updatedAt))));
+    const next = element('div', 'property-card-next');
+    if (record.completed) body.classList.add('property-card-body--completed');
+    const nextText = record.completed ? '市役所の窓口へ提出する' : nextPropertyAction(record).text;
+    const arrow = lineIcon('chevron');
+    next.append(element('span', '', '次にやること：' + nextText), arrow);
+    body.append(main, next); card.append(body); return card;
+  }
+  function renderPropertyInfo(record) {
+    const body = app.querySelector('.screen-content'); body.replaceChildren();
+    const heading = document.createElement('h1'); heading.className = 'question-title'; heading.textContent = '物件情報の入力';
+    const description = document.createElement('p'); description.textContent = '物件情報シートに使う情報です。分かる分だけで大丈夫です';
+    const progress = document.createElement('p'); progress.className = 'property-info-progress'; progress.setAttribute('role', 'status');
+    body.append(heading, description, progress);
+    const details = record.details;
+    const complete = value => String(value || '').trim() !== '' && value !== 'わからない';
+    const updateProgress = () => {
+      const values = [record.info[0], record.info[1], details.structure, details.floors, details.yearUnknown ? '' : details.year, details.areaUnknown ? '' : details.area, details.layout, details.toilet, details.parking, details.repair, details.vacantSince];
+      progress.textContent = '入力済み ' + values.filter(complete).length + ' / 11 項目';
+    };
+    const auto = document.createElement('dl'); auto.className = 'mypage-details property-auto';
+    [['所在地', record.info[0]], ['希望種別', record.info[1]]].forEach(([name, value]) => {
+      const row = document.createElement('div'); const label = document.createElement('dt'); label.textContent = name + '（ヒアリングより）';
+      const text = document.createElement('dd'); text.textContent = value; row.append(label, text); auto.append(row);
+    }); body.append(auto);
+    const section = name => { const h = document.createElement('h2'); h.className = 'property-info-section'; h.textContent = name; body.append(h); };
+    const field = (name, key) => { const box = document.createElement('fieldset'); box.className = 'property-info-field'; box.dataset.field = key; const legend = document.createElement('legend'); legend.textContent = name; box.append(legend); body.append(box); return box; };
+    const chips = (name, key, options) => {
+      const box = field(name, key); const group = document.createElement('div'); group.className = 'property-options'; box.append(group);
+      options.forEach(value => {
+        const button = document.createElement('button'); button.type = 'button'; button.textContent = value;
+        button.setAttribute('aria-pressed', String(details[key] === value));
+        button.addEventListener('click', () => {
+          details[key] = value; if (key === 'repair') { record.repairEdited = true; box.querySelector('legend').textContent = '補修の要否'; }
+          group.querySelectorAll('button').forEach(el => el.setAttribute('aria-pressed', String(el === button)));
+          if (key === 'parking') { box.querySelector('.parking-count').hidden = value !== 'ある'; box.dispatchEvent(new Event('change', { bubbles: true })); }
+          updateProgress();
+        }); group.append(button);
+      }); return box;
+    };
+    const textField = (name, key, placeholder, numeric = false, unit = '', unknown = false) => {
+      const box = field(name, key); const row = document.createElement('div'); row.className = 'property-input-unit';
+      const input = document.createElement('input'); input.className = 'address-field'; input.type = 'text'; input.name = key;
+      input.setAttribute('aria-label', name); input.placeholder = placeholder; input.value = details[key] || '';
+      if (numeric) input.inputMode = 'numeric';
+      input.addEventListener('input', () => { details[key] = input.value; updateProgress(); }); row.append(input);
+      if (unit) { const suffix = document.createElement('span'); suffix.textContent = unit; row.append(suffix); } box.append(row);
+      if (unknown) {
+        const label = document.createElement('label'); label.className = 'property-unknown';
+        const check = document.createElement('input'); check.type = 'checkbox'; check.name = key + 'Unknown'; check.checked = Boolean(details[key + 'Unknown']);
+        input.disabled = check.checked;
+        check.addEventListener('change', () => { details[key + 'Unknown'] = check.checked; input.disabled = check.checked; updateProgress(); });
+        label.append(check, 'わからない'); box.append(label);
+      } return box;
+    };
+    section('土地と建物のこと');
+    textField('土地面積（任意）', 'landArea', '例：200', true, '㎡', true);
+    chips('構造', 'structure', ['木造', '鉄骨造', 'その他', 'わからない']);
+    chips('階数', 'floors', ['平屋', '2階建て', 'その他']);
+    textField('建築年', 'year', '例：1985', true, '年', true);
+    textField('延床面積', 'area', '例：100', true, '㎡', true);
+    section('間取りと設備');
+    textField('間取り', 'layout', '例：4LDK');
+    chips('トイレ', 'toilet', ['水洗', '汲み取り', 'わからない']);
+    chips('水道（任意）', 'water', ['上水道', '井戸', 'わからない']);
+    chips('下水（任意）', 'sewage', ['下水道', '浄化槽', 'わからない']);
+    chips('ガス（任意）', 'gas', ['都市ガス', 'プロパン', 'なし', 'わからない']);
+    chips('風呂（任意）', 'bath', ['ある', 'ない', 'わからない']);
+    const parking = chips('駐車場', 'parking', ['ある', 'ない']);
+    const parkingCount = document.createElement('label'); parkingCount.className = 'parking-count'; parkingCount.hidden = details.parking !== 'ある'; parkingCount.textContent = '台数（任意）';
+    const count = document.createElement('input'); count.className = 'address-field'; count.type = 'text'; count.name = 'parkingCount'; count.inputMode = 'numeric'; count.value = details.parkingCount || '';
+    count.addEventListener('input', () => { details.parkingCount = count.value; }); parkingCount.append(count, '台'); parking.append(parkingCount);
+    section('周辺のこと（任意）');
+    textField('最寄りの駅・バス停（任意）', 'transport', '例：〇〇駅まで徒歩15分／△△バス停まで車で5分', false, '', true);
+    section('状態と希望');
+    const repairFromHearing = !record.repairEdited && ['そのまま使えそう', '修繕が必要', '建物の状態を確認していない', 'わからない'].includes(record.answers.building);
+    chips('補修の要否' + (repairFromHearing ? '（ヒアリングより）' : ''), 'repair', ['いらない', '少し必要', '大きく必要', 'わからない']);
+    textField('空き家になった時期', 'vacantSince', '例：2023年ごろ');
+    textField('希望価格（万円・任意）', 'price', '例：500', true, '万円');
+    const notes = field('特記事項', 'notes'); const textarea = document.createElement('textarea'); textarea.className = 'address-field'; textarea.name = 'notes'; textarea.setAttribute('aria-label', '特記事項'); textarea.value = record.shared.note;
+    textarea.addEventListener('input', () => { record.shared.note = textarea.value; }); notes.append(textarea);
+    const hint = document.createElement('p'); hint.className = 'document-submission'; hint.textContent = '土地面積・水道・下水・ガス・風呂・最寄りの駅やバス停・希望価格・特記事項は任意です。入力進捗には含みません。'; body.append(hint);
+    const button = document.createElement('button'); button.className = 'primary-button'; button.textContent = 'プレビューを見る'; button.dataset.route = 'property-preview'; body.append(button);
+    const back = document.createElement('a'); back.className = 'back-link'; back.href = '#documents'; back.textContent = 'チェックリストに戻る'; body.append(back);
+    updateProgress();
+  }
+  function loadOptionalImage(image, source, frame) {
+    const show = visible => { image.hidden = !visible; if (frame) frame.hidden = !visible; };
+    show(false);
+    image.addEventListener('load', () => show(true));
+    image.addEventListener('error', () => show(false));
+    image.src = source;
+  }
+
+  function renderDocumentGuide(guide, record) {
+    const body = app.querySelector('.screen-content'); body.replaceChildren();
+    const add = (tag, text, className, parent = body) => { const el = document.createElement(tag); el.textContent = text; if (className) el.className = className; parent.append(el); return el; };
+    add('h1', guide.name + 'の取り方', 'document-guide-title detail-title');
+    if (guide.index === 0 && ['亡くなった方のまま', 'わからない'].includes(record.answers.ownership)) {
+      const flag = add('section', '', 'guide-registration-flag'); flag.setAttribute('role', 'note');
+      add('h2', '相続登記の確認が必要です', 'detail-heading', flag);
+      add('p', 'ヒアリングの名義の回答：' + record.answers.ownership, 'document-submission', flag);
+      add('p', '登記事項証明書で名義の状態を確かめ、相続登記について法務局や司法書士に相談してください', '', flag);
+    }
+    add('h2', 'どこで', 'detail-heading');
+    add('p', guide.where, 'guide-where');
+    add('h2', '取り方', 'detail-heading');
+    const methods = document.createElement('ol'); methods.className = 'guide-methods'; body.append(methods);
+    guide.methods.forEach((method, index) => {
+      const item = add('li', method, '', methods);
+      if (index === 0 && guide.official) { const link = add('a', '公式サイトで請求する', 'guide-official-link icon-link', item); link.append(lineIcon('chevron')); link.href = guide.official; link.target = '_blank'; link.rel = 'noopener noreferrer'; }
+    });
+    if (guide.fee) add('p', guide.fee, 'document-submission');
+    if (guide.onlineSteps) {
+      const online = add('section', '', 'guide-online');
+      add('h2', '公式サイトでの請求の仕方', 'detail-heading', online);
+      const list = add('ol', '', 'guide-online-steps', online);
+      guide.onlineSteps.forEach(({ text, figure, figures }) => {
+        const item = add('li', text, '', list);
+        (figures || (figure ? [figure] : [])).forEach(figure => {
+          const frame = add('figure', '', 'guide-online-figure', item);
+          const image = document.createElement('img');
+          image.alt = '';
+          image.hidden = true;
+          frame.append(image);
+          add('figcaption', figure.caption, '', frame);
+          loadOptionalImage(image, guideImageSources[figure.file] || 'assets/' + figure.file, frame);
+        });
+      });
+      add('p', guide.onlineHours, 'document-submission', online);
+    }
+    add('h2', '必要なもの', 'detail-heading');
+    add('p', guide.needed, 'document-guide-name');
+    if (guide.neededNote) add('p', guide.neededNote, 'document-submission guide-needed-note');
+    if (guide.note) add('p', guide.note);
+    if (guide.conditions) add('p', guide.conditions, 'document-submission');
+    add('h2', '手順', 'detail-heading');
+    const steps = document.createElement('ol'); steps.className = 'guide-steps'; body.append(steps);
+    guide.steps.forEach(step => add('li', step, '', steps));
+    const info = document.createElement('section'); info.className = 'guide-request-info'; body.append(info);
+    add('h2', '請求に使う情報', 'detail-heading', info);
+    const fields = document.createElement('dl'); fields.className = 'mypage-details'; info.append(fields);
+    [['物件の所在地', record.locationConfirmed ? propertyAddress(record.answers) : '所在地はまだ入力していません'], ['申請者の氏名', applicant.name], ['申請者の住所', applicant.address]].forEach(([name, value]) => {
+      const row = document.createElement('div'); add('dt', name, '', row); add('dd', value || '未入力', '', row); fields.append(row);
+    });
+    if (guide.onlineSteps) {
+      add('p', '地番や家屋番号は、必要に応じて固定資産税の課税明細書などで確認してください。分からない場合は法務局にご確認ください。', 'document-submission', info);
+    }
+    const received = document.createElement('section'); received.className = 'guide-received'; body.append(received);
+    add('h2', '手元に届いたら', 'detail-heading', received);
+    add('p', guide.received, 'guide-received-point', received);
+    add('p', '証明書は、発行から3か月以内のものを求める市が多いです。古くなったら取り直しになることがあります', 'document-submission guide-freshness-note', received);
+    const actions = document.createElement('div'); actions.className = 'question-actions'; body.append(actions);
+    const acquired = add('button', '取得した（手元にあります）', 'primary-button', actions); acquired.type = 'button'; acquired.dataset.route = 'documents';
+    acquired.addEventListener('click', () => {
+      if (!record.acquired?.[guide.index]) acquiredFeedback = { recordId: record.id, index: guide.index };
+      record.acquired = [...(record.acquired || [])]; record.acquired[guide.index] = true; touchRecord(record);
+    });
+    const back = add('a', 'チェックリストに戻る', 'back-link', actions); back.href = '#documents';
+  }
+  function showConsultationMemo(record, items, trigger) {
+    const dialog = document.createElement('dialog');
+    dialog.className = 'consultation-memo';
+    const title = document.createElement('h2');
+    title.id = 'consultation-memo-title';
+    title.textContent = '相談メモ';
+    dialog.setAttribute('aria-labelledby', title.id);
+
+    const answersTitle = document.createElement('h3');
+    answersTitle.textContent = 'ヒアリングの回答';
+    const answersList = document.createElement('dl');
+    answersList.className = 'mypage-details';
+    hearingAnswerRows(record).forEach(({ label, value }, index) => {
+      const row = document.createElement('div');
+      const name = document.createElement('dt');
+      const answer = document.createElement('dd');
+      name.textContent = label;
+      answer.textContent = index === 0 && !record.locationConfirmed ? '未回答' : value;
+      row.append(name, answer);
+      answersList.append(row);
+    });
+
+    const concernsTitle = document.createElement('h3');
+    concernsTitle.textContent = '確認事項';
+    const concernsList = document.createElement(items.length ? 'ul' : 'p');
+    concernsList.className = 'consultation-memo-concerns';
+    items.forEach(({ text }) => {
+      const item = document.createElement('li');
+      item.textContent = text;
+      concernsList.append(item);
+    });
+    if (!items.length) concernsList.textContent = '確認事項はありません';
+
+    const progress = document.createElement('p');
+    const { count, total } = progressFor(record);
+    progress.textContent = '進み具合 ' + count + ' / ' + total + '件';
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'primary-button';
+    close.textContent = '閉じる';
+    close.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => { dialog.remove(); if (trigger.isConnected) trigger.focus(); });
+    dialog.append(title, answersTitle, answersList, concernsTitle, concernsList, progress, close);
+    app.append(dialog);
+    dialog.showModal();
+    close.focus();
+  }
+
+  function renderConsultation(record) {
+    const propertyMode = currentRoute !== 'consultation';
+    const registered = records.includes(record);
+    const header = app.querySelector('.property-header');
+    header.hidden = !propertyMode;
+    header.querySelector('b').textContent = propertyMode ? registered ? record.name : '物件が選択されていません' : '';
+    const origin = currentRoute === 'consultation/result' ? 'result' : 'property';
+    const back = app.querySelector('button[data-route="result"]');
+    back.hidden = !propertyMode;
+    if (propertyMode) {
+      back.textContent = origin === 'result' ? '状況の整理に戻る' : '物件詳細に戻る';
+      back.dataset.route = origin;
+      const topBack = header.querySelector('a'); topBack.href = '#' + origin; topBack.textContent = back.textContent;
+    }
+    const list = app.querySelector('.consultation-list');
+    const materials = ['この画面下の相談メモ', '相続人の一覧と、話し合いの経過', '固定資産税の証明', '登録申込書と物件情報シート'];
+    [...list.children].forEach((row, index) => {
+      const item = document.createElement('p'); item.className = 'consultation-material';
+      item.textContent = '相談のときに持っていくもの：' + (!propertyMode && index === 0 ? '相談メモ' : materials[index]);
+      row.firstElementChild.append(item);
+    });
+    if (!propertyMode || !registered || !hearingComplete(record)) {
+      const notice = document.createElement('p'); notice.className = 'consultation-empty';
+      notice.textContent = propertyMode ? '状況を整理すると、あなたに合った相談先を表示します' : '物件を登録して状況を入力すると、あなたに合った相談先を表示します';
+      list.before(notice);
+      if (propertyMode || records.length === 0) {
+        const add = document.createElement('button'); add.type = 'button'; add.className = 'primary-button consultation-add';
+        add.textContent = propertyMode ? '状況を入力する' : '物件を追加する';
+        add.addEventListener('click', propertyMode ? () => go('hearing/location') : startProperty);
+        list.before(add);
+      }
+      if (propertyMode) list.hidden = true;
+      return;
+    }
+    const items = concerns(record.answers);
+    const recommendScrivener = items.some(item => item.step === 'inheritance') ||
+      ['手続きの途中', 'これから行う', 'わからない'].includes(record.answers.inheritance);
+    const guidance = document.createElement('section');
+    guidance.className = 'consultation-guidance';
+    const heading = document.createElement('h2');
+    heading.textContent = 'あなたの場合';
+    const recommendation = document.createElement('p');
+    recommendation.textContent = recommendScrivener
+      ? '名義・相続のこと → 司法書士がおすすめです'
+      : '困りごとに合わせて、下の相談先を選んでください';
+    guidance.append(heading, recommendation);
+    if (recommendScrivener) {
+      const reason = document.createElement('p');
+      reason.textContent = '名義の手続きが終わるまで、空き家バンクの登録は進められません';
+      guidance.append(reason);
+    }
+    list.before(guidance);
+
+    [...list.children].forEach((row, index) => {
+      row.hidden = index !== 3 && !(recommendScrivener && (index === 0 || index === 1));
+    });
+
+    const memo = document.createElement('button');
+    memo.type = 'button';
+    memo.className = 'primary-button';
+    memo.textContent = '相談メモを見る';
+    memo.addEventListener('click', () => showConsultationMemo(record, items, memo));
+    back.before(memo);
+  }
+
+  function renderDocumentRow(info, index, record, remaining) {
+    const createdDocument = index < 2;
+    const done = createdDocument ? (index === 0 ? record.applicationCreated : record.propertyCreated) : checklist(record)[index - 2];
+    const row = document.createElement('div'); row.className = 'document-item';
+    const heading = document.createElement('div'); heading.className = 'document-row';
+    const name = document.createElement(createdDocument ? 'div' : 'span'); name.className = 'document-name'; name.textContent = info.name;
+    if (createdDocument) name.style.fontWeight = '700';
+    const explanation = document.createElement('button'); explanation.type = 'button'; explanation.className = 'document-info-button'; explanation.append(lineIcon('info'));
+    explanation.setAttribute('aria-label', info.name + 'が必要な理由'); explanation.setAttribute('aria-haspopup', 'dialog');
+    explanation.addEventListener('click', () => showDocumentExplanation(info, explanation));
+    const status = document.createElement('span'); status.className = 'status-label ' + (done ? 'status-complete' : 'status-not-started');
+    status.textContent = createdDocument ? (done ? '作成済み' : '未作成') : (done ? '取得済み' : '未取得');
+    if (!createdDocument && acquiredFeedback?.recordId === record.id && acquiredFeedback.index === index - 2 && !reducedMotion()) status.classList.add('is-newly-acquired');
+    heading.append(name, explanation, status);
+    if (!createdDocument) {
+      const [route] = [...documentGuides].find(([, guide]) => guide.index === index - 2);
+      const link = document.createElement('a'); link.className = 'document-guide-link'; link.href = '#' + route; link.textContent = '取得先'; link.setAttribute('aria-label', info.name + 'の取得先');
+      heading.append(link);
+    }
+    const reason = document.createElement('p'); reason.className = 'document-reason'; reason.textContent = info.reason;
+    const submission = document.createElement('p'); submission.className = 'document-submission'; submission.textContent = createdDocument ? '作ったら、市役所の窓口へ提出します' : '申込書といっしょに、市役所へ提出します';
+    row.append(heading, reason, submission);
+    if (createdDocument) {
+      const button = document.createElement('button'); button.className = 'document-action'; button.textContent = done ? '編集する' : '書類を作る'; button.dataset.route = index === 0 ? 'create-document' : 'property-info'; row.append(button);
+      if (index === 0 && done && remaining) { const note = document.createElement('p'); note.className = 'document-submission'; note.textContent = '提出は、ほかの書類がそろってからです'; row.append(note); }
+    }
+    return row;
+  }
+
+  function configureFeatures(base) {
+    const record = workingRecord();
+    if (base === 'hearing-confirm') renderHearingConfirm(record);
+    if (base === 'analyzing') renderAnalysis();
+    if (base === 'unsupported') app.querySelector('.municipal-link').addEventListener('click', event => event.preventDefault());
+    if (base === 'complete') {
+      const name = record.lastCreatedDocument === 'property' ? '物件情報シート' : '空き家バンク登録申込書';
+      app.querySelector('.completion-title').textContent = name + 'ができました';
+      app.querySelector('.completion-document-name').textContent = name + '（PDF）';
+      app.querySelector('.property-header b').textContent = record.name;
+      const pdf = controls().find(el => el.textContent === 'PDFを保存する');
+      pdf.addEventListener('click', () => { pdf.textContent = '保存しました'; pdf.disabled = true; });
+      animateCompletion();
+    }
+    const address = propertyAddress(record.answers);
+    if (record.hearingLocation !== address) { record.info[0] = address; record.hearingLocation = address; }
+    const usage = usageTypes[record.answers.usage] || '未定';
+    if (record.hearingUsage !== usage) { record.info[1] = usage; record.hearingUsage = usage; }
+    if (!record.details) record.details = {};
+    if (!record.repairEdited) record.details.repair = ({ 'そのまま使えそう': 'いらない', '修繕が必要': '少し必要', '建物の状態を確認していない': 'わからない', 'わからない': 'わからない' })[record.answers.building] || '';
+    if (base === 'property') {
+      renderPropertyDetail(record);
+    }
+    if (base === 'result') {
+      const body = app.querySelector('.screen-content');
+      const actions = body.lastElementChild;
+      body.replaceChildren();
+      const add = (tag, text, className, parent = body) => { const el = document.createElement(tag); el.textContent = text; if (className) el.className = className; parent.append(el); return el; };
+      add('h1', 'あなたの状況', 'question-title');
+      const items = concerns(record.answers);
+      add('h2', items.length ? '確認事項 ' + items.length + '件' : '確認事項はありません', 'application-section-title');
+      const list = document.createElement('ul'); list.className = 'result-concerns';
+      items.forEach(item => {
+        const li = document.createElement('li');
+        const button = document.createElement('button'); button.type = 'button'; button.className = 'concern-action';
+        const text = document.createElement('span'); text.textContent = item.text;
+        const action = document.createElement('span'); action.className = 'concern-action-label icon-link'; action.textContent = '確認する'; action.append(lineIcon('chevron'));
+        button.append(text, action);
+        button.addEventListener('click', () => {
+          const route = 'hearing/' + item.step;
+          hearingEdit = { route, recordId: record.id };
+          go(route);
+        });
+        li.append(button); list.append(li);
+      });
+      if (items.length) body.append(list);
+      const inheritance = { '手続きは終わっている': '相続の手続きは終わっています', '手続きの途中': '相続の手続きは途中です', 'これから行う': '相続の手続きはこれからです', 'わからない': '相続の手続きの進み具合は、まだ確認できていません' };
+      const building = { 'そのまま使えそう': '建物はそのまま使えそうです', '修繕が必要': '建物には修繕が必要です', '建物の状態を確認していない': '建物の状態は確かめられていません', 'わからない': '建物の状態は、まだ確認できていません' };
+      add('h2', 'いまの状況', 'application-section-title');
+      add('p', (inheritance[record.answers.inheritance] || '相続状況は未回答です') + '。' + (building[record.answers.building] || '建物の状態は未回答です') + '。', 'result-summary');
+      const nextSection = document.createElement('section'); nextSection.className = 'result-next-section';
+      add('h2', '次にやること', 'application-section-title', nextSection);
+      const next = record.answers.inheritance === '手続きは終わっている' ? '必要な書類をそろえる' : record.answers.inheritance === 'わからない' ? '名義の状態を確認する' : '名義の手続きを相談する';
+      const todo = document.createElement('ol'); todo.className = 'result-next'; const li = document.createElement('li'); li.textContent = next; todo.append(li); nextSection.append(todo);
+      if (record.answers.inheritance !== '手続きは終わっている') add('p', '名義の手続きが終わるまで、登録は進められません', 'result-caution', nextSection);
+      body.append(nextSection);
+      body.append(actions);
+    }
+    if (base === 'mypage') {
+      app.querySelectorAll('.mypage-details dd').forEach((value, index) => {
+        value.textContent = applicant[applicantKeys[index]];
+      });
+    }
+    if (base === 'mypage-edit') {
+      app.querySelectorAll('input').forEach((input, index) => {
+        input.value = applicant[applicantKeys[index]];
+      });
+    }
+    if (base === 'profile' || base === 'mypage-edit') {
+      const inputs = Array.from(app.querySelectorAll('input'));
+      const save = controls().find(el => el.textContent === (base === 'profile' ? '登録して始める' : '保存する'));
+      save.classList.add('applicant-save');
+      const notice = document.createElement('p'); notice.className = 'applicant-required-notice'; notice.textContent = '3つすべて入力してください'; notice.setAttribute('aria-live', 'polite'); save.after(notice);
+      const valid = () => inputs.length === 3 && inputs.every(el => el.value.trim().length > 0);
+      const update = () => { save.disabled = save.classList.contains('is-loading') || !valid(); notice.hidden = valid(); };
+      inputs.forEach(input => { input.setAttribute('aria-required', 'true'); input.addEventListener('input', update); });
+      save.addEventListener('click', event => { if (!valid()) { event.preventDefault(); event.stopImmediatePropagation(); } }, true);
+      update();
+    }
+    if (base === 'properties') {
+      const before = app.querySelector('.property-cards-anchor');
+      const parent = before.parentElement;
+      const search = app.querySelector('.properties-header input');
+      const message = document.createElement('p');
+      message.className = 'properties-empty';
+      message.setAttribute('role', 'status');
+      const add = controls().find(el => el.textContent === '物件を追加する');
+      add.classList.add('property-add-button'); add.parentElement.classList.add('property-add-wrapper');
+      add.setAttribute('aria-label', '物件を追加する');
+      const addLabel = document.createElement('span'); addLabel.className = 'property-add-label'; addLabel.append(lineIcon('plus'), document.createTextNode('物件を追加する'));
+      add.replaceChildren(addLabel);
+      const headingRow = document.createElement('div'); headingRow.className = 'properties-list-heading';
+      const headingText = document.createElement('div'); headingText.className = 'properties-list-heading-text';
+      const title = document.createElement('h1'); title.className = 'properties-list-title'; title.textContent = '物件一覧';
+      const countLabel = document.createElement('p'); countLabel.className = 'properties-count'; countLabel.setAttribute('aria-live', 'polite');
+      headingText.append(title, countLabel);
+      const headerAdd = document.createElement('button'); headerAdd.className = 'primary-button properties-header-add'; headerAdd.textContent = '物件を追加する'; headerAdd.addEventListener('click', startProperty);
+      headingRow.append(headingText, headerAdd);
+      const filterData = document.createElement('div'); filterData.className = 'properties-filter-data'; filterData.hidden = true;
+      search.type = 'hidden'; search.removeAttribute('placeholder'); filterData.append(search);
+      app.querySelector('.properties-header').replaceChildren(headingRow, filterData);
+      const emptyState = document.createElement('section'); emptyState.className = 'properties-empty-state'; emptyState.setAttribute('aria-labelledby', 'properties-empty-title');
+      const emptyIcon = document.createElement('div'); emptyIcon.className = 'property-card-icon'; emptyIcon.append(lineIcon('home', 32));
+      const emptyTitle = document.createElement('h2'); emptyTitle.id = 'properties-empty-title'; emptyTitle.className = 'properties-empty-title'; emptyTitle.textContent = 'まだ物件がありません';
+      const emptyDescription = document.createElement('p'); emptyDescription.className = 'properties-empty-description'; emptyDescription.textContent = '次にやること：空き家の所在地を入力して、手続きを始めましょう';
+      const emptyAdd = document.createElement('button'); emptyAdd.className = 'primary-button properties-empty-add'; emptyAdd.textContent = '物件を追加する'; emptyAdd.addEventListener('click', startProperty);
+      emptyState.append(emptyIcon, emptyTitle, emptyDescription, emptyAdd); parent.insertBefore(emptyState, before);
+      const normalize = value => value.replace(/\s+/g, '');
+      const filterCards = () => {
+        countLabel.textContent = records.length + '件の空き家';
+        const query = normalize(search.value);
+        const noProperties = records.length === 0;
+        countLabel.hidden = noProperties; headerAdd.hidden = noProperties;
+        emptyState.hidden = !noProperties || Boolean(query);
+        parent.classList.toggle('is-empty', noProperties && !query);
+        add.parentElement.hidden = noProperties;
+        let hasMatch = false;
+        parent.querySelectorAll('.property-card-wrapper').forEach(wrapper => {
+          const fields = wrapper.querySelectorAll('.property-card-title, .property-card-address');
+          const matches = !query || [...fields].some(field => normalize(field.textContent).includes(query));
+          wrapper.hidden = !matches;
+          if (matches) hasMatch = true;
+        });
+        if (hasMatch || !query && records.length === 0) {
+          message.remove();
+        } else {
+          message.textContent = query ? '『' + search.value + '』に合う物件がありません' : '物件がありません';
+          parent.insertBefore(message, before);
+        }
+      };
+      const orderedRecords = [...records].sort((first, second) => Number(first.completed) - Number(second.completed));
+      orderedRecords.forEach(item => {
+        const card = drawPropertyCard(item);
+        const wrapper = document.createElement('div'); wrapper.className = 'property-card-wrapper';
+        const {toggle, menu} = propertyMenuControls(item, () => confirmDeletion(item, wrapper, filterCards));
+        wrapper.append(card, toggle, menu); parent.insertBefore(wrapper, before);
+      });
+      search.addEventListener('input', filterCards);
+      filterCards();
+      add.addEventListener('click', startProperty);
+    }
+    if (base === 'documents') {
+      const progress = progressFor(record), remaining = progress.total - progress.count;
+      const groups = app.querySelectorAll('.document-group');
+      groups[0].replaceChildren(...documentExplanations.slice(0, 2).map((info, index) => renderDocumentRow(info, index, record, remaining)));
+      groups[1].replaceChildren(...documentExplanations.slice(2, progress.total).map((info, index) => renderDocumentRow(info, index + 2, record, remaining)));
+      const banner = document.createElement('div');
+      banner.className = 'document-readiness' + (remaining === 0 ? ' is-ready' : '');
+      const status = document.createElement('p');
+      status.setAttribute('role', 'status');
+      if (record.completed) {
+        showPreparationStatus(status, '準備は完了しています');
+      } else if (remaining) {
+        const count = document.createElement('strong');
+        count.className = 'document-readiness-count';
+        count.textContent = remaining;
+        status.append('提出に必要な書類：あと ', count, '件');
+      } else {
+        status.textContent = 'すべての書類がそろいました。市役所の窓口へ提出できます';
+      }
+      banner.append(status);
+      if (!remaining && !record.completed) banner.append(preparationButton(record));
+      app.querySelector('.screen-content').insertBefore(banner, app.querySelector('.screen-content').children[1]);
+      acquiredFeedback = null;
+      const oldButton = controls().find(el => el.textContent === '書類を作る' && el.dataset.route === 'create-document' && !el.classList.contains('document-action'));
+      if (oldButton) oldButton.parentElement.remove();
+    }
+    if (base === 'consultation') renderConsultation(record);
+    if (base === 'document-guide') renderDocumentGuide(documentGuides.get(currentRoute), record);
+    if (base === 'create-document') {
+      const summary = Array.from(app.querySelectorAll('div')).find(el => el.textContent === '登録した本人情報');
+      summary.textContent = applicant.name + '／' + applicant.address + '／' + applicant.phone;
+      const locationLabel = Array.from(app.querySelectorAll('div')).find(el => el.textContent === '物件の所在地');
+      locationLabel.nextElementSibling.textContent = address;
+      app.querySelector('.application-usage-value').textContent = usage;
+      const availableFrom = app.querySelector('input');
+      const note = app.querySelector('textarea');
+      availableFrom.name = 'availableFrom'; availableFrom.value = record.shared.availableFrom;
+      note.name = 'note'; note.value = record.shared.note;
+      const inputs = [availableFrom, note];
+      const save = () => { record.shared.availableFrom = availableFrom.value; record.shared.note = note.value; };
+      inputs.forEach(el => el.addEventListener('input', save));
+      controls().find(el => el.textContent === 'プレビューを見る').addEventListener('click', save);
+    }
+    if (base === 'property-info') {
+      renderPropertyInfo(record);
+    }
+    if (base === 'preview' || base === 'property-preview') {
+      const property = base === 'property-preview';
+      const sheet = app.querySelector('.application-sheet');
+      const rows = Array.from(sheet.querySelectorAll('.preview-field'));
+      if (property) {
+        sheet.replaceChildren();
+        const number = document.createElement('p'); number.className = 'application-form-number'; number.textContent = '様式第2号'; sheet.append(number);
+        const title = document.createElement('h2'); title.className = 'application-title'; title.id = 'application-title'; title.textContent = '物件情報シート'; sheet.append(title);
+        const fields = document.createElement('dl'); fields.className = 'application-fields';
+        const details = record.details;
+        const known = value => value === 'わからない' ? '' : (value || '');
+        const rows = [['所在地', record.info[0]], ['希望種別', record.info[1]], ['希望価格', details.price], ['構造', known(details.structure)], ['階数', details.floors], ['建築年', details.yearUnknown ? '' : details.year && details.year + '年'], ['延床面積', details.areaUnknown ? '' : details.area && details.area + '㎡'], ['間取り', details.layout], ['トイレ', known(details.toilet)], ['駐車場', details.parking === 'ある' && details.parkingCount ? 'ある（' + details.parkingCount + '台）' : details.parking], ['補修の要否', known(details.repair)], ['空き家になった時期', details.vacantSince], ['利用可能時期', record.shared.availableFrom], ['特記事項', record.shared.note]];
+        rows.find(([name]) => name === '希望価格')[1] = details.price?.trim() ? details.price + '万円' : '';
+        rows.splice(2, 0, ['土地面積', details.landAreaUnknown ? '' : details.landArea?.trim() ? details.landArea + '㎡' : '']);
+        rows.splice(rows.findIndex(([name]) => name === 'トイレ') + 1, 0, ['水道', known(details.water)], ['下水', known(details.sewage)], ['ガス', known(details.gas)], ['風呂', known(details.bath)]);
+        rows.splice(rows.findIndex(([name]) => name === '利用可能時期'), 0, ['最寄りの駅・バス停', details.transportUnknown ? '' : known(details.transport)]);
+        rows.forEach(([name, text]) => {
+          const row = document.createElement('div'); row.className = 'preview-field';
+          const label = document.createElement('dt'); label.className = 'preview-label'; label.textContent = name;
+          const value = document.createElement('dd'); value.className = 'preview-value'; value.textContent = text || ''; row.append(label, value); fields.append(row);
+        }); sheet.append(fields);
+      } else {
+        const dateParts = Object.fromEntries(new Intl.DateTimeFormat('ja-JP', { timeZone: 'Asia/Tokyo', year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(new Date()).map(part => [part.type, part.value]));
+        sheet.querySelector('.application-date').textContent = dateParts.year + '年' + dateParts.month + '月' + dateParts.day + '日';
+        rows.forEach(row => {
+          const name = row.querySelector('.preview-label').textContent;
+          const value = row.querySelector('.preview-value');
+          if (name === '住所') value.textContent = applicant.address;
+          if (name === '氏名') value.textContent = applicant.name;
+          if (name === '電話番号') value.textContent = applicant.phone;
+          if (name === '所在地') value.textContent = record.info[0];
+          if (name === '希望種別') value.textContent = record.info[1];
+          if (name === '申込者と所有者の関係') value.textContent = record.info[2];
+          if (name === '利用可能時期') value.textContent = record.shared.availableFrom;
+          if (name === '特記事項') value.textContent = record.shared.note;
+        });
+      }
+      let missing = 0;
+      sheet.querySelectorAll('.preview-field').forEach(row => {
+        const value = row.querySelector('.preview-value');
+        if (!value.textContent.trim()) { missing++; row.classList.add('missing-field'); value.textContent = '未入力'; }
+      });
+      const chip = app.querySelector('.preview-completeness');
+      chip.classList.toggle('has-missing', missing > 0);
+      chip.querySelector('span').textContent = missing ? '未入力：' + missing + '項目' : 'すべて入力できています';
+      const create = controls().find(el => el.textContent === 'この内容で書類を作る');
+      create.dataset.route = 'complete';
+      create.addEventListener('click', event => {
+        event.preventDefault(); event.stopPropagation();
+        submitWithFeedback(create, 1200, '書類を作っています', () => {
+          if (property) record.propertyCreated = true; else record.applicationCreated = true;
+          record.lastCreatedDocument = property ? 'property' : 'application';
+          touchRecord(record); go('complete');
+        });
+      });
+      controls().find(el => el.textContent === '戻って直す').dataset.route = property ? 'property-info' : 'create-document';
+    }
+  }
+
+  function configurePropertyNavigation(nav) {
+    nav.setAttribute('role', 'navigation');
+    nav.setAttribute('aria-label', '下部ナビゲーション');
+    const active = ['mypage', 'mypage-edit'].includes(currentRoute) ? 'mypage' : currentRoute === 'consultation' ? 'consultation' : 'properties';
+    ['properties', 'consultation', 'mypage'].forEach((route, index) => {
+      const item = nav.children[index];
+      const link = document.createElement('a');
+      link.setAttribute('style', item.getAttribute('style') + ';text-decoration:none;min-height:58px');
+      link.href = '#' + route;
+      const label = document.createElement('span'); label.className = 'property-navigation-label'; label.textContent = ['物件一覧', '相談先', 'マイページ'][index];
+      link.append(lineIcon(['home', 'chat', 'person'][index]), label);
+      if (route === active) link.setAttribute('aria-current', 'page');
+      item.replaceWith(link);
+    });
+  }
+
+  function configureScreen() {
+    switch (currentRoute) {
+      case 'top':
+        routeControl('はじめる（新規登録）', 'register');
+        routeControl('ログインはこちら', 'login'); break;
+      case 'login':
+        routeControl('ログイン', 'properties').addEventListener('click', event => {
+          event.preventDefault(); event.stopPropagation();
+          submitWithFeedback(event.currentTarget, 600, 'ログインしています', () => { enteringHome = true; go('properties'); });
+        });
+        routeControl('新規登録はこちら', 'register'); break;
+      case 'register':
+        routeControl('次へ', 'profile'); routeControl('戻る', 'top'); break;
+      case 'profile':
+        routeControl('登録して始める', 'properties').addEventListener('click', event => {
+          event.preventDefault(); event.stopPropagation();
+          submitWithFeedback(event.currentTarget, 600, '登録しています', () => { saveApplicant(); enteringHome = true; go('properties'); });
+        }); break;
+      case 'properties': {
+        routeControl('物件を追加する', 'hearing/location');
+        configurePropertyNavigation(app.querySelector('.property-navigation'));
+        break;
+      }
+      case 'property':
+        routeControl('結果を見る', 'result');
+        routeControl('チェックリストを見る', 'documents');
+        routeControl('次へ：登記事項証明書を取る', 'document-guide'); break;
+      case 'analyzing': break;
+      case 'result':
+        routeControl('必要な書類を見る', 'documents');
+        routeControl('相談先を見る', 'consultation/result'); break;
+      case 'documents': {
+        routeControl('書類を作る', 'create-document');
+        const template = document.getElementById('screen-properties');
+        const nav = template.content.querySelector('.property-navigation').cloneNode(true);
+        configurePropertyNavigation(nav);
+        app.firstElementChild.append(nav);
+        break;
+      }
+      case 'document-guide':
+      case 'document-guide/tax':
+      case 'document-guide/identity':
+      case 'document-guide/map':
+      case 'document-guide/inheritance': {
+        break;
+      }
+      case 'create-document':
+        routeControl('プレビューを見る', 'preview');
+        controls().find(el => el.textContent === '文章の下書きを作る').addEventListener('click', event => { event.preventDefault(); showDescriptionDraft(event.currentTarget); }); break;
+      case 'preview':
+        routeControl('この内容で書類を作る', 'complete');
+        routeControl('戻って直す', 'create-document'); break;
+      case 'complete':
+        routeControl('チェックリストに戻る', 'documents');
+        routeControl('物件一覧を見る', 'properties'); break;
+      case 'consultation/result':
+      case 'consultation/property':
+      case 'consultation':
+        routeControl('状況の整理に戻る', 'result'); break;
+      case 'mypage':
+        if (showMypageSaved) {
+          const status = app.querySelector('#mypage-save-status');
+          status.textContent = '保存しました';
+          status.hidden = false;
+          showMypageSaved = false;
+        }
+        routeControl('物件一覧に戻る', 'properties'); break;
+      case 'mypage-edit':
+        routeControl('保存する', 'mypage').addEventListener('click', () => { saveApplicant(); showMypageSaved = true; });
+        routeControl('キャンセル', 'mypage'); break;
+      case 'unsupported':
+        routeControl('物件一覧に戻る', 'properties');
+        routeControl('所在地を入れ直す', 'hearing/location'); break;
+    }
+  }
+
+  function finishStandardPresentation(base) {
+    if (['top', 'properties', 'property'].includes(base)) return;
+    const screen = app.firstElementChild; screen.classList.add('standard-screen');
+    if (base === 'mypage') {
+      const list = screen.querySelector('.mypage-details'); list.classList.add('common-data-list');
+      list.querySelectorAll(':scope > div').forEach(row => {
+        row.classList.add('common-data-row'); row.querySelector('dt').classList.add('common-data-label'); row.querySelector('dd').classList.add('common-data-value');
+        const edit = document.createElement('a'); edit.className = 'secondary-button common-data-action button-like'; edit.href = '#mypage-edit'; edit.textContent = '編集'; edit.setAttribute('aria-label', row.querySelector('dt').textContent + 'を編集'); row.append(edit);
+      });
+    }
+    if (base === 'consultation') {
+      let visible = 0;
+      screen.querySelectorAll('.consultation-list > div').forEach(row => {
+        row.classList.add('common-consultation-row');
+        row.classList.toggle('is-first-row', !row.hidden && visible++ === 0);
+        row.firstElementChild.classList.add('common-consultation-copy');
+        row.firstElementChild.firstElementChild.classList.add('common-data-label');
+        row.lastElementChild.classList.add('common-data-value');
+      });
+    }
+    screen.querySelectorAll('.property-back').forEach(back => {
+      const label = back.textContent.replace(/^[‹\s]+/, '').trim();
+      back.classList.add('icon-link'); back.replaceChildren(lineIcon('back'), document.createTextNode(label));
+    });
+    screen.querySelectorAll('[style]').forEach(node => {
+      if (node.closest('svg, .application-sheet, .mypage-details, .consultation-list, .brand-wordmark') || node.matches('button, a, input, textarea, select, .status-label, .document-group-heading')) return;
+      const size = parseFloat(node.style.fontSize);
+      if (size >= 20) node.classList.add('common-screen-title');
+      else if (size >= 18) node.classList.add('common-section-title');
+      else if (size >= 16) node.classList.add('common-body-copy');
+      else if (size > 0) node.classList.add('common-support-copy');
+      if (['rgb(0, 0, 0)', 'rgb(17, 17, 17)', 'rgb(34, 34, 34)'].includes(node.style.color)) node.classList.add('common-ink');
+      if (node.tagName === 'DIV' && node.style.borderStyle === 'solid' && node.style.borderRadius) node.classList.add('common-surface');
+    });
+  }
+
+  function render() {
+    motionTimers.forEach(clearTimeout); motionTimers.clear(); motionFinishes.clear();
+    workingRecord().answers = { ...answers };
+    if (workingRecord().completed && progressFor(workingRecord()).count < progressFor(workingRecord()).total) workingRecord().completed = false;
+    rememberFields();
+    currentRoute = location.hash.slice(1) || 'top';
+    if (currentRoute === 'hearing') currentRoute = 'hearing/location';
+    let base = currentRoute === 'hearing/confirm' ? 'hearing-confirm' : currentRoute.startsWith('hearing/') ? 'hearing' : currentRoute.startsWith('document-guide/') ? 'document-guide' : ['consultation/result', 'consultation/property'].includes(currentRoute) ? 'consultation' : currentRoute;
+    let template = document.getElementById('screen-' + base);
+    if (!template || (base === 'hearing' && !steps.includes(currentRoute.split('/')[1])) || (base === 'document-guide' && !documentGuides.has(currentRoute))) {
+      currentRoute = 'top'; base = 'top'; template = document.getElementById('screen-top');
+      history.replaceState(null, '', '#top');
+    }
+    if (hearingEdit && (hearingEdit.route !== currentRoute || hearingEdit.recordId !== workingRecord().id)) hearingEdit = null;
+    document.querySelectorAll('dialog').forEach(el => el.remove());
+    const authenticated = !['top', 'login', 'register', 'profile'].includes(base);
+    document.body.classList.toggle('is-authenticated', authenticated);
+    document.body.classList.toggle('is-top', base === 'top');
+    document.querySelector('.site-sidebar').hidden = !authenticated;
+    document.querySelector('.site-header nav').hidden = !authenticated;
+    document.querySelectorAll('.site-brand, .sidebar-brand').forEach(logo => {
+      logo.href = authenticated ? '#properties' : '#top';
+      logo.setAttribute('aria-label', authenticated ? 'Akiya Compass 物件一覧' : 'Akiya Compass トップ');
+    });
+    const activeNav = ['mypage', 'mypage-edit'].includes(base) ? 'mypage' : currentRoute === 'consultation' ? 'consultation' : 'properties';
+    document.querySelectorAll('.site-header nav a, .site-sidebar nav a').forEach(link => {
+      if (link.hash === '#' + activeNav) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+    document.querySelectorAll('.site-sidebar nav a').forEach((link, index) => {
+      link.querySelector('svg')?.remove(); link.prepend(lineIcon(['home', 'chat', 'person'][index]));
+    });
+    document.querySelector('.sidebar-applicant-name').textContent = applicant.name;
+    document.querySelector('.sidebar-applicant-address').textContent = applicant.address;
+    app.replaceChildren(template.content.cloneNode(true));
+    const screen = app.firstElementChild;
+    if (!reducedMotion()) screen.classList.add('screen-enter');
+    if (base === 'properties' && enteringHome) screen.classList.add('is-auth-entry');
+    enteringHome = false;
+    screen.classList.add('screen');
+    screen.classList.add('screen--' + base);
+    const propertyHeader = screen.querySelector('.property-header');
+    if (propertyHeader && propertyHeader.textContent.startsWith('物件') && propertyHeader.querySelector('b')) {
+      const span = propertyHeader.firstElementChild;
+      const back = document.createElement('a');
+      back.className = 'property-back'; back.href = '#properties'; back.textContent = '‹ 物件一覧';
+      span.replaceWith(back);
+    }
+    if (base === 'hearing') renderHearing(steps.indexOf(currentRoute.split('/')[1]));
+    else { configureScreen(); restoreFields(); }
+    configureFeatures(base);
+    if (authenticated && !screen.querySelector('.property-navigation')) {
+      const nav = document.getElementById('screen-properties').content.querySelector('.property-navigation').cloneNode(true);
+      configurePropertyNavigation(nav); screen.append(nav);
+    }
+    app.querySelectorAll('.document-guide-link').forEach(link => {
+      link.classList.add('icon-link'); link.replaceChildren(document.createTextNode('取得先'), lineIcon('chevron'));
+    });
+    // The original export used unlabeled login controls and decorative status bars.
+    app.querySelectorAll('input, textarea').forEach((el, index) => {
+      if (!el.closest('label') && !el.labels?.length) el.setAttribute('aria-label', el.placeholder || `入力欄 ${index + 1}`);
+    });
+    app.querySelectorAll('button').forEach(el => { el.type = 'button'; });
+    document.querySelectorAll('#app button, .detail-secondary, .document-action, .top-web-action, .property-navigation a, .site-header nav a, .site-sidebar nav a').forEach(el => {
+      el.classList.add('button-like');
+      if (!el.matches('.danger-button, .property-add-button') && (el.classList.contains('primary-button') || el.style.backgroundColor === 'rgb(12, 68, 124)')) el.classList.add('hover-primary');
+    });
+    app.querySelectorAll('button:not(.primary-button, .hover-primary, .danger-button, .property-add-button, .property-menu-toggle, .property-delete, .property-rename, .document-info-button, .answer-option, .hearing-step, .concern-action, .attention-text), .detail-secondary, .top-web-secondary').forEach(el => {
+      if (!el.closest('.property-options')) el.classList.add('secondary-button');
+    });
+    finishStandardPresentation(base);
+    configureFormValidation(base);
+    document.title = (base === 'hearing' ? 'ヒアリング：' + labels[steps.indexOf(currentRoute.split('/')[1])] : base === 'document-guide' ? documentGuides.get(currentRoute).name + 'の取り方' : template.dataset.title.replace(/^S\S+\s/, '')) + ' | Akiya Compass';
+    window.scrollTo(0, 0);
+    app.focus({ preventScroll: true });
+  }
+
+  app.addEventListener('click', event => {
+    if (event.target.closest('.answer-option')) touchRecord(activeRecord);
+    const target = event.target.closest('[data-route]');
+    if (target && !target.disabled) { event.preventDefault(); go(target.dataset.route); }
+  });
+  ['input', 'change'].forEach(type => app.addEventListener(type, () => { if (currentRoute.startsWith('hearing/') || ['create-document', 'property-info'].includes(currentRoute)) touchRecord(activeRecord); }));
+  document.addEventListener('click', event => {
+    if (!event.target.closest('.property-menu, .property-menu-toggle')) closePropertyMenus();
+  });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') closePropertyMenus(); });
+  window.addEventListener('hashchange', render);
+  render();
+})();

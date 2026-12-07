@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>PASS</title>
+</head><body><pre id="results">PASS: R38-7 top @390
+PASS: R38-7 top @899
+PASS: R38-7 top @900
+PASS: R38-7 top @1280
+PASS: R38-7 top @1600
+PASS: centered mobile splash @320x568
+PASS: centered mobile splash @390x844
+PASS: centered mobile splash @430x932
+PASS: centered mobile splash @844x390
+PASS: R38-4 true empty state, heading-only header, 48px spacing, centered group and content-sized CTA on mobile/desktop
+PASS: properties @ 390px
+PASS: documents @ 390px
+PASS: property @ 390px
+PASS: consultation @ 390px
+PASS: consultation/result @ 390px
+PASS: consultation/property @ 390px
+PASS: mypage @ 390px
+PASS: mypage-edit @ 390px
+PASS: properties @ 899px
+PASS: documents @ 899px
+PASS: property @ 899px
+PASS: consultation @ 899px
+PASS: consultation/result @ 899px
+PASS: consultation/property @ 899px
+PASS: mypage @ 899px
+PASS: mypage-edit @ 899px
+PASS: properties @ 900px
+PASS: documents @ 900px
+PASS: property @ 900px
+PASS: consultation @ 900px
+PASS: consultation/result @ 900px
+PASS: consultation/property @ 900px
+PASS: mypage @ 900px
+PASS: mypage-edit @ 900px
+PASS: properties @ 1280px
+PASS: documents @ 1280px
+PASS: property @ 1280px
+PASS: consultation @ 1280px
+PASS: consultation/result @ 1280px
+PASS: consultation/property @ 1280px
+PASS: mypage @ 1280px
+PASS: mypage-edit @ 1280px
+PASS: properties @ 1600px
+PASS: documents @ 1600px
+PASS: property @ 1600px
+PASS: consultation @ 1600px
+PASS: consultation/result @ 1600px
+PASS: consultation/property @ 1600px
+PASS: mypage @ 1600px
+PASS: mypage-edit @ 1600px
+PASS: R58 completed and blank cards align on desktop, add card matches its row, mobile retains natural heights
+PASS: remaining route widths, six questions and conditional document/registration flag @390
+PASS: remaining route widths, six questions and conditional document/registration flag @900
+PASS: remaining route widths, six questions and conditional document/registration flag @1280
+PASS: R38-5/R38-6 detail back link, title, menu, next card, desktop columns, mobile stacked rows and all four live metrics
+PASS: R38-8 common typography, input corners, readable paper values and responsive mypage/consultation rows
+PASS: R40 mobile top nav hidden, row-only profile edit, 44px touch targets, short CTA, provenance and optional figure visibility
+PASS: R41-1 card scale/shadow without border/band colour changes; R46 inactive sidebar grey surface with 150ms transition and unchanged selected state; primary dark-navy focus preserved
+PASS: R43 fixed left sidebar, centered 960px main column with equal side margins and 32px padding, unchanged mobile/public layouts
+PASS: form validation blocks invalid progress, retains values, focuses first error and displays 14px red messages directly below fields without mobile/desktop overflow
+PASS: R48 shared document rows, right-aligned acquisition link, consistent padding/natural height in both acquisition states on mobile/desktop
+PASS: reference buttons/focus, public screens without sidebar, responsive shell and preserved card interactions
+PASS: R57 authenticated and public logo navigation @390
+PASS: R57 authenticated and public logo navigation @1280</pre><iframe id="frame" style="border: 0px; height: 1000px; width: 1280px;" src="../Akiya Compass 疑似モック（ラフ）.html#properties"></iframe>
+<script>
+(async () => {
+  const output = document.getElementById('results'), frame = document.getElementById('frame');
+  const wait = () => new Promise(resolve => setTimeout(resolve, 60));
+  const assert = (condition, message) => { if (!condition) throw new Error(message); };
+  const results = [];
+  try {
+    const loaded = new Promise(resolve => frame.onload = resolve);
+    frame.src = '../Akiya Compass 疑似モック（ラフ）.html#properties'; await loaded;
+    const w = frame.contentWindow, d = frame.contentDocument;
+    const style = el => w.getComputedStyle(el);
+    const finish = el => { style(el); el.getAnimations({subtree:true}).forEach(animation => animation.finish()); };
+    // Keep functional/layout fixtures immediate; the motion suite tests real timing separately.
+    w.matchMedia = query => ({ matches: query==='(prefers-reduced-motion: reduce)', media:query, addEventListener() {} });
+    const route = async name => { w.location.hash = name; await wait(); finish(d.querySelector('#app')); };
+    for (const width of [390,899,900,1280,1600]) {
+      frame.style.width = width + 'px'; await route('top');
+      const desktop = width >= 900, pc = d.querySelector('.landing-desktop'), phone = d.querySelector('.landing-mobile');
+      assert(style(d.querySelector('.site-header')).display === 'none' && d.querySelector('.site-sidebar').hidden && !d.querySelector('#app .property-navigation'), 'Top without application navigation');
+      assert(d.documentElement.scrollWidth <= width + 1, 'Top no overflow @' + width);
+      assert((style(pc).display !== 'none') === desktop && (style(phone).display !== 'none') !== desktop, 'Responsive top composition');
+      if (desktop) {
+        assert(pc.getBoundingClientRect().width <= 1200 && style(pc).padding === '48px' && style(pc).gap === '48px' && style(pc).alignItems === 'center', 'PC top shell');
+        assert(d.querySelector('.landing-start').getBoundingClientRect().width === 400 && style(d.querySelector('.landing-start')).padding === '32px' && style(d.querySelector('.landing-start')).borderRadius === '10px', 'Start card geometry');
+        const heading = d.querySelector('.landing-introduction h1');
+        assert(style(heading).fontSize === '24px' && style(heading).lineHeight === '32px' && style(heading).marginTop === '48px' && !heading.querySelector('br'), 'Natural top heading wrapping');
+        assert(d.querySelector('.landing-step-number').getBoundingClientRect().width === 40 && style(d.querySelector('.landing-steps')).gap === '24px', 'PC numbered steps');
+      } else {
+        assert(style(d.querySelector('.screen--top')).backgroundColor === 'rgb(12, 68, 124)' && style(phone).padding === '48px 24px 32px', 'Navy mobile top and padding');
+        const mark = d.querySelector('.landing-mobile-mark'); assert(mark.getBoundingClientRect().width === 128 && !mark.querySelector('rect'), '128px white mark without square');
+        const hero=d.querySelector('.landing-mobile-hero'), brand=d.querySelector('.landing-mobile-brand'), wordmark=d.querySelector('.landing-mobile-wordmark');
+        assert(style(hero).justifyContent==='center' && style(hero).flexGrow==='1', 'Brand group centered in space above bottom actions');
+        assert(brand.children[0]===mark && brand.children[1]===wordmark && brand.children[2].classList.contains('landing-mobile-lead'), 'SVG mark, SVG wordmark and HTML tagline in order');
+        assert(!d.querySelector('.landing-mobile-steps')&&!d.querySelector('.landing-mobile-points'), 'R51 mobile has no steps or explanatory bullets');
+        assert(style(wordmark.querySelector('text')).fill==='rgb(255, 255, 255)'&&style(wordmark.querySelectorAll('tspan')[1]).fill==='rgb(55, 138, 221)'&&wordmark.querySelector('text').getAttribute('font-family')==='Arial, Helvetica, sans-serif','R51 supplied SVG wordmark in white and blue');
+        const primary = d.querySelector('.landing-mobile-start'), login = d.querySelector('.landing-mobile-login');
+        assert(style(primary).backgroundColor === 'rgb(255, 255, 255)' && style(primary).color === 'rgb(12, 68, 124)' && primary.getBoundingClientRect().height >= 48, 'White mobile primary');
+        assert(style(login).color === 'rgb(255, 255, 255)' && login.getBoundingClientRect().height >= 44, 'White mobile login link');
+        assert(Math.abs(phone.getBoundingClientRect().bottom - login.getBoundingClientRect().bottom - 32) < 1, 'Actions at bottom with 32px clearance');
+      }
+      results.push('PASS: R38-7 top @' + width);
+    }
+    for(const [width,height] of [[320,568],[390,844],[430,932],[844,390]]) {
+      frame.style.width=width+'px';frame.style.height=height+'px';await route('top');
+      const phone=d.querySelector('.landing-mobile'), hero=d.querySelector('.landing-mobile-hero'), brand=d.querySelector('.landing-mobile-brand'), actions=d.querySelector('.landing-mobile-actions');
+      assert(d.documentElement.scrollWidth<=width+1,'Splash has no horizontal overflow');
+      const heroBounds=hero.getBoundingClientRect();
+      const brandBounds=brand.getBoundingClientRect();
+      assert(Math.abs((brandBounds.top+brandBounds.bottom)/2-(heroBounds.top+heroBounds.bottom)/2)<1,'R51 brand forms one centered group above actions');
+      if(height>=568)assert((brandBounds.top+brandBounds.bottom)/2<height*.5&&(brandBounds.top+brandBounds.bottom)/2>height*.35,'R51 brand slightly above viewport center');
+      assert(brandBounds.bottom<=actions.getBoundingClientRect().top-24,'Brand remains separated from bottom actions');
+      if(height>=568) assert(phone.getBoundingClientRect().height<=height+1,'Splash fits portrait viewport without forced scrolling: '+JSON.stringify({width,height,phone:phone.getBoundingClientRect().height,hero:heroBounds.height,brand:brand.getBoundingClientRect().height,actions:actions.getBoundingClientRect().height}));
+      results.push('PASS: centered mobile splash @'+width+'x'+height);
+    }
+    frame.style.height='1000px';
+    await route('properties');
+    for (const width of [390,1280]) {
+      frame.style.width = width + 'px'; await wait();
+      const empty = d.querySelector('.properties-empty-state'), add = empty.querySelector('.properties-empty-add');
+      assert(!empty.hidden && !d.querySelector('.properties-empty'), 'True zero-property state');
+      assert(style(d.querySelector('.properties-count')).display === 'none' && style(d.querySelector('.properties-header-add')).display === 'none', 'Empty heading has no count or add action');
+      assert(style(d.querySelector('.property-add-wrapper')).display === 'none', 'No dashed add card when empty');
+      assert(style(empty).flexDirection === 'column' && style(empty).alignItems === 'center' && style(empty).gap === '16px' && style(empty).paddingTop === '48px' && style(empty).paddingBottom === '48px', 'Empty state group geometry');
+      assert(Math.abs(empty.getBoundingClientRect().top - d.querySelector('.properties-list-heading').getBoundingClientRect().bottom - 48) < 1, '48px heading-to-empty spacing');
+      const emptyTitle = empty.querySelector('h2'), description = empty.querySelector('p'), icon = empty.querySelector('.property-card-icon');
+      assert(emptyTitle.textContent === 'まだ物件がありません' && style(emptyTitle).fontSize === (width >= 900 ? '24px' : '20px') && style(emptyTitle).lineHeight === (width >= 900 ? '32px' : '28px'), 'Empty heading');
+      assert(description.textContent === '次にやること：空き家の所在地を入力して、手続きを始めましょう' && style(description).fontSize === (width >= 900 ? '16px' : '14px') && style(description).lineHeight === (width >= 900 ? '28px' : '22.4px') && description.getBoundingClientRect().width <= 320, 'Empty explanation');
+      assert(icon.getBoundingClientRect().width === 56 && icon.querySelector('svg').getBoundingClientRect().width === 32, 'Empty house icon');
+      assert(add.getBoundingClientRect().width < empty.getBoundingClientRect().width && add.textContent === '物件を追加する', 'Content-sized empty CTA');
+      assert((style(d.querySelector('.site-sidebar')).display !== 'none') === (width >= 900), 'Normal empty-state navigation');
+    }
+    results.push('PASS: R38-4 true empty state, heading-only header, 48px spacing, centered group and content-sized CTA on mobile/desktop');
+    for (let index = 0; index < 2; index++) { d.querySelector(index === 0 ? '.properties-empty-add' : '.properties-header-add').click(); await wait(); await route('properties'); }
+    for (const width of [390,899,900,1280,1600]) {
+      frame.style.width = width + 'px';
+      for (const name of ['properties','documents','property','consultation','consultation/result','consultation/property','mypage','mypage-edit']) {
+        await route(name);
+        const desktop = width >= 900, sidebar = d.querySelector('.site-sidebar');
+        const shell = d.querySelector('.app-shell'), main = d.querySelector('#app');
+        const screen = main.firstElementChild, content = screen.querySelector('.screen-content');
+        assert(d.documentElement.scrollWidth <= width + 1, name + ': horizontal overflow @' + width);
+        assert((style(sidebar).display !== 'none') === desktop, name + ': sidebar visibility @' + width);
+        if (!desktop) assert(style(d.querySelector('.site-header nav')).display === 'none' && style(d.querySelector('.site-header')).display !== 'none', 'Mobile nav hidden; logo header remains');
+        if (desktop) {
+          const bounds = shell.getBoundingClientRect(), side = sidebar.getBoundingClientRect();
+          const mainBounds = main.getBoundingClientRect();
+          assert(bounds.left === 0 && Math.abs(bounds.width - d.documentElement.clientWidth) < 1, 'Shell spans viewport without centering');
+          assert(style(sidebar).position === 'fixed' && side.left === 0 && side.top === 0 && Math.abs(side.height - w.innerHeight) < 1, 'Sidebar fixed to left viewport edge at full height');
+          assert(mainBounds.left >= 240 && Math.abs(mainBounds.width - Math.min(960,d.documentElement.clientWidth-240)) < 1, 'Main keeps its existing maximum width after sidebar');
+          assert(Math.abs((mainBounds.left-240) - (d.documentElement.clientWidth-mainBounds.right)) < 1, name + ': content column centered within main region');
+          assert(side.width === 240 && style(main).paddingLeft === '32px' && style(main).paddingRight === '32px', '240px sidebar and 32px main padding');
+          assert(style(sidebar).paddingTop === '32px' && style(sidebar).paddingLeft === '16px' && style(sidebar).paddingBottom === '24px', 'Sidebar padding');
+          assert(style(sidebar).borderRightColor === 'rgb(217, 217, 217)', 'Sidebar divider');
+          assert(style(d.querySelector('.site-header')).display === 'none', 'No desktop top header');
+          const active = sidebar.querySelector('[aria-current="page"]');
+          if (active) finish(active);
+          assert(active && style(active).backgroundColor === 'rgb(230, 241, 251)' && style(active).color === 'rgb(12, 68, 124)', 'Active sidebar item');
+          assert(sidebar.querySelector('nav svg').getAttribute('stroke-width') === '2', 'Sidebar SVG weight');
+          assert(style(sidebar.querySelector('.sidebar-brand .brand-icon')).width === '40px', '40px sidebar brand');
+          assert(style(sidebar.querySelector('.brand-wordmark')).fontSize === '18px', '18px wordmark');
+          assert(sidebar.querySelector('.sidebar-applicant-name').textContent === '山田 花子', 'Shared applicant name');
+          const nav = screen.querySelector('.property-navigation');
+          if (nav) assert(style(nav).display === 'none', 'No duplicate desktop navigation');
+        } else {
+          const gutterRegion = name === 'property' ? screen : content;
+          assert(style(gutterRegion).paddingLeft === '24px' && style(gutterRegion).paddingRight === '24px', name + ': 24px mobile gutters');
+          const header = d.querySelector('.site-header');
+          assert(style(header).position === 'sticky' && main.getBoundingClientRect().top >= header.getBoundingClientRect().bottom, name + ': sticky logo header reserves space');
+          if (name === 'documents') {
+            w.scrollTo(0, d.documentElement.scrollHeight); await wait();
+            assert(w.scrollY > 0 && Math.abs(header.getBoundingClientRect().top) < 1, 'Checklist scrolls beneath the logo header');
+            w.scrollTo(0, 0);
+          }
+        }
+        if (name === 'properties') {
+          assert(!screen.querySelector('.properties-header label') && screen.querySelector('.properties-header input').type === 'hidden', 'No search UI on desktop or mobile');
+          const title = screen.querySelector('.properties-list-title');
+          assert(style(title).fontSize === (desktop ? '24px' : '20px') && style(title).lineHeight === (desktop ? '32px' : '28px') && style(title).color === 'rgb(12, 68, 124)', 'Property heading');
+          assert(screen.querySelector('.properties-count').textContent === '2件の空き家', 'Live property count');
+          const cards = [...screen.querySelectorAll('.property-card-wrapper')], add = screen.querySelector('.property-add-button');
+          const a = cards[0].getBoundingClientRect(), b = cards[1].getBoundingClientRect();
+          const twoColumns = desktop;
+          assert(twoColumns ? Math.abs(a.top - b.top) < 1 && b.left > a.left : b.top > a.top, 'Cards fit main width');
+          assert(style(content).gap === '24px' && style(content).alignItems === (desktop ? 'stretch' : 'start'), '24px grid gap and responsive alignment');
+          assert(Math.abs(a.top - screen.querySelector('.properties-list-heading').getBoundingClientRect().bottom - (desktop ? 32 : 24)) < 1, 'Responsive heading-to-grid spacing');
+          if (!desktop) {
+            const header = screen.querySelector('.properties-header'), addButton = screen.querySelector('.properties-header-add');
+            assert(style(header).paddingTop === '32px' && style(header).paddingLeft === '24px', 'Mobile top/side spacing');
+            assert(style(addButton).display === 'none', 'R44 mobile header add button is hidden');
+            assert(add.getClientRects().length === 1 && add.closest('.property-add-wrapper') === content.lastElementChild, 'R44 only trailing add card is visible');
+          }
+          if (desktop) {
+            assert(screen.querySelector('.properties-header-add').getClientRects().length === 1, 'R44 desktop header add remains visible');
+            assert(Math.abs(a.height - b.height) < 1 && add.getBoundingClientRect().height >= 250, 'Equal card heights and a usable standalone add card');
+          }
+          else assert(Math.abs(add.getBoundingClientRect().width - a.width) < 1, 'Mobile add/card width');
+          const cardBody = screen.querySelector('.property-card-body'), cardMain = screen.querySelector('.property-card-main');
+          assert(style(cardBody).borderRadius === '10px' && style(cardBody).borderTopColor === 'rgb(217, 217, 217)' && style(cardMain).padding === '24px', 'Card border/radius/padding');
+          const icon = screen.querySelector('.property-card-main .property-card-icon');
+          assert(icon.getBoundingClientRect().width === 56 && style(icon).borderRadius === '10px' && icon.querySelector('svg').getBoundingClientRect().width === 32, 'House icon frame');
+          const progress = screen.querySelector('.property-card-progress').getBoundingClientRect(), updated = screen.querySelector('.property-updated').getBoundingClientRect();
+          assert(style(screen.querySelector('.property-card-progress')).marginTop === '16px' && Math.abs(updated.top - progress.bottom - 8) < 1, 'New progress/update rhythm');
+          const progressBar = screen.querySelector('.property-card-progress-bar');
+          assert(progressBar.getBoundingClientRect().height === 8 && style(progressBar).borderRadius === '4px', '8px progress bar');
+          assert(screen.querySelector('.property-card-progress-label').textContent === '進み具合　0／7件', 'Full-width progress separators');
+          assert(/^最終更新：\d+年\d+月\d+日$/.test(screen.querySelector('.property-updated').textContent), 'Full-year update date');
+          const band = screen.querySelector('.property-card-next');
+          assert(style(band).fontSize === '16px' && style(band).borderBottomLeftRadius === '9px' && band.getBoundingClientRect().height >= 48, 'Bottom action band');
+          if (width === 1280) {
+            const card = screen.querySelector('.property-card'); card.focus(); finish(card);
+            assert(style(card).transform.startsWith('matrix(1.01,') && style(card).boxShadow !== 'none', 'Preserved card scale/shadow');
+            assert(style(card.firstElementChild).borderTopColor === 'rgb(217, 217, 217)' && style(card.querySelector('.property-card-next')).backgroundColor === 'rgb(230, 241, 251)', 'Card border and band keep their resting colours');
+            assert(style(card).outlineWidth === '2px' && style(card).outlineOffset === '2px', 'Keyboard outline');
+            card.blur(); finish(card);
+            const toggle = screen.querySelector('.property-menu-toggle'); toggle.focus(); finish(toggle);
+            assert(toggle.getBoundingClientRect().width === 44 && style(toggle).borderRadius === '8px' && style(toggle).backgroundColor === 'rgb(242, 242, 242)', 'Overflow control shape/focus');
+            toggle.click();
+            const menu = screen.querySelector('.property-menu');
+            assert(menu.getBoundingClientRect().width === 208 && style(menu).top === '80px' && style(menu).right === '24px' && style(menu).padding === '8px' && style(menu).borderRadius === '10px', 'Menu geometry');
+            assert(menu.children[0].textContent === '名前を変える' && menu.children[1].textContent === '削除する', 'Menu labels');
+            assert(style(menu.children[1]).borderTopWidth === '1px' && style(menu.children[1]).color === 'rgb(197, 0, 0)', 'Delete divider and colour');
+            assert(menu.children[1].getBoundingClientRect().height >= 44, '44px list delete target');
+            toggle.click();
+            toggle.blur(); finish(toggle);
+          }
+        }
+        if (name === 'documents') {
+          const groups = [...screen.querySelectorAll('.document-group')];
+          assert(groups.length === 2 && groups[0].children.length === 2 && groups[1].children.length === 5, 'Checklist groups preserved');
+          for (const link of screen.querySelectorAll('.document-guide-link')) assert(link.querySelector('svg').getAttribute('stroke-width') === '2' && style(link).gap === '8px', 'Guide link icon');
+        }
+        if (name === 'property' && desktop) {
+          const back = screen.querySelector('.detail-back'), heading = screen.querySelector('.detail-heading-row'), next = screen.querySelector('.detail-next-card');
+          assert(back.querySelector('svg').getBoundingClientRect().width === 24 && style(back).gap === '8px' && back.getBoundingClientRect().height >= 44, 'Detail back link');
+          assert(screen.querySelector('.detail-back-row').getBoundingClientRect().height === 44, 'No legacy padding around detail back row');
+          assert(Math.abs(heading.getBoundingClientRect().top - screen.querySelector('.property-header').getBoundingClientRect().bottom - 8) < 1, '8px detail heading spacing');
+          assert(style(screen.querySelector('.detail-title')).fontSize === (desktop ? '24px' : '20px') && style(screen.querySelector('.detail-title')).lineHeight === (desktop ? '32px' : '28px'), 'Detail property title');
+          assert(style(next).padding === '24px' && style(next).marginTop === '24px' && style(next).backgroundColor === 'rgb(230, 241, 251)' && style(next).borderRadius === '10px', 'Desktop next action card');
+          assert(screen.querySelectorAll('.detail-info-card .detail-data-row').length === 6 && screen.querySelectorAll('.detail-progress-card .detail-data-row').length === 4, 'Six answer rows and all four progress rows');
+          for (const row of screen.querySelectorAll('.detail-data-row')) {
+            assert(style(row).gridTemplateColumns.startsWith('160px ') && style(row).gap === '16px' && row.getBoundingClientRect().height >= 64 && style(row).paddingLeft === '24px', 'Desktop detail row geometry');
+            assert(row.querySelector('.detail-row-action').getBoundingClientRect().height >= 44, '44px desktop edit/view target');
+          }
+          assert(screen.querySelector('.detail-menu .property-menu-toggle') && style(screen.querySelector('.detail-next-note')).display !== 'none', 'Detail menu and desktop explanation');
+        }
+        if (name === 'property' && !desktop) {
+          assert(style(screen).paddingTop === '16px' && parseFloat(style(screen).paddingBottom) >= screen.querySelector('.property-navigation').getBoundingClientRect().height + 32, 'Mobile detail padding clears navigation plus 32px');
+          const identity = screen.querySelector('.detail-heading-identity'), next = screen.querySelector('.detail-next-card');
+          assert(style(identity).flexDirection === 'column' && style(identity).gap === '8px', 'Mobile title and warning chip stack');
+          assert(style(next).padding === '16px' && style(next).marginTop === '16px' && style(next).flexDirection === 'column', 'Mobile next-action card');
+          assert(style(screen.querySelector('.detail-next-note')).display === 'none', 'No mobile supplementary copy');
+          const nextButton = next.querySelector('.primary-button');
+          assert(Math.abs(nextButton.getBoundingClientRect().width - next.getBoundingClientRect().width + 32) < 1, 'Full-width next action button');
+          assert(Math.abs(nextButton.getBoundingClientRect().top - next.querySelector('.detail-next-title').getBoundingClientRect().bottom - 8) < 1, '8px mobile title-to-button spacing');
+          assert(screen.querySelectorAll('.detail-progress-card .detail-data-row').length === 4, 'All four mobile metric rows');
+          for (const row of screen.querySelectorAll('.detail-data-row')) {
+            const label = row.querySelector('dt'), value = row.querySelector('dd'), action = row.querySelector('.detail-row-action');
+            assert(row.getBoundingClientRect().height >= 64 && style(row).paddingLeft === '16px', 'Mobile row sizing');
+            assert(action.getBoundingClientRect().height >= 44, '44px mobile edit/view target');
+            assert(value.getBoundingClientRect().top >= label.getBoundingClientRect().bottom && action.getBoundingClientRect().left > value.getBoundingClientRect().left, 'Mobile label above value, action at right');
+          }
+          assert(screen.querySelector('.detail-menu .property-menu-toggle'), 'Mobile detail menu');
+        }
+        if (name === 'consultation') {
+          assert(style(screen.querySelector('.property-header')).display === 'none', 'General consultation has no property header');
+          const back = screen.querySelector('button[data-route="result"]');
+          assert(style(back).display === 'none', 'General consultation has no result back button');
+          assert(!screen.querySelector('.consultation-guidance'), 'No personalized block in general mode');
+          assert(screen.querySelectorAll('.consultation-material').length === 4 && style(screen.querySelector('.consultation-list')).display !== 'none', 'Four general rows with materials');
+          for (const row of screen.querySelectorAll('.common-consultation-row')) {
+            const label = row.querySelector('.common-data-label'), value = row.querySelector('.common-data-value');
+            assert(row.getBoundingClientRect().height >= 64 && style(row).paddingLeft === (desktop ? '24px' : '16px'), 'Consultation row spacing');
+            assert(style(label).fontSize === '14px' && style(value).fontSize === '16px' && style(value).fontWeight === '700', 'Consultation row type');
+            if (desktop) assert(style(row).gridTemplateColumns.startsWith('160px '), 'Consultation fixed label column');
+            else assert(value.getBoundingClientRect().top >= label.getBoundingClientRect().bottom, 'Mobile consultation stacked values');
+          }
+        }
+        if (name === 'mypage') {
+          assert(![...screen.querySelectorAll('button')].some(button=>button.textContent==='編集する') && !screen.textContent.includes('本人情報の変更は'), 'Only row edit actions on mypage');
+          assert(screen.querySelectorAll('.common-data-row').length === 3 && style(screen.querySelector('.common-data-list')).borderRadius === '10px', 'Mypage grouped rows');
+          for (const row of screen.querySelectorAll('.common-data-row')) {
+            assert(row.getBoundingClientRect().height >= 64 && style(row.querySelector('dd')).fontSize === '16px' && style(row.querySelector('dd')).fontWeight === '700', 'Mypage common row type');
+            assert(row.querySelector('.common-data-action').hash === '#mypage-edit', 'Mypage row edit route');
+            if (desktop) assert(style(row).gridTemplateColumns.startsWith('160px '), 'Mypage fixed label column');
+            else assert(row.querySelector('dd').getBoundingClientRect().top >= row.querySelector('dt').getBoundingClientRect().bottom, 'Mobile mypage stacked values');
+          }
+        }
+        const bottomNav = screen.querySelector('.property-navigation');
+        if (!desktop && bottomNav) {
+          assert(style(bottomNav).position === 'fixed' && style(bottomNav).backgroundColor === 'rgba(255, 255, 255, 0.85)' && style(bottomNav).backdropFilter === 'blur(16px)', 'Fixed frosted bottom navigation');
+          assert(style(bottomNav).paddingTop === '8px' && style(bottomNav).paddingLeft === '16px' && parseFloat(style(bottomNav).paddingBottom) >= 24 && style(bottomNav).gap === '8px', 'Navigation padding/gap');
+          for (const tab of bottomNav.children) {
+            assert(tab.querySelector('svg').getBoundingClientRect().width === 24 && tab.querySelector('.property-navigation-label').textContent && style(tab).flexDirection === 'column' && style(tab).gap === '8px' && tab.getBoundingClientRect().height >= 64 && style(tab).borderRadius === '10px', 'Icon and label tab geometry');
+            const active = tab.hasAttribute('aria-current');
+            assert(style(tab).color === (active ? 'rgb(12, 68, 124)' : 'rgb(26, 26, 26)'), 'Navigation colours');
+            if (active) assert(style(tab).backgroundColor === 'rgb(230, 241, 251)' && style(tab).fontWeight === '700', 'Active tab surface');
+          }
+          assert(parseFloat(style(screen).paddingBottom) >= bottomNav.getBoundingClientRect().height, 'Content clears fixed navigation');
+        }
+        if (name.startsWith('consultation/')) {
+          assert(style(screen.querySelector('.property-header')).display !== 'none', 'Property consultation header visible');
+          const origin = name.endsWith('result') ? 'result' : 'property';
+          assert(screen.querySelector('.property-header a').hash === '#' + origin, 'Top back link follows origin');
+          assert(screen.querySelector('.property-header a').textContent === (origin === 'result' ? '状況の整理に戻る' : '物件詳細に戻る'), 'Context-specific back label');
+          assert(style(screen.querySelector('button[data-route="' + origin + '"]')).display !== 'none', 'Property consultation back button visible');
+          assert(d.querySelector('.site-sidebar nav [aria-current="page"]').hash === '#properties', 'Property consultation stays in property context');
+          assert(screen.querySelector('.consultation-add').textContent === '状況を入力する', 'Unanswered consultation hearing action');
+        }
+        results.push('PASS: ' + name + ' @ ' + width + 'px');
+      }
+    }
+    frame.style.width = '1280px'; await route('property');
+    const sideLinks=[...d.querySelectorAll('.site-sidebar nav a')];
+    const inactive=sideLinks.find(link=>!link.hasAttribute('aria-current'));
+    finish(inactive);
+    inactive.focus(); finish(inactive);
+    assert(style(inactive).backgroundColor==='rgb(242, 242, 242)' && style(inactive).color==='rgb(26, 26, 26)' && style(inactive.querySelector('svg')).color==='rgb(26, 26, 26)', 'R46 inactive sidebar gets grey surface with unchanged text/icon colours');
+    assert(style(inactive).transitionProperty==='background-color' && style(inactive).transitionDuration==='0.15s', 'R46 background-only 150ms transition');
+    inactive.blur();finish(inactive);
+    const selected=sideLinks.find(link=>link.hasAttribute('aria-current'));selected.focus();finish(selected);
+    assert(style(selected).backgroundColor==='rgb(230, 241, 251)' && style(selected).color==='rgb(12, 68, 124)' && style(selected).fontWeight==='700', 'Selected sidebar state stays pale blue/navy/bold');
+    const primary = d.querySelector('.property-primary'); primary.focus(); finish(primary);
+    assert(style(primary).backgroundColor === 'rgb(9, 54, 106)' && style(primary).fontSize === '16px' && style(primary).borderRadius === '8px', 'Primary reference styling');
+    const secondary = d.querySelector('.secondary-button'); secondary.focus(); finish(secondary);
+    assert(style(secondary).backgroundColor === 'rgb(242, 242, 242)' && style(secondary).borderTopColor === 'rgb(217, 217, 217)' && style(secondary).color === 'rgb(26, 26, 26)', 'Secondary reference styling');
+    assert(style(secondary).textDecorationLine === 'none', 'No link focus underline');
+    const click = async text => { const button = [...d.querySelectorAll('#app button, #app a')].find(el => el.textContent.trim() === text); assert(button, 'Preview control: ' + text); button.click(); await wait(); };
+    await route('hearing/location');
+    const addressInput = d.querySelector('#address'); addressInput.value = '△△町 1-2-3'; addressInput.dispatchEvent(new w.Event('input', {bubbles:true}));
+    await click('次へ'); await click('わからない');
+    await route('hearing/building'); await click('わからない');
+    await route('hearing/usage'); await click('貸し出したい');
+    await route('hearing/heirs'); await click('自分だけ');
+    await route('hearing/ownership'); await click('自分（相続人）に変えた');
+    await route('properties');
+    const warning = d.querySelector('.property-card-alert');
+    assert(style(warning).backgroundColor === 'rgb(255, 195, 0)' && warning.getBoundingClientRect().height === 32 && style(warning.parentElement).marginTop === '16px', 'Yellow chip geometry and colour');
+    const actualCards = [...d.querySelectorAll('.property-card-wrapper')];
+    assert(actualCards[0].getBoundingClientRect().height === actualCards[1].getBoundingClientRect().height, 'Unequal content stretches the desktop row');
+    await route('preview'); await click('この内容で書類を作る');
+    await route('property-preview'); await click('この内容で書類を作る');
+    for (const guide of ['document-guide','document-guide/tax','document-guide/identity','document-guide/map','document-guide/inheritance']) { await route(guide); await click('取得した（手元にあります）'); }
+    await route('properties');
+    const ready = d.querySelector('.property-card-body.is-ready');
+    assert(ready && style(ready.querySelector('.property-card-progress-fill')).backgroundColor === 'rgb(59, 109, 17)', '7/7 green progress bar');
+    assert(ready.querySelector('.status-complete').textContent === '書類がそろいました' && style(ready.querySelector('.status-complete')).backgroundColor === 'rgb(234, 243, 222)', 'Ready chip text and colour');
+    await route('property'); assert(d.querySelector('.detail-next-title').textContent === 'この物件の準備を完了にする' && d.querySelector('.property-primary').textContent === '完了にする', 'Short completion CTA without duplicate title');
+    for(const width of [390,1280]) {
+      frame.style.width=width+'px';await route('documents');await click('この物件の準備を完了にする');
+      assert(w.location.hash==='#property'&&d.querySelector('.detail-next-title').textContent==='市役所の窓口へ提出する','R47 reduced-motion completion goes to property with submission action');
+      await route('documents');const banner=d.querySelector('.document-readiness'),mark=banner.querySelector('.preparation-mark');
+      assert(banner.textContent==='準備は完了しています'&&!d.querySelector('.preparation-complete'),'R47 reopened checklist has static completion and no button');
+      assert(style(banner).backgroundColor==='rgb(234, 243, 222)'&&style(mark.querySelector('.completion-disc')).fill==='rgb(59, 109, 17)'&&style(mark.querySelector('.completion-check')).animationName==='none','R47 static green completion mark');
+      assert(d.documentElement.scrollWidth<=width+1&&mark.getBoundingClientRect().width===40,'R47 banner fits mobile and desktop');
+      await route('properties');
+      const checkCardRow = () => {
+        const cards = [...d.querySelectorAll('.property-card-body')];
+        const heights = cards.map(card => card.getBoundingClientRect().height);
+        assert(!cards[0].querySelector('.property-card-chips') && cards[1].classList.contains('property-card-body--completed'), 'R58 blank and completed records share the list');
+        if (width < 900) {
+          assert(heights[0] < heights[1], 'R58 mobile cards retain natural heights');
+          return;
+        }
+        const bands = cards.map(card => card.querySelector('.property-card-next').getBoundingClientRect());
+        assert(Math.abs(heights[0] - heights[1]) < 1 && Math.abs(bands[0].top - bands[1].top) < 1 && Math.abs(bands[0].bottom - bands[1].bottom) < 1, 'R58 desktop cards and bands align');
+        const search = d.querySelector('.properties-filter-data input');
+        search.value = '1-2-3'; search.dispatchEvent(new w.Event('input', {bubbles:true}));
+        const completed = cards[1].getBoundingClientRect(), add = d.querySelector('.property-add-button').getBoundingClientRect();
+        assert(Math.abs(completed.top - add.top) < 1 && Math.abs(completed.bottom - add.bottom) < 1, 'R58 add card matches its row '+JSON.stringify({completed,add,wrapper:d.querySelector('.property-add-wrapper').getBoundingClientRect(),cards:cards.map(card=>card.textContent)}));
+        search.value = ''; search.dispatchEvent(new w.Event('input', {bubbles:true}));
+      };
+      checkCardRow();
+      if (width >= 900) { frame.style.width = '900px'; await wait(); checkCardRow(); }
+      await route('property');await click('完了を取り消す');
+    }
+    results.push('PASS: R58 completed and blank cards align on desktop, add card matches its row, mobile retains natural heights');
+    for (const name of ['top','login','register','profile']) { await route(name); assert(d.querySelector('.site-sidebar').hidden, name + ': no sidebar'); }
+    for (const width of [390,900,1280]) {
+      frame.style.width = width + 'px';
+      for (const name of ['top','login','register','profile','hearing/location','hearing/inheritance','hearing/building','hearing/usage','hearing/heirs','hearing/ownership','hearing/confirm','analyzing','result','document-guide','document-guide/tax','document-guide/identity','document-guide/map','document-guide/inheritance','document-guide/division','create-document','preview','property-info','property-preview','complete','unsupported']) {
+        await route(name); assert(d.documentElement.scrollWidth <= width + 1, name + ': flow horizontal overflow @' + width);
+        const setValue = (field,value) => { field.value=value;field.dispatchEvent(new w.Event('input',{bubbles:true})); };
+        const checkFieldError = field => {
+          const error=d.getElementById(field.getAttribute('aria-describedby'));
+          assert(field.getAttribute('aria-invalid')==='true' && !error.hidden && style(error).color==='rgb(197, 0, 0)' && style(error).fontSize==='14px', 'Inline validation error in red, associated with field');
+          assert(error.getBoundingClientRect().top>=field.getBoundingClientRect().bottom && d.activeElement===field, 'Error below field; first invalid field receives focus');
+          assert(d.documentElement.scrollWidth<=width+1, 'Error message does not cause overflow');
+        };
+        if(name==='login'||name==='register'||name==='profile') {
+          const fields=[...d.querySelectorAll('#app input')], values=fields.map(field=>field.value);
+          if(name==='profile') {setValue(fields[0],'検証 花子');setValue(fields[1],'長野市');setValue(fields[2],'090');}
+          else {setValue(fields[0],'not-an-email');setValue(fields[1],'password');if(name==='register')setValue(fields[2],'password');}
+          await click(name==='profile'?'登録して始める':name==='register'?'次へ':'ログイン');
+          assert(w.location.hash==='#'+name,'Invalid form stays on screen');checkFieldError(fields[name==='profile'?2:0]);
+          fields.forEach((field,index)=>setValue(field,values[index]));
+        }
+        if(name==='property-info') {
+          const field=d.querySelector('[name="year"]'), value=field.value;setValue(field,'19x0');await click('プレビューを見る');
+          assert(w.location.hash==='#property-info' && field.value==='19x0','Invalid year remains unchanged');checkFieldError(field);setValue(field,value);
+        }
+        if(name==='create-document') {
+          const note=d.querySelector('textarea[name="note"]'), saved=note.value;
+          await click('文章の下書きを作る');
+          const dialog=d.querySelector('.description-draft'), bounds=dialog.getBoundingClientRect();
+          assert(dialog.open && bounds.left>=0 && bounds.right<=width && bounds.height<=w.innerHeight, 'Draft dialog fits viewport');
+          assert(style(dialog.querySelector('.description-draft-text')).fontSize==='16px' && style(dialog.querySelector('.description-draft-materials')).fontSize===(width>=900?'13px':'12px'), 'Readable draft and smaller source material list');
+          assert(dialog.querySelectorAll('.description-draft-materials li').length>0, 'Draft shows actual materials');
+          await click('閉じる');assert(note.value===saved && !dialog.open, 'Closing draft preserves note');
+          // Isolate validation focus from the native dialog's asynchronous focus restoration.
+          await route('preview');await route('create-document');
+          const available=d.querySelector('[name="availableFrom"]'), value=available.value;setValue(available,'　');await click('プレビューを見る');
+          assert(w.location.hash==='#create-document','Required document field blocks preview');checkFieldError(available);setValue(available,value);
+        }
+        if(name.startsWith('hearing/') && name!=='hearing/confirm') {
+          const nav=d.querySelector('.hearing-progress');
+          assert(nav.children.length===6 && d.querySelector('.question-number').textContent.endsWith(' / 6'), 'Exactly six hearing questions and progress steps');
+          assert(nav.getBoundingClientRect().width >= nav.lastElementChild.getBoundingClientRect().right-nav.getBoundingClientRect().left, 'Six progress labels fit inside content');
+        }
+        if(name==='hearing/location') {
+          const city=d.querySelector('#city'), address=d.querySelector('#address');
+          assert(city.tagName==='INPUT' && city.type==='text' && city.placeholder==='例：〇〇市' && !d.querySelector('.answer-options select'), 'Free-text city in existing address mini form');
+          assert(city.className===address.className && city.getBoundingClientRect().width===address.getBoundingClientRect().width, 'Both address fields share existing form geometry');
+        }
+        if(width<900) {
+          assert(style(d.querySelector('.site-header nav')).display === 'none', name + ': no mobile top navigation');
+          if(!['top','login','register','profile'].includes(name)) {
+            const nav=d.querySelector('#app .property-navigation'); assert(nav && style(nav).display!=='none', name + ': mobile bottom navigation available');
+            assert(parseFloat(style(d.querySelector('#app > .screen')).paddingBottom)>=nav.getBoundingClientRect().height,name + ': content clears bottom navigation');
+          }
+        }
+        if(name==='document-guide'||name==='document-guide/map') {
+          const steps=d.querySelectorAll('.guide-online-steps > li');
+          for(const index of [0,1]) {const image=steps[index].querySelector('img');assert(image.complete&&image.naturalWidth>0&&!image.closest('figure').hidden,'R45 embedded official figure visible in step '+(index+1));}
+          const extra=steps[1].querySelectorAll('figure')[1];assert(extra&&extra.querySelector('img').naturalWidth>0&&!extra.hidden,'Second step 2 image appears below existing image');
+          assert(steps[1].querySelector('figure').getBoundingClientRect().bottom<=extra.getBoundingClientRect().top,'Step 2 images are stacked in requested order');
+          assert(steps[3].querySelector('figure').hidden,'R45 missing step 4 figure stays hidden');
+        }
+        if(name==='document-guide'||name==='document-guide/map') for(const figure of d.querySelectorAll('.guide-online-figure')) {
+          const image=figure.querySelector('img'); image.dispatchEvent(new w.Event('error'));assert(style(figure).display==='none','Failed figure and caption hidden');
+          image.dispatchEvent(new w.Event('load'));assert(style(figure).display!=='none','Loaded figure visible');
+          image.dispatchEvent(new w.Event('error'));assert(style(figure).display==='none','Failed figure hides again');
+        }
+        if(name==='property-info') assert(d.querySelector('[data-field="repair"] legend').textContent==='補修の要否（ヒアリングより）','Hearing repair provenance');
+        const standard = d.querySelector('.standard-screen');
+        if (standard) {
+          for (const heading of standard.querySelectorAll('.common-screen-title, h1')) assert(style(heading).fontSize === (width>=900?'24px':'20px') && style(heading).lineHeight === (width>=900?'32px':'28px'), name + ': common title hierarchy');
+          for (const input of standard.querySelectorAll('input:not([type="checkbox"]):not([type="hidden"]),textarea,select')) assert(style(input).borderRadius === '8px' && style(input).fontSize === '16px', name + ': common form controls');
+          const sheet = standard.querySelector('.application-sheet'); if (sheet) assert(style(sheet).borderRadius === '10px' && [...sheet.querySelectorAll('.preview-value')].every(value => style(value).fontSize === '16px'), name + ': paper values stay 16px');
+        }
+      }
+      // Use a new record per width so both acquisition states are tested independently.
+      await route('properties');d.querySelector('.property-add-button').click();await wait();
+      const locationInput=d.querySelector('#address');locationInput.value='確認町 1-2-3';locationInput.dispatchEvent(new w.Event('input',{bubbles:true}));await click('次へ');
+      await route('hearing/building');await click('わからない');
+      await route('hearing/heirs');await click('ほかにいる');
+      await route('hearing/ownership');await click('わからない');
+      await route('documents');
+      assert(d.querySelectorAll('.document-item').length===8 && d.documentElement.scrollWidth<=width+1, 'Conditional eighth document fits grouped list');
+      const checkDivision = expected => {
+        const rows=[...d.querySelectorAll('.document-item')],division=rows.find(row=>row.querySelector('.document-name').textContent==='遺産分割協議書'),reference=rows.find(row=>row.querySelector('.document-name').textContent==='相続の確認書類');
+        const header=division.querySelector(':scope > .document-row'),link=division.querySelector('.document-guide-link'),bounds=header.getBoundingClientRect();
+        assert(header.children.length===4&&header.children[3]===link&&division.children[1].classList.contains('document-reason'),'R48 common title row then explanations');
+        assert(Math.abs(link.getBoundingClientRect().right-bounds.right)<1&&Math.abs(link.getBoundingClientRect().top+link.getBoundingClientRect().height/2-(width>=900?bounds.top+bounds.height/2:header.querySelector('.document-info-button').getBoundingClientRect().top+22))<1,'R48 acquisition link on title row at right edge');
+        assert(division.querySelector('.status-label').textContent===expected,'R48 expected document state');
+        assert(style(division).padding===style(reference).padding&&style(division.querySelector('.document-reason')).lineHeight===style(reference.querySelector('.document-reason')).lineHeight,'R48 shared padding and text rhythm');
+        // Equal text gives equal natural height; longer explanations can wrap normally.
+        const comparison=reference.cloneNode(true);comparison.setAttribute('aria-hidden','true');
+        for(const selector of ['.document-name','.document-reason','.status-label'])comparison.querySelector(selector).textContent=division.querySelector(selector).textContent;
+        comparison.querySelector('.status-label').className=division.querySelector('.status-label').className;
+        division.before(comparison);
+        assert(Math.abs(division.getBoundingClientRect().height-comparison.getBoundingClientRect().height)<1,'R48 same row height for equal content');comparison.remove();
+        assert(d.documentElement.scrollWidth<=width+1,'R48 no horizontal overflow');
+      };
+      checkDivision('未取得');await route('document-guide/division');await click('取得した（手元にあります）');checkDivision('取得済み');
+      await route('document-guide');
+      assert(d.querySelector('.guide-registration-flag') && style(d.querySelector('.guide-registration-flag')).backgroundColor==='rgb(230, 241, 251)' && d.documentElement.scrollWidth<=width+1, 'Registration guidance flag fits guide');
+      await route('hearing/heirs');await click('自分だけ');
+      await route('hearing/ownership');await click('自分（相続人）に変えた');
+      results.push('PASS: remaining route widths, six questions and conditional document/registration flag @' + width);
+    }
+    results.push('PASS: R38-5/R38-6 detail back link, title, menu, next card, desktop columns, mobile stacked rows and all four live metrics');
+    results.push('PASS: R38-8 common typography, input corners, readable paper values and responsive mypage/consultation rows');
+    results.push('PASS: R40 mobile top nav hidden, row-only profile edit, 44px touch targets, short CTA, provenance and optional figure visibility');
+    results.push('PASS: R41-1 card scale/shadow without border/band colour changes; R46 inactive sidebar grey surface with 150ms transition and unchanged selected state; primary dark-navy focus preserved');
+    results.push('PASS: R43 fixed left sidebar, centered 960px main column with equal side margins and 32px padding, unchanged mobile/public layouts');
+    results.push('PASS: form validation blocks invalid progress, retains values, focuses first error and displays 14px red messages directly below fields without mobile/desktop overflow');
+    results.push('PASS: R48 shared document rows, right-aligned acquisition link, consistent padding/natural height in both acquisition states on mobile/desktop');
+    results.push('PASS: reference buttons/focus, public screens without sidebar, responsive shell and preserved card interactions');
+    for (const width of [390, 1280]) {
+      frame.style.width = width + 'px';
+      for (const name of ['properties', 'property', 'hearing/location', 'hearing/confirm', 'result', 'documents', 'document-guide', 'create-document', 'preview', 'complete', 'consultation', 'consultation/property', 'mypage', 'mypage-edit']) {
+        await route(name);
+        const logo = d.querySelector(width < 900 ? '.site-brand' : '.sidebar-brand');
+        assert(logo.getClientRects().length && logo.hash === '#properties', name + ': visible logo points to properties');
+        logo.click(); await wait();
+        assert(w.location.hash === '#properties' && d.querySelector('.screen--properties'), name + ': logo opens properties');
+      }
+      for (const name of ['login', 'register', 'profile']) {
+        await route(name);
+        const logo = d.querySelector('.site-brand');
+        assert(logo.getClientRects().length && logo.hash === '#top', name + ': public logo points to top');
+        logo.click(); await wait();
+        assert(w.location.hash === '#top' && d.querySelector('.screen--top'), name + ': logo opens top');
+      }
+      results.push('PASS: R57 authenticated and public logo navigation @' + width);
+    }
+    if (new URLSearchParams(location.search).has('preview')) {
+      output.hidden = true; document.body.style.margin = '0'; frame.style.cssText = 'border:0;width:100%;height:100vh;display:block'; await route(new URLSearchParams(location.search).get('preview') === 'property' ? 'property' : 'properties');
+    }
+    output.textContent = results.join('\n'); document.title = 'PASS';
+  } catch (error) { output.textContent = results.join('\n') + '\nFAIL: ' + error.stack; document.title = 'FAIL'; }
+})();
+</script>
+</body></html>

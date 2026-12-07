@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>PASS</title>
+</head><body><pre id="results">PASS: mobile scale, 1.4/1.6 line heights, eight one-line document names, control order and no overflow @320
+PASS: mobile scale, 1.4/1.6 line heights, eight one-line document names, control order and no overflow @390
+PASS: mobile scale, 1.4/1.6 line heights, eight one-line document names, control order and no overflow @430
+PASS: mobile scale, 1.4/1.6 line heights, eight one-line document names, control order and no overflow @899
+PASS: all PC screen typography and visible element geometry identical to backup @900
+PASS: all PC screen typography and visible element geometry identical to backup @1280
+PASS: all PC screen typography and visible element geometry identical to backup @1600
+PASS: 3136 mobile text measurements</pre><iframe id="current" style="border: 0px; width: 1600px; height: 844px;" src="../Akiya Compass 疑似モック（ラフ）.html#properties"></iframe><iframe id="baseline" style="border: 0px; width: 1600px; height: 844px;" src="../backups/pre-r54-r55-20261123-062434/Akiya Compass 疑似モック（ラフ）.html#properties"></iframe>
+<script>
+(async () => {
+  const results = [], output = document.getElementById('results');
+  const assert = (condition, message) => { if (!condition) throw new Error(message); };
+  const wait = () => new Promise(resolve => setTimeout(resolve, 60));
+  const routes = ['top','login','register','profile','properties','property',...['location','inheritance','building','usage','heirs','ownership','confirm'].map(step=>'hearing/'+step),'analyzing','result','documents','document-guide','document-guide/tax','document-guide/identity','document-guide/map','document-guide/inheritance','document-guide/division','create-document','property-info','preview','property-preview','complete','consultation','consultation/property','consultation/result','mypage','mypage-edit','unsupported'];
+  async function context(frame, url) {
+    await new Promise(resolve => { frame.onload = resolve; frame.src = url+'#properties'; });
+    const w=frame.contentWindow,d=frame.contentDocument;
+    w.matchMedia=q=>({matches:q==='(prefers-reduced-motion: reduce)',addEventListener(){}});
+    const route=async name=>{w.matchMedia=q=>({matches:name!=='analyzing'&&q==='(prefers-reduced-motion: reduce)',addEventListener(){}});w.location.hash=name;await wait();d.querySelector('#app').getAnimations({subtree:true}).forEach(a=>{if(Number.isFinite(a.effect.getComputedTiming().endTime))a.finish();});};
+    d.querySelector('.properties-empty-add').click();await wait();
+    await route('hearing/heirs');[...d.querySelectorAll('.answer-option')].find(el=>el.textContent==='ほかにいる').click();await wait();
+    return {w,d,route,style:el=>w.getComputedStyle(el)};
+  }
+  function textNodes(d) {
+    return [...d.querySelectorAll('#app *, dialog[open] *')].filter(el=>!el.closest('svg, .brand-wordmark')&&el.getClientRects().length&&[...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()));
+  }
+  function snapshot(c) {
+    return [...c.d.querySelectorAll('#app *, .site-header *, .site-sidebar *, dialog[open] *')].filter(el=>el.getClientRects().length&&!el.closest('svg')).map(el=>{
+      const s=c.style(el),r=el.getBoundingClientRect();
+      return [el.tagName,el.textContent.trim(),s.fontSize,s.fontWeight,s.lineHeight,s.display,s.padding,s.gap,s.borderRadius,Math.round(r.width*100),Math.round(r.height*100)];
+    });
+  }
+  try {
+    const currentFrame=document.getElementById('current'),baselineFrame=document.getElementById('baseline');
+    const current=await context(currentFrame,'../Akiya Compass 疑似モック（ラフ）.html');
+    const baseline=await context(baselineFrame,'../backups/pre-r54-r55-20261123-062434/Akiya Compass 疑似モック（ラフ）.html');
+    let measurements=0;
+    for(const width of [320,390,430,899]) {
+      currentFrame.style.width=width+'px';
+      for(const name of routes) {
+        await current.route(name);
+        assert(current.d.documentElement.scrollWidth<=width+1,name+': no horizontal overflow @'+width);
+        for(const el of textNodes(current.d)) {
+          const s=current.style(el);measurements++;
+          assert(['12px','14px','16px','20px'].includes(s.fontSize),name+': scale '+s.fontSize+' '+el.textContent.trim());
+          assert(Math.abs(parseFloat(s.lineHeight)/parseFloat(s.fontSize)-(el.matches('h1,h2,h3,.common-screen-title,.common-section-title,.question-title,.login-heading,.detail-title,.properties-list-title,.properties-empty-title,.application-title,.detail-heading,.property-info-section,.property-card-title,.detail-next-title,.detail-data-heading,.document-name,.document-group-heading,.application-section-title')?1.4:1.6))<.01,name+': line height '+el.className);
+        }
+        if(name==='documents') {
+          assert(current.d.querySelectorAll('.document-name').length===8,'Includes dynamic division document');
+          for(const heading of current.d.querySelectorAll('.document-row')) {
+            const name=heading.querySelector('.document-name'),info=heading.querySelector('.document-info-button'),chip=heading.querySelector('.status-label'),link=heading.querySelector('.document-guide-link');
+            const range=current.d.createRange();range.selectNodeContents(name);
+            assert(range.getClientRects().length===1&&range.getBoundingClientRect().width<=name.clientWidth+1,'One-line document name: '+name.textContent+' @'+width);
+            assert(current.style(name).fontWeight==='700','Bold document name');
+            assert(info.getBoundingClientRect().width>=44&&info.getBoundingClientRect().height>=44,'Info tap target');
+            assert(info.getBoundingClientRect().right<=chip.getBoundingClientRect().left,'Info then status');
+            if(link)assert(chip.getBoundingClientRect().right<=link.getBoundingClientRect().left&&Math.abs(link.getBoundingClientRect().right-heading.getBoundingClientRect().right)<1,'Acquisition remains right-aligned after status');
+          }
+          current.d.querySelector('.document-info-button').click();await wait();
+          const dialog=current.d.querySelector('dialog[open]');assert(current.style(dialog.querySelector('h2')).fontSize==='20px','Explanation dialog title');dialog.close();
+        }
+        if(name==='create-document') {
+          [...current.d.querySelectorAll('button,a')].find(el=>el.textContent.trim()==='文章の下書きを作る').click();await wait();
+          const dialog=current.d.querySelector('dialog[open]');assert(current.style(dialog.querySelector('.description-draft-materials')).fontSize==='12px','Draft material notes');dialog.close();
+        }
+      }
+      results.push('PASS: mobile scale, 1.4/1.6 line heights, eight one-line document names, control order and no overflow @'+width);
+    }
+    for(const width of [900,1280,1600]) {
+      currentFrame.style.width=baselineFrame.style.width=width+'px';
+      for(const name of routes) {
+        await current.route(name);await baseline.route(name);
+        assert(JSON.stringify(snapshot(current))===JSON.stringify(snapshot(baseline)),'PC unchanged: '+name+' @'+width);
+      }
+      results.push('PASS: all PC screen typography and visible element geometry identical to backup @'+width);
+    }
+    results.push('PASS: '+measurements+' mobile text measurements');
+    output.textContent=results.join('\n');document.title='PASS';
+  } catch(error) { output.textContent=results.join('\n')+'\nFAIL: '+error.stack;document.title='FAIL'; }
+})();
+</script>
+</body></html>

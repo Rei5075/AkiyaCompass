@@ -1,0 +1,66 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><title>Tap checks</title>
+<pre id="results">RUNNING</pre><iframe id="frame" style="border:0;height:844px"></iframe>
+<script>
+(async()=>{
+  const output=document.getElementById('results'),frame=document.getElementById('frame'),measurements=[];
+  const wait=()=>new Promise(resolve=>setTimeout(resolve,30));
+  const assert=(value,message)=>{if(!value)throw new Error(message);};
+  try {
+    for(const width of [320,390,430,899]) {
+      frame.style.width=width+'px';
+      const loaded=new Promise(resolve=>frame.onload=resolve);
+      frame.src=(new URLSearchParams(location.search).get('source')||'../AkIya Compass.html')+'?tap-audit='+width+'#properties';await loaded;
+      const w=frame.contentWindow,d=frame.contentDocument;let quiet=true;
+      w.matchMedia=query=>({matches:quiet,media:query,addEventListener(){}});
+      const finish=()=>d.querySelector('#app').getAnimations({subtree:true}).forEach(animation=>{if(Number.isFinite(animation.effect.getComputedTiming().endTime))animation.finish();});
+      const route=async path=>{w.location.hash=path;await wait();finish();};
+      const visible=el=>el.getClientRects().length&&!el.closest('[hidden],[inert]')&&w.getComputedStyle(el).visibility!=='hidden';
+      const find=text=>[...(d.querySelector('dialog[open]')||d.querySelector('#app')).querySelectorAll('button,a')].find(el=>visible(el)&&(el.textContent.trim()===text||el.getAttribute('aria-label')===text));
+      const click=async text=>{const el=find(text);assert(el,'Missing '+text);el.click();await wait();finish();};
+      const input=(selector,value)=>{const el=d.querySelector(selector);el.value=value;el.dispatchEvent(new w.Event('input',{bubbles:true}));};
+      const audit=state=>{
+        finish();const root=d.querySelector('dialog[open]')||d,seen=new Set();
+        for(const el of root.querySelectorAll('button,a[href],input:not([type="hidden"]),textarea,select,summary,[role="button"],[tabindex="0"]')) {
+          if(el.disabled||!visible(el))continue;
+          const target=el.matches('input[type="checkbox"],input[type="radio"]')?(el.labels?.[0]||el):el;
+          if(seen.has(target))continue;seen.add(target);
+          const bounds=target.getBoundingClientRect(),style=w.getComputedStyle(el);
+          measurements.push({width,state,route:w.location.hash.slice(1),selector:target.tagName.toLowerCase()+(target.id?'#'+target.id:'')+(target.classList.length?'.'+[...target.classList].join('.'):''),label:(el.getAttribute('aria-label')||el.labels?.[0]?.textContent||el.placeholder||el.textContent).trim().replace(/\s+/g,' ').slice(0,100),w:+bounds.width.toFixed(2),h:+bounds.height.toFixed(2),font:style.fontSize,field:el.matches('input:not([type="checkbox"]):not([type="radio"]),textarea,select')});
+        }
+      };
+      audit('empty');
+      await click('物件を追加する');await route('property');audit('unanswered detail');
+      await route('consultation/property');audit('unanswered consultation');
+      await route('create-document');await click('文章の下書きを作る');audit('empty draft dialog');await click('閉じる');
+      await route('hearing/location');input('#address','△△町 1-2-3');await click('次へ');
+      for(const answer of ['わからない','わからない','売却したい','ほかにいる','わからない']){await click(answer);await click('次へ');}
+      const routes=['top','login','register','profile','properties','property','hearing/location','hearing/inheritance','hearing/building','hearing/usage','hearing/heirs','hearing/ownership','hearing/confirm','result','documents','document-guide','document-guide/tax','document-guide/identity','document-guide/map','document-guide/inheritance','document-guide/division','create-document','preview','property-info','property-preview','complete','consultation','consultation/result','consultation/property','mypage','mypage-edit','unsupported'];
+      for(const name of routes){await route(name);audit('screen');}
+      await route('profile');input('[name="name"]','確認 花子');input('[name="address"]','〇〇市');input('[name="phone"]','090-0000-0000');audit('enabled profile submit');
+      quiet=false;await route('analyzing');audit('analysis');quiet=true;
+      await route('property-info');d.querySelector('[data-field="parking"] button').click();audit('parking count visible');
+      for(const check of d.querySelectorAll('.property-unknown input'))check.click();audit('unknown field labels');
+      for(const name of ['properties','property']) {
+        await route(name);d.querySelector('.property-menu-toggle').click();audit('property menu');
+        d.querySelector('.property-rename').click();await wait();audit('rename dialog');await click('キャンセル');
+        d.querySelector('.property-delete').click();await wait();audit('delete dialog');await click('キャンセル');
+      }
+      await route('result');d.querySelector('.concern-action').click();await wait();audit('hearing edit mode');
+      await route('consultation/result');await click('相談メモを見る');audit('consultation memo dialog');await click('閉じる');
+      await route('create-document');await click('文章の下書きを作る');audit('draft dialog');await click('閉じる');
+      await route('documents');
+      for(let index=0;index<d.querySelectorAll('.document-info-button').length;index++){d.querySelectorAll('.document-info-button')[index].click();await wait();audit('document reason '+index);await click('閉じる');}
+      await route('preview');await click('この内容で書類を作る');
+      await route('property-preview');await click('この内容で書類を作る');
+      for(const path of routes.filter(path=>path.startsWith('document-guide'))){await route(path);await click('取得した（手元にあります）');}
+      await route('property');audit('ready property');
+      await route('documents');audit('ready checklist');await click('この物件の準備を完了にする');await route('documents');audit('completed checklist');
+      await route('property');audit('completed property');await route('properties');audit('completed card');
+    }
+    const violations=measurements.filter(item=>item.w<43.99||item.h<43.99);
+    const smallFields=measurements.filter(item=>item.field&&(parseFloat(item.font)<16||item.h<47.99));
+    const report={summary:{measurements:measurements.length,cases:new Set(measurements.map(item=>item.width+' '+item.state+' '+item.route)).size,widths:[320,390,430,899],violations:violations.length,smallFields:smallFields.length},violations,smallFields,measurements};
+    output.textContent=JSON.stringify(report,null,2);document.title=violations.length||smallFields.length?'FAIL':'PASS';
+  }catch(error){output.textContent=JSON.stringify({error:error.stack,measurements},null,2);document.title='FAIL';}
+})();
+</script></html>

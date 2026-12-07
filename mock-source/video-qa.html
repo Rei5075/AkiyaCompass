@@ -1,0 +1,77 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><title>Video checks</title>
+<pre id="results">RUNNING</pre><iframe id="viewer" style="border:0;width:1440px;height:900px"></iframe>
+<script>
+(async()=>{
+  const viewer=document.getElementById('viewer'),output=document.getElementById('results'),results=[];
+  const wait=()=>new Promise(resolve=>setTimeout(resolve,70));
+  const assert=(condition,message)=>{if(!condition)throw new Error(message);};
+  try {
+    const loaded=new Promise(resolve=>viewer.onload=resolve);viewer.src='../mock-video.html';await loaded;
+    const w=viewer.contentWindow,d=viewer.contentDocument,frame=d.querySelector('#mock-screen');
+    for(let attempt=0;attempt<100&&!frame.contentDocument?.querySelector('#app .screen');attempt++)await wait();
+    const appWindow=frame.contentWindow,app=frame.contentDocument;
+    assert(app.querySelector('#app .screen'),'Mock loaded');
+    appWindow.matchMedia=query=>({matches:query==='(prefers-reduced-motion: reduce)',media:query,addEventListener(){}});
+    const finish=()=>app.querySelector('#app').getAnimations({subtree:true}).forEach(animation=>{if(Number.isFinite(animation.effect.getComputedTiming().endTime))animation.finish();});
+    const click=async text=>{const dialog=app.querySelector('dialog[open]'),root=dialog||app.querySelector('#app');const button=[...root.querySelectorAll('button,a')].find(el=>!el.closest('[hidden]')&&(el.textContent.trim()===text||el.getAttribute('aria-label')===text));assert(button,'Mock control: '+text);button.click();await wait();finish();};
+    const input=(selector,value)=>{const field=app.querySelector(selector);field.value=value;field.dispatchEvent(new appWindow.Event('input',{bubbles:true}));};
+    const jump=async screen=>{d.querySelector('[data-screen="'+screen+'"]').click();await wait();finish();assert(appWindow.location.hash==='#'+screen,'Jump to '+screen);};
+    for(const [width,height] of [[1920,1080],[1440,900],[1280,720],[900,600]]) {
+      viewer.style.width=width+'px';viewer.style.height=height+'px';await wait();
+      for(let attempt=0;attempt<10&&Math.abs(d.querySelector('.video-phone').getBoundingClientRect().height-w.innerHeight*.92)>1;attempt++)await wait();
+      const phone=d.querySelector('.video-phone'),bounds=phone.getBoundingClientRect(),style=w.getComputedStyle(phone);
+      assert(Math.abs(bounds.left+bounds.width/2-w.innerWidth/2)<1&&Math.abs(bounds.top+bounds.height/2-w.innerHeight/2)<1,'Phone centered @'+width);
+      assert(Math.abs(bounds.height-w.innerHeight*.92)<1,'92% viewport height @'+width+': '+bounds.height+' vs '+w.innerHeight*.92);
+      assert(style.borderTopWidth==='3px'&&style.borderRadius==='48px'&&style.borderTopColor==='rgb(26, 26, 26)','Phone border');
+      assert(appWindow.innerWidth===402&&appWindow.innerHeight===874,'Exact 402x874 mock viewport');
+      assert(w.getComputedStyle(d.body).backgroundColor==='rgb(255, 255, 255)','White outer page');
+      assert(appWindow.getComputedStyle(app.querySelector('.landing-mobile')).display!=='none'&&appWindow.getComputedStyle(app.querySelector('.landing-desktop')).display==='none','Only mobile composition');
+      assert(appWindow.getComputedStyle(app.querySelector('.site-header')).display==='none','R56 splash has no logo header');
+      const tools=d.querySelector('.video-tools').getBoundingClientRect();assert(tools.left>=bounds.right,'Jump tools remain outside phone');
+      results.push('PASS: centered framed mobile viewport @'+width+'x'+height);
+    }
+    await jump('properties');await click('物件を追加する');assert(appWindow.location.hash==='#hearing/location','Hearing begins inside frame');
+    input('#city','長野市');input('#address','若里 1-2-3');await click('次へ');
+    for(const choice of ['手続きは終わっている','そのまま使えそう','売却したい','自分だけ','自分（相続人）に変えた']){await click(choice);await click('次へ');}
+    assert(appWindow.location.hash==='#hearing/confirm','Six-question confirmation');await click('この内容で進める');await wait();
+    assert(appWindow.location.hash==='#result','Analysis result');
+    await jump('properties');assert(app.querySelector('.property-card-title').textContent==='長野市 若里 1-2-3の家','Jump preserves current record');
+    await jump('hearing/location');assert(app.querySelector('#address').value==='若里 1-2-3','Jump preserves hearing answers');
+    await jump('result');await click('必要な書類を見る');
+    const hiddenScrollbars=app.querySelector('#video-hidden-scrollbars');
+    assert(w.getComputedStyle(d.documentElement).overflow==='hidden'&&w.getComputedStyle(d.body).overflow==='hidden','R54 outer page cannot scroll');
+    w.scrollTo(0,200);assert(w.scrollY===0,'R54 outer page stays fixed');
+    for(const screen of ['hearing/inheritance','documents','hearing/location','documents']) {
+      appWindow.location.hash=screen;await wait();finish();
+      assert(app.querySelector('#video-hidden-scrollbars')===hiddenScrollbars,'R54 scrollbar CSS survives hash navigation');
+      assert(appWindow.getComputedStyle(app.documentElement).scrollbarWidth==='none'&&appWindow.getComputedStyle(app.body).scrollbarWidth==='none','R54 Firefox scrollbar rule');
+      for(const el of [app.documentElement,app.body,...app.querySelectorAll('#app *')].filter(el=>el.getClientRects().length&&!el.closest('svg'))) {
+        assert(appWindow.getComputedStyle(el).scrollbarWidth==='none'&&appWindow.getComputedStyle(el,'::-webkit-scrollbar').display==='none','R54 hidden scrollbars on all elements');
+      }
+      assert(app.scrollingElement.scrollHeight>appWindow.innerHeight,'R54 long screen: '+screen);
+      const header=app.querySelector('.site-header'), nav=app.querySelector('.property-navigation');
+      assert(app.querySelector('#app').getBoundingClientRect().top>=header.getBoundingClientRect().bottom,'R56 content starts below the logo header');
+      appWindow.scrollTo(0,app.scrollingElement.scrollHeight);await wait();
+      assert(appWindow.scrollY>0,'R54 inner scroll still works: '+screen);
+      const headerBounds=header.getBoundingClientRect(), navBounds=nav.getBoundingClientRect(), headerStyle=appWindow.getComputedStyle(header);
+      assert(Math.abs(headerBounds.top)<1&&headerStyle.backgroundColor==='rgb(255, 255, 255)'&&headerStyle.borderBottomWidth==='1px','R56 opaque logo header stays at the top');
+      assert(header.contains(app.elementFromPoint(10,headerBounds.height/2)),'R56 logo header stays above content');
+      assert(headerBounds.bottom<navBounds.top&&Math.abs(navBounds.bottom-appWindow.innerHeight)<1,'R56 bottom nav stays separate');
+      appWindow.scrollTo(0,0);
+    }
+    results.push('PASS: R54 outer page fixed, all inner scrollbars hidden, hearing/checklist scroll and hash navigation preserve scrollbar CSS');
+    results.push('PASS: R56 iframe logo header stays above content at the bottom of long screens and clears the bottom nav');
+    await click('書類を作る');
+    await click('文章の下書きを作る');assert(app.querySelector('dialog[open]'),'Draft dialog works inside phone');await click('この文章を使う');
+    await click('プレビューを見る');await jump('preview');assert(app.querySelector('.application-sheet').textContent.includes('長野市 若里 1-2-3'),'Preview retains entered values');
+    await click('この内容で書類を作る');assert(appWindow.location.hash==='#complete','Document creation works');
+    await click('チェックリストに戻る');assert(app.querySelector('.document-item .status-label').textContent==='作成済み','Created state retained');
+    const tools=d.querySelector('.video-tools');d.querySelector('#hide-tools').click();assert(tools.hidden&&w.location.search.includes('hide=1'),'Hide links for recording');
+    app.body.dispatchEvent(new appWindow.KeyboardEvent('keydown',{key:'h',bubbles:true}));assert(!tools.hidden,'H inside iframe restores tools');
+    await jump('hearing/location');const city=app.querySelector('#city');city.dispatchEvent(new appWindow.KeyboardEvent('keydown',{key:'h',bubbles:true}));assert(!tools.hidden,'Typing H does not hide tools');
+    d.body.dispatchEvent(new w.KeyboardEvent('keydown',{key:'h',bubbles:true}));assert(tools.hidden,'H outside iframe hides tools');
+    results.push('PASS: jump links retain record/answers, six questions, draft modal, preview, document completion and hide/show controls');
+    output.textContent=results.join('\n');document.title='PASS';
+  }catch(error){output.textContent=results.join('\n')+'\nFAIL: '+error.stack;document.title='FAIL';}
+})();
+</script></html>
