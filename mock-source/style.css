@@ -490,10 +490,11 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
 .screen--property .detail-heading-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
 .screen--property .detail-heading-identity { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; flex: 1; min-width: 0; }
 .screen--property .detail-title { margin: 0; color: #0c447c; font-size: 24px; font-weight: 700; line-height: 32px; overflow-wrap: anywhere; }
-.screen--property .detail-menu { position: relative; flex-shrink: 0; }
+.screen--property .detail-menu { position: relative; flex: 0 0 44px; display: grid; grid-template-columns: 44px; justify-items: end; }
+#app .screen--property .detail-back-row:has(.property-menu:not([hidden])) { align-items: flex-start; }
 .screen--property .detail-menu > .property-menu-toggle { position: static; width: 44px; height: 44px; }
 .screen--property .detail-menu > .property-menu-toggle:is(:hover, :focus-visible, :active, [aria-expanded="true"]) { background: #f2f2f2 !important; }
-.screen--property .property-menu { top: 56px; right: 0; width: 208px; min-width: 0; padding: 8px; border: 1px solid #d9d9d9; border-radius: 10px; background: #ffffff; }
+.screen--property .detail-menu > .property-menu { position: static; margin-top: 8px; width: min(208px, 100vw - 48px); min-width: 0; padding: 8px; border: 1px solid #d9d9d9; border-radius: 12px; background: #ffffff; }
 .screen--property .property-menu :is(.property-rename, .property-delete) { display: block; width: 100%; min-height: 44px; padding: 10px 16px; border: 0; border-radius: 0; background: #ffffff; color: #1a1a1a; font-size: 16px; font-weight: 400; line-height: 24px; text-align: left; text-decoration: none; }
 .screen--property .property-menu .property-delete { border-top: 1px solid #d9d9d9; color: #c50000; font-weight: 700; }
 .screen--property .detail-next-card { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 24px; padding: 24px; border-radius: 10px; background: #e6f1fb; }
@@ -525,7 +526,7 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
   .screen--property .detail-heading-identity { flex-direction: column; align-items: flex-start; gap: 8px; }
   .screen--property .detail-next-card { flex-direction: column; align-items: stretch; gap: 8px; padding: 16px; }
   .screen--property .detail-next-title { margin: 8px 0 0; }
-  .screen--property .detail-next-note { display: none; }
+  .screen--property .detail-next-note:not(.detail-situation-status) { display: none; }
   #app .screen--property .detail-next-card > .primary-button { width: 100%; }
   .screen--property .detail-data-heading { padding: 16px; }
   .screen--property .detail-data-row { grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; row-gap: 4px; padding: 8px 16px; }
@@ -601,8 +602,9 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
 .standard-screen .hearing-progress { gap: 8px; }
 .standard-screen .hearing-step { font-size: 14px; }
 .standard-screen .hearing-step::before { height: 8px; border-radius: 4px; }
-.standard-screen .hearing-step:disabled { color: #595959; }
-.standard-screen .hearing-step:disabled::before { background: #d9d9d9; }
+.standard-screen .hearing-step:disabled { background: transparent; color: #595959; }
+.standard-screen .hearing-step:is(.is-past, [aria-current="step"])::before { background: #0c447c; }
+.standard-screen .hearing-step:disabled:where(:not(.is-past, [aria-current="step"]))::before { background: #d9d9d9; }
 .account-fields { margin-top: 24px; }
 .account-field { display: block; }
 .account-field + .account-field { margin-top: 16px; }
@@ -611,14 +613,14 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
 .account-actions .applicant-required-notice { margin: 0; }
 .required-mark { margin-inline-start: 4px; color: #c50000; }
 #app .standard-screen :is(input:not([type="checkbox"]):not([type="hidden"]), textarea, select):focus { border-color: #0c447c !important; }
-#app .standard-screen :is(input, textarea, select, button):disabled { background-color: #f2f2f2 !important; color: #595959 !important; }
+#app .standard-screen :is(input, textarea, select, button):not(.hearing-step):disabled { background-color: #f2f2f2 !important; color: #595959 !important; }
 .screen--result .question-title { margin: 0; background: #e6f1fb; border: 1px solid #d9d9d9; }
 .screen--result .screen-content > h2 { margin: 24px 0 0; }
 .result-next-section { margin-top: 24px; padding: 16px; border: 1px solid #d9d9d9; border-radius: 10px; background: #e6f1fb; }
 .result-next-section .application-section-title { margin: 0; }
 .result-next-section .result-caution { margin: 8px 0 0; }
 #app .screen--result .screen-content > div[style*="margin-top:auto"] { margin-top: 24px !important; padding-top: 0; }
-.screen--property .detail-progress-card :is(.detail-data-heading, .detail-data-row:first-child) { background: #e6f1fb; }
+
 .screen--property .detail-progress-card .detail-data-heading { border-radius: 9px 9px 0 0; }
 .property-info-progress { margin: 8px 0 0; padding: 8px 16px; border-radius: 10px; background: #e6f1fb; }
 .property-info-section { margin-top: 24px; }
@@ -636,11 +638,12 @@ a:is(.guide-official-link, .municipal-link, .landing-mobile-login), .screen--log
 .standard-screen .info-field { font-size: 16px; line-height: 24px; }
 .standard-screen .screen-content .brand-icon { width: 40px; height: 40px; }
 .screen--mypage .common-data-list, .screen--consultation .consultation-list { margin-top: 24px; border: 1px solid #d9d9d9; border-radius: 10px; background: #ffffff; }
-#app .screen--mypage .common-data-row { display: grid; grid-template-columns: 160px minmax(0, 1fr) auto; align-items: center; gap: 16px; min-height: 64px; padding: 8px 24px; border: 0; border-top: 1px solid #d9d9d9; }
+#app .screen--mypage .common-data-row { display: grid; grid-template-columns: 160px minmax(0, 1fr); align-items: center; gap: 16px; min-height: 64px; padding: 8px 24px; border: 0; border-top: 1px solid #d9d9d9; }
 #app .screen--mypage .common-data-row:first-child { border-top: 0; }
 #app .standard-screen .common-data-label { margin: 0; color: #595959 !important; font-size: 14px !important; font-weight: 400 !important; line-height: 20px; overflow-wrap: anywhere; }
 #app .standard-screen .common-data-value { min-width: 0; margin: 0; color: #1a1a1a !important; font-size: 16px !important; font-weight: 700; line-height: 24px; overflow-wrap: anywhere; }
-#app .screen--mypage .common-data-action { width: auto; min-height: 44px; margin: 0; align-self: center; }
+#app .screen--mypage .mypage-edit-action { margin-top: 24px; width: 100%; }
+.field-explanation { margin: 8px 0 0; color: #595959; font-size: 14px; line-height: 1.6; }
 #app .screen--consultation .common-consultation-row { display: grid !important; grid-template-columns: 160px minmax(0, 1fr); align-items: center; column-gap: 16px !important; row-gap: 4px !important; min-height: 64px; padding: 8px 24px !important; border: 0 !important; border-top: 1px solid #d9d9d9 !important; }
 #app .screen--consultation .common-consultation-row[hidden] { display: none !important; }
 #app .screen--consultation .common-consultation-row.is-first-row { border-top: 0 !important; }
@@ -650,10 +653,10 @@ a:is(.guide-official-link, .municipal-link, .landing-mobile-login), .screen--log
 .common-consultation-row .consultation-material { grid-column: 2; grid-row: 2; margin: 0; }
 @media (width < 900px) {
   #app .standard-screen .screen-content { padding-inline: 24px !important; }
-  #app .screen--mypage .common-data-row { grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; row-gap: 4px; padding: 8px 16px; }
+  #app .screen--mypage .common-data-row { grid-template-columns: minmax(0, 1fr); column-gap: 16px; row-gap: 4px; padding: 8px 16px; }
   .screen--mypage .common-data-label { grid-column: 1; grid-row: 1; }
   .screen--mypage .common-data-value { grid-column: 1; grid-row: 2; }
-  .screen--mypage .common-data-action { grid-column: 2; grid-row: 1 / 3; }
+
   #app .screen--consultation .common-consultation-row { grid-template-columns: minmax(0, 1fr); padding: 8px 16px !important; }
   .common-consultation-row .common-data-label { grid-column: 1; grid-row: 1; }
   .common-consultation-row .common-data-value { grid-column: 1; grid-row: 2; }

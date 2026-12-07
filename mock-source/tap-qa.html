@@ -52,7 +52,7 @@
       for(let index=0;index<d.querySelectorAll('.document-info-button').length;index++){d.querySelectorAll('.document-info-button')[index].click();await wait();audit('document reason '+index);await click('閉じる');}
       await route('preview');await click('この内容で書類を作る');
       await route('property-preview');await click('この内容で書類を作る');
-      for(const path of routes.filter(path=>path.startsWith('document-guide'))){await route(path);await click('取得した（手元にあります）');}
+      for(const path of routes.filter(path=>path.startsWith('document-guide'))){await route(path);await click('取得した（チェックリストに印を付ける）');}
       await route('property');audit('ready property');
       await route('documents');audit('ready checklist');await click('この物件の準備を完了にする');await route('documents');audit('completed checklist');
       await route('property');audit('completed property');await route('properties');audit('completed card');

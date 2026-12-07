@@ -37,7 +37,7 @@ const advance=async duration=>{const target=now+duration;while(true){const due=[
   assert.equal(d.querySelector('.completion-title').textContent,'空き家バンク登録申込書ができました');assert.ok(d.querySelector('.completion-mark .completion-check'));assert.ok(d.querySelector('.completion-reveal').inert);
   await advance(700);assert.equal(d.querySelector('.completion-reveal').inert,false);
   await route('property-preview');await click('この内容で書類を作る');await advance(1200);assert.equal(d.querySelector('.completion-title').textContent,'物件情報シートができました');
-  await route('document-guide');await click('取得した（手元にあります）');assert.equal(d.querySelectorAll('.is-newly-acquired').length,1);
+  await route('document-guide');await click('取得した（チェックリストに印を付ける）');assert.equal(d.querySelectorAll('.is-newly-acquired').length,1);
   assert.equal(d.querySelector('.is-newly-acquired').textContent,'取得済み');await route('property');await route('documents');assert.equal(d.querySelector('.is-newly-acquired'),null);
   await route('login');await click('ログイン');await route('mypage');await advance(1000);assert.equal(w.location.hash,'#mypage');
   await route('analyzing');await advance(700);await route('mypage');await advance(3000);assert.equal(w.location.hash,'#mypage');
@@ -49,7 +49,7 @@ const advance=async duration=>{const target=now+duration;while(true){const due=[
   await route('preview');await click('この内容で書類を作る');assert.equal(w.location.hash,'#complete');assert.equal(d.querySelector('.completion-reveal').inert,false);assert.equal(d.querySelector('.is-loading'),null);
   console.log('PASS: exact 600/1200/2400ms timing, staged analysis, completion reveal, acquisition feedback, duplicate-submit guards, cancellation and immediate reduced-motion flows');
   reduced=false;preferences.forEach(callback=>callback({matches:false}));
-  for(const path of ['document-guide/tax','document-guide/identity','document-guide/map','document-guide/inheritance']){await route(path);await click('取得した（手元にあります）');}
+  for(const path of ['document-guide/tax','document-guide/identity','document-guide/map','document-guide/inheritance']){await route(path);await click('取得した（チェックリストに印を付ける）');}
   await route('property');const preparedName=d.querySelector('.detail-title').textContent;
   await route('documents');await click('この物件の準備を完了にする');
   const preparing=d.querySelector('.preparation-complete');assert.ok(preparing.disabled);assert.equal(preparing.textContent,'完了しています');assert.equal(preparing.getAttribute('aria-busy'),'true');preparing.click();

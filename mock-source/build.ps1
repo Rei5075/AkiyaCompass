@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $screens = Get-Content -Raw -Encoding UTF8 (Join-Path $PSScriptRoot 'screens.json') | ConvertFrom-Json
 $routes = @('top','login','register','profile','properties','property','hearing','analyzing','result','documents','document-guide','create-document','preview','complete','consultation','mypage','unsupported','mypage-edit')
@@ -28,7 +28,8 @@ $templates = for ($i = 0; $i -lt $screens.Count; $i++) {
     $html = $html.Replace('<div style="background:#0C447C;flex:none">', '<div class="properties-header" style="background:#0C447C;flex:none">')
     if ($routes[$i] -eq 'mypage') {
         $html = [regex]::Replace($html, '<div\b[^>]*>本人情報の変更は「編集する」から行えます。</div>', '')
-        $html = [regex]::Replace($html, '<button\b[^>]*>編集する</button>', '')
+        $html = [regex]::Replace($html, '<div\b[^>]*>\s*<button\b[^>]*>編集する</button><button\b[^>]*>物件一覧に戻る</button></div>', '')
+        $html = $html.Replace('</dl>', '</dl><button class="primary-button mypage-edit-action" type="button">本人情報を編集する</button>')
     }
     if ($routes[$i] -eq 'documents') {
         $groupPattern = '(<div style="margin:14px 0 8px;font-size:16px;font-weight:700">(?:サービスで作る書類|自分で取る書類)</div>)(.*?)(?=<div style="(?:margin:14px 0 8px;|margin-top:auto;))'

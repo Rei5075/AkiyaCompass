@@ -222,7 +222,7 @@
           assert(screen.querySelectorAll('.common-data-row').length === 3 && style(screen.querySelector('.common-data-list')).borderRadius === '10px', 'Mypage grouped rows');
           for (const row of screen.querySelectorAll('.common-data-row')) {
             assert(row.getBoundingClientRect().height >= 64 && style(row.querySelector('dd')).fontSize === '16px' && style(row.querySelector('dd')).fontWeight === '700', 'Mypage common row type');
-            assert(row.querySelector('.common-data-action').hash === '#mypage-edit', 'Mypage row edit route');
+            assert(!row.querySelector('a,button') && screen.querySelector('.mypage-edit-action').dataset.route === 'mypage-edit', 'One edit button below the profile list');
             if (desktop) assert(style(row).gridTemplateColumns.startsWith('160px '), 'Mypage fixed label column');
             else assert(row.querySelector('dd').getBoundingClientRect().top >= row.querySelector('dt').getBoundingClientRect().bottom, 'Mobile mypage stacked values');
           }
@@ -281,7 +281,7 @@
     assert(actualCards[0].getBoundingClientRect().height === actualCards[1].getBoundingClientRect().height, 'Unequal content stretches the desktop row');
     await route('preview'); await click('この内容で書類を作る');
     await route('property-preview'); await click('この内容で書類を作る');
-    for (const guide of ['document-guide','document-guide/tax','document-guide/identity','document-guide/map','document-guide/inheritance']) { await route(guide); await click('取得した（手元にあります）'); }
+    for (const guide of ['document-guide','document-guide/tax','document-guide/identity','document-guide/map','document-guide/inheritance']) { await route(guide); await click('取得した（チェックリストに印を付ける）'); }
     await route('properties');
     const ready = d.querySelector('.property-card-body.is-ready');
     assert(ready && style(ready.querySelector('.property-card-progress-fill')).backgroundColor === 'rgb(59, 109, 17)', '7/7 green progress bar');
@@ -413,7 +413,7 @@
         assert(Math.abs(division.getBoundingClientRect().height-comparison.getBoundingClientRect().height)<1,'R48 same row height for equal content');comparison.remove();
         assert(d.documentElement.scrollWidth<=width+1,'R48 no horizontal overflow');
       };
-      checkDivision('未取得');await route('document-guide/division');await click('取得した（手元にあります）');checkDivision('取得済み');
+      checkDivision('未取得');await route('document-guide/division');await click('取得した（チェックリストに印を付ける）');checkDivision('取得済み');
       await route('document-guide');
       assert(d.querySelector('.guide-registration-flag') && style(d.querySelector('.guide-registration-flag')).backgroundColor==='rgb(230, 241, 251)' && d.documentElement.scrollWidth<=width+1, 'Registration guidance flag fits guide');
       await route('hearing/heirs');await click('自分だけ');

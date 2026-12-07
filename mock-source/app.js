@@ -214,7 +214,16 @@
     } else if (['login', 'register'].includes(base)) {
       inputs[0].type = 'email'; inputs[0].name = 'email'; inputs[0].inputMode = 'email'; add(inputs[0], 'メールアドレス', true, 'email');
       inputs[1].type = 'password'; inputs[1].name = 'password'; add(inputs[1], 'パスワード', true);
-      if (base === 'register') { inputs[2].type = 'password'; inputs[2].name = 'passwordConfirm'; add(inputs[2], '確認用のパスワード', true, 'passwordConfirm'); }
+      if (base === 'register') {
+        const confirmation = inputs[2];
+        confirmation.type = 'password'; confirmation.name = 'passwordConfirm';
+        const note = document.createElement('p');
+        note.id = 'password-confirm-note'; note.className = 'field-explanation';
+        note.textContent = '同じパスワードをもう一度入力してください';
+        confirmation.setAttribute('aria-describedby', note.id);
+        add(confirmation, '確認用のパスワード', true, 'passwordConfirm');
+        confirmation.after(note);
+      }
       isProceed = target => target.dataset.route === (base === 'login' ? 'properties' : 'profile');
     } else if (base === 'hearing' && currentRoute === 'hearing/location') {
       add(screen.querySelector('#city'), '市区町村', true); add(screen.querySelector('#address'), '町名・番地');
@@ -291,6 +300,12 @@
     heading.className = 'question-title';
     heading.textContent = questions[step];
     body.append(number, heading);
+    const explanation = step === 1 ? '相続の手続き＝亡くなった方から名義を引き継ぐ手続きのことです'
+      : steps[step] === 'ownership' ? '名義＝登記簿に書かれている、持ち主の名前のことです' : '';
+    if (explanation) {
+      const note = document.createElement('p'); note.className = 'field-explanation';
+      note.textContent = explanation; body.append(note);
+    }
     const options = document.createElement('div');
     options.className = 'answer-options';
     if (step === 0) {
@@ -573,10 +588,15 @@
     const guide = documentGuides.get(action.route);
     const nextTitle = record.completed ? '市役所の窓口へ提出する' : action.text;
     const description = record.completed ? '提出は、このサービスでは行いません。市役所の窓口へご自身で提出してください'
-      : !done ? 'まだ状況を入力していません'
+      : !done ? '未入力です'
       : ready ? 'すべての書類がそろいました。市役所の窓口へ提出できます'
       : guide ? guide.where + 'で取得します' : '入力した内容から、書類を作ります';
-    copy.append(el('h2', 'detail-next-title', nextTitle), el('p', 'detail-next-note', description)); next.append(copy);
+    copy.append(el('h2', 'detail-next-title', nextTitle), el('p', 'detail-next-note', description));
+    if (!done && !record.completed) {
+      copy.querySelector('.detail-next-note').classList.add('detail-situation-status');
+      copy.append(el('p', 'field-explanation', '6つの質問に答えると、状況と必要な書類が分かります'));
+    }
+    next.append(copy);
     let nextButton;
     if (record.completed) { nextButton = el('button', 'primary-button', '書類を見る'); nextButton.dataset.route = 'documents'; }
     else if (ready) { nextButton = preparationButton(record); nextButton.textContent = '完了にする'; nextButton.classList.add('property-primary'); }
@@ -603,7 +623,7 @@
     row(metrics, '作成した書類', [record.applicationCreated, record.propertyCreated].filter(Boolean).length + '件', 'documents', '見る', '作成した書類を見る', 'detail-created-count', canViewDocuments);
     row(metrics, '確認事項', count + '件', 'result', '見る', '結果を見る', 'detail-concern-count', done);
     documents.append(metrics);
-    if (!canViewDocuments) documents.append(el('p', 'detail-documents-note', '状況を入力すると、必要な書類が分かります'));
+
     const consultation = section('相談先', 'detail-consultation');
     const consultationLink = el('a', 'detail-secondary secondary-button detail-consultation-link', 'この物件の相談先を見る'); consultationLink.href = '#consultation/property'; consultation.append(consultationLink);
     if (record.completed) { const actions = el('div', 'detail-actions'); actions.append(preparationButton(record, false)); body.append(actions); }
@@ -791,7 +811,8 @@
     add('p', guide.received, 'guide-received-point', received);
     add('p', '証明書は、発行から3か月以内のものを求める市が多いです。古くなったら取り直しになることがあります', 'document-submission guide-freshness-note', received);
     const actions = document.createElement('div'); actions.className = 'question-actions'; body.append(actions);
-    const acquired = add('button', '取得した（手元にあります）', 'primary-button', actions); acquired.type = 'button'; acquired.dataset.route = 'documents';
+    add('p', '押すと、チェックリストで『取得済み』になります', 'field-explanation', actions);
+    const acquired = add('button', '取得した（チェックリストに印を付ける）', 'primary-button', actions); acquired.type = 'button'; acquired.dataset.route = 'documents';
     acquired.addEventListener('click', () => {
       if (!record.acquired?.[guide.index]) acquiredFeedback = { recordId: record.id, index: guide.index };
       record.acquired = [...(record.acquired || [])]; record.acquired[guide.index] = true; touchRecord(record);
@@ -1268,7 +1289,7 @@
           status.hidden = false;
           showMypageSaved = false;
         }
-        routeControl('物件一覧に戻る', 'properties'); break;
+        routeControl('本人情報を編集する', 'mypage-edit'); break;
       case 'mypage-edit':
         routeControl('保存する', 'mypage').addEventListener('click', () => { saveApplicant(); showMypageSaved = true; });
         routeControl('キャンセル', 'mypage'); break;
@@ -1285,7 +1306,7 @@
       const list = screen.querySelector('.mypage-details'); list.classList.add('common-data-list');
       list.querySelectorAll(':scope > div').forEach(row => {
         row.classList.add('common-data-row'); row.querySelector('dt').classList.add('common-data-label'); row.querySelector('dd').classList.add('common-data-value');
-        const edit = document.createElement('a'); edit.className = 'secondary-button common-data-action button-like'; edit.href = '#mypage-edit'; edit.textContent = '編集'; edit.setAttribute('aria-label', row.querySelector('dt').textContent + 'を編集'); row.append(edit);
+
       });
     }
     if (base === 'consultation') {

@@ -104,7 +104,7 @@ const input=(el,value)=>{el.value=value;el.dispatchEvent(new w.Event('input',{bu
     if(path==='document-guide/inheritance') assert.ok(d.querySelector('.document-guide-name').textContent.includes('あわせて、請求する方の本人確認書類（免許証など）が必要です'));
     assert.equal(received.querySelector('.guide-freshness-note').textContent,'証明書は、発行から3か月以内のものを求める市が多いです。古くなったら取り直しになることがあります');
     assert.ok(d.querySelector('.guide-steps').compareDocumentPosition(received)&w.Node.DOCUMENT_POSITION_FOLLOWING);
-    assert.ok(received.compareDocumentPosition(find('取得した（手元にあります）'))&w.Node.DOCUMENT_POSITION_FOLLOWING);
+    assert.ok(received.compareDocumentPosition(find('取得した（チェックリストに印を付ける）'))&w.Node.DOCUMENT_POSITION_FOLLOWING);
   }
   console.log('PASS: all five guides show the correct received-document check and freshness note between steps and the renamed acquisition button');
   await route('properties');
@@ -325,13 +325,13 @@ const input=(el,value)=>{el.value=value;el.dispatchEvent(new w.Event('input',{bu
   assert.equal(d.querySelector('.guide-steps li').textContent,'窓口で請求する');
   assert.equal(d.querySelectorAll('.guide-steps li').length,3);
   assert.ok(!d.querySelector('.screen-content').textContent.includes('法務局'));
-  await click('取得した（手元にあります）');
+  await click('取得した（チェックリストに印を付ける）');
   await route('document-guide/identity');
   assert.equal(d.querySelector('.guide-where').textContent,'市役所の窓口、またはコンビニ交付（マイナンバーカードがある場合）');
   assert.equal(d.querySelectorAll('.guide-steps li')[1].textContent,'コピーを取る');
-  await click('取得した（手元にあります）');
+  await click('取得した（チェックリストに印を付ける）');
   await route('document-guide/map');
-  await click('取得した（手元にあります）');
+  await click('取得した（チェックリストに印を付ける）');
   await route('properties');
   assert.equal(d.querySelector('.property-card-progress-label').textContent,'進み具合　3／7件');
   await route('documents');
@@ -344,7 +344,7 @@ const input=(el,value)=>{el.value=value;el.dispatchEvent(new w.Event('input',{bu
   assert.ok(d.querySelector('.guide-request-info').textContent.includes('山田 花子'));
   assert.ok(d.querySelector('.guide-request-info').textContent.includes('〇〇市 新町 1-2-3'));
   await click('チェックリストに戻る');assert.equal(d.querySelector('.document-readiness').textContent,'提出に必要な書類：あと 4件');
-  d.querySelector('.document-guide-link').click();await tick();await click('取得した（手元にあります）');
+  d.querySelector('.document-guide-link').click();await tick();await click('取得した（チェックリストに印を付ける）');
   assert.equal(d.querySelector('.document-readiness').textContent,'提出に必要な書類：あと 3件');
   assert.equal(d.querySelectorAll('.document-item .status-label')[2].textContent,'取得済み');
   d.querySelector('.document-action').click();await tick();
@@ -393,7 +393,7 @@ const input=(el,value)=>{el.value=value;el.dispatchEvent(new w.Event('input',{bu
   assert.equal(d.querySelector('.guide-steps li').textContent,'窓口で戸籍を請求する');
   assert.ok(d.querySelector('.document-guide-name').textContent.includes('亡くなった方の出生から死亡までの戸籍と、相続人全員の現在の戸籍'));
   assert.ok(d.querySelector('.screen-content').textContent.includes('2024年3月からは、本籍地でなくても最寄りの市役所で取れます（広域交付）'));
-  await click('取得した（手元にあります）');
+  await click('取得した（チェックリストに印を付ける）');
   assert.equal(d.querySelectorAll('#app input[type=checkbox]').length,0);
   const completePreparation = 'この物件の準備を完了にする';
   const undoPreparation = '完了を取り消す';
@@ -601,7 +601,7 @@ const input=(el,value)=>{el.value=value;el.dispatchEvent(new w.Event('input',{bu
   assert.equal(d.querySelector('.sidebar-applicant-name').textContent,'佐藤 一郎');
   assert.equal(d.querySelector('.sidebar-applicant-address').textContent,'〇〇市 新町 4-5-6');
   assert.equal(d.querySelectorAll('.common-data-row').length,3);
-  d.querySelector('.common-data-action').click();await tick();assert.equal(w.location.hash,'#mypage-edit');
+  d.querySelector('.mypage-edit-action').click();await tick();assert.equal(w.location.hash,'#mypage-edit');
   assert.equal(d.querySelector('#app input').value,'佐藤 一郎');await click('キャンセル');
   assert.equal(d.querySelector('.mypage-details dd').textContent,'佐藤 一郎');
   await route('create-document');
@@ -705,7 +705,7 @@ const input=(el,value)=>{el.value=value;el.dispatchEvent(new w.Event('input',{bu
   d.querySelector('#app .property-navigation a[href="#consultation"]').click();await tick();
   assert.equal(w.location.hash,'#consultation');assert.equal(d.querySelector('.consultation-guidance'),null);
   d.querySelector('#app .property-navigation a[href="#mypage"]').click();await tick();assert.equal(w.location.hash,'#mypage');
-  assert.equal(d.querySelectorAll('.common-data-action').length,3);
+  assert.equal(d.querySelectorAll('.mypage-edit-action').length,1);
   console.log('PASS: shared bottom navigation is available throughout authenticated screens, keeps current context and opens general consultation');
   await route('documents');const rowsBeforeDivision=[...d.querySelectorAll('.document-item')].map(row=>row.outerHTML);
   await route('hearing/heirs');await click('ほかにいる');await click('次へ');
@@ -746,12 +746,12 @@ const input=(el,value)=>{el.value=value;el.dispatchEvent(new w.Event('input',{bu
     assert.equal(Boolean(d.querySelector('.guide-registration-flag')),answer!=='自分（相続人）に変えた');
     if(answer!=='自分（相続人）に変えた') assert.ok(d.querySelector('.guide-registration-flag').textContent.includes(answer));
   }
-  for(const path of ['document-guide','document-guide/tax','document-guide/identity','document-guide/map','document-guide/inheritance']) {await route(path);await click('取得した（手元にあります）');}
+  for(const path of ['document-guide','document-guide/tax','document-guide/identity','document-guide/map','document-guide/inheritance']) {await route(path);await click('取得した（チェックリストに印を付ける）');}
   assert.equal(d.querySelector('.document-readiness-count').textContent,'1');
   await route('property');assert.ok(d.querySelector('.detail-progress-count').textContent.startsWith('7／8件'));
   assert.equal(d.querySelector('.detail-next-title').textContent,'遺産分割協議書をそろえる');
   await click('取り方を見る');assert.equal(w.location.hash,'#document-guide/division');
-  await click('取得した（手元にあります）');assert.equal(divisionRow().querySelector('.status-label').textContent,'取得済み');assertDivisionStructure();
+  await click('取得した（チェックリストに印を付ける）');assert.equal(divisionRow().querySelector('.status-label').textContent,'取得済み');assertDivisionStructure();
   assert.ok(d.querySelector('.document-readiness').classList.contains('is-ready'));
   await route('properties');assert.equal(d.querySelector('.property-card-progress-label').textContent,'進み具合　8／8件');
   assert.equal(d.querySelector('.property-card-progress-bar').getAttribute('aria-valuemax'),'8');
