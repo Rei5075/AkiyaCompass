@@ -183,11 +183,15 @@ const input=(el,value)=>{el.value=value;el.dispatchEvent(new w.Event('input',{bu
   assert.equal(d.querySelectorAll('.hearing-confirm-row').length,6);
   assert.equal(d.querySelectorAll('.hearing-confirm-row dd')[3].textContent,'まだ決めていない');
   d.querySelector('.hearing-confirm-row [data-route="hearing/inheritance"]').click();await tick();
-  await click('手続きの途中');for(let step=0;step<5;step++) await click('次へ');
+  await click('手続きの途中');await click('次へ');
   assert.equal(w.location.hash,'#hearing/confirm');
   assert.equal(d.querySelectorAll('.hearing-confirm-row dd')[1].textContent,'手続きの途中');
+  await click('この内容で進める');await tick();assert.equal(w.location.hash,'#result');
+  assert.ok(d.querySelector('.result-summary').textContent.includes('相続の手続きは途中です'));
+  await route('hearing/confirm');
   d.querySelector('.hearing-confirm-row [data-route="hearing/inheritance"]').click();await tick();
-  await click('わからない');for(let step=0;step<5;step++) await click('次へ');
+  await click('わからない');await click('次へ');
+  assert.equal(w.location.hash,'#hearing/confirm');
   await click('この内容で進める');await tick();assert.equal(w.location.hash,'#result');
   await route('properties');
   assert.equal(d.querySelectorAll('.property-card').length,1);

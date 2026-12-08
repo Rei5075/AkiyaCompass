@@ -275,7 +275,8 @@
     validate();
   }
   function renderHearing(step) {
-    const editing = hearingEdit && hearingEdit.route === currentRoute && hearingEdit.recordId === workingRecord().id;
+    const returnRoute = hearingEdit?.returnRoute;
+    const editingResult = returnRoute === 'result';
     const screen = app.firstElementChild;
     const body = screen.querySelector('.screen-content');
     body.replaceChildren();
@@ -329,7 +330,7 @@
           answers[steps[step]] = choice;
           options.querySelectorAll('button').forEach(el => el.setAttribute('aria-pressed', String(el === button)));
           next.disabled = false;
-          if (editing) next.textContent = '結果に戻る';
+          if (editingResult) next.textContent = '結果に戻る';
           progress.querySelectorAll('button').forEach((el, index) => { el.disabled = index > 1 && steps.slice(1, index).some(key => !answers[key]); });
         });
         options.append(button);
@@ -343,20 +344,20 @@
     const next = document.createElement('button');
     next.type = 'button';
     next.className = 'primary-button';
-    next.textContent = editing ? '結果に戻る' : '次へ';
+    next.textContent = editingResult ? '結果に戻る' : '次へ';
     next.disabled = step > 0 && !answers[steps[step]];
     next.addEventListener('click', () => {
-      if (editing) { go('result'); return; }
+      if (editingResult) { go(returnRoute); return; }
       if (step === 0) {
         workingRecord().name = propertyAddress(answers) + 'の家';
         workingRecord().locationConfirmed = true; touchRecord(workingRecord());
       }
-      go(step === steps.length - 1 ? 'hearing/confirm' : 'hearing/' + steps[step + 1]);
+      go(returnRoute || (step === steps.length - 1 ? 'hearing/confirm' : 'hearing/' + steps[step + 1]));
     });
     const back = document.createElement('a');
     back.className = 'back-link';
-    back.textContent = editing ? '結果画面に戻る' : step === 0 ? '物件一覧に戻る' : 'ひとつ前の質問に戻る';
-    back.href = '#' + (editing ? 'result' : step === 0 ? 'properties' : 'hearing/' + steps[step - 1]);
+    back.textContent = editingResult ? '結果画面に戻る' : step === 0 ? '物件一覧に戻る' : 'ひとつ前の質問に戻る';
+    back.href = '#' + (editingResult ? 'result' : step === 0 ? 'properties' : 'hearing/' + steps[step - 1]);
     actions.append(next, back);
     body.append(options, note, actions);
   }
@@ -508,6 +509,9 @@
       const name = document.createElement('dt'); name.textContent = item.label;
       const value = document.createElement('dd'); value.textContent = item.value;
       const edit = document.createElement('button'); edit.className = 'document-action'; edit.textContent = '直す'; edit.dataset.route = item.route; edit.setAttribute('aria-label', item.label + 'を直す');
+      edit.addEventListener('click', () => {
+        hearingEdit = { route: item.route, recordId: record.id, returnRoute: 'hearing/confirm' };
+      });
       row.append(name, value, edit); list.append(row);
     });
     const proceed = document.createElement('button'); proceed.className = 'primary-button'; proceed.textContent = 'この内容で進める'; proceed.dataset.route = 'analyzing'; proceed.disabled = !hearingComplete(record); body.append(proceed);
@@ -1010,7 +1014,7 @@
         button.append(text, action);
         button.addEventListener('click', () => {
           const route = 'hearing/' + item.step;
-          hearingEdit = { route, recordId: record.id };
+          hearingEdit = { route, recordId: record.id, returnRoute: 'result' };
           go(route);
         });
         li.append(button); list.append(li);
