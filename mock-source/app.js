@@ -949,6 +949,18 @@
     const createdDocument = index < 2;
     const done = createdDocument ? (index === 0 ? record.applicationCreated : record.propertyCreated) : checklist(record)[index - 2];
     const row = document.createElement('div'); row.className = 'document-item';
+    const route = createdDocument
+      ? (index === 0 ? 'create-document' : 'property-info')
+      : [...documentGuides].find(([, guide]) => guide.index === index - 2)[0];
+    const rowLink = document.createElement('a'); rowLink.className = 'document-row-link'; rowLink.href = '#' + route;
+    rowLink.setAttribute('aria-label', info.name);
+    rowLink.addEventListener('keydown', event => {
+      if (event.key === ' ') {
+        event.preventDefault();
+        if (!event.repeat) rowLink.click();
+      }
+    });
+    row.append(rowLink);
     const heading = document.createElement('div'); heading.className = 'document-row';
     const name = document.createElement(createdDocument ? 'div' : 'span'); name.className = 'document-name'; name.textContent = info.name;
     if (createdDocument) name.style.fontWeight = '700';
@@ -960,7 +972,6 @@
     if (!createdDocument && acquiredFeedback?.recordId === record.id && acquiredFeedback.index === index - 2 && !reducedMotion()) status.classList.add('is-newly-acquired');
     heading.append(name, explanation, status);
     if (!createdDocument) {
-      const [route] = [...documentGuides].find(([, guide]) => guide.index === index - 2);
       const link = document.createElement('a'); link.className = 'document-guide-link'; link.href = '#' + route; link.textContent = '取得先'; link.setAttribute('aria-label', info.name + 'の取得先');
       heading.append(link);
     }
@@ -968,7 +979,7 @@
     const submission = document.createElement('p'); submission.className = 'document-submission'; submission.textContent = createdDocument ? '作ったら、市役所の窓口へ提出します' : '申込書といっしょに、市役所へ提出します';
     row.append(heading, reason, submission);
     if (createdDocument) {
-      const button = document.createElement('button'); button.className = 'document-action'; button.textContent = done ? '編集する' : '書類を作る'; button.dataset.route = index === 0 ? 'create-document' : 'property-info'; row.append(button);
+      const button = document.createElement('button'); button.className = 'document-action'; button.textContent = done ? '編集する' : '書類を作る'; button.dataset.route = route; row.append(button);
       if (index === 0 && done && remaining) { const note = document.createElement('p'); note.className = 'document-submission'; note.textContent = '提出は、ほかの書類がそろってからです'; row.append(note); }
     }
     return row;

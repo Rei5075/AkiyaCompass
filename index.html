@@ -249,7 +249,15 @@ svg { flex-shrink: 0; max-width: 100%; }
 .preview-completeness { width: 100%; max-width: 640px; margin: 12px auto 0; }
 .preview-completeness span { display: inline-block; padding: 4px 10px; border-radius: 4px; font-size: 14px; line-height: 20px; font-weight: 600; background: #eaf3de; color: #3b6d11; }
 .mypage-save-status { margin: 8px 0; color: #0c447c; font-size: 14px; font-weight: 400; line-height: 1.7; }
-.document-item { min-width: 0; padding: 12px 0; border-top: 1px solid #d9d9d9; }
+.document-item { position: relative; min-width: 0; padding: 12px 0; border-top: 1px solid #d9d9d9; cursor: pointer; }
+.document-row-link { position: absolute; inset: 0; z-index: 1; }
+.document-row-link:focus-visible { outline-offset: -2px; }
+.document-row-link:active { border: 1px solid #d9d9d9; }
+.document-item :is(.document-info-button, .document-guide-link, .document-action) { position: relative; z-index: 2; }
+.document-item:has(> .document-row-link:active) { background-color: #f2f2f2; }
+@media (hover: hover) {
+  .document-item:hover { background-color: #f2f2f2; }
+}
 .document-item > .document-row { display: flex; align-items: center; gap: 12px; min-height: 32px; font-size: 16px; }
 .document-item input[type="checkbox"] { flex-shrink: 0; }
 .document-item .document-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
@@ -1870,6 +1878,18 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
     const createdDocument = index < 2;
     const done = createdDocument ? (index === 0 ? record.applicationCreated : record.propertyCreated) : checklist(record)[index - 2];
     const row = document.createElement('div'); row.className = 'document-item';
+    const route = createdDocument
+      ? (index === 0 ? 'create-document' : 'property-info')
+      : [...documentGuides].find(([, guide]) => guide.index === index - 2)[0];
+    const rowLink = document.createElement('a'); rowLink.className = 'document-row-link'; rowLink.href = '#' + route;
+    rowLink.setAttribute('aria-label', info.name);
+    rowLink.addEventListener('keydown', event => {
+      if (event.key === ' ') {
+        event.preventDefault();
+        if (!event.repeat) rowLink.click();
+      }
+    });
+    row.append(rowLink);
     const heading = document.createElement('div'); heading.className = 'document-row';
     const name = document.createElement(createdDocument ? 'div' : 'span'); name.className = 'document-name'; name.textContent = info.name;
     if (createdDocument) name.style.fontWeight = '700';
@@ -1881,7 +1901,6 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
     if (!createdDocument && acquiredFeedback?.recordId === record.id && acquiredFeedback.index === index - 2 && !reducedMotion()) status.classList.add('is-newly-acquired');
     heading.append(name, explanation, status);
     if (!createdDocument) {
-      const [route] = [...documentGuides].find(([, guide]) => guide.index === index - 2);
       const link = document.createElement('a'); link.className = 'document-guide-link'; link.href = '#' + route; link.textContent = '取得先'; link.setAttribute('aria-label', info.name + 'の取得先');
       heading.append(link);
     }
@@ -1889,7 +1908,7 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
     const submission = document.createElement('p'); submission.className = 'document-submission'; submission.textContent = createdDocument ? '作ったら、市役所の窓口へ提出します' : '申込書といっしょに、市役所へ提出します';
     row.append(heading, reason, submission);
     if (createdDocument) {
-      const button = document.createElement('button'); button.className = 'document-action'; button.textContent = done ? '編集する' : '書類を作る'; button.dataset.route = index === 0 ? 'create-document' : 'property-info'; row.append(button);
+      const button = document.createElement('button'); button.className = 'document-action'; button.textContent = done ? '編集する' : '書類を作る'; button.dataset.route = route; row.append(button);
       if (index === 0 && done && remaining) { const note = document.createElement('p'); note.className = 'document-submission'; note.textContent = '提出は、ほかの書類がそろってからです'; row.append(note); }
     }
     return row;
