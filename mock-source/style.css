@@ -569,31 +569,39 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
 .landing-action { display: flex; align-items: center; justify-content: center; width: 100%; text-align: center; }
 .landing-note { margin: 16px 0 0; color: #595959; font-size: 12px; line-height: 20px; }
 @media (width < 900px) {
-  #app > .screen--top { padding-bottom: 0; }
+  html:has(> body.is-top),
+  body.is-top {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+  #app > .screen--top { min-height: 0 !important; padding-bottom: 0; }
   #app .screen--top .landing-desktop { display: none !important; }
   .landing-mobile {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     gap: 16px;
-    min-height: 100svh;
-    padding: clamp(16px, 4svh, 40px) 24px max(24px, env(safe-area-inset-bottom));
+    height: 100dvh;
+    overflow: hidden;
+    overscroll-behavior: none;
+    padding: max(clamp(16px, 4svh, 40px), env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom));
     background: #fff;
     text-align: center;
   }
   .landing-mobile-brand { display: flex; align-items: center; gap: 8px; }
-  .landing-mobile-brand .brand-icon { width: 48px; height: 48px; }
-  .landing-mobile-brand .brand-wordmark { font-size: 26px !important; }
+  .landing-mobile-brand .brand-icon { width: 36px; height: 36px; }
+  .landing-mobile-brand .brand-wordmark { font-size: 20px !important; }
   .landing-mobile-art {
     display: block;
     width: 100%;
-    height: clamp(140px, 39svh, 400px);
+    height: clamp(140px, 39dvh, 400px);
+    min-height: 0;
     object-fit: contain;
     border-radius: 20px;
     background: #e6f1fb;
   }
-  .landing-mobile-message p { margin: 0; color: #378add; font-size: 13px; font-weight: 700; line-height: 20px; }
-  #app .screen--top .landing-mobile-message h1 { margin: 8px 0 0; color: #0c447c; font-size: 26px !important; font-weight: 700; line-height: 1.4; }
+  .landing-mobile-message p { margin: 0; color: #378add; font-size: 12px; font-weight: 700; line-height: 20px; }
+  #app .screen--top .landing-mobile-message h1 { margin: 8px 0 0; color: #0c447c; font-size: 22px !important; font-weight: 700; line-height: 1.4; }
   .landing-mobile-actions { display: grid; gap: 12px; }
   .landing-mobile-actions .landing-note { margin: 0; }
   #app .screen--top .landing-mobile-actions :is(button, a) {
@@ -608,7 +616,7 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
   #app .screen--top .landing-mobile-login { background: #fff; border: 1.5px solid #0c447c; color: #0c447c; font-size: 15px; text-decoration: none !important; }
   #app .screen--top .landing-mobile-login:is(:hover, :focus-visible) { background: #f2f2f2; }
   @media (height < 700px) {
-    .landing-mobile { padding-block: 16px max(16px, env(safe-area-inset-bottom)); }
+    .landing-mobile { padding-block: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-bottom)); }
   }
 }
 
