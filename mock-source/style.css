@@ -711,6 +711,17 @@ a:is(.guide-official-link, .municipal-link), .screen--login .account-actions a {
   .common-consultation-row .consultation-material { grid-column: 1; grid-row: 3; }
 }
 
+/* The compact account header uses the same logo artwork and type as the mobile top. */
+.account-header-brand { display: none; }
+@media (width < 900px) {
+  body:has(#app > :is(.screen--login, .screen--register)) .site-brand .brand-lockup { display: none; }
+  body:has(#app > :is(.screen--login, .screen--register)) .account-header-brand { display: flex; align-items: center; gap: 8px; }
+  .site-brand .account-header-brand .brand-icon { width: 36px; height: 36px; }
+  .site-brand .account-header-brand .brand-wordmark { font-size: 20px !important; }
+  .screen--login .login-body-brand { display: none !important; }
+  #app .screen--login .screen-content { padding-top: 32px !important; }
+}
+
 /* Mobile navigation and explicit touch targets. */
 @media (width < 900px) {
   .site-header { position: sticky; top: 0; z-index: 9; }

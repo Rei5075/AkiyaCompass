@@ -82,7 +82,7 @@ $output = @"
 </head>
 <body>
 <header class="site-header">
-<a class="site-brand" href="#top" aria-label="Akiya Compass トップ"><img class="brand-lockup" src="$brandLogoUri" width="222" height="40" alt="Akiya Compass"></a>
+<a class="site-brand" href="#top" aria-label="Akiya Compass トップ"><img class="brand-lockup" src="$brandLogoUri" width="222" height="40" alt="Akiya Compass"><span class="account-header-brand" aria-hidden="true">$brandMark$wordmark</span></a>
 <nav aria-label="メインナビゲーション" hidden><a href="#properties">物件一覧</a><a href="#consultation">相談先</a><a href="#mypage">マイページ</a></nav>
 </header>
 <div class="app-shell">
