@@ -571,22 +571,45 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
 @media (width < 900px) {
   #app > .screen--top { padding-bottom: 0; }
   #app .screen--top .landing-desktop { display: none !important; }
-  .landing-mobile { display: flex; flex-direction: column; gap: 24px; min-height: 100svh; padding: 24px 24px calc(24px + env(safe-area-inset-bottom)); background: #0c447c; color: #ffffff; }
-  .landing-mobile-hero { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 24px; width: 100%; max-width: 440px; align-self: center; }
-  .landing-mobile-brand { display: flex; flex-direction: column; align-items: center; gap: 16px; width: 100%; max-width: 320px; text-align: center; }
-  .landing-mobile-mark { width: 128px; height: 128px; }
-  .landing-mobile-wordmark { display: block; width: 240px; max-width: 100%; height: auto; }
-  .landing-mobile-lead { margin: 0; color: #ffffff; font-size: 18px; font-weight: 400; line-height: 28px; text-wrap: balance; }
-  .landing-mobile .landing-description { margin: 0; color: #ffffff; }
-  .landing-mobile .landing-steps { width: 100%; margin: 0; gap: 16px; }
-  .landing-mobile .landing-steps li { gap: 8px; }
-  .landing-mobile .landing-step-number { width: 32px; height: 32px; background: #ffffff; color: #0c447c; font-size: 16px; }
-  .landing-mobile .landing-steps h2 { color: #ffffff; font-size: 16px; font-weight: 700; text-wrap: balance; }
-  .landing-mobile .landing-steps p { color: #ffffff; }
-  #app .landing-mobile-start { outline: 1px solid #ffffff; outline-offset: -1px; }
-  #app .landing-mobile-start:focus-visible, #app .landing-mobile-login:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
-  .landing-mobile-actions { display: flex; flex-shrink: 0; flex-direction: column; gap: 8px; }
-  #app .screen--top .landing-mobile-login { display: flex; align-items: center; justify-content: center; min-height: 44px; color: #ffffff !important; font-size: 16px; font-weight: 700; text-decoration: underline #ffffff !important; }
+  .landing-mobile {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 100svh;
+    padding: clamp(16px, 4svh, 40px) 24px max(24px, env(safe-area-inset-bottom));
+    background: #fff;
+    text-align: center;
+  }
+  .landing-mobile-brand { display: flex; align-items: center; gap: 8px; }
+  .landing-mobile-brand .brand-icon { width: 48px; height: 48px; }
+  .landing-mobile-brand .brand-wordmark { font-size: 26px !important; }
+  .landing-mobile-art {
+    display: block;
+    width: 100%;
+    height: clamp(140px, 39svh, 400px);
+    object-fit: contain;
+    border-radius: 20px;
+    background: #e6f1fb;
+  }
+  .landing-mobile-message p { margin: 0; color: #378add; font-size: 13px; font-weight: 700; line-height: 20px; }
+  #app .screen--top .landing-mobile-message h1 { margin: 8px 0 0; color: #0c447c; font-size: 26px !important; font-weight: 700; line-height: 1.4; }
+  .landing-mobile-actions { display: grid; gap: 12px; }
+  .landing-mobile-actions .landing-note { margin: 0; }
+  #app .screen--top .landing-mobile-actions :is(button, a) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 52px !important;
+    border-radius: 10px !important;
+    font-weight: 700;
+  }
+  #app .screen--top .landing-mobile-login { background: #fff; border: 1.5px solid #0c447c; color: #0c447c; font-size: 15px; text-decoration: none !important; }
+  #app .screen--top .landing-mobile-login:is(:hover, :focus-visible) { background: #f2f2f2; }
+  @media (height < 700px) {
+    .landing-mobile { padding-block: 16px max(16px, env(safe-area-inset-bottom)); }
+  }
 }
 
 /* R38-8: common presentation on the remaining screens; existing layout stays. */
@@ -643,7 +666,7 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
 #app .screen--documents .document-group-heading { margin: 24px 0 8px !important; }
 .icon-link svg, .site-sidebar nav a[aria-current="page"] svg, .property-navigation > a[aria-current="page"] svg { color: #378add; }
 .attention-link svg { color: inherit; }
-a:is(.guide-official-link, .municipal-link, .landing-mobile-login), .screen--login .account-actions a { text-decoration: underline #378add !important; text-underline-offset: 4px; }
+a:is(.guide-official-link, .municipal-link), .screen--login .account-actions a { text-decoration: underline #378add !important; text-underline-offset: 4px; }
 @media (width < 900px) {
   #app .screen :is(.primary-button, .hover-primary):not(.danger-button),
   #app .screen--properties .properties-empty-add,

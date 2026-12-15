@@ -49,13 +49,9 @@ $templates = for ($i = 0; $i -lt $screens.Count; $i++) {
         $html = [regex]::Replace($html, '<span style="[^"]*">AkIya<span style="[^"]*">Compass</span></span>', $wordmark)
     }
     if ($routes[$i] -eq 'top') {
-        $whiteGroup = [regex]::Match([Text.Encoding]::UTF8.GetString($logoSvg), '<g\b[\s\S]*?</g>').Value
-        $whiteMark = '<svg class="brand-icon landing-mobile-mark" width="128" height="128" viewBox="0 0 240 240" aria-hidden="true">' + $whiteGroup + '</svg>'
-        $svgWordmark = [regex]::Match([IO.File]::ReadAllText((Join-Path $root 'assets/logo-compass-03.svg')), '<text\b[\s\S]*?</text>').Value
-        if (!$svgWordmark) { throw 'Provided SVG wordmark text missing' }
-        $mobileWordmark = '<svg class="landing-mobile-wordmark" width="240" height="55" viewBox="280 0 1054 240" role="img" aria-label="AkIya Compass">' + $svgWordmark.Replace('fill="#0C447C"', 'fill="#FFFFFF"') + '</svg>'
+        $topIllustration = 'data:image/svg+xml;base64,' + [Convert]::ToBase64String([IO.File]::ReadAllBytes((Join-Path $root 'assets/top-illustration.svg')))
         $html = Get-Content -Raw -Encoding UTF8 (Join-Path $PSScriptRoot 'top.html')
-        $html = $html.Replace('{{brandMark}}', $brandMark).Replace('{{wordmark}}', $wordmark).Replace('{{whiteMark}}', $whiteMark).Replace('{{mobileWordmark}}', $mobileWordmark)
+        $html = $html.Replace('{{brandMark}}', $brandMark).Replace('{{wordmark}}', $wordmark).Replace('{{topIllustration}}', $topIllustration)
     }
     '<template id="screen-' + $routes[$i] + '" data-title="' + $screens[$i].title + '">' + $html + '</template>'
 }

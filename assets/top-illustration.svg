@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="430" viewBox="0 0 640 430" role="img" aria-labelledby="title desc">
+  <title id="title">空き家の線画イラスト（A案改・屋根高め）</title>
+  <desc id="desc">正面の家と庭木、低木、玄関へ続く飛び石の線画。ピン・太陽・屋根の青線は入れていない</desc>
+  <!-- Akiya Compass スマホトップ用 A案改（2026-12-16）。
+       れいの決定: A案の線画／ピンなし／太陽なし／屋根の青線なし／屋根は高め（縦潰れ感の解消）。
+       背景は透明。画面側で薄青 #E6F1FB の角丸面を敷く。
+       色: 主色 #0C447C / 青 #378ADD / 薄青 #E6F1FB / 白 #FFFFFF（緑は完了色のため不使用） -->
+  <g fill="none" stroke="#0C447C" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M540 340 C538 300 536 268 528 234"/>
+    <path d="M534 280 C516 264 500 255 482 250"/>
+    <path d="M536 262 C552 246 568 238 586 234"/>
+    <path fill="#FFFFFF" d="M482 242 C458 242 442 224 447 204 C451 186 468 176 485 181 C492 158 516 146 537 155 C556 146 580 158 585 178 C606 180 620 197 615 216 C611 235 591 245 574 240 C562 255 538 258 523 248 C511 257 493 255 482 242 Z"/>
+    <path fill="#FFFFFF" d="M160 340 V210 L320 76 L480 210 V340"/>
+    <path fill="#E6F1FB" d="M118 222 L320 52 L522 222 L488 222 L320 84 L152 222 Z"/>
+    <rect x="196" y="240" width="68" height="68" rx="8" fill="#E6F1FB"/>
+    <path d="M230 240 V308 M196 274 H264" stroke-width="8"/>
+    <rect x="376" y="240" width="68" height="68" rx="8" fill="#E6F1FB"/>
+    <path d="M410 240 V308 M376 274 H444" stroke-width="8"/>
+    <path fill="#378ADD" d="M288 340 V248 a32 32 0 0 1 64 0 V340"/>
+    <circle cx="338" cy="300" r="6" fill="#FFFFFF" stroke="none"/>
+    <path fill="#FFFFFF" d="M96 340 a30 22 0 0 1 54-9 a27 20 0 0 1 38 9"/>
+    <path d="M56 340 H584"/>
+    <ellipse cx="320" cy="362" rx="34" ry="7" fill="#FFFFFF" stroke="#378ADD" stroke-width="7"/>
+    <ellipse cx="320" cy="386" rx="46" ry="8" fill="#FFFFFF" stroke="#378ADD" stroke-width="7"/>
+  </g>
+</svg>

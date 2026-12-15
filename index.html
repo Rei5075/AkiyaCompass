@@ -582,22 +582,45 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
 @media (width < 900px) {
   #app > .screen--top { padding-bottom: 0; }
   #app .screen--top .landing-desktop { display: none !important; }
-  .landing-mobile { display: flex; flex-direction: column; gap: 24px; min-height: 100svh; padding: 24px 24px calc(24px + env(safe-area-inset-bottom)); background: #0c447c; color: #ffffff; }
-  .landing-mobile-hero { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 24px; width: 100%; max-width: 440px; align-self: center; }
-  .landing-mobile-brand { display: flex; flex-direction: column; align-items: center; gap: 16px; width: 100%; max-width: 320px; text-align: center; }
-  .landing-mobile-mark { width: 128px; height: 128px; }
-  .landing-mobile-wordmark { display: block; width: 240px; max-width: 100%; height: auto; }
-  .landing-mobile-lead { margin: 0; color: #ffffff; font-size: 18px; font-weight: 400; line-height: 28px; text-wrap: balance; }
-  .landing-mobile .landing-description { margin: 0; color: #ffffff; }
-  .landing-mobile .landing-steps { width: 100%; margin: 0; gap: 16px; }
-  .landing-mobile .landing-steps li { gap: 8px; }
-  .landing-mobile .landing-step-number { width: 32px; height: 32px; background: #ffffff; color: #0c447c; font-size: 16px; }
-  .landing-mobile .landing-steps h2 { color: #ffffff; font-size: 16px; font-weight: 700; text-wrap: balance; }
-  .landing-mobile .landing-steps p { color: #ffffff; }
-  #app .landing-mobile-start { outline: 1px solid #ffffff; outline-offset: -1px; }
-  #app .landing-mobile-start:focus-visible, #app .landing-mobile-login:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
-  .landing-mobile-actions { display: flex; flex-shrink: 0; flex-direction: column; gap: 8px; }
-  #app .screen--top .landing-mobile-login { display: flex; align-items: center; justify-content: center; min-height: 44px; color: #ffffff !important; font-size: 16px; font-weight: 700; text-decoration: underline #ffffff !important; }
+  .landing-mobile {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 100svh;
+    padding: clamp(16px, 4svh, 40px) 24px max(24px, env(safe-area-inset-bottom));
+    background: #fff;
+    text-align: center;
+  }
+  .landing-mobile-brand { display: flex; align-items: center; gap: 8px; }
+  .landing-mobile-brand .brand-icon { width: 48px; height: 48px; }
+  .landing-mobile-brand .brand-wordmark { font-size: 26px !important; }
+  .landing-mobile-art {
+    display: block;
+    width: 100%;
+    height: clamp(140px, 39svh, 400px);
+    object-fit: contain;
+    border-radius: 20px;
+    background: #e6f1fb;
+  }
+  .landing-mobile-message p { margin: 0; color: #378add; font-size: 13px; font-weight: 700; line-height: 20px; }
+  #app .screen--top .landing-mobile-message h1 { margin: 8px 0 0; color: #0c447c; font-size: 26px !important; font-weight: 700; line-height: 1.4; }
+  .landing-mobile-actions { display: grid; gap: 12px; }
+  .landing-mobile-actions .landing-note { margin: 0; }
+  #app .screen--top .landing-mobile-actions :is(button, a) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 52px !important;
+    border-radius: 10px !important;
+    font-weight: 700;
+  }
+  #app .screen--top .landing-mobile-login { background: #fff; border: 1.5px solid #0c447c; color: #0c447c; font-size: 15px; text-decoration: none !important; }
+  #app .screen--top .landing-mobile-login:is(:hover, :focus-visible) { background: #f2f2f2; }
+  @media (height < 700px) {
+    .landing-mobile { padding-block: 16px max(16px, env(safe-area-inset-bottom)); }
+  }
 }
 
 /* R38-8: common presentation on the remaining screens; existing layout stays. */
@@ -654,7 +677,7 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
 #app .screen--documents .document-group-heading { margin: 24px 0 8px !important; }
 .icon-link svg, .site-sidebar nav a[aria-current="page"] svg, .property-navigation > a[aria-current="page"] svg { color: #378add; }
 .attention-link svg { color: inherit; }
-a:is(.guide-official-link, .municipal-link, .landing-mobile-login), .screen--login .account-actions a { text-decoration: underline #378add !important; text-underline-offset: 4px; }
+a:is(.guide-official-link, .municipal-link), .screen--login .account-actions a { text-decoration: underline #378add !important; text-underline-offset: 4px; }
 @media (width < 900px) {
   #app .screen :is(.primary-button, .hover-primary):not(.danger-button),
   #app .screen--properties .properties-empty-add,
@@ -848,23 +871,14 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
     </section>
   </div>
   <div class="landing-mobile">
-    <div class="landing-mobile-hero">
-      <div class="landing-mobile-brand">
-        <svg class="brand-icon landing-mobile-mark" width="128" height="128" viewBox="0 0 240 240" aria-hidden="true"><g fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M120 196 C103 175 56 133 56 103 A64 64 0 0 1 184 103 C184 133 137 175 120 196 Z"/>
-    <path d="M88 124 V101 L120 75 L152 101 V124 Z"/>
-  </g></svg>
-        <svg class="landing-mobile-wordmark" width="240" height="55" viewBox="280 0 1054 240" role="img" aria-label="AkIya Compass"><text x="280" y="159" font-family="Arial, Helvetica, sans-serif" font-size="145" font-weight="700" fill="#FFFFFF"><tspan>AkIya</tspan><tspan fill="#378ADD">Compass</tspan></text></svg>
-        <h1 class="landing-mobile-lead">空き家の手続きを、順番にお手伝いします</h1>
-      </div>
-      <p class="landing-description">相続で空き家を持ったけれど、何から始めればよいか分からない。そんな方のために、必要な手続きと書類を、順番にご案内します。</p>
-      <ol class="landing-steps">
-        <li><span class="landing-step-number" aria-hidden="true">1</span><div><h2>質問に答える</h2><p>所在地や相続の状況などを、順番にお聞きします</p></div></li>
-        <li><span class="landing-step-number" aria-hidden="true">2</span><div><h2>必要な書類を確かめる</h2><p>自治体ごとに必要な書類を、一覧でお知らせします</p></div></li>
-        <li><span class="landing-step-number" aria-hidden="true">3</span><div><h2>書類を作る</h2><p>入力した内容から、申込書などを作ります</p></div></li>
-      </ol>
+    <div class="landing-mobile-brand"><img class="brand-icon" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAiIGhlaWdodD0iMjQwIiB2aWV3Qm94PSIwIDAgMjQwIDI0MCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlIj4NCiAgPHRpdGxlPkFraXlhIENvbXBhc3Mg4oCUIOWcsOWfn+OCkuekuuOBmeWcsOWbs+ODlOODszwvdGl0bGU+DQogIDxyZWN0IHg9IjQiIHk9IjQiIHdpZHRoPSIyMzIiIGhlaWdodD0iMjMyIiByeD0iNTIiIGZpbGw9IiMwQzQ0N0MiLz4NCiAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+DQogICAgPHBhdGggZD0iTTEyMCAxOTYgQzEwMyAxNzUgNTYgMTMzIDU2IDEwMyBBNjQgNjQgMCAwIDEgMTg0IDEwMyBDMTg0IDEzMyAxMzcgMTc1IDEyMCAxOTYgWiIvPg0KICAgIDxwYXRoIGQ9Ik04OCAxMjQgVjEwMSBMMTIwIDc1IEwxNTIgMTAxIFYxMjQgWiIvPg0KICA8L2c+DQo8L3N2Zz4NCg==" width="40" height="40" alt=""><span class="brand-wordmark">AkIya<span>Compass</span></span></div>
+    <img class="landing-mobile-art" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NDAiIGhlaWdodD0iNDMwIiB2aWV3Qm94PSIwIDAgNjQwIDQzMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlIGRlc2MiPgogIDx0aXRsZSBpZD0idGl0bGUiPuepuuOBjeWutuOBrue3mueUu+OCpOODqeOCueODiO+8iEHmoYjmlLnjg7vlsYvmoLnpq5jjgoHvvIk8L3RpdGxlPgogIDxkZXNjIGlkPSJkZXNjIj7mraPpnaLjga7lrrbjgajluq3mnKjjgIHkvY7mnKjjgIHnjoTplqLjgbjntprjgY/po5vjgbPnn7Pjga7nt5rnlLvjgILjg5Tjg7Pjg7vlpKrpmb3jg7vlsYvmoLnjga7pnZLnt5rjga/lhaXjgozjgabjgYTjgarjgYQ8L2Rlc2M+CiAgPCEtLSBBa2l5YSBDb21wYXNzIOOCueODnuODm+ODiOODg+ODl+eUqCBB5qGI5pS577yIMjAyNi0xMi0xNu+8ieOAggogICAgICAg44KM44GE44Gu5rG65a6aOiBB5qGI44Gu57ea55S777yP44OU44Oz44Gq44GX77yP5aSq6Zm944Gq44GX77yP5bGL5qC544Gu6Z2S57ea44Gq44GX77yP5bGL5qC544Gv6auY44KB77yI57im5r2w44KM5oSf44Gu6Kej5raI77yJ44CCCiAgICAgICDog4zmma/jga/pgI/mmI7jgILnlLvpnaLlgbTjgafoloTpnZIgI0U2RjFGQiDjga7op5LkuLjpnaLjgpLmlbfjgY/jgIIKICAgICAgIOiJsjog5Li76ImyICMwQzQ0N0MgLyDpnZIgIzM3OEFERCAvIOiWhOmdkiAjRTZGMUZCIC8g55m9ICNGRkZGRkbvvIjnt5Hjga/lrozkuoboibLjga7jgZ/jgoHkuI3kvb/nlKjvvIkgLS0+CiAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMEM0NDdDIiBzdHJva2Utd2lkdGg9IjExIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPHBhdGggZD0iTTU0MCAzNDAgQzUzOCAzMDAgNTM2IDI2OCA1MjggMjM0Ii8+CiAgICA8cGF0aCBkPSJNNTM0IDI4MCBDNTE2IDI2NCA1MDAgMjU1IDQ4MiAyNTAiLz4KICAgIDxwYXRoIGQ9Ik01MzYgMjYyIEM1NTIgMjQ2IDU2OCAyMzggNTg2IDIzNCIvPgogICAgPHBhdGggZmlsbD0iI0ZGRkZGRiIgZD0iTTQ4MiAyNDIgQzQ1OCAyNDIgNDQyIDIyNCA0NDcgMjA0IEM0NTEgMTg2IDQ2OCAxNzYgNDg1IDE4MSBDNDkyIDE1OCA1MTYgMTQ2IDUzNyAxNTUgQzU1NiAxNDYgNTgwIDE1OCA1ODUgMTc4IEM2MDYgMTgwIDYyMCAxOTcgNjE1IDIxNiBDNjExIDIzNSA1OTEgMjQ1IDU3NCAyNDAgQzU2MiAyNTUgNTM4IDI1OCA1MjMgMjQ4IEM1MTEgMjU3IDQ5MyAyNTUgNDgyIDI0MiBaIi8+CiAgICA8cGF0aCBmaWxsPSIjRkZGRkZGIiBkPSJNMTYwIDM0MCBWMjEwIEwzMjAgNzYgTDQ4MCAyMTAgVjM0MCIvPgogICAgPHBhdGggZmlsbD0iI0U2RjFGQiIgZD0iTTExOCAyMjIgTDMyMCA1MiBMNTIyIDIyMiBMNDg4IDIyMiBMMzIwIDg0IEwxNTIgMjIyIFoiLz4KICAgIDxyZWN0IHg9IjE5NiIgeT0iMjQwIiB3aWR0aD0iNjgiIGhlaWdodD0iNjgiIHJ4PSI4IiBmaWxsPSIjRTZGMUZCIi8+CiAgICA8cGF0aCBkPSJNMjMwIDI0MCBWMzA4IE0xOTYgMjc0IEgyNjQiIHN0cm9rZS13aWR0aD0iOCIvPgogICAgPHJlY3QgeD0iMzc2IiB5PSIyNDAiIHdpZHRoPSI2OCIgaGVpZ2h0PSI2OCIgcng9IjgiIGZpbGw9IiNFNkYxRkIiLz4KICAgIDxwYXRoIGQ9Ik00MTAgMjQwIFYzMDggTTM3NiAyNzQgSDQ0NCIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgICA8cGF0aCBmaWxsPSIjMzc4QUREIiBkPSJNMjg4IDM0MCBWMjQ4IGEzMiAzMiAwIDAgMSA2NCAwIFYzNDAiLz4KICAgIDxjaXJjbGUgY3g9IjMzOCIgY3k9IjMwMCIgcj0iNiIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSJub25lIi8+CiAgICA8cGF0aCBmaWxsPSIjRkZGRkZGIiBkPSJNOTYgMzQwIGEzMCAyMiAwIDAgMSA1NC05IGEyNyAyMCAwIDAgMSAzOCA5Ii8+CiAgICA8cGF0aCBkPSJNNTYgMzQwIEg1ODQiLz4KICAgIDxlbGxpcHNlIGN4PSIzMjAiIGN5PSIzNjIiIHJ4PSIzNCIgcnk9IjciIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iIzM3OEFERCIgc3Ryb2tlLXdpZHRoPSI3Ii8+CiAgICA8ZWxsaXBzZSBjeD0iMzIwIiBjeT0iMzg2IiByeD0iNDYiIHJ5PSI4IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiMzNzhBREQiIHN0cm9rZS13aWR0aD0iNyIvPgogIDwvZz4KPC9zdmc+Cg==" alt="" width="640" height="430">
+    <div class="landing-mobile-message">
+      <p>相続で空き家を持った方へ</p>
+      <h1>空き家の手続きを、<br>順番にお手伝いします</h1>
     </div>
     <div class="landing-mobile-actions">
+      <p class="landing-note">書類を作るところまでが、このサービスです。</p>
       <button class="primary-button landing-mobile-start" type="button" data-route="register">はじめる（新規登録）</button>
       <a class="landing-mobile-login" href="#login">ログインはこちら</a>
     </div>
