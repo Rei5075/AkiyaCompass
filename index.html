@@ -694,6 +694,41 @@ a:is(.guide-official-link, .municipal-link, .landing-mobile-login), .screen--log
 .property-menu .property-delete { min-height: 44px !important; padding-block: 10px !important; }
 .guide-online-figure[hidden] { display: none !important; }
 
+/* Desktop tap targets: offset the added height to preserve the surrounding layout. */
+@media (min-width: 900px) {
+  .landing-brand {
+    min-height: 44px;
+    margin-block: -2px;
+  }
+  .guide-official-link {
+    min-height: 44px;
+    padding-block: 10px;
+    margin-block: -4px -10px;
+  }
+  .hearing-step:not(:disabled) {
+    min-height: 44px;
+    margin-block-end: -5px;
+    border-block-end: 5px solid transparent;
+    background-clip: padding-box;
+  }
+  .detail-heading-identity > .attention-link:not([hidden]) {
+    position: relative;
+    isolation: isolate;
+    min-height: 44px;
+    margin-block: -6px;
+    border-radius: 0;
+    background: transparent;
+  }
+  .detail-heading-identity > .attention-link:not([hidden])::before {
+    position: absolute;
+    z-index: -1;
+    inset: 6px 0;
+    border-radius: 999px;
+    background: #ffc300;
+    content: "";
+  }
+}
+
 /* Mobile tap targets: keep small visual marks inside a 44px touch area. */
 @media (width < 900px) {
   .site-brand { min-height: 44px; }
