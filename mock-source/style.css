@@ -568,17 +568,24 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
 .landing-action { display: flex; align-items: center; justify-content: center; width: 100%; text-align: center; }
 .landing-note { margin: 16px 0 0; color: #595959; font-size: 12px; line-height: 20px; }
 @media (width < 900px) {
+  #app > .screen--top { padding-bottom: 0; }
   #app .screen--top .landing-desktop { display: none !important; }
-  .landing-mobile { display: flex; flex-direction: column; gap: 24px; min-height: 100svh; padding: 48px 24px calc(32px + env(safe-area-inset-bottom)); }
-  .landing-mobile-hero { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding-block: 16px; }
+  .landing-mobile { display: flex; flex-direction: column; gap: 24px; min-height: 100svh; padding: 24px 24px calc(24px + env(safe-area-inset-bottom)); background: #0c447c; color: #ffffff; }
+  .landing-mobile-hero { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 24px; width: 100%; max-width: 440px; align-self: center; }
   .landing-mobile-brand { display: flex; flex-direction: column; align-items: center; gap: 16px; width: 100%; max-width: 320px; text-align: center; }
   .landing-mobile-mark { width: 128px; height: 128px; }
   .landing-mobile-wordmark { display: block; width: 240px; max-width: 100%; height: auto; }
-  .landing-mobile-mark g { stroke: #0c447c; }
-  .landing-mobile-wordmark text { fill: #0c447c; }
-  .landing-mobile-lead { margin: 0; color: #0c447c; font-size: 18px; font-weight: 400; line-height: 28px; text-wrap: balance; }
+  .landing-mobile-lead { margin: 0; color: #ffffff; font-size: 18px; font-weight: 400; line-height: 28px; text-wrap: balance; }
+  .landing-mobile .landing-description { margin: 0; color: #ffffff; }
+  .landing-mobile .landing-steps { width: 100%; margin: 0; gap: 16px; }
+  .landing-mobile .landing-steps li { gap: 8px; }
+  .landing-mobile .landing-step-number { width: 32px; height: 32px; background: #ffffff; color: #0c447c; font-size: 16px; }
+  .landing-mobile .landing-steps h2 { color: #ffffff; font-size: 16px; font-weight: 700; text-wrap: balance; }
+  .landing-mobile .landing-steps p { color: #ffffff; }
+  #app .landing-mobile-start { outline: 1px solid #ffffff; outline-offset: -1px; }
+  #app .landing-mobile-start:focus-visible, #app .landing-mobile-login:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
   .landing-mobile-actions { display: flex; flex-shrink: 0; flex-direction: column; gap: 8px; }
-  #app .screen--top .landing-mobile-login { display: flex; align-items: center; justify-content: center; min-height: 44px; font-size: 16px; font-weight: 700; }
+  #app .screen--top .landing-mobile-login { display: flex; align-items: center; justify-content: center; min-height: 44px; color: #ffffff !important; font-size: 16px; font-weight: 700; text-decoration: underline #ffffff !important; }
 }
 
 /* R38-8: common presentation on the remaining screens; existing layout stays. */
