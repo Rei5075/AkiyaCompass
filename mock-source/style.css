@@ -569,6 +569,7 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
 .landing-action { display: flex; align-items: center; justify-content: center; width: 100%; text-align: center; }
 .landing-note { margin: 16px 0 0; color: #595959; font-size: 12px; line-height: 20px; }
 @media (width < 900px) {
+  html, body { overscroll-behavior-y: none; }
   html:has(> body.is-top),
   body.is-top {
     overflow: hidden;
