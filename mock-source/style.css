@@ -675,7 +675,7 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
 #app .screen--documents .document-group-heading { margin: 24px 0 8px !important; }
 .icon-link svg, .site-sidebar nav a[aria-current="page"] svg, .property-navigation > a[aria-current="page"] svg { color: #378add; }
 .attention-link svg { color: inherit; }
-a:is(.guide-official-link, .municipal-link), .screen--login .account-actions a { text-decoration: underline #378add !important; text-underline-offset: 4px; }
+a:is(.guide-official-link, .municipal-link), :is(.screen--login, .screen--register) .account-actions a { text-decoration: underline #378add !important; text-underline-offset: 4px; }
 @media (width < 900px) {
   #app .screen :is(.primary-button, .hover-primary):not(.danger-button),
   #app .screen--properties .properties-empty-add,
@@ -718,7 +718,6 @@ a:is(.guide-official-link, .municipal-link), .screen--login .account-actions a {
   body:has(#app > :is(.screen--login, .screen--register)) .account-header-brand { display: flex; align-items: center; gap: 8px; }
   .site-brand .account-header-brand .brand-icon { width: 36px; height: 36px; }
   .site-brand .account-header-brand .brand-wordmark { font-size: 20px !important; }
-  .screen--login .login-body-brand { display: none !important; }
   #app .screen--login .screen-content { padding-top: 32px !important; }
 }
 

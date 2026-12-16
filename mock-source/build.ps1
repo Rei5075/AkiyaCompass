@@ -41,13 +41,6 @@ $templates = for ($i = 0; $i -lt $screens.Count; $i++) {
             $heading + '<div class="document-group">' + $group.Groups[2].Value + '</div>'
         })
     }
-    if ($routes[$i] -in @('top', 'login')) {
-        $iconPattern = '<svg\b[^>]*aria-label="AkIyaCompass"[^>]*>[\s\S]*?</svg>'
-        if ([regex]::Matches($html, $iconPattern).Count -ne 1) { throw ('Expected brand icon: ' + $routes[$i]) }
-        $iconSize = if ($routes[$i] -eq 'top') { 104 } else { 65 }
-        $html = [regex]::Replace($html, $iconPattern, $brandMark.Replace('width="40" height="40"', ('width="' + $iconSize + '" height="' + $iconSize + '"')))
-        $html = [regex]::Replace($html, '<span style="[^"]*">AkIya<span style="[^"]*">Compass</span></span>', $wordmark)
-    }
     if ($routes[$i] -eq 'top') {
         $topIllustration = 'data:image/svg+xml;base64,' + [Convert]::ToBase64String([IO.File]::ReadAllBytes((Join-Path $root 'assets/top-illustration.svg')))
         $html = Get-Content -Raw -Encoding UTF8 (Join-Path $PSScriptRoot 'top.html')

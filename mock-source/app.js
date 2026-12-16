@@ -1259,7 +1259,7 @@
         });
         routeControl('新規登録はこちら', 'register'); break;
       case 'register':
-        routeControl('次へ', 'profile'); routeControl('戻る', 'top'); break;
+        routeControl('次へ', 'profile'); routeControl('ログインはこちら', 'login'); break;
       case 'profile':
         routeControl('登録して始める', 'properties').addEventListener('click', event => {
           event.preventDefault(); event.stopPropagation();
