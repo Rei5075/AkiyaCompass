@@ -838,8 +838,12 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
 .mobile-next-title, #app .mobile-guide-action, .document-progress { display: none; }
 
 @media (width < 900px) {
-  body:has(#app > :is(.screen--property, .screen--hearing, .screen--hearing-confirm, .screen--result, .screen--documents, .screen--document-guide, .screen--create-document, .screen--property-info, .screen--preview, .screen--complete, .screen--consultation, .screen--mypage, .screen--mypage-edit)) .site-header { display: none; }
-  #app > .screen:not(.screen--top) { background: #f2f2f2 !important; }
+  body:has(#app > .screen:not(.screen--top, .screen--login, .screen--register)) .site-header { display: none; }
+  #app > .screen { background: #fff !important; }
+  #app > :is(.screen--properties, .screen--property, .screen--result, .screen--documents, .screen--mypage) { background: #f2f2f2 !important; }
+  .screen--properties .properties-header { background: transparent !important; }
+  .screen--properties .properties-empty-state { padding-inline: 16px; background: #fff; border: 1px solid #d9d9d9; border-radius: 12px; }
+  .screen--result .question-title { background: #fff; }
   #app .screen--property .screen-content, #app .screen--properties .screen-content { padding-inline: 16px !important; }
   #app .screen .property-header, #app .screen--property .detail-back-row { height: 48px !important; min-height: 48px !important; padding: 0 16px !important; background: #fff; border-bottom: 1px solid #d9d9d9 !important; }
   #app .screen:not(.screen--top) :is(h1, h2, h3, .common-screen-title, .common-section-title, .question-title, .document-group-heading, .detail-title, .properties-list-title, .property-info-section) { color: #1a1a1a !important; }
