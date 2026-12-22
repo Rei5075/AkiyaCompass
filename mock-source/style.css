@@ -563,7 +563,10 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
 .landing-action { display: flex; align-items: center; justify-content: center; width: 100%; text-align: center; }
 .landing-note { margin: 16px 0 0; color: #595959; font-size: 12px; line-height: 20px; }
 @media (width < 900px) {
-  html, body { overscroll-behavior-y: none; }
+  html, body { overflow-x: hidden; overscroll-behavior-y: none; }
+  #app > .screen { min-height: 100dvh !important; }
+  #app > :is(.screen--login, .screen--register) { min-height: calc(100dvh - 80px) !important; }
+  .document-explanation, .description-draft { max-height: calc(100dvh - 48px); }
   html:has(> body.is-top),
   body.is-top {
     overflow: hidden;
@@ -579,7 +582,7 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
     height: 100dvh;
     overflow: hidden;
     overscroll-behavior: none;
-    padding: max(clamp(16px, 4svh, 40px), env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+    padding: max(clamp(16px, 4dvh, 40px), env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
     background: #fff;
     text-align: center;
   }
@@ -783,6 +786,9 @@ a:is(.guide-official-link, .municipal-link), :is(.screen--login, .screen--regist
 .screen-enter > :not(.property-navigation) { animation: screen-enter 200ms ease-out both; }
 .screen--result.screen-enter > :not(.property-navigation) { animation-name: result-enter; }
 .screen-enter.is-auth-entry > :not(.property-navigation) { animation-name: surface-fade; }
+@media (width < 900px) {
+  #app > .screen-enter > :not(.property-navigation) { animation: surface-fade 150ms ease-out both; }
+}
 button, .button-like { transition: background-color 150ms ease-out, color 150ms ease-out, transform 150ms ease-out; }
 .site-sidebar nav a { transition-timing-function: ease-out; }
 .property-card:has(> .property-card-body) { transition: transform 180ms ease-out, box-shadow 180ms ease-out; }

@@ -1407,9 +1407,12 @@
     });
     document.querySelector('.sidebar-applicant-name').textContent = applicant.name;
     document.querySelector('.sidebar-applicant-address').textContent = applicant.address;
+    const mobileTabSwitch = matchMedia('(width < 900px)').matches &&
+      ['properties', 'consultation', 'mypage'].includes(currentRoute) &&
+      app.querySelector('.property-navigation');
     app.replaceChildren(template.content.cloneNode(true));
     const screen = app.firstElementChild;
-    if (!reducedMotion()) screen.classList.add('screen-enter');
+    if (!mobileTabSwitch && !reducedMotion()) screen.classList.add('screen-enter');
     if (base === 'properties' && enteringHome) screen.classList.add('is-auth-entry');
     enteringHome = false;
     screen.classList.add('screen');
