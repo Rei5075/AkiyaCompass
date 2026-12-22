@@ -189,9 +189,16 @@ svg { flex-shrink: 0; max-width: 100%; }
 .screen div[style*="height:58px"] { height: auto !important; min-height: 58px; }
 .screen div[style*="height:52px"] { height: auto !important; min-height: 52px; padding-block: 10px !important; }
 .property-back { color: #09366a; font-size: 14px; flex-shrink: 0; text-decoration: none; }
+.hearing-compact-progress, .hearing-save-note { display: none; }
 .hearing-progress { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-top: 4px; }
 @media (width < 900px) {
-  .hearing-progress { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hearing-progress, .screen--hearing .question-number { display: none; }
+  .hearing-compact-progress { display: grid; gap: 4px; font-size: 13px; color: #595959; }
+  .hearing-compact-progress progress { appearance: none; width: 100%; height: 4px; border: 0; border-radius: 2px; overflow: hidden; background: #d9d9d9; }
+  .hearing-compact-progress progress::-webkit-progress-bar { background: #d9d9d9; }
+  .hearing-compact-progress progress::-webkit-progress-value { background: #0c447c; }
+  .hearing-compact-progress progress::-moz-progress-bar { background: #0c447c; }
+  .hearing-save-note { display: block; margin: 0; text-align: center; color: #595959; font-size: 12px; }
 }
 .guide-registration-flag { margin-top: 24px; padding: 16px; border: 1px solid #d9d9d9; border-radius: 10px; background: #e6f1fb; }
 .hearing-step { border: 0; background: none; padding: 0 0 6px; color: #595959; text-align: left; font-size: 14px; white-space: nowrap; font-weight: 400; }
@@ -876,6 +883,11 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
 .preview-create-bar { display: contents; }
 .preview-completeness-top { display: none; }
 @media (width < 900px) {
+  #app > :is(.screen--hearing, .screen--hearing-confirm, .screen--create-document, .screen--property-info, .screen--preview, .screen--property-preview, .screen--complete, .screen--document-guide):has(> .property-navigation) {
+    padding-bottom: calc(16px + env(safe-area-inset-bottom)) !important;
+    --tab-display: none;
+  }
+  #app .screen > .property-navigation { display: var(--tab-display, grid) !important; }
   .preview-completeness-top { display: block; }
   .application-sheet { padding: 16px; }
   .application-sheet .preview-field { grid-template-columns: 96px minmax(0, 1fr); }
@@ -893,9 +905,8 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
     position: fixed;
     z-index: 9;
     inset-inline: 0;
-    /* Tab bar: 46px link, 14px padding and a 1px border. */
-    bottom: calc(61px + env(safe-area-inset-bottom));
-    padding: 12px 16px;
+    bottom: 0;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
     border-top: 1px solid #d9d9d9;
     background: #fff;
   }

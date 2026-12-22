@@ -293,7 +293,17 @@
       if (index === step) button.setAttribute('aria-current', 'step');
       progress.append(button);
     });
-    body.append(progress);
+    const compactProgress = document.createElement('div');
+    compactProgress.className = 'hearing-compact-progress';
+    const bar = document.createElement('progress');
+    bar.max = steps.length;
+    bar.value = step;
+    const caption = document.createElement('span');
+    caption.id = 'hearing-progress-caption';
+    caption.textContent = `質問 ${step + 1}/${steps.length} ・ ${labels[step]}`;
+    bar.setAttribute('aria-labelledby', caption.id);
+    compactProgress.append(bar, caption);
+    body.append(progress, compactProgress);
     const number = document.createElement('div');
     number.className = 'question-number';
     number.textContent = `質問 ${step + 1} / ${steps.length}`;
@@ -359,7 +369,10 @@
     back.textContent = editingResult ? '結果画面に戻る' : step === 0 ? '物件一覧に戻る' : 'ひとつ前の質問に戻る';
     back.href = '#' + (editingResult ? 'result' : step === 0 ? 'properties' : 'hearing/' + steps[step - 1]);
     actions.append(next, back);
-    body.append(options, note, actions);
+    const savedNote = document.createElement('p');
+    savedNote.className = 'hearing-save-note';
+    savedNote.textContent = '答えた内容は保存されます';
+    body.append(options, note, actions, savedNote);
   }
 
   function showDocumentExplanation(info, trigger) {
