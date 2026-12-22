@@ -923,3 +923,16 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
   .preview-create-bar:has(#preview-missing-warning) { gap: 8px; }
   #app .screen:has(#preview-missing-warning) .screen-content { padding-bottom: calc(84px + 4.8em) !important; }
 }
+
+.screen--generating { display: grid; align-content: center; background: #fff; }
+#app .screen--generating .screen-content { width: 100%; max-width: 448px; margin-inline: auto; padding: 24px 16px !important; }
+.generation-steps { margin: 24px 0 0; padding: 0; list-style: none; }
+.generation-steps li { display: flex; align-items: center; gap: 16px; min-height: 72px; font-size: 16px; }
+.generation-steps li + li { border-top: 1px solid #d9d9d9; }
+.generation-steps svg, .generation-steps .is-pending::before { width: 40px; height: 40px; padding: 8px; color: #3b6d11; }
+.generation-steps .button-spinner { flex-basis: 40px; color: #0c447c; animation-duration: 800ms; animation-timing-function: linear; }
+.generation-steps .is-pending { color: #595959; }
+.generation-steps .is-pending::before { content: ''; border: 2px solid #d9d9d9; border-radius: 50%; width: 20px; height: 20px; padding: 0; margin: 10px; }
+.generation-steps .completion-mark { padding: 0; }
+.generation-steps .completion-disc, .generation-steps .completion-check { fill: none; stroke: #3b6d11; animation-duration: 300ms; }
+.generation-steps .completion-check { animation-delay: 300ms; }

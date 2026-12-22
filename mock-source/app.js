@@ -28,6 +28,7 @@
       home: ['M3 11 L12 3 L21 11', 'M5 9.5 V20 H19 V9.5', 'M9 14 H15', 'M9 17 H13'],
       chat: ['M4 5 H20 V16 H11 L7 20 V16 H4 Z', 'M8.5 10.5 H8.51', 'M12 10.5 H12.01', 'M15.5 10.5 H15.51'],
       person: ['M5 20 C6 15 18 15 19 20'], dots: ['M5 12 H5.01', 'M12 12 H12.01', 'M19 12 H19.01'],
+      check: ['M5 12 L10 17 L19 7'], spinner: ['M12 3a9 9 0 1 1-9 9'],
       plus: ['M12 5v14M5 12h14'], back: ['M15 5 L8 12 L15 19'], chevron: ['M9 5 L16 12 L9 19'], info: ['M12 11v6M12 7h.01']
     };
     (paths[kind] || paths.chevron).forEach(d => { const path = document.createElementNS(svg.namespaceURI, 'path'); path.setAttribute('d', d); svg.append(path); });
@@ -112,8 +113,7 @@
     if (button.disabled) return;
     if (reducedMotion()) { action(); return; }
     button.disabled = true; button.classList.add('is-loading'); button.setAttribute('aria-busy', 'true'); button.setAttribute('aria-live', 'polite');
-    const spinner = lineIcon('chevron', 18); spinner.classList.add('button-spinner');
-    spinner.firstElementChild.setAttribute('d', 'M12 3a9 9 0 1 1-9 9');
+    const spinner = lineIcon('spinner', 18); spinner.classList.add('button-spinner');
     button.replaceChildren(spinner, document.createTextNode(label));
     const origin = currentRoute;
     app.querySelectorAll('input, textarea').forEach(input => { input.disabled = true; });
@@ -155,6 +155,44 @@
     if (preparation) { svg.classList.add('preparation-mark'); svg.setAttribute('width', '40'); svg.setAttribute('height', '40'); svg.setAttribute('aria-label', '準備完了'); }
     if (!animated) svg.classList.add('is-static');
     return svg;
+  }
+  function renderDocumentGeneration(onComplete) {
+    const screen = document.createElement('section');
+    screen.className = 'screen standard-screen screen--generating';
+    screen.innerHTML = `
+      <div class="screen-content">
+        <h1 class="detail-title">書類を作成しています</h1>
+        <ol class="generation-steps" aria-live="polite">
+          <li>入力内容の確認</li>
+          <li aria-current="step">書類を作成中</li>
+          <li class="is-pending">完了</li>
+        </ol>
+      </div>`;
+    const [verified, creating, complete] = screen.querySelectorAll('li');
+    verified.prepend(lineIcon('check'));
+    const spinner = lineIcon('spinner');
+    spinner.classList.add('button-spinner');
+    creating.prepend(spinner);
+    app.replaceChildren(screen);
+    window.scrollTo(0, 0);
+    app.focus({ preventScroll: true });
+
+    const finish = () => {
+      if (!motionFinishes.delete(finish) || !screen.isConnected) return;
+      onComplete();
+    };
+    motionFinishes.add(finish);
+    motionLater(() => {
+      if (reducedMotion()) { finish(); return; }
+      creating.removeAttribute('aria-current');
+      creating.replaceChildren(lineIcon('check'), '書類を作成しました');
+      complete.classList.remove('is-pending');
+      complete.setAttribute('aria-current', 'step');
+      const mark = completionMark();
+      mark.querySelector('.completion-check').addEventListener('animationend', finish, { once: true });
+      complete.prepend(mark);
+      motionLater(finish, 750);
+    }, 1500);
   }
   function animateCompletion() {
     const body = app.querySelector('.screen-content'), old = body.querySelector('svg[aria-label="完了"]');
@@ -1319,7 +1357,8 @@
       create.dataset.route = 'complete';
       create.addEventListener('click', event => {
         event.preventDefault(); event.stopPropagation();
-        submitWithFeedback(create, 1200, '書類を作っています', () => {
+        if (create.disabled || !create.isConnected) return;
+        renderDocumentGeneration(() => {
           if (property) record.propertyCreated = true; else record.applicationCreated = true;
           record.lastCreatedDocument = property ? 'property' : 'application';
           touchRecord(record); go('complete');
