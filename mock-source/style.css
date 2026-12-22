@@ -29,9 +29,6 @@ button, input, select, textarea { line-break: inherit; }
 @media (width < 900px) {
   .property-add-wrapper .property-add-button { width: 100% !important; }
   .property-navigation { position: fixed; z-index: 10; bottom: 0; left: 0; right: 0; width: 100%; height: calc(72px + env(safe-area-inset-bottom)) !important; margin: 0 !important; padding-bottom: env(safe-area-inset-bottom); border-top: 1px solid #d9d9d9 !important; background: #fff; }
-  @supports ((backdrop-filter: blur(16px)) or (-webkit-backdrop-filter: blur(16px))) {
-    .property-navigation { background: rgba(255,255,255,.85); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); }
-  }
   .property-navigation > a { position: relative; }
   .property-navigation > a[aria-current="page"]::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: #0c447c; }
   #app > .screen:has(> .property-navigation) { padding-bottom: calc(96px + env(safe-area-inset-bottom)) !important; }
@@ -473,9 +470,6 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
   #app .screen--properties .properties-header-add { display: none; }
   #app .screen--properties .screen-content { padding-top: 24px !important; }
   .property-navigation { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; height: auto !important; padding: 8px 16px calc(24px + env(safe-area-inset-bottom)) !important; border-top: 1px solid #d9d9d9 !important; background: #ffffff; }
-  @supports ((backdrop-filter: blur(16px)) or (-webkit-backdrop-filter: blur(16px))) {
-    .property-navigation { background: rgba(255,255,255,.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
-  }
   .property-navigation > a { display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 8px !important; min-width: 0; min-height: 64px !important; padding: 0; border-radius: 10px; color: #1a1a1a !important; font-size: 14px; font-weight: 400; }
   .property-navigation-label { font-size: 14px; font-weight: inherit; line-height: 20px; }
   .property-navigation > a[aria-current="page"], .property-navigation > a[aria-current="page"]:is(:hover, :focus-visible) { background: #e6f1fb !important; color: #0c447c !important; font-weight: 700; }
@@ -551,7 +545,7 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
 .is-top .site-header { display: none; }
 #app > .screen--top { min-height: 100svh !important; background: #ffffff !important; }
 .landing-mobile { display: none; }
-#app .screen--top .landing-desktop { display: grid !important; grid-template-columns: minmax(0, 560px) 400px; align-items: center; justify-content: center; gap: 48px; width: 100%; max-width: 1200px; min-height: 100svh; margin-inline: auto; padding: 48px !important; }
+#app .screen--top .landing-desktop { display: grid !important; grid-template-columns: minmax(0, 560px) 400px; align-items: start; justify-content: center; gap: 48px; width: 100%; max-width: 1200px; min-height: 100svh; margin-inline: auto; padding: 72px 48px 48px !important; }
 .landing-introduction { min-width: 0; max-width: 560px; }
 .landing-brand { display: inline-flex; align-items: center; gap: 8px; }
 .landing-brand .brand-icon { width: 40px; height: 40px; }
