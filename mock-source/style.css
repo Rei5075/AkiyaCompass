@@ -872,3 +872,18 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
   .screen--documents .document-readiness { margin-top: 12px; padding: 10px 14px; background: #fff; }
   .document-progress { display: block; width: 100%; height: 8px; margin-top: 4px; accent-color: #3b6d11; }
 }
+
+.preview-completeness-top { display: none; }
+@media (width < 900px) {
+  .preview-completeness-top { display: block; }
+  .application-sheet { padding: 16px; }
+  .application-fields { border: 0; }
+  .application-sheet .preview-field { display: block; padding: 12px 0; }
+  .application-sheet .preview-field.missing-field { padding-left: 10px; }
+  #app .screen .application-sheet .preview-label { padding: 0; border: 0; background: transparent; color: #595959; font-size: 13px !important; }
+  .application-sheet .preview-value { padding: 0; margin-top: 4px; }
+  #app .application-sheet .missing-field .preview-value { font-size: 14px !important; font-weight: 400; }
+  .application-statement, .application-consent { margin-block: 16px; }
+  #app .screen .application-sheet .application-footnotes { margin-block: 16px; padding-top: 16px; }
+  #app .screen .application-sheet .application-footnotes, #app .screen .application-sheet .application-footnotes p { font-size: 16px !important; line-height: 1.6 !important; }
+}

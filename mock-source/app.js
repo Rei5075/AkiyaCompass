@@ -1231,6 +1231,11 @@
       const chip = app.querySelector('.preview-completeness');
       chip.classList.toggle('has-missing', missing > 0);
       chip.querySelector('span').textContent = missing ? '未入力：' + missing + '項目' : 'すべて入力できています';
+      if (missing) {
+        const summary = chip.cloneNode(true);
+        summary.classList.add('preview-completeness-top');
+        sheet.before(summary);
+      }
       const create = controls().find(el => el.textContent === 'この内容で書類を作る');
       create.dataset.route = 'complete';
       create.addEventListener('click', event => {
