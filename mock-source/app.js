@@ -597,6 +597,8 @@
       : guide ? guide.where + 'で取得します' : '入力した内容から、書類を作ります';
     copy.append(el('h2', 'detail-next-title', nextTitle), el('p', 'detail-next-note', description));
     if (!done && !record.completed) {
+      const title = copy.querySelector('.detail-next-title');
+      title.replaceChildren(el('span', 'desktop-next-title', nextTitle), el('span', 'mobile-next-title', 'まずは状況を教えてください'));
       copy.querySelector('.detail-next-note').classList.add('detail-situation-status');
       copy.append(el('p', 'field-explanation', '6つの質問に答えると、状況と必要な書類が分かります'));
     }
@@ -978,6 +980,13 @@
     const reason = document.createElement('p'); reason.className = 'document-reason'; reason.textContent = info.reason;
     const submission = document.createElement('p'); submission.className = 'document-submission'; submission.textContent = createdDocument ? '作ったら、市役所の窓口へ提出します' : '申込書といっしょに、市役所へ提出します';
     row.append(heading, reason, submission);
+    if (!createdDocument) {
+      const guide = document.createElement('a');
+      guide.className = 'document-action secondary-button mobile-guide-action';
+      guide.href = '#' + route;
+      guide.textContent = '取得先を見る';
+      row.append(guide);
+    }
     if (createdDocument) {
       const button = document.createElement('button'); button.className = 'document-action'; button.textContent = done ? '編集する' : '書類を作る'; button.dataset.route = route; row.append(button);
       if (index === 0 && done && remaining) { const note = document.createElement('p'); note.className = 'document-submission'; note.textContent = '提出は、ほかの書類がそろってからです'; row.append(note); }
@@ -1145,7 +1154,12 @@
       } else {
         status.textContent = 'すべての書類がそろいました。市役所の窓口へ提出できます';
       }
-      banner.append(status);
+      const bar = document.createElement('progress');
+      bar.className = 'document-progress';
+      bar.max = progress.total;
+      bar.value = progress.count;
+      bar.setAttribute('aria-label', '書類の準備状況');
+      banner.append(status, bar);
       if (!remaining && !record.completed) banner.append(preparationButton(record));
       app.querySelector('.screen-content').insertBefore(banner, app.querySelector('.screen-content').children[1]);
       acquiredFeedback = null;
