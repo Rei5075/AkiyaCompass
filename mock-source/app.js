@@ -1237,6 +1237,10 @@
         sheet.before(summary);
       }
       const create = controls().find(el => el.textContent === 'この内容で書類を作る');
+      const actionBar = document.createElement('div');
+      actionBar.className = 'preview-create-bar';
+      create.before(actionBar);
+      actionBar.append(create);
       create.dataset.route = 'complete';
       create.addEventListener('click', event => {
         event.preventDefault(); event.stopPropagation();
