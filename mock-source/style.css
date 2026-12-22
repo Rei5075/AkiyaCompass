@@ -911,3 +911,15 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
     background: #fff;
   }
 }
+
+.preview-field.missing-field { position: relative; }
+.missing-field .preview-value { padding-right: 32px; }
+.preview-edit-link { position: absolute; inset: 0; display: flex; align-items: center; justify-content: flex-end; padding-right: 12px; font-size: 20px; }
+.preview-edit-target:focus { outline: 2px solid #378add; outline-offset: 2px; }
+#preview-missing-warning { margin: 0; color: #c50000; font-size: 14px; line-height: 1.6; }
+#app .standard-screen .preview-create-bar button[aria-describedby="preview-missing-warning"]:disabled { background: #d9d9d9 !important; color: #fff !important; cursor: not-allowed; }
+#app .screen--create-document.standard-screen input[aria-invalid="true"] { border-color: #c50000 !important; }
+@media (width < 900px) {
+  .preview-create-bar:has(#preview-missing-warning) { gap: 8px; }
+  #app .screen:has(#preview-missing-warning) .screen-content { padding-bottom: calc(84px + 4.8em) !important; }
+}

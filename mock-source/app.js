@@ -240,6 +240,7 @@
     const messageFor = field => {
       const { el, label, required, rule } = field, value = el.value.trim();
       if (el.disabled || el.closest('[hidden]')) return '';
+      if (!value && required && base === 'create-document') return '入力してください';
       if (!value) return required ? label + 'を入力してください' : '';
       if (rule === 'phone' && (!/^[0-9-]+$/.test(value) || !/^\d{10,11}$/.test(value.replace(/-/g, '')))) return '電話番号は、数字で 10〜11 桁で入力してください';
       if (rule === 'email' && (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) || el.validity.typeMismatch)) return 'メールアドレスは、name@example.com の形で入力してください';
@@ -1007,6 +1008,45 @@
     return row;
   }
 
+  function editMissingPreviewField(label, property, record) {
+    // Render during the tap so focusing a text input retains mobile keyboard activation.
+    history.pushState(null, '', property ? '#property-info' : '#create-document');
+    render();
+    const fieldKeys = {
+      '土地面積': 'landArea', '構造': 'structure', '階数': 'floors', '建築年': 'year',
+      '延床面積': 'area', '間取り': 'layout', 'トイレ': 'toilet', '水道': 'water',
+      '下水': 'sewage', 'ガス': 'gas', '風呂': 'bath', '駐車場': 'parking',
+      '補修の要否': 'repair', '空き家になった時期': 'vacantSince', '希望価格': 'price',
+      '最寄りの駅・バス停': 'transport', '利用可能時期': 'availableFrom', '特記事項': property ? 'notes' : 'note'
+    };
+    const key = fieldKeys[label];
+    const group = app.querySelector(`[data-field="${key}"]`);
+    let target = group
+      ? group.querySelector('input:not(:disabled), textarea, button')
+      : app.querySelector(`[name="${key}"]`);
+    if (!target) {
+      // Shared and prefilled values normally have no input on this document's form.
+      const sources = {
+        '利用可能時期': [record.shared, 'availableFrom'], '所在地': [record.info, 0],
+        '希望種別': [record.info, 1], '申込者と所有者の関係': [record.info, 2],
+        '住所': [applicant, 'address'], '氏名': [applicant, 'name'], '電話番号': [applicant, 'phone']
+      };
+      const [source, field] = sources[label];
+      const wrapper = document.createElement('label');
+      wrapper.className = 'address-label';
+      wrapper.textContent = label;
+      target = document.createElement('input');
+      target.className = 'address-field';
+      target.value = source[field] || '';
+      target.addEventListener('input', () => { source[field] = target.value; });
+      wrapper.append(target);
+      app.querySelector('.screen-content h1, .screen-content > :first-child').after(wrapper);
+    }
+    target.classList.add('preview-edit-target');
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: 'center' });
+  }
+
   function configureFeatures(base) {
     const record = workingRecord();
     if (base === 'hearing-confirm') renderHearingConfirm(record);
@@ -1239,7 +1279,21 @@
       let missing = 0;
       sheet.querySelectorAll('.preview-field').forEach(row => {
         const value = row.querySelector('.preview-value');
-        if (!value.textContent.trim()) { missing++; row.classList.add('missing-field'); value.textContent = '未入力'; }
+        if (value.textContent.trim()) return;
+        missing++;
+        row.classList.add('missing-field');
+        value.textContent = '未入力';
+        const label = row.querySelector('.preview-label').textContent;
+        const edit = document.createElement('a');
+        edit.className = 'preview-edit-link';
+        edit.href = property ? '#property-info' : '#create-document';
+        edit.setAttribute('aria-label', label + 'を直す');
+        edit.textContent = '›';
+        edit.addEventListener('click', event => {
+          event.preventDefault();
+          editMissingPreviewField(label, property, record);
+        });
+        value.append(edit);
       });
       const chip = app.querySelector('.preview-completeness');
       chip.classList.toggle('has-missing', missing > 0);
@@ -1253,6 +1307,14 @@
       const actionBar = document.createElement('div');
       actionBar.className = 'preview-create-bar';
       create.before(actionBar);
+      if (missing) {
+        const warning = document.createElement('p');
+        warning.id = 'preview-missing-warning';
+        warning.textContent = `未入力が${missing}件あります。すべて入力すると書類を作れます`;
+        actionBar.append(warning);
+        create.disabled = true;
+        create.setAttribute('aria-describedby', warning.id);
+      }
       actionBar.append(create);
       create.dataset.route = 'complete';
       create.addEventListener('click', event => {
