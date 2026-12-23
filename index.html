@@ -576,31 +576,46 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
 .is-top .site-header { display: none; }
 #app > .screen--top { min-height: 100svh !important; padding-bottom: 0; background: #ffffff !important; }
 .landing-mobile { display: none; }
-#app .screen--top .landing-desktop { display: grid !important; grid-template-columns: minmax(0, 560px) 400px; align-items: stretch; justify-content: center; gap: 48px; width: 100%; max-width: 1200px; min-height: 100svh; margin-inline: auto; padding: 72px 48px 48px !important; }
-.landing-introduction { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; max-width: 560px; }
-.landing-audience { display: flex; align-items: flex-end; flex: 1 auto; margin: 32px 0 0; color: #595959; font-size: 14px; line-height: 24px; }
-.landing-right { display: grid; grid-template-rows: minmax(216px, 1fr) auto; gap: 24px; }
-.landing-desktop-art { width: 100%; height: 100%; min-height: 0; object-fit: contain; border-radius: 20px; background: #e6f1fb; }
+#app .screen--top .landing-desktop {
+  display: grid !important;
+  grid-template: "intro right" auto "steps right" 1fr / minmax(0, 560px) minmax(336px, 42%);
+  justify-content: center;
+  gap: 24px clamp(24px, 3vw, 48px);
+  width: 100%;
+  max-width: 1200px;
+  min-height: 100svh;
+  margin-inline: auto;
+  padding: 72px clamp(24px, 4vw, 48px) 48px !important;
+}
+.landing-introduction { grid-area: intro; }
+.landing-audience { margin: 24px 0 0; color: #595959; font-size: 14px; line-height: 24px; }
+.landing-right { grid-area: right; display: grid; grid-template-rows: minmax(200px, 1fr) auto auto; gap: 16px; }
+.landing-desktop-art { width: 100%; height: 100%; min-height: 0; object-fit: contain; border-radius: 16px; background: #e6f1fb; }
+.landing-notes { color: #595959; font-size: 14px; line-height: 24px; }
+.landing-notes strong { color: #1a1a1a; }
+.landing-notes p { margin: 0; }
 .landing-brand { display: inline-flex; align-items: center; gap: 8px; }
 .landing-brand .brand-icon { width: 40px; height: 40px; }
 .landing-introduction h1 { margin: 8px 0 0; color: #0c447c; font-size: 24px; font-weight: 700; line-height: 32px; }
-.landing-description { flex: 1 auto; margin: 16px 0 0; color: #1a1a1a; font-size: 16px; line-height: 28px; }
-.landing-steps { display: flex; flex: 2 auto; justify-content: space-between; flex-direction: column; gap: 24px; margin: 32px 0 0; padding: 0; list-style: none; }
-.landing-steps li { display: flex; align-items: flex-start; gap: 16px; }
+.landing-description { margin: 16px 0 0; color: #1a1a1a; font-size: 16px; line-height: 28px; }
+.landing-steps { grid-area: steps; display: grid; grid-auto-rows: 1fr; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.landing-steps li { display: flex; align-items: center; gap: 16px; padding: 16px; border: 1px solid #d9d9d9; border-radius: 12px; background: #fff; }
 .landing-step-number { display: grid; place-items: center; flex-shrink: 0; width: 40px; height: 40px; border-radius: 999px; background: #0c447c; color: #ffffff; font-size: 18px; font-weight: 700; line-height: 28px; }
 .landing-steps h2 { margin: 0; color: #1a1a1a; font-size: 18px; font-weight: 700; line-height: 28px; }
 .landing-steps p { margin: 0; color: #595959; font-size: 14px; line-height: 24px; }
-.landing-start { width: 400px; max-width: 100%; padding: 32px; border: 1px solid #d9d9d9; border-radius: 10px; background: #ffffff; }
+.landing-start { padding: 24px; border: 1px solid #d9d9d9; border-radius: 10px; background: #ffffff; }
 .landing-start h2 { margin: 0; color: #1a1a1a; font-size: 18px; font-weight: 700; line-height: 28px; }
 .landing-start-description { margin: 8px 0 0; color: #595959; font-size: 14px; line-height: 24px; }
 .landing-start-actions { display: flex; flex-direction: column; gap: 16px; margin-top: 24px; }
-.landing-action { display: flex; align-items: center; justify-content: center; width: 100%; text-align: center; }
+#app .landing-action { min-height: 48px; display: flex; align-items: center; justify-content: center; width: 100%; text-align: center; }
 .landing-note { margin: 16px 0 0; color: #595959; font-size: 12px; line-height: 20px; }
 @media (width < 900px) {
   html, body { overflow-x: clip; overscroll-behavior-y: none; }
   #app > .screen { min-height: 100dvh !important; }
   #app > :is(.screen--login, .screen--register) { min-height: calc(100dvh - 80px) !important; }
   .document-explanation, .description-draft { max-height: calc(100dvh - 48px); }
+}
+@media (width < 600px) {
   html:has(> body.is-top),
   body.is-top {
     overflow: hidden;
@@ -947,17 +962,30 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
 
 @media (600px <= width < 900px) {
   :root { --tablet-gutter: max(16px, (100% - 600px) / 2 + 16px); }
-  #app :is(.screen-content, .landing-mobile, .properties-header) {
+  #app :is(.screen-content, .properties-header) {
     width: 100%;
     max-width: 600px;
     margin-inline: auto;
   }
   .site-header, #app .screen :is(.property-header, .property-navigation, .preview-create-bar),
   #app .screen--property .detail-back-row { padding-inline: var(--tablet-gutter) !important; }
-  .landing-mobile { justify-content: center; gap: 24px; }
-  .landing-mobile-art { height: min(40dvh, 380px); }
-  .landing-mobile-brand .brand-icon, .site-brand .account-header-brand .brand-icon { width: 40px; height: 40px; }
-  #app .screen--top .landing-mobile-message h1 { font-size: 24px !important; }
+  #app .screen--top .landing-desktop {
+    grid-template: "intro" auto "right" auto "steps" auto / minmax(0, 1fr);
+    align-content: start;
+    gap: 16px;
+    max-width: 600px;
+    min-height: 100dvh;
+    padding: 24px 16px !important;
+  }
+  .landing-audience, .landing-description { margin-top: 8px; }
+  #app .screen--top .landing-introduction h1 { font-size: 24px !important; }
+  .landing-right { grid-template-rows: auto auto auto; }
+  .landing-desktop-art { height: clamp(192px, 24dvh, 240px); }
+  .landing-start { padding: 16px; }
+  .landing-start-actions { margin-top: 16px; gap: 8px; }
+  #app .screen--top .landing-action { min-height: 56px; }
+  .landing-brand { min-height: 44px; }
+  .site-brand .account-header-brand .brand-icon { width: 40px; height: 40px; }
   #app .property-navigation svg { width: 24px; height: 24px; }
   #app .screen--login .screen-content, #app .screen--properties .properties-header { padding-top: 24px !important; }
   .screen--properties .properties-empty-state { padding-block: 24px; }
@@ -1023,11 +1051,6 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
       <p class="landing-audience">相続で空き家を持った方へ</p>
       <h1 id="landing-heading">空き家の手続きを、順番にお手伝いします</h1>
       <p class="landing-description">相続で空き家を持ったけれど、何から始めればよいか分からない。そんな方のために、必要な手続きと書類を、順番にご案内します。</p>
-      <ol class="landing-steps">
-        <li><span class="landing-step-number" aria-hidden="true">1</span><div><h2>質問に答える</h2><p>所在地や相続の状況などを、順番にお聞きします</p></div></li>
-        <li><span class="landing-step-number" aria-hidden="true">2</span><div><h2>必要な書類を確かめる</h2><p>自治体ごとに必要な書類を、一覧でお知らせします</p></div></li>
-        <li><span class="landing-step-number" aria-hidden="true">3</span><div><h2>書類を作る</h2><p>入力した内容から、申込書などを作ります</p></div></li>
-      </ol>
     </section>
     <div class="landing-right">
       <img class="landing-desktop-art" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NDAiIGhlaWdodD0iNDMwIiB2aWV3Qm94PSIwIDAgNjQwIDQzMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlIGRlc2MiPgogIDx0aXRsZSBpZD0idGl0bGUiPuepuuOBjeWutuOBrue3mueUu+OCpOODqeOCueODiO+8iEHmoYjmlLnjg7vlsYvmoLnpq5jjgoHvvIk8L3RpdGxlPgogIDxkZXNjIGlkPSJkZXNjIj7mraPpnaLjga7lrrbjgajluq3mnKjjgIHkvY7mnKjjgIHnjoTplqLjgbjntprjgY/po5vjgbPnn7Pjga7nt5rnlLvjgILjg5Tjg7Pjg7vlpKrpmb3jg7vlsYvmoLnjga7pnZLnt5rjga/lhaXjgozjgabjgYTjgarjgYQ8L2Rlc2M+CiAgPCEtLSBBa2l5YSBDb21wYXNzIOOCueODnuODm+ODiOODg+ODl+eUqCBB5qGI5pS577yIMjAyNi0xMi0xNu+8ieOAggogICAgICAg44KM44GE44Gu5rG65a6aOiBB5qGI44Gu57ea55S777yP44OU44Oz44Gq44GX77yP5aSq6Zm944Gq44GX77yP5bGL5qC544Gu6Z2S57ea44Gq44GX77yP5bGL5qC544Gv6auY44KB77yI57im5r2w44KM5oSf44Gu6Kej5raI77yJ44CCCiAgICAgICDog4zmma/jga/pgI/mmI7jgILnlLvpnaLlgbTjgafoloTpnZIgI0U2RjFGQiDjga7op5LkuLjpnaLjgpLmlbfjgY/jgIIKICAgICAgIOiJsjog5Li76ImyICMwQzQ0N0MgLyDpnZIgIzM3OEFERCAvIOiWhOmdkiAjRTZGMUZCIC8g55m9ICNGRkZGRkbvvIjnt5Hjga/lrozkuoboibLjga7jgZ/jgoHkuI3kvb/nlKjvvIkgLS0+CiAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMEM0NDdDIiBzdHJva2Utd2lkdGg9IjExIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPHBhdGggZD0iTTU0MCAzNDAgQzUzOCAzMDAgNTM2IDI2OCA1MjggMjM0Ii8+CiAgICA8cGF0aCBkPSJNNTM0IDI4MCBDNTE2IDI2NCA1MDAgMjU1IDQ4MiAyNTAiLz4KICAgIDxwYXRoIGQ9Ik01MzYgMjYyIEM1NTIgMjQ2IDU2OCAyMzggNTg2IDIzNCIvPgogICAgPHBhdGggZmlsbD0iI0ZGRkZGRiIgZD0iTTQ4MiAyNDIgQzQ1OCAyNDIgNDQyIDIyNCA0NDcgMjA0IEM0NTEgMTg2IDQ2OCAxNzYgNDg1IDE4MSBDNDkyIDE1OCA1MTYgMTQ2IDUzNyAxNTUgQzU1NiAxNDYgNTgwIDE1OCA1ODUgMTc4IEM2MDYgMTgwIDYyMCAxOTcgNjE1IDIxNiBDNjExIDIzNSA1OTEgMjQ1IDU3NCAyNDAgQzU2MiAyNTUgNTM4IDI1OCA1MjMgMjQ4IEM1MTEgMjU3IDQ5MyAyNTUgNDgyIDI0MiBaIi8+CiAgICA8cGF0aCBmaWxsPSIjRkZGRkZGIiBkPSJNMTYwIDM0MCBWMjEwIEwzMjAgNzYgTDQ4MCAyMTAgVjM0MCIvPgogICAgPHBhdGggZmlsbD0iI0U2RjFGQiIgZD0iTTExOCAyMjIgTDMyMCA1MiBMNTIyIDIyMiBMNDg4IDIyMiBMMzIwIDg0IEwxNTIgMjIyIFoiLz4KICAgIDxyZWN0IHg9IjE5NiIgeT0iMjQwIiB3aWR0aD0iNjgiIGhlaWdodD0iNjgiIHJ4PSI4IiBmaWxsPSIjRTZGMUZCIi8+CiAgICA8cGF0aCBkPSJNMjMwIDI0MCBWMzA4IE0xOTYgMjc0IEgyNjQiIHN0cm9rZS13aWR0aD0iOCIvPgogICAgPHJlY3QgeD0iMzc2IiB5PSIyNDAiIHdpZHRoPSI2OCIgaGVpZ2h0PSI2OCIgcng9IjgiIGZpbGw9IiNFNkYxRkIiLz4KICAgIDxwYXRoIGQ9Ik00MTAgMjQwIFYzMDggTTM3NiAyNzQgSDQ0NCIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgICA8cGF0aCBmaWxsPSIjMzc4QUREIiBkPSJNMjg4IDM0MCBWMjQ4IGEzMiAzMiAwIDAgMSA2NCAwIFYzNDAiLz4KICAgIDxjaXJjbGUgY3g9IjMzOCIgY3k9IjMwMCIgcj0iNiIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSJub25lIi8+CiAgICA8cGF0aCBmaWxsPSIjRkZGRkZGIiBkPSJNOTYgMzQwIGEzMCAyMiAwIDAgMSA1NC05IGEyNyAyMCAwIDAgMSAzOCA5Ii8+CiAgICA8cGF0aCBkPSJNNTYgMzQwIEg1ODQiLz4KICAgIDxlbGxpcHNlIGN4PSIzMjAiIGN5PSIzNjIiIHJ4PSIzNCIgcnk9IjciIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iIzM3OEFERCIgc3Ryb2tlLXdpZHRoPSI3Ii8+CiAgICA8ZWxsaXBzZSBjeD0iMzIwIiBjeT0iMzg2IiByeD0iNDYiIHJ5PSI4IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiMzNzhBREQiIHN0cm9rZS13aWR0aD0iNyIvPgogIDwvZz4KPC9zdmc+Cg==" alt="" width="640" height="430">
@@ -1038,9 +1061,18 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
           <a class="primary-button landing-action landing-primary button-like" href="#register" data-route="register">はじめる（新規登録）</a>
           <a class="secondary-button landing-action landing-login button-like" href="#login">ログイン</a>
         </div>
-        <p class="landing-note">書類を作るところまでが、このサービスです。</p>
       </section>
+      <div class="landing-notes">
+        <strong>質問は5問、約5分です。</strong>
+        <p>対応自治体：仙台市・名取市・多賀城市</p>
+        <p>書類を作るところまでが、このサービスです。提出はご自身で行います。</p>
+      </div>
     </div>
+    <ol class="landing-steps">
+      <li><span class="landing-step-number" aria-hidden="true">1</span><div><h2>質問に答えて状況を整理する</h2><p>相続の状況や家の状態を5つの質問で確認します。分からない項目は「わからない」で進められます。</p></div></li>
+      <li><span class="landing-step-number" aria-hidden="true">2</span><div><h2>必要な書類を確認する</h2><p>状況に合わせて必要な書類の一覧と、取得先の案内を表示します。</p></div></li>
+      <li><span class="landing-step-number" aria-hidden="true">3</span><div><h2>書類を作って保存する</h2><p>入力した内容から自治体の様式に合わせた書類を作成し、PDFで保存できます。</p></div></li>
+    </ol>
   </div>
   <div class="landing-mobile">
     <div class="landing-mobile-brand"><img class="brand-icon" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAiIGhlaWdodD0iMjQwIiB2aWV3Qm94PSIwIDAgMjQwIDI0MCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlIj4KICA8dGl0bGU+QWtpeWEgQ29tcGFzcyDigJQg5Zyw5Z+f44KS56S644GZ5Zyw5Zuz44OU44OzPC90aXRsZT4KICA8cmVjdCB4PSI0IiB5PSI0IiB3aWR0aD0iMjMyIiBoZWlnaHQ9IjIzMiIgcng9IjUyIiBmaWxsPSIjMEM0NDdDIi8+CiAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cGF0aCBkPSJNMTIwIDE5NiBDMTAzIDE3NSA1NiAxMzMgNTYgMTAzIEE2NCA2NCAwIDAgMSAxODQgMTAzIEMxODQgMTMzIDEzNyAxNzUgMTIwIDE5NiBaIi8+CiAgICA8cGF0aCBkPSJNODggMTI0IFYxMDEgTDEyMCA3NSBMMTUyIDEwMSBWMTI0IFoiLz4KICA8L2c+Cjwvc3ZnPgo=" width="40" height="40" alt=""><span class="brand-wordmark">AkIya<span>Compass</span></span></div>
