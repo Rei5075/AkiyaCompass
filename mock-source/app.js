@@ -1136,6 +1136,12 @@
       body.append(actions);
     }
     if (base === 'mypage') {
+      const title = app.querySelector('.screen-content > :first-child');
+      title.classList.add('title-with-info');
+      const name = document.createElement('span');
+      name.className = 'title-info';
+      name.textContent = applicant.name;
+      title.append(name);
       const list = app.querySelector('.mypage-details');
       list.replaceChildren();
       applicantFields.forEach(({ key, label }) => {
@@ -1194,9 +1200,9 @@
       const addLabel = document.createElement('span'); addLabel.className = 'property-add-label'; addLabel.append(lineIcon('plus'), document.createTextNode('物件を追加する'));
       add.replaceChildren(addLabel);
       const headingRow = document.createElement('div'); headingRow.className = 'properties-list-heading';
-      const headingText = document.createElement('div'); headingText.className = 'properties-list-heading-text';
+      const headingText = document.createElement('div'); headingText.className = 'properties-list-heading-text title-with-info';
       const title = document.createElement('h1'); title.className = 'properties-list-title'; title.textContent = '物件一覧';
-      const countLabel = document.createElement('p'); countLabel.className = 'properties-count'; countLabel.setAttribute('aria-live', 'polite');
+      const countLabel = document.createElement('p'); countLabel.className = 'properties-count title-info'; countLabel.setAttribute('aria-live', 'polite');
       headingText.append(title, countLabel);
       const headerAdd = document.createElement('button'); headerAdd.className = 'primary-button properties-header-add'; headerAdd.textContent = '物件を追加する'; headerAdd.addEventListener('click', startProperty);
       headingRow.append(headingText, headerAdd);
@@ -1211,10 +1217,10 @@
       emptyState.append(emptyIcon, emptyTitle, emptyDescription, emptyAdd); parent.insertBefore(emptyState, before);
       const normalize = value => value.replace(/\s+/g, '');
       const filterCards = () => {
-        countLabel.textContent = records.length + '件の空き家';
+        countLabel.textContent = records.length + '件';
         const query = normalize(search.value);
         const noProperties = records.length === 0;
-        countLabel.hidden = noProperties; headerAdd.hidden = noProperties;
+        headerAdd.hidden = noProperties;
         emptyState.hidden = !noProperties || Boolean(query);
         parent.classList.toggle('is-empty', noProperties && !query);
         add.parentElement.hidden = noProperties;

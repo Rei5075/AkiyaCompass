@@ -444,7 +444,9 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
 .screen--properties .properties-header { padding: 24px 24px 0; background: #ffffff !important; }
 .screen--properties .properties-list-heading { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 16px 24px; width: 100%; }
 .screen--properties .properties-list-title { margin: 0; color: #0c447c; font-size: 24px !important; font-weight: 700; line-height: 32px; }
-.screen--properties .properties-count { margin: 8px 0 0; color: #595959; font-size: 14px; font-weight: 400; line-height: 24px; }
+.title-with-info { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+#app .screen--properties .properties-list-title, #app .screen--mypage .title-with-info.common-screen-title { color: #1a1a1a !important; }
+.title-with-info .title-info { margin: 0; overflow-wrap: anywhere; color: #595959; font-size: 14px; font-weight: 400; line-height: 24px; }
 #app .screen--properties .properties-header-add { width: auto; flex-shrink: 0; }
 #app .screen--properties .screen-content { display: grid !important; grid-template-columns: minmax(0, 1fr); align-items: start; align-content: start; gap: 24px !important; padding-top: 32px !important; }
 .screen--properties .property-card-body { border: 1px solid #d9d9d9; border-radius: 10px; }
@@ -561,15 +563,18 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
 
 /* R38-7: public top, with dedicated desktop/mobile compositions. */
 .is-top .site-header { display: none; }
-#app > .screen--top { min-height: 100svh !important; background: #ffffff !important; }
+#app > .screen--top { min-height: 100svh !important; padding-bottom: 0; background: #ffffff !important; }
 .landing-mobile { display: none; }
-#app .screen--top .landing-desktop { display: grid !important; grid-template-columns: minmax(0, 560px) 400px; align-items: start; justify-content: center; gap: 48px; width: 100%; max-width: 1200px; min-height: 100svh; margin-inline: auto; padding: 72px 48px 48px !important; }
-.landing-introduction { min-width: 0; max-width: 560px; }
+#app .screen--top .landing-desktop { display: grid !important; grid-template-columns: minmax(0, 560px) 400px; align-items: stretch; justify-content: center; gap: 48px; width: 100%; max-width: 1200px; min-height: 100svh; margin-inline: auto; padding: 72px 48px 48px !important; }
+.landing-introduction { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; max-width: 560px; }
+.landing-audience { display: flex; align-items: flex-end; flex: 1 auto; margin: 32px 0 0; color: #595959; font-size: 14px; line-height: 24px; }
+.landing-right { display: grid; grid-template-rows: minmax(216px, 1fr) auto; gap: 24px; }
+.landing-desktop-art { width: 100%; height: 100%; min-height: 0; object-fit: contain; border-radius: 20px; background: #e6f1fb; }
 .landing-brand { display: inline-flex; align-items: center; gap: 8px; }
 .landing-brand .brand-icon { width: 40px; height: 40px; }
-.landing-introduction h1 { margin: 48px 0 0; color: #0c447c; font-size: 24px; font-weight: 700; line-height: 32px; }
-.landing-description { margin: 16px 0 0; color: #1a1a1a; font-size: 16px; line-height: 28px; }
-.landing-steps { display: flex; flex-direction: column; gap: 24px; margin: 32px 0 0; padding: 0; list-style: none; }
+.landing-introduction h1 { margin: 8px 0 0; color: #0c447c; font-size: 24px; font-weight: 700; line-height: 32px; }
+.landing-description { flex: 1 auto; margin: 16px 0 0; color: #1a1a1a; font-size: 16px; line-height: 28px; }
+.landing-steps { display: flex; flex: 2 auto; justify-content: space-between; flex-direction: column; gap: 24px; margin: 32px 0 0; padding: 0; list-style: none; }
 .landing-steps li { display: flex; align-items: flex-start; gap: 16px; }
 .landing-step-number { display: grid; place-items: center; flex-shrink: 0; width: 40px; height: 40px; border-radius: 999px; background: #0c447c; color: #ffffff; font-size: 18px; font-weight: 700; line-height: 28px; }
 .landing-steps h2 { margin: 0; color: #1a1a1a; font-size: 18px; font-weight: 700; line-height: 28px; }

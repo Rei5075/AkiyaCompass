@@ -455,7 +455,9 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
 .screen--properties .properties-header { padding: 24px 24px 0; background: #ffffff !important; }
 .screen--properties .properties-list-heading { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 16px 24px; width: 100%; }
 .screen--properties .properties-list-title { margin: 0; color: #0c447c; font-size: 24px !important; font-weight: 700; line-height: 32px; }
-.screen--properties .properties-count { margin: 8px 0 0; color: #595959; font-size: 14px; font-weight: 400; line-height: 24px; }
+.title-with-info { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+#app .screen--properties .properties-list-title, #app .screen--mypage .title-with-info.common-screen-title { color: #1a1a1a !important; }
+.title-with-info .title-info { margin: 0; overflow-wrap: anywhere; color: #595959; font-size: 14px; font-weight: 400; line-height: 24px; }
 #app .screen--properties .properties-header-add { width: auto; flex-shrink: 0; }
 #app .screen--properties .screen-content { display: grid !important; grid-template-columns: minmax(0, 1fr); align-items: start; align-content: start; gap: 24px !important; padding-top: 32px !important; }
 .screen--properties .property-card-body { border: 1px solid #d9d9d9; border-radius: 10px; }
@@ -572,15 +574,18 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
 
 /* R38-7: public top, with dedicated desktop/mobile compositions. */
 .is-top .site-header { display: none; }
-#app > .screen--top { min-height: 100svh !important; background: #ffffff !important; }
+#app > .screen--top { min-height: 100svh !important; padding-bottom: 0; background: #ffffff !important; }
 .landing-mobile { display: none; }
-#app .screen--top .landing-desktop { display: grid !important; grid-template-columns: minmax(0, 560px) 400px; align-items: start; justify-content: center; gap: 48px; width: 100%; max-width: 1200px; min-height: 100svh; margin-inline: auto; padding: 72px 48px 48px !important; }
-.landing-introduction { min-width: 0; max-width: 560px; }
+#app .screen--top .landing-desktop { display: grid !important; grid-template-columns: minmax(0, 560px) 400px; align-items: stretch; justify-content: center; gap: 48px; width: 100%; max-width: 1200px; min-height: 100svh; margin-inline: auto; padding: 72px 48px 48px !important; }
+.landing-introduction { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; max-width: 560px; }
+.landing-audience { display: flex; align-items: flex-end; flex: 1 auto; margin: 32px 0 0; color: #595959; font-size: 14px; line-height: 24px; }
+.landing-right { display: grid; grid-template-rows: minmax(216px, 1fr) auto; gap: 24px; }
+.landing-desktop-art { width: 100%; height: 100%; min-height: 0; object-fit: contain; border-radius: 20px; background: #e6f1fb; }
 .landing-brand { display: inline-flex; align-items: center; gap: 8px; }
 .landing-brand .brand-icon { width: 40px; height: 40px; }
-.landing-introduction h1 { margin: 48px 0 0; color: #0c447c; font-size: 24px; font-weight: 700; line-height: 32px; }
-.landing-description { margin: 16px 0 0; color: #1a1a1a; font-size: 16px; line-height: 28px; }
-.landing-steps { display: flex; flex-direction: column; gap: 24px; margin: 32px 0 0; padding: 0; list-style: none; }
+.landing-introduction h1 { margin: 8px 0 0; color: #0c447c; font-size: 24px; font-weight: 700; line-height: 32px; }
+.landing-description { flex: 1 auto; margin: 16px 0 0; color: #1a1a1a; font-size: 16px; line-height: 28px; }
+.landing-steps { display: flex; flex: 2 auto; justify-content: space-between; flex-direction: column; gap: 24px; margin: 32px 0 0; padding: 0; list-style: none; }
 .landing-steps li { display: flex; align-items: flex-start; gap: 16px; }
 .landing-step-number { display: grid; place-items: center; flex-shrink: 0; width: 40px; height: 40px; border-radius: 999px; background: #0c447c; color: #ffffff; font-size: 18px; font-weight: 700; line-height: 28px; }
 .landing-steps h2 { margin: 0; color: #1a1a1a; font-size: 18px; font-weight: 700; line-height: 28px; }
@@ -988,6 +993,7 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
   <div class="screen-content landing-desktop">
     <section class="landing-introduction" aria-labelledby="landing-heading">
       <a class="landing-brand" href="#top" aria-label="Akiya Compass トップ"><img class="brand-icon" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAiIGhlaWdodD0iMjQwIiB2aWV3Qm94PSIwIDAgMjQwIDI0MCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlIj4KICA8dGl0bGU+QWtpeWEgQ29tcGFzcyDigJQg5Zyw5Z+f44KS56S644GZ5Zyw5Zuz44OU44OzPC90aXRsZT4KICA8cmVjdCB4PSI0IiB5PSI0IiB3aWR0aD0iMjMyIiBoZWlnaHQ9IjIzMiIgcng9IjUyIiBmaWxsPSIjMEM0NDdDIi8+CiAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cGF0aCBkPSJNMTIwIDE5NiBDMTAzIDE3NSA1NiAxMzMgNTYgMTAzIEE2NCA2NCAwIDAgMSAxODQgMTAzIEMxODQgMTMzIDEzNyAxNzUgMTIwIDE5NiBaIi8+CiAgICA8cGF0aCBkPSJNODggMTI0IFYxMDEgTDEyMCA3NSBMMTUyIDEwMSBWMTI0IFoiLz4KICA8L2c+Cjwvc3ZnPgo=" width="40" height="40" alt=""><span class="brand-wordmark">AkIya<span>Compass</span></span></a>
+      <p class="landing-audience">相続で空き家を持った方へ</p>
       <h1 id="landing-heading">空き家の手続きを、順番にお手伝いします</h1>
       <p class="landing-description">相続で空き家を持ったけれど、何から始めればよいか分からない。そんな方のために、必要な手続きと書類を、順番にご案内します。</p>
       <ol class="landing-steps">
@@ -996,15 +1002,18 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
         <li><span class="landing-step-number" aria-hidden="true">3</span><div><h2>書類を作る</h2><p>入力した内容から、申込書などを作ります</p></div></li>
       </ol>
     </section>
-    <section class="landing-start" aria-labelledby="landing-start-heading">
-      <h2 id="landing-start-heading">はじめましょう</h2>
-      <p class="landing-start-description">はじめての方は、新規登録からどうぞ</p>
-      <div class="landing-start-actions">
-        <a class="primary-button landing-action landing-primary button-like" href="#register" data-route="register">はじめる（新規登録）</a>
-        <a class="secondary-button landing-action landing-login button-like" href="#login">ログイン</a>
-      </div>
-      <p class="landing-note">書類を作るところまでが、このサービスです。</p>
-    </section>
+    <div class="landing-right">
+      <img class="landing-desktop-art" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NDAiIGhlaWdodD0iNDMwIiB2aWV3Qm94PSIwIDAgNjQwIDQzMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlIGRlc2MiPgogIDx0aXRsZSBpZD0idGl0bGUiPuepuuOBjeWutuOBrue3mueUu+OCpOODqeOCueODiO+8iEHmoYjmlLnjg7vlsYvmoLnpq5jjgoHvvIk8L3RpdGxlPgogIDxkZXNjIGlkPSJkZXNjIj7mraPpnaLjga7lrrbjgajluq3mnKjjgIHkvY7mnKjjgIHnjoTplqLjgbjntprjgY/po5vjgbPnn7Pjga7nt5rnlLvjgILjg5Tjg7Pjg7vlpKrpmb3jg7vlsYvmoLnjga7pnZLnt5rjga/lhaXjgozjgabjgYTjgarjgYQ8L2Rlc2M+CiAgPCEtLSBBa2l5YSBDb21wYXNzIOOCueODnuODm+ODiOODg+ODl+eUqCBB5qGI5pS577yIMjAyNi0xMi0xNu+8ieOAggogICAgICAg44KM44GE44Gu5rG65a6aOiBB5qGI44Gu57ea55S777yP44OU44Oz44Gq44GX77yP5aSq6Zm944Gq44GX77yP5bGL5qC544Gu6Z2S57ea44Gq44GX77yP5bGL5qC544Gv6auY44KB77yI57im5r2w44KM5oSf44Gu6Kej5raI77yJ44CCCiAgICAgICDog4zmma/jga/pgI/mmI7jgILnlLvpnaLlgbTjgafoloTpnZIgI0U2RjFGQiDjga7op5LkuLjpnaLjgpLmlbfjgY/jgIIKICAgICAgIOiJsjog5Li76ImyICMwQzQ0N0MgLyDpnZIgIzM3OEFERCAvIOiWhOmdkiAjRTZGMUZCIC8g55m9ICNGRkZGRkbvvIjnt5Hjga/lrozkuoboibLjga7jgZ/jgoHkuI3kvb/nlKjvvIkgLS0+CiAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMEM0NDdDIiBzdHJva2Utd2lkdGg9IjExIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPHBhdGggZD0iTTU0MCAzNDAgQzUzOCAzMDAgNTM2IDI2OCA1MjggMjM0Ii8+CiAgICA8cGF0aCBkPSJNNTM0IDI4MCBDNTE2IDI2NCA1MDAgMjU1IDQ4MiAyNTAiLz4KICAgIDxwYXRoIGQ9Ik01MzYgMjYyIEM1NTIgMjQ2IDU2OCAyMzggNTg2IDIzNCIvPgogICAgPHBhdGggZmlsbD0iI0ZGRkZGRiIgZD0iTTQ4MiAyNDIgQzQ1OCAyNDIgNDQyIDIyNCA0NDcgMjA0IEM0NTEgMTg2IDQ2OCAxNzYgNDg1IDE4MSBDNDkyIDE1OCA1MTYgMTQ2IDUzNyAxNTUgQzU1NiAxNDYgNTgwIDE1OCA1ODUgMTc4IEM2MDYgMTgwIDYyMCAxOTcgNjE1IDIxNiBDNjExIDIzNSA1OTEgMjQ1IDU3NCAyNDAgQzU2MiAyNTUgNTM4IDI1OCA1MjMgMjQ4IEM1MTEgMjU3IDQ5MyAyNTUgNDgyIDI0MiBaIi8+CiAgICA8cGF0aCBmaWxsPSIjRkZGRkZGIiBkPSJNMTYwIDM0MCBWMjEwIEwzMjAgNzYgTDQ4MCAyMTAgVjM0MCIvPgogICAgPHBhdGggZmlsbD0iI0U2RjFGQiIgZD0iTTExOCAyMjIgTDMyMCA1MiBMNTIyIDIyMiBMNDg4IDIyMiBMMzIwIDg0IEwxNTIgMjIyIFoiLz4KICAgIDxyZWN0IHg9IjE5NiIgeT0iMjQwIiB3aWR0aD0iNjgiIGhlaWdodD0iNjgiIHJ4PSI4IiBmaWxsPSIjRTZGMUZCIi8+CiAgICA8cGF0aCBkPSJNMjMwIDI0MCBWMzA4IE0xOTYgMjc0IEgyNjQiIHN0cm9rZS13aWR0aD0iOCIvPgogICAgPHJlY3QgeD0iMzc2IiB5PSIyNDAiIHdpZHRoPSI2OCIgaGVpZ2h0PSI2OCIgcng9IjgiIGZpbGw9IiNFNkYxRkIiLz4KICAgIDxwYXRoIGQ9Ik00MTAgMjQwIFYzMDggTTM3NiAyNzQgSDQ0NCIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgICA8cGF0aCBmaWxsPSIjMzc4QUREIiBkPSJNMjg4IDM0MCBWMjQ4IGEzMiAzMiAwIDAgMSA2NCAwIFYzNDAiLz4KICAgIDxjaXJjbGUgY3g9IjMzOCIgY3k9IjMwMCIgcj0iNiIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSJub25lIi8+CiAgICA8cGF0aCBmaWxsPSIjRkZGRkZGIiBkPSJNOTYgMzQwIGEzMCAyMiAwIDAgMSA1NC05IGEyNyAyMCAwIDAgMSAzOCA5Ii8+CiAgICA8cGF0aCBkPSJNNTYgMzQwIEg1ODQiLz4KICAgIDxlbGxpcHNlIGN4PSIzMjAiIGN5PSIzNjIiIHJ4PSIzNCIgcnk9IjciIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iIzM3OEFERCIgc3Ryb2tlLXdpZHRoPSI3Ii8+CiAgICA8ZWxsaXBzZSBjeD0iMzIwIiBjeT0iMzg2IiByeD0iNDYiIHJ5PSI4IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiMzNzhBREQiIHN0cm9rZS13aWR0aD0iNyIvPgogIDwvZz4KPC9zdmc+Cg==" alt="" width="640" height="430">
+      <section class="landing-start" aria-labelledby="landing-start-heading">
+        <h2 id="landing-start-heading">はじめましょう</h2>
+        <p class="landing-start-description">はじめての方は、新規登録からどうぞ</p>
+        <div class="landing-start-actions">
+          <a class="primary-button landing-action landing-primary button-like" href="#register" data-route="register">はじめる（新規登録）</a>
+          <a class="secondary-button landing-action landing-login button-like" href="#login">ログイン</a>
+        </div>
+        <p class="landing-note">書類を作るところまでが、このサービスです。</p>
+      </section>
+    </div>
   </div>
   <div class="landing-mobile">
     <div class="landing-mobile-brand"><img class="brand-icon" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAiIGhlaWdodD0iMjQwIiB2aWV3Qm94PSIwIDAgMjQwIDI0MCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlIj4KICA8dGl0bGU+QWtpeWEgQ29tcGFzcyDigJQg5Zyw5Z+f44KS56S644GZ5Zyw5Zuz44OU44OzPC90aXRsZT4KICA8cmVjdCB4PSI0IiB5PSI0IiB3aWR0aD0iMjMyIiBoZWlnaHQ9IjIzMiIgcng9IjUyIiBmaWxsPSIjMEM0NDdDIi8+CiAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cGF0aCBkPSJNMTIwIDE5NiBDMTAzIDE3NSA1NiAxMzMgNTYgMTAzIEE2NCA2NCAwIDAgMSAxODQgMTAzIEMxODQgMTMzIDEzNyAxNzUgMTIwIDE5NiBaIi8+CiAgICA8cGF0aCBkPSJNODggMTI0IFYxMDEgTDEyMCA3NSBMMTUyIDEwMSBWMTI0IFoiLz4KICA8L2c+Cjwvc3ZnPgo=" width="40" height="40" alt=""><span class="brand-wordmark">AkIya<span>Compass</span></span></div>
@@ -2264,6 +2273,12 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
       body.append(actions);
     }
     if (base === 'mypage') {
+      const title = app.querySelector('.screen-content > :first-child');
+      title.classList.add('title-with-info');
+      const name = document.createElement('span');
+      name.className = 'title-info';
+      name.textContent = applicant.name;
+      title.append(name);
       const list = app.querySelector('.mypage-details');
       list.replaceChildren();
       applicantFields.forEach(({ key, label }) => {
@@ -2322,9 +2337,9 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
       const addLabel = document.createElement('span'); addLabel.className = 'property-add-label'; addLabel.append(lineIcon('plus'), document.createTextNode('物件を追加する'));
       add.replaceChildren(addLabel);
       const headingRow = document.createElement('div'); headingRow.className = 'properties-list-heading';
-      const headingText = document.createElement('div'); headingText.className = 'properties-list-heading-text';
+      const headingText = document.createElement('div'); headingText.className = 'properties-list-heading-text title-with-info';
       const title = document.createElement('h1'); title.className = 'properties-list-title'; title.textContent = '物件一覧';
-      const countLabel = document.createElement('p'); countLabel.className = 'properties-count'; countLabel.setAttribute('aria-live', 'polite');
+      const countLabel = document.createElement('p'); countLabel.className = 'properties-count title-info'; countLabel.setAttribute('aria-live', 'polite');
       headingText.append(title, countLabel);
       const headerAdd = document.createElement('button'); headerAdd.className = 'primary-button properties-header-add'; headerAdd.textContent = '物件を追加する'; headerAdd.addEventListener('click', startProperty);
       headingRow.append(headingText, headerAdd);
@@ -2339,10 +2354,10 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
       emptyState.append(emptyIcon, emptyTitle, emptyDescription, emptyAdd); parent.insertBefore(emptyState, before);
       const normalize = value => value.replace(/\s+/g, '');
       const filterCards = () => {
-        countLabel.textContent = records.length + '件の空き家';
+        countLabel.textContent = records.length + '件';
         const query = normalize(search.value);
         const noProperties = records.length === 0;
-        countLabel.hidden = noProperties; headerAdd.hidden = noProperties;
+        headerAdd.hidden = noProperties;
         emptyState.hidden = !noProperties || Boolean(query);
         parent.classList.toggle('is-empty', noProperties && !query);
         add.parentElement.hidden = noProperties;
