@@ -934,18 +934,45 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
   #app .screen:has(#preview-missing-warning) .screen-content { padding-bottom: calc(84px + 4.8em) !important; }
 }
 
+@media (600px <= width < 900px) {
+  :root { --tablet-gutter: max(16px, (100% - 600px) / 2 + 16px); }
+  #app :is(.screen-content, .landing-mobile, .properties-header) {
+    width: 100%;
+    max-width: 600px;
+    margin-inline: auto;
+  }
+  .site-header, #app .screen :is(.property-header, .property-navigation, .preview-create-bar),
+  #app .screen--property .detail-back-row { padding-inline: var(--tablet-gutter) !important; }
+  .landing-mobile { justify-content: center; gap: 24px; }
+  .landing-mobile-art { height: min(40dvh, 380px); }
+  .landing-mobile-brand .brand-icon, .site-brand .account-header-brand .brand-icon { width: 40px; height: 40px; }
+  #app .screen--top .landing-mobile-message h1 { font-size: 24px !important; }
+  #app .property-navigation svg { width: 24px; height: 24px; }
+  #app .screen--login .screen-content, #app .screen--properties .properties-header { padding-top: 24px !important; }
+  .screen--properties .properties-empty-state { padding-block: 24px; }
+  #app .screen--properties .properties-empty-add { width: 100%; }
+  #app .screen button { min-height: 44px; }
+}
+
 .screen--generating { display: grid; align-content: center; background: #fff; }
 #app :is(.screen--generating, .screen--analyzing) .screen-content { width: 100%; max-width: 448px; margin-inline: auto; padding: 24px 16px !important; }
 .generation-steps { --step-icon-size: 40px; margin: 24px 0 0; padding: 0; list-style: none; }
-@media (width >= 900px) {
-  .generation-steps { --step-icon-size: 48px; }
-}
 .generation-steps li { display: grid; grid-template-columns: var(--step-icon-size) minmax(0, 1fr); align-items: center; gap: 16px; min-height: 72px; font-size: 16px; }
+@media (width >= 600px) {
+  #app :is(.screen--generating, .screen--analyzing) .screen-content { max-width: 512px; justify-content: center; }
+  .generation-steps { --step-icon-size: 48px; }
+  .generation-steps li { min-height: 88px; font-size: 18px; }
+}
+@media (width >= 900px) {
+  #app > :is(.screen--generating, .screen--analyzing) { padding-bottom: 0; }
+  .generation-steps { --step-icon-size: 64px; }
+  .generation-steps li { min-height: 104px; font-size: 20px; }
+}
 .generation-steps li + li { border-top: 1px solid #d9d9d9; }
 .generation-steps svg { width: var(--step-icon-size); height: var(--step-icon-size); padding: 8px; color: #3b6d11; }
 .generation-steps .button-spinner { color: #0c447c; animation-duration: 800ms; animation-timing-function: linear; }
 .generation-steps .is-pending { color: #595959; }
-.generation-steps .is-pending::before { content: ''; justify-self: center; border: 2px solid #d9d9d9; border-radius: 50%; width: 20px; height: 20px; }
+.generation-steps .is-pending::before { content: ''; justify-self: center; border: 2px solid #d9d9d9; border-radius: 50%; width: calc(var(--step-icon-size) / 2); height: calc(var(--step-icon-size) / 2); }
 .generation-steps .completion-mark { padding: 0; }
 .generation-steps .completion-disc { stroke-width: 5; stroke-linecap: round; }
 .generation-steps .completion-disc, .generation-steps .completion-check { fill: none; stroke: #3b6d11; animation-duration: 300ms; }
