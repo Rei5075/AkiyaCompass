@@ -126,8 +126,6 @@ button, input, select, textarea { line-break: inherit; }
 .result-caution { color: #595959; font-size: 14px; line-height: 1.7; }
 button:disabled { cursor: not-allowed; filter: none; }
 .primary-button:disabled { background: #f2f2f2; color: #595959; }
-.hearing-step:disabled { color: #595959; }
-.hearing-step:disabled::before { background: #d9d9d9; }
 .property-card-wrapper { min-width: 0; display: flex; flex-direction: column; }
 .property-card-wrapper[hidden] { display: none; }
 .property-card-wrapper .property-card { flex: none; }
@@ -205,23 +203,23 @@ svg { flex-shrink: 0; max-width: 100%; }
 .screen div[style*="height:58px"] { height: auto !important; min-height: 58px; }
 .screen div[style*="height:52px"] { height: auto !important; min-height: 52px; padding-block: 10px !important; }
 .property-back { color: #09366a; font-size: 14px; flex-shrink: 0; text-decoration: none; }
-.hearing-compact-progress, .hearing-save-note { display: none; }
-.hearing-progress { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-top: 4px; }
+.hearing-save-note { display: none; }
+.hearing-compact-progress { font-size: 13px; color: #595959; }
+.hearing-compact-progress > div { display: grid; gap: 4px; }
 @media (width < 900px) {
-  .hearing-progress, .screen--hearing .question-number { display: none; }
-  .hearing-compact-progress { display: grid; gap: 4px; font-size: 13px; color: #595959; }
-  .hearing-compact-progress progress { appearance: none; width: 100%; height: 4px; border: 0; border-radius: 2px; overflow: hidden; background: #d9d9d9; }
-  .hearing-compact-progress progress::-webkit-progress-bar { background: #d9d9d9; }
-  .hearing-compact-progress progress::-webkit-progress-value { background: #0c447c; }
-  .hearing-compact-progress progress::-moz-progress-bar { background: #0c447c; }
+  .hearing-compact-progress .hearing-progress-desktop { display: none; }
+}
+@media (width >= 900px) {
+  .hearing-compact-progress .hearing-progress-mobile { display: none; }
+}
+.hearing-compact-progress progress { appearance: none; width: 100%; height: 4px; border: 0; border-radius: 2px; overflow: hidden; background: #d9d9d9; }
+.hearing-compact-progress progress::-webkit-progress-bar { background: #d9d9d9; }
+.hearing-compact-progress progress::-webkit-progress-value { background: #0c447c; }
+.hearing-compact-progress progress::-moz-progress-bar { background: #0c447c; }
+@media (width < 900px) {
   .hearing-save-note { display: block; margin: 0; text-align: center; color: #595959; font-size: 12px; }
 }
 .guide-registration-flag { margin-top: 24px; padding: 16px; border: 1px solid #d9d9d9; border-radius: 10px; background: #e6f1fb; }
-.hearing-step { border: 0; background: none; padding: 0 0 6px; color: #595959; text-align: left; font-size: 14px; white-space: nowrap; font-weight: 400; }
-.hearing-step::before { content: ""; display: block; height: 6px; border-radius: 3px; background: #d9d9d9; margin-bottom: 4px; }
-.hearing-step.is-past::before, .hearing-step[aria-current="step"]::before { background: #0c447c; }
-.hearing-step[aria-current="step"] { font-weight: 700; color: #0c447c; }
-.question-number { color: #595959; font-size: 14px; margin-top: 14px; }
 .question-title { background: #e6f1fb; border-radius: 16px; padding: 14px 16px; font-size: 18px; line-height: 28px; margin: 8px 0 0; font-weight: 700; color: #0c447c; }
 .answer-options { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
 .answer-option { width: 100%; min-height: 50px; padding: 11px 14px; border: 1px solid #d9d9d9; border-radius: 14px; color: #1a1a1a; background: #fff; font-weight: 700; font-size: 17px; }
@@ -262,7 +260,7 @@ svg { flex-shrink: 0; max-width: 100%; }
 .document-row-link { position: absolute; inset: 0; z-index: 1; }
 .document-row-link:focus-visible { outline-offset: -2px; }
 .document-row-link:active { border: 1px solid #d9d9d9; }
-.document-item :is(.document-info-button, .document-guide-link, .document-action) { position: relative; z-index: 2; }
+.document-item :is(.document-info-button, .document-action) { position: relative; z-index: 2; }
 .document-item:has(> .document-row-link:active) { background-color: #f2f2f2; }
 @media (hover: hover) {
   .document-item:hover { background-color: #f2f2f2; }
@@ -270,7 +268,6 @@ svg { flex-shrink: 0; max-width: 100%; }
 .document-item > .document-row { display: flex; align-items: center; gap: 12px; min-height: 32px; font-size: 16px; }
 .document-item input[type="checkbox"] { flex-shrink: 0; }
 .document-item .document-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
-.document-guide-link { flex-shrink: 0; color: #09366a; font-size: 14px; font-weight: 700; text-decoration: none; white-space: nowrap; }
 .document-submission { margin: 6px 0 0; color: #595959; font-size: 14px; font-weight: 400; line-height: 1.7; }
 .mypage-details { margin: 24px 0 0; }
 .mypage-details > div { padding: 16px 0; border-bottom: 1px solid #d9d9d9; }
@@ -301,7 +298,6 @@ dialog p { line-height: 1.8; }
   .screen--result .screen-content > div[style*="margin-top:auto"] { width: 100%; }
   .question-actions { margin-top: 32px; max-width: 400px; }
   .question-title { font-size: 24px; line-height: 1.6; padding: 20px 24px; }
-  .hearing-step { font-size: 16px; }
   .answer-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
   #app > .screen--top { background: #fff !important; color: #1a1a1a !important; }
   .screen--top > .screen-content { display: none !important; }
@@ -364,7 +360,6 @@ dialog p { line-height: 1.8; }
 }
 @media (max-width: 359px) {
   :root { --gutter: 20px; }
-  .hearing-step { font-size: 12px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   button, a { transition: background-color .15s, filter .15s; }
@@ -422,7 +417,7 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
   .is-authenticated .site-header { display: none; }
   .is-authenticated .app-shell { display: block; width: 100%; max-width: none; min-height: 100svh; margin: 0; padding-left: 240px; }
   .is-authenticated .site-sidebar:not([hidden]) { position: fixed; z-index: 20; top: 0; bottom: 0; left: 0; display: flex; flex-direction: column; width: 240px; height: 100svh; overflow-y: auto; padding: 32px 16px 24px; border-right: 1px solid #d9d9d9; background: #ffffff; }
-  .sidebar-brand { padding-inline: 16px; }
+  .sidebar-brand { min-height: 44px; padding-inline: 16px; }
   .sidebar-brand .brand-icon { width: 40px; height: 40px; }
   .site-sidebar nav { display: flex; flex-direction: column; gap: 8px; margin-top: 32px; }
   .site-sidebar nav a { display: flex; align-items: center; gap: 16px; min-height: 48px; padding: 12px 16px; border-radius: 8px; color: #1a1a1a; font-size: 16px; font-weight: 400; line-height: 1.5; transition: background-color 150ms ease; }
@@ -650,7 +645,7 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
 #app .standard-screen .common-ink { color: #1a1a1a !important; }
 #app .standard-screen .common-surface { border-color: #d9d9d9 !important; border-radius: 10px !important; }
 .standard-screen :is(.login-description, .question-note, .document-reason, .document-submission, .guide-freshness-note, .applicant-required-notice, .result-caution, .consultation-material) { font-size: 14px; line-height: 24px; }
-.standard-screen :is(.question-number, .mypage-save-status, .guide-official-link, .document-guide-link, .application-form-number, .application-footnotes) { font-size: 14px; line-height: 24px; }
+.standard-screen :is(.mypage-save-status, .guide-official-link, .application-form-number, .application-footnotes) { font-size: 14px; line-height: 24px; }
 .standard-screen :is(.consultation-empty, .document-readiness, .hearing-confirm-row dd) { font-size: 16px; line-height: 28px; }
 .standard-screen :is(.result-summary, .result-next, .guide-where, .guide-steps, .guide-methods, .guide-received-point) { font-size: 16px; line-height: 28px; }
 .standard-screen .property-back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: #0c447c; font-size: 16px; font-weight: 700; }
@@ -667,12 +662,6 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
 .standard-screen .answer-option { min-height: 48px; padding: 12px 16px; font-weight: 500; }
 .standard-screen .answer-option[aria-pressed="true"] { font-weight: 700; }
 .standard-screen .answer-options { gap: 16px; }
-.standard-screen .hearing-progress { gap: 8px; }
-.standard-screen .hearing-step { font-size: 14px; }
-.standard-screen .hearing-step::before { height: 8px; border-radius: 4px; }
-.standard-screen .hearing-step:disabled { background: transparent; color: #595959; }
-.standard-screen .hearing-step:is(.is-past, [aria-current="step"])::before { background: #0c447c; }
-.standard-screen .hearing-step:disabled:where(:not(.is-past, [aria-current="step"]))::before { background: #d9d9d9; }
 .account-fields { margin-top: 24px; }
 .account-field { display: block; }
 .account-field + .account-field { margin-top: 16px; }
@@ -681,7 +670,7 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
 .account-actions .applicant-required-notice { margin: 0; }
 .required-mark { margin-inline-start: 4px; color: #c50000; }
 #app .standard-screen :is(input:not([type="checkbox"]):not([type="hidden"]), textarea, select):focus { border-color: #0c447c !important; }
-#app .standard-screen :is(input, textarea, select, button):not(.hearing-step):disabled { background-color: #f2f2f2 !important; color: #595959 !important; }
+#app .standard-screen :is(input, textarea, select, button):disabled { background-color: #f2f2f2 !important; color: #595959 !important; }
 .screen--result .question-title { margin: 0; background: #e6f1fb; border: 1px solid #d9d9d9; }
 .screen--result .screen-content > h2 { margin: 24px 0 0; }
 .result-next-section { margin-top: 24px; padding: 16px; border: 1px solid #d9d9d9; border-radius: 10px; background: #e6f1fb; }
@@ -764,12 +753,6 @@ a:is(.guide-official-link, .municipal-link), :is(.screen--login, .screen--regist
     padding-block: 10px;
     margin-block: -4px -10px;
   }
-  .hearing-step:not(:disabled) {
-    min-height: 44px;
-    margin-block-end: -5px;
-    border-block-end: 5px solid transparent;
-    background-clip: padding-box;
-  }
   .detail-heading-identity > .attention-link:not([hidden]) {
     position: relative;
     isolation: isolate;
@@ -791,9 +774,9 @@ a:is(.guide-official-link, .municipal-link), :is(.screen--login, .screen--regist
 /* Mobile tap targets: keep small visual marks inside a 44px touch area. */
 @media (width < 900px) {
   .site-brand { min-height: 44px; }
-  #app .hearing-step, #app .property-options button { min-height: 44px; min-width: 44px; }
+  #app .property-options button { min-height: 44px; min-width: 44px; }
   #app .attention-link { min-height: 44px; }
-  #app :is(.document-guide-link, .guide-official-link) { min-height: 44px; min-width: 44px; }
+  #app .guide-official-link { min-height: 44px; min-width: 44px; }
   #app .property-unknown { min-height: 44px; }
   #app .property-rename-dialog input { font-size: 16px; }
 }
@@ -845,18 +828,27 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
   #app .screen :is(.common-section-title, .detail-heading, .property-info-section, .property-card-title, .detail-next-title, .detail-data-heading, .document-name, .document-group-heading, .application-section-title, .consultation-guidance h2),
   dialog h3 { font-size: 16px !important; font-weight: 700; line-height: 1.4 !important; }
   #app .screen :is(.common-support-copy, .common-data-label, .detail-data-label, .detail-next-label, .detail-next-note, .detail-documents-note, .property-card-address, .property-card-progress-label, .property-updated, .properties-count, .document-reason, .document-submission, .login-description, .question-note, .guide-freshness-note, .applicant-required-notice, .validation-error, .result-caution, .consultation-material, .preview-label, .property-unknown, .hearing-confirm-row dt) { font-size: 14px !important; line-height: 1.6 !important; }
-  #app .screen :is(.status-label, .property-card-alert, .attention-text, .preview-completeness span, .application-form-number, .application-footnotes, .application-footnotes *, .question-number, .hearing-step, .property-navigation-label, .guide-online-figure, .guide-online-figure figcaption),
+  #app .screen :is(.status-label, .property-card-alert, .attention-text, .preview-completeness span, .application-form-number, .application-footnotes, .application-footnotes *, .property-navigation-label, .guide-online-figure, .guide-online-figure figcaption),
   dialog :is(.description-draft-materials, .description-draft-materials *) { font-size: 12px !important; line-height: 1.6 !important; }
   #app .screen .document-item > .document-row { display: grid; grid-template-columns: 44px auto minmax(0, 1fr); gap: 8px; }
   #app .screen .document-name { grid-column: 1 / -1; min-width: 0; white-space: nowrap; overflow-wrap: normal; }
   #app .screen .document-info-button { grid-column: 1; grid-row: 2; }
   #app .screen .document-row > .status-label { grid-column: 2; grid-row: 2; justify-self: start; }
-  #app .screen .document-guide-link { grid-column: 3; grid-row: 2; justify-self: end; }
   #app .screen :is(.properties-empty-description, .consultation-empty),
   #app .screen--property-info .question-title + p { font-size: 14px !important; line-height: 1.6 !important; }
 }
 
-.mobile-next-title, #app .mobile-guide-action, .document-progress { display: none; }
+#app .screen--documents .document-item .document-action { display: inline-flex; justify-content: center; align-items: center; min-height: 44px; min-width: 136px; width: fit-content; padding: 8px 16px; border-radius: 8px; font-size: 16px; text-decoration: none; }
+.document-progress { display: block; width: 100%; height: 8px; margin-top: 4px; accent-color: #3b6d11; }
+.mobile-next-title { display: none; }
+@media (width >= 900px) {
+  #app .screen--documents :is(.common-screen-title, .document-group-heading) { color: #1a1a1a !important; }
+  #app .document-readiness .preparation-complete { display: block; width: fit-content; margin-inline: auto; }
+  .application-sheet { margin-top: 12px; padding: 16px; }
+  .application-sheet :is(.preview-label, .preview-value) { padding-block: 8px; }
+  .application-sheet :is(.application-title, .application-date, .application-recipient, .application-applicant) { margin-bottom: 12px; }
+  .application-section, .application-footnotes { margin-top: 16px; }
+}
 
 @media (width < 900px) {
   body:has(#app > .screen:not(.screen--top, .screen--login, .screen--register)) .site-header { display: none; }
@@ -880,7 +872,7 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
   #app .screen :is(.common-data-list, .consultation-list, .document-group, .detail-data-card, .detail-next-card, .property-card, .common-surface) { background-color: #fff; border-radius: 12px !important; }
   #app .screen .property-navigation-label { font-size: 11px !important; line-height: 14px !important; white-space: nowrap; }
   #app .property-navigation svg { width: 22px; height: 22px; }
-  .desktop-next-title, #app .screen--documents :is(.document-guide-link, .document-reason + .document-submission) { display: none; }
+  .desktop-next-title { display: none; }
   .mobile-next-title { display: inline; }
   #app .screen--documents .document-group-heading { font-size: 13px !important; }
   .screen--documents .document-group { display: block; border: 1px solid #d9d9d9; overflow: hidden; }
@@ -890,9 +882,7 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
   #app .screen--documents .document-name { grid-area: 1 / 1; white-space: normal; }
   #app .screen--documents .document-info-button { grid-area: 1 / 2; }
   #app .screen--documents .document-row > .status-label { grid-area: 2 / 1; }
-  #app .screen--documents .document-item .document-action { display: inline-flex; justify-content: center; align-items: center; min-height: 44px; min-width: 136px; width: fit-content; padding: 8px 16px; border-radius: 8px; font-size: 16px; text-decoration: none; }
   .screen--documents .document-readiness { margin-top: 12px; padding: 10px 14px; background: #fff; }
-  .document-progress { display: block; width: 100%; height: 8px; margin-top: 4px; accent-color: #3b6d11; }
 }
 
 .preview-create-bar { display: contents; }

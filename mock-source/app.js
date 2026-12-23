@@ -250,7 +250,7 @@
       isProceed = target => target.dataset.route === (base === 'login' ? 'properties' : 'profile');
     } else if (base === 'hearing' && currentRoute === 'hearing/location') {
       add(screen.querySelector('#city'), '市区町村', true); add(screen.querySelector('#address'), '町名・番地');
-      isProceed = target => target.matches('.question-actions .primary-button') || target.matches('.hearing-step') && target.dataset.route !== 'hearing/location';
+      isProceed = target => target.matches('.question-actions .primary-button');
     } else if (base === 'create-document') {
       add(screen.querySelector('[name="availableFrom"]'), '利用可能時期', true); add(screen.querySelector('[name="note"]'), '特記事項');
       isProceed = target => target.dataset.route === 'preview';
@@ -305,37 +305,29 @@
     const screen = app.firstElementChild;
     const body = screen.querySelector('.screen-content');
     body.replaceChildren();
-    const progress = document.createElement('nav');
-    progress.className = 'hearing-progress';
-    progress.setAttribute('aria-label', 'ヒアリングの質問');
-    labels.forEach((label, index) => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'hearing-step' + (index < step ? ' is-past' : '');
-      button.textContent = label;
-      button.dataset.route = 'hearing/' + steps[index];
-      button.disabled = index > 1 && steps.slice(1, index).some(key => !answers[key]);
-      if (index === step) button.setAttribute('aria-current', 'step');
-      progress.append(button);
-    });
     const compactProgress = document.createElement('div');
     compactProgress.className = 'hearing-compact-progress';
-    const bar = document.createElement('progress');
-    bar.max = steps.length;
-    bar.value = step;
-    const caption = document.createElement('span');
-    caption.id = 'hearing-progress-caption';
-    caption.textContent = `質問 ${step + 1}/${steps.length} ・ ${labels[step]}`;
-    bar.setAttribute('aria-labelledby', caption.id);
-    compactProgress.append(bar, caption);
-    body.append(progress, compactProgress);
-    const number = document.createElement('div');
-    number.className = 'question-number';
-    number.textContent = `質問 ${step + 1} / ${steps.length}`;
+    // Desktop counts the five choice questions after the location entry.
+    const addProgress = (layout, offset) => {
+      const group = document.createElement('div');
+      group.className = 'hearing-progress-' + layout;
+      const bar = document.createElement('progress');
+      const question = step + 1 - offset;
+      bar.max = steps.length - offset;
+      bar.value = Math.max(0, question - 1);
+      const caption = document.createElement('span');
+      caption.id = group.className + '-caption';
+      caption.textContent = question ? `質問 ${question}/${bar.max} ・ ${labels[step]}` : labels[step];
+      bar.setAttribute('aria-labelledby', caption.id);
+      group.append(bar, caption);
+      compactProgress.append(group);
+    };
+    addProgress('mobile', 0);
+    addProgress('desktop', 1);
     const heading = document.createElement('h1');
     heading.className = 'question-title';
     heading.textContent = questions[step];
-    body.append(number, heading);
+    body.append(compactProgress, heading);
     const explanation = step === 1 ? '相続の手続き＝亡くなった方から名義を引き継ぐ手続きのことです'
       : steps[step] === 'ownership' ? '名義＝登記簿に書かれている、持ち主の名前のことです' : '';
     if (explanation) {
@@ -366,7 +358,6 @@
           options.querySelectorAll('button').forEach(el => el.setAttribute('aria-pressed', String(el === button)));
           next.disabled = false;
           if (editingResult) next.textContent = '結果に戻る';
-          progress.querySelectorAll('button').forEach((el, index) => { el.disabled = index > 1 && steps.slice(1, index).some(key => !answers[key]); });
         });
         options.append(button);
       });
@@ -1021,16 +1012,11 @@
     status.textContent = createdDocument ? (done ? '作成済み' : '未作成') : (done ? '取得済み' : '未取得');
     if (!createdDocument && acquiredFeedback?.recordId === record.id && acquiredFeedback.index === index - 2 && !reducedMotion()) status.classList.add('is-newly-acquired');
     heading.append(name, explanation, status);
-    if (!createdDocument) {
-      const link = document.createElement('a'); link.className = 'document-guide-link'; link.href = '#' + route; link.textContent = '取得先'; link.setAttribute('aria-label', info.name + 'の取得先');
-      heading.append(link);
-    }
     const reason = document.createElement('p'); reason.className = 'document-reason'; reason.textContent = info.reason;
-    const submission = document.createElement('p'); submission.className = 'document-submission'; submission.textContent = createdDocument ? '作ったら、市役所の窓口へ提出します' : '申込書といっしょに、市役所へ提出します';
-    row.append(heading, reason, submission);
+    row.append(heading, reason);
     if (!createdDocument) {
       const guide = document.createElement('a');
-      guide.className = 'document-action secondary-button mobile-guide-action';
+      guide.className = 'document-action secondary-button';
       guide.href = '#' + route;
       guide.textContent = '取得先を見る';
       row.append(guide);
@@ -1585,9 +1571,6 @@
       const nav = document.getElementById('screen-properties').content.querySelector('.property-navigation').cloneNode(true);
       configurePropertyNavigation(nav); screen.append(nav);
     }
-    app.querySelectorAll('.document-guide-link').forEach(link => {
-      link.classList.add('icon-link'); link.replaceChildren(document.createTextNode('取得先'), lineIcon('chevron'));
-    });
     // The original export used unlabeled login controls and decorative status bars.
     app.querySelectorAll('input, textarea').forEach((el, index) => {
       if (!el.closest('label') && !el.labels?.length) el.setAttribute('aria-label', el.placeholder || `入力欄 ${index + 1}`);
@@ -1597,7 +1580,7 @@
       el.classList.add('button-like');
       if (!el.matches('.danger-button, .property-add-button') && (el.classList.contains('primary-button') || el.style.backgroundColor === 'rgb(12, 68, 124)')) el.classList.add('hover-primary');
     });
-    app.querySelectorAll('button:not(.primary-button, .hover-primary, .danger-button, .property-add-button, .property-menu-toggle, .property-delete, .property-rename, .document-info-button, .answer-option, .hearing-step, .concern-action, .attention-text), .detail-secondary, .top-web-secondary').forEach(el => {
+    app.querySelectorAll('button:not(.primary-button, .hover-primary, .danger-button, .property-add-button, .property-menu-toggle, .property-delete, .property-rename, .document-info-button, .answer-option, .concern-action, .attention-text), .detail-secondary, .top-web-secondary').forEach(el => {
       if (!el.closest('.property-options')) el.classList.add('secondary-button');
     });
     finishStandardPresentation(base);
