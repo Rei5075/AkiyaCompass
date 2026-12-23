@@ -864,8 +864,13 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
   .screen--properties .properties-header { background: transparent !important; }
   .screen--properties .properties-empty-state { padding-inline: 16px; background: #fff; border: 1px solid #d9d9d9; border-radius: 12px; }
   .screen--result .question-title { background: #fff; }
-  .screen--result :is(.concern-action, .result-next-section) { background: #f2f2f2; }
-  .screen--result .result-next-section { border-radius: 12px; }
+  #app .screen--result :is(.concern-action, .result-next-section) {
+    background: #fff !important;
+    border: 1px solid #d9d9d9;
+    border-radius: 12px;
+  }
+  #app .screen--result .concern-action:is(:active, .is-pressed) { background: #f2f2f2 !important; transition: none; }
+  .application-sheet .preview-label { background: #fff; }
   #app .screen--property .screen-content, #app .screen--properties .screen-content { padding-inline: 16px !important; }
   #app .screen .property-header, #app .screen--property .detail-back-row { height: 48px !important; min-height: 48px !important; padding: 0 16px !important; background: #fff; border-bottom: 1px solid #d9d9d9 !important; }
   #app .screen:not(.screen--top) :is(h1, h2, h3, .common-screen-title, .common-section-title, .question-title, .document-group-heading, .detail-title, .properties-list-title, .property-info-section) { color: #1a1a1a !important; }
@@ -2239,6 +2244,10 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
         const text = document.createElement('span'); text.textContent = item.text;
         const action = document.createElement('span'); action.className = 'concern-action-label icon-link'; action.textContent = '確認する'; action.append(lineIcon('chevron'));
         button.append(text, action);
+        button.addEventListener('pointerdown', event => {
+          if (event.pointerType === 'touch') button.classList.add('is-pressed');
+        });
+        button.addEventListener('lostpointercapture', () => button.classList.remove('is-pressed'));
         button.addEventListener('click', () => {
           const route = 'hearing/' + item.step;
           hearingEdit = { route, recordId: record.id, returnRoute: 'result' };

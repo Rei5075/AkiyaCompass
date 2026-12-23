@@ -1118,6 +1118,10 @@
         const text = document.createElement('span'); text.textContent = item.text;
         const action = document.createElement('span'); action.className = 'concern-action-label icon-link'; action.textContent = '確認する'; action.append(lineIcon('chevron'));
         button.append(text, action);
+        button.addEventListener('pointerdown', event => {
+          if (event.pointerType === 'touch') button.classList.add('is-pressed');
+        });
+        button.addEventListener('lostpointercapture', () => button.classList.remove('is-pressed'));
         button.addEventListener('click', () => {
           const route = 'hearing/' + item.step;
           hearingEdit = { route, recordId: record.id, returnRoute: 'result' };
