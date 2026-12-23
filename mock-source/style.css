@@ -849,16 +849,18 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
 @media (width < 900px) {
   body:has(#app > .screen:not(.screen--top, .screen--login, .screen--register)) .site-header { display: none; }
   #app > .screen { background: #fff !important; }
-  #app > :is(.screen--properties, .screen--property, .screen--result, .screen--documents, .screen--mypage) { background: #f2f2f2 !important; }
+  #app > :is(.screen--properties, .screen--property, .screen--documents, .screen--mypage) { background: #f2f2f2 !important; }
   .screen--properties .properties-header { background: transparent !important; }
   .screen--properties .properties-empty-state { padding-inline: 16px; background: #fff; border: 1px solid #d9d9d9; border-radius: 12px; }
   .screen--result .question-title { background: #fff; }
+  .screen--result :is(.concern-action, .result-next-section) { background: #f2f2f2; }
+  .screen--result .result-next-section { border-radius: 12px; }
   #app .screen--property .screen-content, #app .screen--properties .screen-content { padding-inline: 16px !important; }
   #app .screen .property-header, #app .screen--property .detail-back-row { height: 48px !important; min-height: 48px !important; padding: 0 16px !important; background: #fff; border-bottom: 1px solid #d9d9d9 !important; }
   #app .screen:not(.screen--top) :is(h1, h2, h3, .common-screen-title, .common-section-title, .question-title, .document-group-heading, .detail-title, .properties-list-title, .property-info-section) { color: #1a1a1a !important; }
   #app .screen :is(.primary-button, .hover-primary) { border-radius: 8px !important; }
   #app .screen :is(.status-label, .attention-text, .property-card-alert, .preview-completeness span) { min-height: 0; padding: 2px 10px; border-radius: 999px; }
-  #app .screen :is(.common-data-list, .consultation-list, .document-group, .detail-data-card, .detail-next-card, .result-next-section, .property-card, .common-surface) { background-color: #fff; border-radius: 12px !important; }
+  #app .screen :is(.common-data-list, .consultation-list, .document-group, .detail-data-card, .detail-next-card, .property-card, .common-surface) { background-color: #fff; border-radius: 12px !important; }
   #app .screen .property-navigation-label { font-size: 11px !important; line-height: 14px !important; white-space: nowrap; }
   #app .property-navigation svg { width: 22px; height: 22px; }
   .desktop-next-title, #app .screen--documents :is(.document-guide-link, .document-reason + .document-submission) { display: none; }
@@ -936,3 +938,15 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
 .generation-steps .completion-disc { stroke-width: 5; stroke-linecap: round; }
 .generation-steps .completion-disc, .generation-steps .completion-check { fill: none; stroke: #3b6d11; animation-duration: 300ms; }
 .generation-steps .completion-check { stroke-width: 7; animation-delay: 300ms; }
+
+#app .detail-info-card .detail-info-edit { display: none; }
+#app .screen--mypage .common-data-value.is-empty { color: #595959 !important; font-weight: 400; }
+#app .account-field :is(input[name="kana"], input[name="postalCode"]) { display: block; width: 100%; }
+#app .standard-screen input[name="postalCode"][aria-invalid="true"] { border-color: #c50000 !important; }
+@media (width < 900px) {
+  .detail-info-card .detail-data-heading { display: flex; align-items: center; justify-content: space-between; padding-block: 8px; }
+  #app .detail-info-card .detail-info-edit { display: inline-flex; }
+  #app .detail-info-card .detail-row-action { display: none; }
+  .detail-info-card .detail-data-row { grid-template-columns: minmax(0, 1fr); min-height: 56px; padding-block: 4px; row-gap: 0; }
+  #app .screen .detail-info-card .detail-data-label { font-size: 13px !important; }
+}

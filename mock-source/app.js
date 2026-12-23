@@ -17,8 +17,12 @@
     ['自分だけ', 'ほかにいる', 'わからない'],
     ['亡くなった方のまま', '自分（相続人）に変えた', 'わからない']];
   const answers = { city: '〇〇市', address: '' };
-  const applicant = { name: '山田 花子', address: '〇〇市 △△町 1-2-3', phone: '090-0000-0000' };
+  const applicant = { name: '山田 花子', kana: '', postalCode: '', address: '〇〇市 △△町 1-2-3', phone: '090-0000-0000' };
   const applicantKeys = ['name', 'address', 'phone'];
+  const optionalApplicantFields = [
+    { key: 'kana', label: 'フリガナ' },
+    { key: 'postalCode', label: '郵便番号' }
+  ];
   const touchRecord = record => { if (record) record.updatedAt = new Date().toISOString(); };
   function lineIcon(kind, size = 24) {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -48,8 +52,8 @@
     return items;
   }
   function saveApplicant() {
-    app.querySelectorAll('input').forEach((input, index) => {
-      applicant[applicantKeys[index]] = input.value;
+    app.querySelectorAll('.account-field input').forEach(input => {
+      applicant[input.name] = input.value;
     });
     records.forEach(touchRecord);
   }
@@ -224,7 +228,11 @@
       fields.push({ el, label, required, rule, error });
     };
     if (['profile', 'mypage-edit'].includes(base)) {
-      ['氏名', '現住所', '電話番号'].forEach((label, index) => { inputs[index].name = applicantKeys[index]; add(inputs[index], label, true, index === 2 ? 'phone' : ''); });
+      ['氏名', '現住所', '電話番号'].forEach((label, index) => {
+        const key = applicantKeys[index];
+        add(screen.querySelector(`[name="${key}"]`), label, true, key === 'phone' ? 'phone' : '');
+      });
+      add(screen.querySelector('[name="postalCode"]'), '郵便番号', false, 'postalCode');
       isProceed = target => target.matches('.applicant-save');
     } else if (['login', 'register'].includes(base)) {
       inputs[0].type = 'email'; inputs[0].name = 'email'; inputs[0].inputMode = 'email'; add(inputs[0], 'メールアドレス', true, 'email');
@@ -257,6 +265,7 @@
       if (el.disabled || el.closest('[hidden]')) return '';
       if (!value && required && base === 'create-document') return '入力してください';
       if (!value) return required ? label + 'を入力してください' : '';
+      if (rule === 'postalCode' && !/^\d{3}-?\d{4}$/.test(value)) return '郵便番号は数字7桁で入力してください';
       if (rule === 'phone' && (!/^[0-9-]+$/.test(value) || !/^\d{10,11}$/.test(value.replace(/-/g, '')))) return '電話番号は、数字で 10〜11 桁で入力してください';
       if (rule === 'email' && (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) || el.validity.typeMismatch)) return 'メールアドレスは、name@example.com の形で入力してください';
       if (rule === 'year' && (!/^\d{4}$/.test(value) || Number(value) < 1900 || Number(value) > year)) return '建築年は、1900〜' + year + '年の4桁の数字で入力してください';
@@ -650,6 +659,9 @@
     hearingAnswerRows(record).forEach((item, index) => {
       row(infoRows, item.label, index === 0 && !record.locationConfirmed ? '未入力' : item.value, done ? item.route : 'hearing/location', '編集', item.label + 'を編集');
     });
+    const editInfo = el('a', 'detail-info-edit secondary-button', '編集する');
+    editInfo.href = done ? '#hearing/confirm' : '#hearing/location';
+    info.querySelector('.detail-data-heading').append(editInfo);
     info.append(infoRows);
     const documents = section('進み具合と書類', 'detail-progress-card detail-documents'), metrics = el('dl', 'detail-data-list');
     const canViewDocuments = done || ready || record.completed;
@@ -1130,14 +1142,39 @@
       app.querySelectorAll('.mypage-details dd').forEach((value, index) => {
         value.textContent = applicant[applicantKeys[index]];
       });
-    }
-    if (base === 'mypage-edit') {
-      app.querySelectorAll('input').forEach((input, index) => {
-        input.value = applicant[applicantKeys[index]];
+      const addressRow = app.querySelector('.mypage-details').children[1];
+      optionalApplicantFields.forEach(({ key, label }) => {
+        const row = document.createElement('div');
+        const term = document.createElement('dt');
+        const value = document.createElement('dd');
+        term.textContent = label;
+        value.textContent = applicant[key].trim() || '未入力';
+        value.classList.toggle('is-empty', !applicant[key].trim());
+        row.append(term, value);
+        addressRow.before(row);
       });
     }
     if (base === 'profile' || base === 'mypage-edit') {
-      const inputs = Array.from(app.querySelectorAll('input'));
+      const inputs = Array.from(app.querySelectorAll('.account-field input'));
+      inputs.forEach((input, index) => {
+        input.name = applicantKeys[index];
+        if (base === 'mypage-edit') input.value = applicant[input.name];
+      });
+      const addressField = inputs[1].closest('.account-field');
+      optionalApplicantFields.forEach(({ key, label }) => {
+        const field = document.createElement('label');
+        field.className = 'account-field';
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.name = key;
+        if (key === 'postalCode') {
+          input.inputMode = 'numeric';
+          input.autocomplete = 'postal-code';
+        }
+        if (base === 'mypage-edit') input.value = applicant[key];
+        field.append(label + '（任意）', input);
+        addressField.before(field);
+      });
       const save = controls().find(el => el.textContent === (base === 'profile' ? '登録して始める' : '保存する'));
       save.classList.add('applicant-save');
       const notice = document.createElement('p'); notice.className = 'applicant-required-notice'; notice.textContent = '3つすべて入力してください'; notice.setAttribute('aria-live', 'polite'); save.after(notice);
@@ -1287,6 +1324,8 @@
         rows.forEach(row => {
           const name = row.querySelector('.preview-label').textContent;
           const value = row.querySelector('.preview-value');
+          const optionalField = optionalApplicantFields.find(field => field.label === name);
+          if (optionalField) value.textContent = applicant[optionalField.key];
           if (name === '住所') value.textContent = applicant.address;
           if (name === '氏名') value.textContent = applicant.name;
           if (name === '電話番号') value.textContent = applicant.phone;
@@ -1300,7 +1339,7 @@
       let missing = 0;
       sheet.querySelectorAll('.preview-field').forEach(row => {
         const value = row.querySelector('.preview-value');
-        if (value.textContent.trim()) return;
+        if (value.textContent.trim() || optionalApplicantFields.some(field => field.label === row.querySelector('.preview-label').textContent)) return;
         missing++;
         row.classList.add('missing-field');
         value.textContent = '未入力';
