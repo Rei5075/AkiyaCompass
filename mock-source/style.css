@@ -189,7 +189,7 @@ a:not(.button-like):not(.property-card):not(.site-brand):is(:hover, :focus-visib
 :focus-visible { outline: 2px solid #378add; outline-offset: 2px; }
 .property-card:has(> .property-card-body) { border-radius: 12px; transition: transform 180ms, box-shadow 180ms; }
 .property-card > .property-card-body { transition: border-color 180ms; }
-.property-card:has(> .property-card-body):is(:hover, :focus-visible) { transform: scale(1.01); box-shadow: 0 4px 16px rgba(12,68,124,.12); }
+.screen--properties .property-card:is(:hover, :focus-visible) > .property-card-body { border-color: #0c447c; }
 .property-menu-toggle { background: transparent; isolation: isolate; }
 .property-menu-toggle::before { content: ''; position: absolute; z-index: -1; width: 36px; height: 36px; border-radius: 50%; background: transparent; }
 .property-menu-toggle:is(:hover, :focus-visible) { background: transparent !important; }
@@ -266,9 +266,9 @@ svg { flex-shrink: 0; max-width: 100%; }
 .document-row-link:focus-visible { outline-offset: -2px; }
 .document-row-link:active { border: 1px solid #d9d9d9; }
 .document-item :is(.document-info-button, .document-action) { position: relative; z-index: 2; }
-.document-item:has(> .document-row-link:active) { background-color: #f2f2f2; }
-@media (hover: hover) {
-  .document-item:hover { background-color: #f2f2f2; }
+#app .screen--documents .document-item:is(:hover, :focus-within) .document-action {
+  background: #e6f1fb !important;
+  border-color: #0c447c !important;
 }
 .document-item > .document-row { display: flex; align-items: center; gap: 12px; min-height: 32px; font-size: 16px; }
 .document-item input[type="checkbox"] { flex-shrink: 0; }
@@ -304,7 +304,9 @@ dialog p { line-height: 1.8; }
   .question-actions { margin: 32px auto 0; width: min(100%, 400px); }
   .screen-content > div[style*="margin-top:auto"]:has(.hover-primary, .primary-button) { align-self: center; }
   .question-title { font-size: 24px; line-height: 1.6; padding: 20px 24px; }
-  .answer-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+  .answer-options { gap: 16px; margin-top: 24px; }
+  .answer-options:has(.address-field) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .screen--hearing .answer-options[role="group"] { width: 100%; max-width: 600px; margin-inline: auto; }
   #app > .screen--top { background: #fff !important; color: #1a1a1a !important; }
   .screen--top > .screen-content { display: none !important; }
   .top-web { display: grid; grid-template-columns: minmax(0, 1fr) clamp(320px, 100% - 440px, 400px); align-items: start; gap: 32px 64px; width: 100%; max-width: 1120px; margin-inline: auto; padding: 64px 48px; }
@@ -339,7 +341,7 @@ dialog p { line-height: 1.8; }
   .property-add-wrapper .property-add-button { width: 100% !important; height: auto !important; padding: 24px !important; border: 1px dashed #d9d9d9 !important; border-radius: 12px; background: #fff !important; color: #0c447c !important; }
   /* Keep a card-sized target when the add card starts a row by itself. */
   .property-add-wrapper:nth-child(odd of .property-card-wrapper:not([hidden]), .property-add-wrapper) { min-height: 250px; }
-  .property-add-wrapper .property-add-button:is(:hover, :focus-visible) { background: #f2f2f2 !important; }
+  #app .property-add-wrapper .property-add-button:is(:hover, :focus-visible) { background: #fff !important; border-color: #0c447c !important; }
 
   .property-card-main, .property-card-next { padding: 24px; }
   .screen--properties .property-card-body, .screen--properties .property-card-next { border-color: #d9d9d9; }
@@ -505,7 +507,7 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
 }
 
 /* R38-4: true zero-property state, separate from an unmatched filter. */
-.screen--properties .properties-empty-state { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 48px 0; text-align: center; }
+.screen--properties .properties-empty-state { grid-column: 1 / -1; justify-self: center; width: 100%; max-width: 560px; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 48px 0; text-align: center; }
 .screen--properties :is(.properties-empty-state, .properties-count, .properties-header-add, .property-add-wrapper)[hidden] { display: none !important; }
 #app .screen--properties .screen-content.is-empty { padding-top: 48px !important; }
 .screen--properties .properties-empty-title { margin: 0; color: #0c447c; font-size: 24px; font-weight: 700; line-height: 32px; }
