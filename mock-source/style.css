@@ -56,8 +56,6 @@ button, input, select, textarea { line-break: inherit; }
   .hearing-confirm-row .document-action { grid-column: 2; grid-row: 1 / 3; }
 }
 .guide-where, .guide-steps { font-size: 16px; line-height: 1.8; margin: 0 0 20px; }
-.guide-steps { padding-left: 24px; }
-.guide-steps li + li { margin-top: 6px; }
 .document-readiness { margin: 24px 0 0; padding: 16px; border: 1px solid #d9d9d9; border-radius: 10px; background: #e6f1fb; color: #595959; font-size: 16px; line-height: 1.8; }
 .document-readiness.is-ready, .detail-completion { background: #eaf3de; color: #3b6d11; font-weight: 700; }
 .document-readiness p { margin: 0; }
@@ -66,16 +64,41 @@ button, input, select, textarea { line-break: inherit; }
 .document-readiness .preparation-complete { max-width: 400px; margin-top: 12px; }
 .detail-completion { margin: 0 0 20px; padding: 14px 16px; border-radius: 6px; line-height: 1.8; }
 .preparation-undo { padding: 0; border: 0; background: transparent; font-family: inherit; font-size: 14px; text-decoration: underline; cursor: pointer; }
-.guide-methods { margin: 0 0 16px; padding-left: 24px; font-size: 16px; line-height: 1.8; }
-.guide-methods li + li { margin-top: 12px; }
-.guide-online { margin: 20px 0 24px; }
-.guide-online-steps { margin: 0 0 16px; padding-left: 24px; line-height: 1.8; }
-.guide-online-steps > li + li { margin-top: 12px; }
-.guide-online-figure { margin: 8px 0 0; padding: 16px; border: 1px solid #d9d9d9; border-radius: 10px; background: #fff; color: #595959; font-size: 14px; }
+/* Document guides */
+.screen--document-guide .document-guide-title { margin-bottom: 0; }
+.screen--document-guide .detail-heading { margin: 0 0 16px; }
+.screen--document-guide .screen-content > .detail-heading, .guide-online { margin-top: 48px; }
+.screen--document-guide :is(.guide-registration-flag, .guide-request-info, .guide-received) {
+  /* Include the card border and padding in the space before the heading. */
+  margin-top: calc(48px - 1px - 16px);
+  padding: 16px;
+}
+#app .screen--document-guide .screen-content :is(p, ol, li, dt, dd, figcaption, .guide-official-link) {
+  line-height: 1.8 !important;
+}
+.screen--document-guide :is(p, dl) { margin: 0; }
+.screen--document-guide :is(p, ol, dl) + :is(p, dl) { margin-top: 16px; }
+.guide-request-info .mypage-details > div:first-child { padding-top: 0; }
+.screen--document-guide ol {
+  --number-space: 40px;
+  margin: 0;
+  padding: 0 0 0 var(--number-space);
+  border: 1px solid #d9d9d9;
+  border-radius: 12px;
+  background: #fff;
+}
+.screen--document-guide ol > li { position: relative; padding: 16px 16px 16px 0; }
+.screen--document-guide ol > li + li::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto calc(-1 * var(--number-space));
+  border-top: 1px solid #d9d9d9;
+}
+.guide-online-figure { margin: 24px 0; padding: 8px; border: 1px solid #d9d9d9; border-radius: 10px; background: #fff; color: #595959; font-size: 14px; }
 .guide-online-placeholder { display: none; }
-.guide-online-figure[hidden] + .guide-online-placeholder {
+.screen--document-guide .guide-online-figure[hidden] + .guide-online-placeholder {
   display: block;
-  margin: 8px 0 0;
+  margin: 24px 0;
   padding: 16px;
   border: 1px solid #d9d9d9;
   border-radius: 10px;
@@ -84,7 +107,7 @@ button, input, select, textarea { line-break: inherit; }
   font-size: 14px;
   text-align: center;
 }
-.guide-online-figure img:not([hidden]) { display: block; max-width: 100%; height: auto; margin: 0 auto 8px; }
+.guide-online-figure img:not([hidden]) { display: block; max-width: 100%; height: auto; margin: 0 auto 4px; }
 .guide-official-link { display: block; color: #09366a; font-size: 14px; margin-top: 6px; }
 .guide-request-info { margin-top: 24px; padding: 18px; border: 1px solid #d9d9d9; border-radius: 8px; background: #fff; }
 .detail-title { margin: 6px 0 20px; color: #0c447c; font-size: 22px; }
@@ -442,6 +465,7 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
   .is-authenticated #app > .screen { min-height: calc(100svh - 64px) !important; }
   .is-authenticated .property-navigation { display: none !important; }
   .is-authenticated #app .screen-content { width: 100%; max-width: none; padding: 24px 0 0 !important; }
+  #app .screen--document-guide .screen-content { max-width: 800px; margin-inline: auto; }
   .is-authenticated #app .property-header { padding-inline: 0 !important; }
   .is-authenticated .screen--properties .properties-header { padding-top: 0; }
   .is-authenticated .screen--properties .properties-header > div { width: 100%; max-width: none; }
