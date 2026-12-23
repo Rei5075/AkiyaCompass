@@ -614,7 +614,7 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
 /* R38-7: public top, with dedicated desktop/mobile compositions. */
 .is-top .site-header { display: none; }
 #app > .screen--top { min-height: 100svh !important; padding-bottom: 0; background: #ffffff !important; }
-.landing-mobile { display: none; }
+.landing-mobile, .landing-tablet-login { display: none; }
 #app .screen--top .landing-desktop {
   display: grid !important;
   grid-template: "intro right" auto "steps right" 1fr / minmax(0, 560px) minmax(336px, 42%);
@@ -1019,7 +1019,7 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
   .site-header, #app .screen :is(.property-header, .property-navigation, .preview-create-bar),
   #app .screen--property .detail-back-row { padding-inline: var(--tablet-gutter) !important; }
   #app .screen--top .landing-desktop {
-    grid-template: "intro" auto "right" auto "steps" auto / minmax(0, 1fr);
+    grid-template: "intro" auto "art" auto "steps" auto "start" auto "notes" auto / minmax(0, 1fr);
     align-content: start;
     gap: 16px;
     max-width: 600px;
@@ -1028,9 +1028,21 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
   }
   .landing-audience, .landing-description { margin-top: 8px; }
   #app .screen--top .landing-introduction h1 { font-size: 24px !important; }
-  .landing-right { grid-template-rows: auto auto auto; }
-  .landing-desktop-art { height: clamp(168px, 17dvh, 240px); }
-  .landing-start { padding: 16px; }
+  .landing-introduction { position: relative; }
+  .landing-tablet-login {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    min-width: 44px;
+    font-size: 14px;
+  }
+  .landing-right { display: contents; }
+  .landing-desktop-art { grid-area: art; height: clamp(168px, 17dvh, 240px); }
+  .landing-start { grid-area: start; padding: 16px; }
+  .landing-notes { grid-area: notes; }
   .landing-start-actions { margin-top: 16px; gap: 8px; }
   #app .screen--top .landing-action { min-height: 56px; }
   .landing-brand { min-height: 44px; }
@@ -1097,6 +1109,7 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
   <div class="screen-content landing-desktop">
     <section class="landing-introduction" aria-labelledby="landing-heading">
       <a class="landing-brand" href="#top" aria-label="Akiya Compass トップ"><img class="brand-icon" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAiIGhlaWdodD0iMjQwIiB2aWV3Qm94PSIwIDAgMjQwIDI0MCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlIj4KICA8dGl0bGU+QWtpeWEgQ29tcGFzcyDigJQg5Zyw5Z+f44KS56S644GZ5Zyw5Zuz44OU44OzPC90aXRsZT4KICA8cmVjdCB4PSI0IiB5PSI0IiB3aWR0aD0iMjMyIiBoZWlnaHQ9IjIzMiIgcng9IjUyIiBmaWxsPSIjMEM0NDdDIi8+CiAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cGF0aCBkPSJNMTIwIDE5NiBDMTAzIDE3NSA1NiAxMzMgNTYgMTAzIEE2NCA2NCAwIDAgMSAxODQgMTAzIEMxODQgMTMzIDEzNyAxNzUgMTIwIDE5NiBaIi8+CiAgICA8cGF0aCBkPSJNODggMTI0IFYxMDEgTDEyMCA3NSBMMTUyIDEwMSBWMTI0IFoiLz4KICA8L2c+Cjwvc3ZnPgo=" width="40" height="40" alt=""><span class="brand-wordmark">AkIya<span>Compass</span></span></a>
+      <a class="landing-tablet-login" href="#login">ログイン</a>
       <p class="landing-audience">相続で空き家を持った方へ</p>
       <h1 id="landing-heading">空き家の手続きを、順番にお手伝いします</h1>
       <p class="landing-description">相続で空き家を持ったけれど、何から始めればよいか分からない。そんな方のために、必要な手続きと書類を、順番にご案内します。</p>
