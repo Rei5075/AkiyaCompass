@@ -151,7 +151,7 @@
   function completionMark(preparation = false, animated = true) {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('viewBox', '0 0 72 72'); svg.setAttribute('width', '100'); svg.setAttribute('height', '100'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', '完了'); svg.classList.add('completion-mark');
     const circle = document.createElementNS(svg.namespaceURI, 'circle'); circle.setAttribute('cx', '36'); circle.setAttribute('cy', '36'); circle.setAttribute('r', '33'); circle.setAttribute('pathLength', '1'); circle.classList.add('completion-disc');
-    const check = document.createElementNS(svg.namespaceURI, 'path'); check.setAttribute('d', 'M21 37 L31 47 L51 26'); check.setAttribute('pathLength', '1'); check.classList.add('completion-check'); svg.append(circle, check);
+    const check = document.createElementNS(svg.namespaceURI, 'path'); check.setAttribute('d', preparation ? 'M21 37 L31 47 L51 26' : 'M10 36 L28 54 L61 20'); check.setAttribute('pathLength', '1'); check.classList.add('completion-check'); svg.append(circle, check);
     if (preparation) { svg.classList.add('preparation-mark'); svg.setAttribute('width', '40'); svg.setAttribute('height', '40'); svg.setAttribute('aria-label', '準備完了'); }
     if (!animated) svg.classList.add('is-static');
     return svg;
@@ -193,13 +193,6 @@
       complete.prepend(mark);
       motionLater(finish, 750);
     }, 1500);
-  }
-  function animateCompletion() {
-    const body = app.querySelector('.screen-content'), old = body.querySelector('svg[aria-label="完了"]');
-    old.replaceWith(completionMark());
-    const reveal = [...body.children].slice(1); reveal.forEach(el => { el.classList.add('completion-reveal'); el.inert = !reducedMotion(); });
-    const finish = () => { reveal.forEach(el => { el.inert = false; }); motionFinishes.delete(finish); };
-    if (!reducedMotion()) { motionFinishes.add(finish); motionLater(finish, 700); }
   }
   let showMypageSaved = false;
   let hearingEdit = null;
@@ -1097,7 +1090,6 @@
       app.querySelector('.property-header b').textContent = record.name;
       const pdf = controls().find(el => el.textContent === 'PDFを保存する');
       pdf.addEventListener('click', () => { pdf.textContent = '保存しました'; pdf.disabled = true; });
-      animateCompletion();
     }
     const address = propertyAddress(record.answers);
     if (record.hearingLocation !== address) { record.info[0] = address; record.hearingLocation = address; }

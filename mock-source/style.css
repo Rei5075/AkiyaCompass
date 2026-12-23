@@ -812,7 +812,6 @@ button:active:not(:disabled), .button-like:active:not(:disabled), .property-card
 .analysis-status { color: #595959; font-size: 14px; line-height: 1.6; }
 .completion-mark .completion-disc { fill: #0c447c; stroke: #0c447c; stroke-width: 3; stroke-dasharray: 1; stroke-dashoffset: 0; animation: completion-disc 350ms ease-out both; }
 .completion-mark .completion-check { fill: none; stroke: #ffffff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; animation: completion-check 350ms ease-out 350ms both; }
-.completion-reveal { animation: surface-fade 200ms ease-out 700ms both; }
 .preparation-status { display: flex; align-items: center; gap: 16px; }
 .preparation-mark { flex: 0 0 40px; }
 .preparation-mark .completion-disc { fill: #3b6d11; stroke: #3b6d11; animation-duration: 225ms; }
