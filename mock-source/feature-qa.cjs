@@ -150,11 +150,14 @@ const input=(el,value)=>{el.value=value;el.dispatchEvent(new w.Event('input',{bu
   await route('hearing/location');
   assert.equal(d.querySelector('#city').tagName,'INPUT');
   assert.equal(d.querySelector('#city').type,'text');
-  assert.equal(d.querySelector('#city').placeholder,'例：〇〇市');
+  assert.equal(d.querySelector('#city').value,'');
+  assert.equal(d.querySelector('#city').placeholder,'例：仙台市');
+  assert.equal(d.querySelector('#address').placeholder,'例：△△町 1-2-3');
   assert.equal(d.querySelector('.answer-options select'),null);
   input(d.querySelector('#city'),'△△市（対応外）');
   input(d.querySelector('#address'),'自由町 2-3');
   await click('次へ');assert.equal(w.location.hash,'#hearing/inheritance');
+  assert.equal(d.querySelector('.property-header b').textContent,'△△市（対応外） 自由町 2-3の家');
   await route('hearing/location');
   assert.equal(d.querySelector('#city').value,'△△市（対応外）');
   assert.equal(d.querySelector('#address').value,'自由町 2-3');

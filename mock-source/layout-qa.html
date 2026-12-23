@@ -360,7 +360,7 @@
         }
         if(name==='hearing/location') {
           const city=d.querySelector('#city'), address=d.querySelector('#address');
-          assert(city.tagName==='INPUT' && city.type==='text' && city.placeholder==='例：〇〇市' && !d.querySelector('.answer-options select'), 'Free-text city in existing address mini form');
+          assert(city.tagName==='INPUT' && city.type==='text' && city.placeholder==='例：仙台市' && !d.querySelector('.answer-options select'), 'Free-text city in existing address mini form');
           assert(city.className===address.className && city.getBoundingClientRect().width===address.getBoundingClientRect().width, 'Both address fields share existing form geometry');
         }
         if(width<900) {

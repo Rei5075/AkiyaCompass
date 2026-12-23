@@ -16,7 +16,8 @@
     ['売却したい', '貸し出したい', '自分や家族で使いたい', 'まだ決めていない'],
     ['自分だけ', 'ほかにいる', 'わからない'],
     ['亡くなった方のまま', '自分（相続人）に変えた', 'わからない']];
-  const answers = { city: '〇〇市', address: '' };
+  const initialAnswers = () => ({ city: '', address: '' });
+  const answers = initialAnswers();
   const applicant = { name: '山田 花子', kana: '', postalCode: '', address: '〇〇市 △△町 1-2-3', phone: '090-0000-0000' };
   const applicantFields = [
     { key: 'name', label: '氏名' },
@@ -59,7 +60,7 @@
     });
     records.forEach(touchRecord);
   }
-  const makeRecord = (id, name) => ({ id, name, updatedAt: new Date().toISOString(), completed: false, applicationCreated: false, propertyCreated: false, shared: { availableFrom: '2027年3月ごろ', note: '築40年の木造住宅です。いまは誰も住んでいなくて、荷物が少し残っています。' }, info: ['〇〇市 △△町', '売却', '相続人'], answers: { city: '〇〇市', address: '' }, fields: new Map() });
+  const makeRecord = (id, name) => ({ id, name, updatedAt: new Date().toISOString(), completed: false, applicationCreated: false, propertyCreated: false, shared: { availableFrom: '2027年3月ごろ', note: '築40年の木造住宅です。いまは誰も住んでいなくて、荷物が少し残っています。' }, info: ['〇〇市 △△町', '売却', '相続人'], answers: initialAnswers(), fields: new Map() });
   const records = [];
   let activeRecord = null;
   let nextRecordId = 1;
@@ -338,7 +339,7 @@
     const options = document.createElement('div');
     options.className = 'answer-options';
     if (step === 0) {
-      options.innerHTML = '<label class="address-label" for="city">市区町村<input class="address-field" id="city" type="text" autocomplete="address-level2" placeholder="例：〇〇市"></label><label class="address-label" for="address">町名・番地<input class="address-field" id="address" type="text" autocomplete="off" placeholder="例：△△町 1-2-3"></label>';
+      options.innerHTML = '<label class="address-label" for="city">市区町村<input class="address-field" id="city" type="text" autocomplete="address-level2" placeholder="例：仙台市"></label><label class="address-label" for="address">町名・番地<input class="address-field" id="address" type="text" autocomplete="off" placeholder="例：△△町 1-2-3"></label>';
       options.querySelector('#city').value = answers.city;
       options.querySelector('#address').value = answers.address;
       options.addEventListener('input', () => {
@@ -1561,7 +1562,9 @@
     screen.classList.add('screen');
     screen.classList.add('screen--' + base);
     const propertyHeader = screen.querySelector('.property-header');
-    if (propertyHeader && propertyHeader.textContent.startsWith('物件') && propertyHeader.querySelector('b')) {
+    const propertyName = propertyHeader?.querySelector('b');
+    if (propertyName && propertyHeader.textContent.startsWith('物件')) {
+      if (workingRecord().locationConfirmed) propertyName.textContent = workingRecord().name;
       const span = propertyHeader.firstElementChild;
       const back = document.createElement('a');
       back.className = 'property-back'; back.href = '#properties'; back.textContent = '‹ 物件一覧';
