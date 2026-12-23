@@ -240,12 +240,7 @@
       if (base === 'register') {
         const confirmation = inputs[2];
         confirmation.type = 'password'; confirmation.name = 'passwordConfirm';
-        const note = document.createElement('p');
-        note.id = 'password-confirm-note'; note.className = 'field-explanation';
-        note.textContent = '同じパスワードをもう一度入力してください';
-        confirmation.setAttribute('aria-describedby', note.id);
         add(confirmation, '確認用のパスワード', true, 'passwordConfirm');
-        confirmation.after(note);
       }
       isProceed = target => target.dataset.route === (base === 'login' ? 'properties' : 'profile');
     } else if (base === 'hearing' && currentRoute === 'hearing/location') {
@@ -623,8 +618,9 @@
     const description = record.completed ? '提出は、このサービスでは行いません。市役所の窓口へご自身で提出してください'
       : !done ? '未入力です'
       : ready ? 'すべての書類がそろいました。市役所の窓口へ提出できます'
-      : guide ? guide.where + 'で取得します' : '入力した内容から、書類を作ります';
-    copy.append(el('h2', 'detail-next-title', nextTitle), el('p', 'detail-next-note', description));
+      : guide ? guide.where + 'で取得します' : '';
+    copy.append(el('h2', 'detail-next-title', nextTitle));
+    if (description) copy.append(el('p', 'detail-next-note', description));
     if (!done && !record.completed) {
       const title = copy.querySelector('.detail-next-title');
       title.replaceChildren(el('span', 'desktop-next-title', nextTitle), el('span', 'mobile-next-title', 'まずは状況を教えてください'));
@@ -958,21 +954,18 @@
     const items = concerns(record.answers);
     const recommendScrivener = items.some(item => item.step === 'inheritance') ||
       ['手続きの途中', 'これから行う', 'わからない'].includes(record.answers.inheritance);
-    const guidance = document.createElement('section');
-    guidance.className = 'consultation-guidance';
-    const heading = document.createElement('h2');
-    heading.textContent = 'あなたの場合';
-    const recommendation = document.createElement('p');
-    recommendation.textContent = recommendScrivener
-      ? '名義・相続のこと → 司法書士がおすすめです'
-      : '困りごとに合わせて、下の相談先を選んでください';
-    guidance.append(heading, recommendation);
     if (recommendScrivener) {
+      const guidance = document.createElement('section');
+      guidance.className = 'consultation-guidance';
+      const heading = document.createElement('h2');
+      heading.textContent = 'あなたの場合';
+      const recommendation = document.createElement('p');
+      recommendation.textContent = '名義・相続のこと → 司法書士がおすすめです';
       const reason = document.createElement('p');
       reason.textContent = '名義の手続きが終わるまで、空き家バンクの登録は進められません';
-      guidance.append(reason);
+      guidance.append(heading, recommendation, reason);
+      list.before(guidance);
     }
-    list.before(guidance);
 
     [...list.children].forEach((row, index) => {
       row.hidden = index !== 3 && !(recommendScrivener && (index === 0 || index === 1));
@@ -1136,12 +1129,6 @@
       body.append(actions);
     }
     if (base === 'mypage') {
-      const title = app.querySelector('.screen-content > :first-child');
-      title.classList.add('title-with-info');
-      const name = document.createElement('span');
-      name.className = 'title-info';
-      name.textContent = applicant.name;
-      title.append(name);
       const list = app.querySelector('.mypage-details');
       list.replaceChildren();
       applicantFields.forEach(({ key, label }) => {
@@ -1176,16 +1163,6 @@
       });
       const save = controls().find(el => el.textContent === (base === 'profile' ? '登録して始める' : '保存する'));
       save.classList.add('applicant-save');
-      const notice = document.createElement('p');
-      notice.className = 'applicant-required-notice';
-      notice.textContent = '必須の4項目を入力してください';
-      notice.setAttribute('aria-live', 'polite');
-      save.after(notice);
-      const update = () => {
-        notice.hidden = inputs.every((input, index) => applicantFields[index].optional || input.value.trim());
-      };
-      fields.addEventListener('input', update);
-      update();
     }
     if (base === 'properties') {
       const before = app.querySelector('.property-cards-anchor');

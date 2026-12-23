@@ -33,7 +33,6 @@ button, input, select, textarea { line-break: inherit; }
   .property-navigation > a[aria-current="page"]::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: #0c447c; }
   #app > .screen:has(> .property-navigation) { padding-bottom: calc(72px + env(safe-area-inset-bottom)) !important; }
 }
-.applicant-required-notice { margin: 8px 0; color: #595959; font-size: 14px; font-weight: 400; line-height: 1.7; }
 .validation-error { margin: 8px 0 0; color: #c50000; font-size: 14px; font-weight: 400; line-height: 1.6; overflow-wrap: anywhere; }
 .validation-error[hidden] { display: none !important; }
 #app [aria-invalid="true"] { border-color: #c50000 !important; }
@@ -50,8 +49,7 @@ button, input, select, textarea { line-break: inherit; }
 .hearing-confirm-row dt { color: #595959; font-size: 14px; }
 .hearing-confirm-row dd { margin: 0; font-size: 16px; line-height: 1.8; overflow-wrap: anywhere; }
 .hearing-confirm-row .document-action { margin: 0; }
-.login-heading { margin: 0 0 8px; color: #0c447c; font-size: 24px; }
-.login-description { margin: 0 0 24px; color: #595959; font-size: 14px; line-height: 1.8; }
+.login-heading { margin: 0 0 24px; color: #0c447c; font-size: 24px; }
 @media (width < 900px) {
   .screen--hearing-confirm .detail-title { margin-bottom: 8px; }
   .hearing-confirm-row { grid-template-columns: minmax(0, 1fr) auto; row-gap: 0; padding-block: 7px; }
@@ -445,7 +443,7 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
 .screen--properties .properties-list-heading { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 16px 24px; width: 100%; }
 .screen--properties .properties-list-title { margin: 0; color: #0c447c; font-size: 24px !important; font-weight: 700; line-height: 32px; }
 .title-with-info { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
-#app .screen--properties .properties-list-title, #app .screen--mypage .title-with-info.common-screen-title { color: #1a1a1a !important; }
+#app .screen--properties .properties-list-title, #app .screen--mypage.standard-screen .common-screen-title { color: #1a1a1a !important; }
 .title-with-info .title-info { margin: 0; overflow-wrap: anywhere; color: #595959; font-size: 14px; font-weight: 400; line-height: 24px; }
 #app .screen--properties .properties-header-add { width: auto; flex-shrink: 0; }
 #app .screen--properties .screen-content { display: grid !important; grid-template-columns: minmax(0, 1fr); align-items: start; align-content: start; gap: 24px !important; padding-top: 32px !important; }
@@ -594,7 +592,6 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
 .landing-steps p { margin: 0; color: #595959; font-size: 14px; line-height: 24px; }
 .landing-start { padding: 24px; border: 1px solid #d9d9d9; border-radius: 10px; background: #ffffff; }
 .landing-start h2 { margin: 0; color: #1a1a1a; font-size: 18px; font-weight: 700; line-height: 28px; }
-.landing-start-description { margin: 8px 0 0; color: #595959; font-size: 14px; line-height: 24px; }
 .landing-start-actions { display: flex; flex-direction: column; gap: 16px; margin-top: 24px; }
 #app .landing-action { min-height: 48px; display: flex; align-items: center; justify-content: center; width: 100%; text-align: center; }
 .landing-note { margin: 16px 0 0; color: #595959; font-size: 12px; line-height: 20px; }
@@ -665,7 +662,7 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
 #app .standard-screen .common-support-copy { font-size: 14px !important; line-height: 24px !important; }
 #app .standard-screen .common-ink { color: #1a1a1a !important; }
 #app .standard-screen .common-surface { border-color: #d9d9d9 !important; border-radius: 10px !important; }
-.standard-screen :is(.login-description, .question-note, .document-reason, .document-submission, .guide-freshness-note, .applicant-required-notice, .result-caution, .consultation-material) { font-size: 14px; line-height: 24px; }
+.standard-screen :is(.question-note, .document-reason, .document-submission, .guide-freshness-note, .result-caution, .consultation-material) { font-size: 14px; line-height: 24px; }
 .standard-screen :is(.mypage-save-status, .guide-official-link, .application-form-number, .application-footnotes) { font-size: 14px; line-height: 24px; }
 .standard-screen :is(.consultation-empty, .document-readiness, .hearing-confirm-row dd) { font-size: 16px; line-height: 28px; }
 .standard-screen :is(.result-summary, .result-next, .guide-where, .guide-steps, .guide-methods, .guide-received-point) { font-size: 16px; line-height: 28px; }
@@ -688,7 +685,6 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
 .account-field + .account-field { margin-top: 16px; }
 #app .account-field input { margin-top: 8px !important; }
 .account-actions { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 24px; }
-.account-actions .applicant-required-notice { margin: 0; }
 .required-mark { margin-inline-start: 4px; color: #c50000; }
 #app .standard-screen :is(input:not([type="checkbox"]):not([type="hidden"]), textarea, select):focus { border-color: #0c447c !important; }
 #app .standard-screen :is(input, textarea, select, button):disabled { background-color: #f2f2f2 !important; color: #595959 !important; }
@@ -765,6 +761,10 @@ a:is(.guide-official-link, .municipal-link), :is(.screen--login, .screen--regist
 
 /* Desktop tap targets: offset the added height to preserve the surrounding layout. */
 @media (min-width: 900px) {
+  #app .screen--top .landing-desktop { align-content: start; grid-template-rows: auto auto; }
+  .landing-right { align-self: start; grid-template-rows: auto auto auto; }
+  .landing-desktop-art { height: auto; }
+  .landing-steps { align-self: start; grid-auto-rows: auto; }
   .landing-brand {
     min-height: 44px;
     margin-block: -2px;
@@ -848,7 +848,7 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
   dialog h2 { font-size: 20px !important; font-weight: 700; line-height: 1.4 !important; }
   #app .screen :is(.common-section-title, .detail-heading, .property-info-section, .property-card-title, .detail-next-title, .detail-data-heading, .document-name, .document-group-heading, .application-section-title, .consultation-guidance h2),
   dialog h3 { font-size: 16px !important; font-weight: 700; line-height: 1.4 !important; }
-  #app .screen :is(.common-support-copy, .common-data-label, .detail-data-label, .detail-next-label, .detail-next-note, .detail-documents-note, .property-card-address, .property-card-progress-label, .property-updated, .properties-count, .document-reason, .document-submission, .login-description, .question-note, .guide-freshness-note, .applicant-required-notice, .validation-error, .result-caution, .consultation-material, .preview-label, .property-unknown, .hearing-confirm-row dt) { font-size: 14px !important; line-height: 1.6 !important; }
+  #app .screen :is(.common-support-copy, .common-data-label, .detail-data-label, .detail-next-label, .detail-next-note, .detail-documents-note, .property-card-address, .property-card-progress-label, .property-updated, .properties-count, .document-reason, .document-submission, .question-note, .guide-freshness-note, .validation-error, .result-caution, .consultation-material, .preview-label, .property-unknown, .hearing-confirm-row dt) { font-size: 14px !important; line-height: 1.6 !important; }
   #app .screen :is(.status-label, .property-card-alert, .attention-text, .preview-completeness span, .application-form-number, .application-footnotes, .application-footnotes *, .property-navigation-label, .guide-online-figure, .guide-online-figure figcaption),
   dialog :is(.description-draft-materials, .description-draft-materials *) { font-size: 12px !important; line-height: 1.6 !important; }
   #app .screen .document-item > .document-row { display: grid; grid-template-columns: 44px auto minmax(0, 1fr); gap: 8px; }

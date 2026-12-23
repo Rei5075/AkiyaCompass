@@ -40,7 +40,7 @@ const input=(el,value)=>{el.value=value;el.dispatchEvent(new w.Event('input',{bu
   await route('top');d.querySelector('.landing-mobile-login').click();await tick();assert.equal(w.location.hash,'#login');
   console.log('PASS: R38-7 exact top copy and both desktop/mobile registration and login routes');
   await route('login');assert.equal(d.querySelector('.login-heading').textContent,'ログイン');
-  assert.equal(d.querySelector('.login-description').textContent,'登録したメールアドレスとパスワードを入力してください');
+  assert.equal(d.querySelector('.login-description'),null);
   await route('unsupported');assert.equal(d.querySelector('.municipal-link').textContent,'市のホームページを見る');
   const receivedPoints=[
     ['document-guide','名義が誰になっているかを見てください。亡くなった方の名前のままなら、名義の手続き（相続登記）が必要です'],
@@ -280,7 +280,7 @@ const input=(el,value)=>{el.value=value;el.dispatchEvent(new w.Event('input',{bu
   assert.ok(d.querySelector('.screen-content').textContent.includes('確認事項はありません'));
   assert.equal(d.querySelector('.result-next li').textContent,'必要な書類をそろえる');
   await click('相談先を見る');
-  assert.equal(d.querySelector('.consultation-guidance p').textContent, '困りごとに合わせて、下の相談先を選んでください');
+  assert.equal(d.querySelector('.consultation-guidance'), null);
   assert.deepEqual([...d.querySelector('.consultation-list').children].filter(row=>!row.hidden).map(row=>row.lastElementChild.textContent),['市役所の窓口']);
   await click('相談メモを見る');
   assert.equal(d.querySelector('.consultation-memo-concerns').textContent, '確認事項はありません');
@@ -592,12 +592,12 @@ const input=(el,value)=>{el.value=value;el.dispatchEvent(new w.Event('input',{bu
   await route('profile');
   inputs=d.querySelectorAll('#app input');
   assert.equal(find('登録して始める').disabled,true);
-  assert.equal(d.querySelector('.applicant-required-notice').hidden,false);
+  assert.equal(d.querySelector('.applicant-required-notice'),null);
   await click('登録して始める');assert.equal(w.location.hash,'#profile');
   input(inputs[0],' 　');input(inputs[1],'住所');input(inputs[2],'090');
   assert.equal(find('登録して始める').disabled,true);
   input(inputs[0],'佐藤 一郎');input(inputs[1],'〇〇市 新町 4-5-6');input(inputs[2],'080-1111-2222');
-  assert.equal(find('登録して始める').disabled,false);assert.equal(d.querySelector('.applicant-required-notice').hidden,true);
+  assert.equal(find('登録して始める').disabled,false);assert.equal(d.querySelector('.applicant-required-notice'),null);
   await click('登録して始める');await route('mypage');
   assert.equal(find('編集する'),undefined);
   assert.ok(!d.querySelector('.screen-content').textContent.includes('本人情報の変更は'));
@@ -618,7 +618,7 @@ const input=(el,value)=>{el.value=value;el.dispatchEvent(new w.Event('input',{bu
   assert.equal(find('保存する').disabled,false);
   input(inputs[2],'');assert.equal(find('保存する').disabled,true);
   await click('保存する');assert.equal(w.location.hash,'#mypage-edit');
-  assert.equal(d.querySelector('.applicant-required-notice').hidden,false);
+  assert.equal(d.querySelector('.applicant-required-notice'),null);
   input(inputs[2],'090-9999-8888');await click('キャンセル');
   assert.equal(d.querySelectorAll('.mypage-details dd')[2].textContent,'080-1111-2222');
   await click('電話番号を編集');assert.equal(d.querySelectorAll('#app input')[2].value,'080-1111-2222');
