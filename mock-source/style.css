@@ -52,7 +52,11 @@ button, input, select, textarea { line-break: inherit; }
 .hearing-confirm-row .document-action { margin: 0; }
 .login-heading { margin: 0 0 8px; color: #0c447c; font-size: 24px; }
 .login-description { margin: 0 0 24px; color: #595959; font-size: 14px; line-height: 1.8; }
-@media (max-width: 480px) { .hearing-confirm-row { grid-template-columns: minmax(0, 1fr) auto; } .hearing-confirm-row dt { grid-column: 1 / -1; } }
+@media (width < 900px) {
+  .screen--hearing-confirm .detail-title { margin-bottom: 8px; }
+  .hearing-confirm-row { grid-template-columns: minmax(0, 1fr) auto; row-gap: 0; padding-block: 7px; }
+  .hearing-confirm-row .document-action { grid-column: 2; grid-row: 1 / 3; }
+}
 .guide-where, .guide-steps { font-size: 16px; line-height: 1.8; margin: 0 0 20px; }
 .guide-steps { padding-left: 24px; }
 .guide-steps li + li { margin-top: 6px; }
@@ -932,6 +936,8 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
 .generation-steps .button-spinner { flex-basis: 40px; color: #0c447c; animation-duration: 800ms; animation-timing-function: linear; }
 .generation-steps .is-pending { color: #595959; }
 .generation-steps .is-pending::before { content: ''; border: 2px solid #d9d9d9; border-radius: 50%; width: 20px; height: 20px; padding: 0; margin: 10px; }
-.generation-steps .completion-mark { padding: 0; }
+.generation-steps li:last-child { min-height: 112px; }
+.generation-steps .completion-mark { width: 96px; height: 96px; padding: 0; }
+.generation-steps .completion-disc { stroke-width: 5; stroke-linecap: round; }
 .generation-steps .completion-disc, .generation-steps .completion-check { fill: none; stroke: #3b6d11; animation-duration: 300ms; }
-.generation-steps .completion-check { animation-delay: 300ms; }
+.generation-steps .completion-check { stroke-width: 7; animation-delay: 300ms; }
