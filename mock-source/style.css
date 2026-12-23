@@ -687,7 +687,9 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
 .account-field + .account-field { margin-top: 16px; }
 #app .account-field input { margin-top: 8px !important; }
 .account-actions { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 24px; }
-.required-mark { margin-inline-start: 4px; color: #c50000; }
+.document-required::after { content: '*'; }
+.preview-field .optional-empty { color: #595959; font-weight: 400; }
+.document-required::after, .required-mark { margin-inline-start: 4px; color: #c50000; }
 #app .standard-screen :is(input:not([type="checkbox"]):not([type="hidden"]), textarea, select):focus { border-color: #0c447c !important; }
 #app .standard-screen :is(input, textarea, select, button):disabled { background-color: #f2f2f2 !important; color: #595959 !important; }
 .screen--result .question-title { margin: 0; background: #e6f1fb; border: 1px solid #d9d9d9; }

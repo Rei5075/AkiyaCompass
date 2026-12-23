@@ -217,6 +217,10 @@
       if (el.type === 'checkbox') el.checked = values[i].checked;
     });
   }
+  const optionalDocumentFields = new Set([
+    '特記事項', '希望価格', '賃料', '駐車場の台数', 'その他連絡先', '周辺施設', '最寄りの駅・バス停',
+    '水道', '下水', 'ガス', '風呂'
+  ]);
   function configureFormValidation(base) {
     const screen = app.firstElementChild, inputs = [...screen.querySelectorAll('input')], fields = [];
     let isProceed = () => false;
@@ -250,7 +254,7 @@
       add(screen.querySelector('[name="availableFrom"]'), '利用可能時期', true); add(screen.querySelector('[name="note"]'), '特記事項');
       isProceed = target => target.dataset.route === 'preview';
     } else if (base === 'property-info') {
-      [['year', '建築年', 'year'], ['area', '延床面積', 'digits'], ['landArea', '土地面積', 'digits'], ['layout', '間取り'], ['parkingCount', '駐車場の台数', 'digits'], ['transport', '最寄りの駅・バス停'], ['vacantSince', '空き家になった時期'], ['price', '希望価格', 'digits'], ['notes', '特記事項']].forEach(([name, label, rule]) => add(screen.querySelector('[name="' + name + '"]'), label, false, rule));
+      [['year', '建築年', 'year'], ['area', '延床面積', 'digits'], ['landArea', '土地面積', 'digits'], ['layout', '間取り'], ['parkingCount', '駐車場の台数', 'digits'], ['transport', '最寄りの駅・バス停'], ['vacantSince', '空き家になった時期'], ['price', '希望価格', 'digits'], ['notes', '特記事項']].forEach(([name, label, rule]) => add(screen.querySelector('[name="' + name + '"]'), label, !optionalDocumentFields.has(label), rule));
       isProceed = target => target.dataset.route === 'property-preview';
     }
     if (!fields.length) return;
@@ -258,6 +262,8 @@
     const messageFor = field => {
       const { el, label, required, rule } = field, value = el.value.trim();
       if (el.disabled || el.closest('[hidden]')) return '';
+      // The property sheet allows incomplete drafts to be reviewed before generation.
+      if (!value && base === 'property-info') return '';
       if (!value && required && base === 'create-document') return '入力してください';
       if (!value) return required ? label + 'を入力してください' : '';
       if (rule === 'postalCode' && !/^\d{3}-?\d{4}$/.test(value)) return '郵便番号は数字7桁で入力してください';
@@ -709,16 +715,16 @@
     const details = record.details;
     const complete = value => String(value || '').trim() !== '' && value !== 'わからない';
     const updateProgress = () => {
-      const values = [record.info[0], record.info[1], details.structure, details.floors, details.yearUnknown ? '' : details.year, details.areaUnknown ? '' : details.area, details.layout, details.toilet, details.parking, details.repair, details.vacantSince];
-      progress.textContent = '入力済み ' + values.filter(complete).length + ' / 11 項目';
+      const values = [record.info[0], record.info[1], details.landAreaUnknown ? '' : details.landArea, details.structure, details.floors, details.yearUnknown ? '' : details.year, details.areaUnknown ? '' : details.area, details.layout, details.toilet, details.parking, details.repair, details.vacantSince];
+      progress.textContent = '入力済み ' + values.filter(complete).length + ' / ' + values.length + ' 項目';
     };
     const auto = document.createElement('dl'); auto.className = 'mypage-details property-auto';
     [['所在地', record.info[0]], ['希望種別', record.info[1]]].forEach(([name, value]) => {
-      const row = document.createElement('div'); const label = document.createElement('dt'); label.textContent = name + '（ヒアリングより）';
+      const row = document.createElement('div'); const label = document.createElement('dt'); label.textContent = name + '（ヒアリングより）'; label.className = 'document-required';
       const text = document.createElement('dd'); text.textContent = value; row.append(label, text); auto.append(row);
     }); body.append(auto);
     const section = name => { const h = document.createElement('h2'); h.className = 'property-info-section'; h.textContent = name; body.append(h); };
-    const field = (name, key) => { const box = document.createElement('fieldset'); box.className = 'property-info-field'; box.dataset.field = key; const legend = document.createElement('legend'); legend.textContent = name; box.append(legend); body.append(box); return box; };
+    const field = (name, key) => { const box = document.createElement('fieldset'); box.className = 'property-info-field'; box.dataset.field = key; const legend = document.createElement('legend'); legend.textContent = name; if (!optionalDocumentFields.has(name.split('（')[0])) legend.className = 'document-required'; box.append(legend); body.append(box); return box; };
     const chips = (name, key, options) => {
       const box = field(name, key); const group = document.createElement('div'); group.className = 'property-options'; box.append(group);
       options.forEach(value => {
@@ -748,7 +754,7 @@
       } return box;
     };
     section('土地と建物のこと');
-    textField('土地面積（任意）', 'landArea', '例：200', true, '㎡', true);
+    textField('土地面積', 'landArea', '例：200', true, '㎡', true);
     chips('構造', 'structure', ['木造', '鉄骨造', 'その他', 'わからない']);
     chips('階数', 'floors', ['平屋', '2階建て', 'その他']);
     textField('建築年', 'year', '例：1985', true, '年', true);
@@ -771,9 +777,9 @@
     chips('補修の要否' + (repairFromHearing ? '（ヒアリングより）' : ''), 'repair', ['いらない', '少し必要', '大きく必要', 'わからない']);
     textField('空き家になった時期', 'vacantSince', '例：2023年ごろ');
     textField('希望価格（万円・任意）', 'price', '例：500', true, '万円');
-    const notes = field('特記事項', 'notes'); const textarea = document.createElement('textarea'); textarea.className = 'address-field'; textarea.name = 'notes'; textarea.setAttribute('aria-label', '特記事項'); textarea.value = record.shared.note;
+    const notes = field('特記事項（任意）', 'notes'); const textarea = document.createElement('textarea'); textarea.className = 'address-field'; textarea.name = 'notes'; textarea.setAttribute('aria-label', '特記事項'); textarea.value = record.shared.note;
     textarea.addEventListener('input', () => { record.shared.note = textarea.value; }); notes.append(textarea);
-    const hint = document.createElement('p'); hint.className = 'document-submission'; hint.textContent = '土地面積・水道・下水・ガス・風呂・最寄りの駅やバス停・希望価格・特記事項は任意です。入力進捗には含みません。'; body.append(hint);
+    const hint = document.createElement('p'); hint.className = 'document-submission'; hint.textContent = '水道・下水・ガス・風呂・駐車場の台数・最寄りの駅やバス停・希望価格・特記事項は任意です。入力進捗には含みません。'; body.append(hint);
     const button = document.createElement('button'); button.className = 'primary-button'; button.textContent = 'プレビューを見る'; button.dataset.route = 'property-preview'; body.append(button);
     const back = document.createElement('a'); back.className = 'back-link'; back.href = '#documents'; back.textContent = 'チェックリストに戻る'; body.append(back);
     updateProgress();
@@ -1048,6 +1054,7 @@
       const wrapper = document.createElement('label');
       wrapper.className = 'address-label';
       wrapper.textContent = label;
+      const mark = document.createElement('span'); mark.className = 'required-mark'; mark.textContent = '*'; wrapper.append(mark);
       target = document.createElement('input');
       target.className = 'address-field';
       target.value = source[field] || '';
@@ -1264,10 +1271,13 @@
       summary.textContent = applicant.name + '／' + applicant.address + '／' + applicant.phone;
       const locationLabel = Array.from(app.querySelectorAll('div')).find(el => el.textContent === '物件の所在地');
       locationLabel.nextElementSibling.textContent = address;
-      app.querySelector('.application-usage-value').textContent = usage;
+      const usageValue = app.querySelector('.application-usage-value');
+      usageValue.textContent = usage;
+      [summary.previousElementSibling, locationLabel, usageValue.previousElementSibling].forEach(label => label.classList.add('document-required'));
       const availableFrom = app.querySelector('input');
       const note = app.querySelector('textarea');
       availableFrom.name = 'availableFrom'; availableFrom.value = record.shared.availableFrom;
+      note.previousElementSibling.append('（任意）');
       note.name = 'note'; note.value = record.shared.note;
       const inputs = [availableFrom, note];
       const save = () => { record.shared.availableFrom = availableFrom.value; record.shared.note = note.value; };
@@ -1288,7 +1298,7 @@
         const fields = document.createElement('dl'); fields.className = 'application-fields';
         const details = record.details;
         const known = value => value === 'わからない' ? '' : (value || '');
-        const rows = [['所在地', record.info[0]], ['希望種別', record.info[1]], ['希望価格', details.price], ['構造', known(details.structure)], ['階数', details.floors], ['建築年', details.yearUnknown ? '' : details.year && details.year + '年'], ['延床面積', details.areaUnknown ? '' : details.area && details.area + '㎡'], ['間取り', details.layout], ['トイレ', known(details.toilet)], ['駐車場', details.parking === 'ある' && details.parkingCount ? 'ある（' + details.parkingCount + '台）' : details.parking], ['補修の要否', known(details.repair)], ['空き家になった時期', details.vacantSince], ['利用可能時期', record.shared.availableFrom], ['特記事項', record.shared.note]];
+        const rows = [['所在地', record.info[0]], ['希望種別', record.info[1]], ['希望価格', details.price], ['構造', known(details.structure)], ['階数', details.floors], ['建築年', details.yearUnknown ? '' : details.year?.trim() && details.year + '年'], ['延床面積', details.areaUnknown ? '' : details.area?.trim() && details.area + '㎡'], ['間取り', details.layout], ['トイレ', known(details.toilet)], ['駐車場', details.parking === 'ある' && details.parkingCount?.trim() ? 'ある（' + details.parkingCount + '台）' : details.parking], ['補修の要否', known(details.repair)], ['空き家になった時期', details.vacantSince], ['利用可能時期', record.shared.availableFrom], ['特記事項', record.shared.note]];
         rows.find(([name]) => name === '希望価格')[1] = details.price?.trim() ? details.price + '万円' : '';
         rows.splice(2, 0, ['土地面積', details.landAreaUnknown ? '' : details.landArea?.trim() ? details.landArea + '㎡' : '']);
         rows.splice(rows.findIndex(([name]) => name === 'トイレ') + 1, 0, ['水道', known(details.water)], ['下水', known(details.sewage)], ['ガス', known(details.gas)], ['風呂', known(details.bath)]);
@@ -1297,6 +1307,12 @@
           const row = document.createElement('div'); row.className = 'preview-field';
           const label = document.createElement('dt'); label.className = 'preview-label'; label.textContent = name;
           const value = document.createElement('dd'); value.className = 'preview-value'; value.textContent = text || ''; row.append(label, value); fields.append(row);
+          if (name === '駐車場' && details.parking === 'ある' && !details.parkingCount?.trim()) {
+            const count = document.createElement('span');
+            count.className = 'optional-empty';
+            count.textContent = '未入力';
+            value.append('（台数：', count, '）');
+          }
         }); sheet.append(fields);
       } else {
         const dateParts = Object.fromEntries(new Intl.DateTimeFormat('ja-JP', { timeZone: 'Asia/Tokyo', year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(new Date()).map(part => [part.type, part.value]));
@@ -1317,11 +1333,15 @@
       let missing = 0;
       sheet.querySelectorAll('.preview-field').forEach(row => {
         const value = row.querySelector('.preview-value');
-        if (value.textContent.trim() || applicantFields.some(field => field.optional && field.label === row.querySelector('.preview-label').textContent)) return;
+        if (value.textContent.trim()) return;
+        const label = row.querySelector('.preview-label').textContent;
+        value.textContent = '未入力';
+        if (optionalDocumentFields.has(label)) {
+          value.classList.add('optional-empty');
+          return;
+        }
         missing++;
         row.classList.add('missing-field');
-        value.textContent = '未入力';
-        const label = row.querySelector('.preview-label').textContent;
         const edit = document.createElement('a');
         edit.className = 'preview-edit-link';
         edit.href = property ? '#property-info' : '#create-document';
