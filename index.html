@@ -68,12 +68,18 @@ button, input, select, textarea { line-break: inherit; }
 }
 .guide-where, .guide-steps { font-size: 16px; line-height: 1.8; margin: 0 0 20px; }
 .document-readiness { margin: 24px 0 0; padding: 16px; border: 1px solid #d9d9d9; border-radius: 10px; background: #e6f1fb; color: #595959; font-size: 16px; line-height: 1.8; }
-.document-readiness.is-ready, .detail-completion { background: #eaf3de; color: #3b6d11; font-weight: 700; }
+#app .document-readiness.is-ready, #app .detail-completion {
+  background: #eaf3de;
+  border: 1px solid #3b6d11;
+  border-radius: 12px;
+  color: #3b6d11;
+  font-weight: 700;
+}
 .document-readiness p { margin: 0; }
 .document-readiness-count { font-weight: inherit; }
 .document-group { display: contents; }
 .document-readiness .preparation-complete { max-width: 400px; margin-top: 12px; }
-.detail-completion { margin: 0 0 20px; padding: 14px 16px; border-radius: 6px; line-height: 1.8; }
+.detail-completion { margin: 0 0 20px; padding: 14px 16px; line-height: 1.8; }
 .preparation-undo { padding: 0; border: 0; background: transparent; font-family: inherit; font-size: 14px; text-decoration: underline; cursor: pointer; }
 /* Document guides */
 .screen--document-guide .document-guide-title { margin-bottom: 0; }
@@ -580,7 +586,7 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
 #app .screen--property .detail-row-action:disabled { color: #595959 !important; background: #f2f2f2 !important; cursor: not-allowed; }
 .screen--property .detail-documents-note { margin: 0; padding: 16px 24px; border-top: 1px solid #d9d9d9; color: #595959; font-size: 14px; line-height: 22px; }
 .screen--property .detail-consultation-link { width: auto; margin: 0 24px 24px; }
-.screen--property .detail-completion { margin: 24px 0 0; padding: 16px 24px; border-radius: 10px; }
+.screen--property .detail-completion { margin: 24px 0 0; padding: 16px 24px; }
 .screen--property .detail-actions { margin-top: 24px; padding: 0; }
 @media (min-width: 900px) {
   .is-authenticated #app .screen--property .screen-content { padding-top: 8px !important; }
