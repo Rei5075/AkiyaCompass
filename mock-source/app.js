@@ -318,7 +318,7 @@
       bar.value = Math.max(0, question - 1);
       const caption = document.createElement('span');
       caption.id = group.className + '-caption';
-      caption.textContent = question ? `質問 ${question}/${bar.max} ・ ${labels[step]}` : labels[step];
+      caption.textContent = `質問 ${question}/${bar.max} ・ ${labels[step]}`;
       bar.setAttribute('aria-labelledby', caption.id);
       group.append(bar, caption);
       compactProgress.append(group);

@@ -209,6 +209,13 @@ svg { flex-shrink: 0; max-width: 100%; }
 }
 @media (width >= 900px) {
   .hearing-compact-progress .hearing-progress-mobile { display: none; }
+  #app .screen--hearing.standard-screen .question-title {
+    color: #1a1a1a !important;
+    background: transparent;
+    font-size: 20px !important;
+    line-height: 1.4 !important;
+    padding: 0;
+  }
 }
 .hearing-compact-progress progress { appearance: none; width: 100%; height: 4px; border: 0; border-radius: 2px; overflow: hidden; background: #d9d9d9; }
 .hearing-compact-progress progress::-webkit-progress-bar { background: #d9d9d9; }
@@ -769,7 +776,7 @@ a:is(.guide-official-link, .municipal-link), :is(.screen--login, .screen--regist
   .landing-right { align-self: start; grid-template-rows: auto auto auto; }
   .landing-desktop-art { height: auto; }
   .landing-steps { align-self: start; grid-auto-rows: auto; }
-  .landing-brand {
+  .site-brand, .landing-brand {
     min-height: 44px;
     margin-block: -2px;
   }
@@ -957,6 +964,10 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
   #app .screen:has(#preview-missing-warning) .screen-content { padding-bottom: calc(84px + 4.8em) !important; }
 }
 
+@media (width < 600px) and (height <= 700px) {
+  #app :is(.screen--register, .screen--result) .screen-content { padding-top: 24px !important; }
+}
+
 @media (600px <= width < 900px) {
   :root { --tablet-gutter: max(16px, (100% - 600px) / 2 + 16px); }
   #app :is(.screen-content, .properties-header) {
@@ -972,12 +983,12 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
     gap: 16px;
     max-width: 600px;
     min-height: 100dvh;
-    padding: 24px 16px !important;
+    padding: 16px !important;
   }
   .landing-audience, .landing-description { margin-top: 8px; }
   #app .screen--top .landing-introduction h1 { font-size: 24px !important; }
   .landing-right { grid-template-rows: auto auto auto; }
-  .landing-desktop-art { height: clamp(192px, 24dvh, 240px); }
+  .landing-desktop-art { height: clamp(168px, 17dvh, 240px); }
   .landing-start { padding: 16px; }
   .landing-start-actions { margin-top: 16px; gap: 8px; }
   #app .screen--top .landing-action { min-height: 56px; }
