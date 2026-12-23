@@ -656,7 +656,6 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
 @media (width < 600px) {
   html:has(> body.is-top),
   body.is-top {
-    overflow: hidden;
     overscroll-behavior-x: none;
   }
   #app > .screen--top { min-height: 0 !important; padding-bottom: 0; }
@@ -666,8 +665,7 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
     flex-direction: column;
     justify-content: space-between;
     gap: 16px;
-    height: 100dvh;
-    overflow: hidden;
+    min-height: 100dvh;
     overscroll-behavior-x: none;
     overscroll-behavior-y: contain;
     padding: max(clamp(16px, 4dvh, 40px), env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
