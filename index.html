@@ -610,7 +610,7 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
 #app .landing-action { min-height: 48px; display: flex; align-items: center; justify-content: center; width: 100%; text-align: center; }
 .landing-note { margin: 16px 0 0; color: #595959; font-size: 12px; line-height: 20px; }
 @media (width < 900px) {
-  html, body { overflow-x: clip; overscroll-behavior-y: none; }
+  html, body { overflow-x: clip; overscroll-behavior-y: contain; }
   #app > .screen { min-height: 100dvh !important; }
   #app > :is(.screen--login, .screen--register) { min-height: calc(100dvh - 80px) !important; }
   .document-explanation, .description-draft { max-height: calc(100dvh - 48px); }
@@ -619,7 +619,7 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
   html:has(> body.is-top),
   body.is-top {
     overflow: hidden;
-    overscroll-behavior: none;
+    overscroll-behavior-x: none;
   }
   #app > .screen--top { min-height: 0 !important; padding-bottom: 0; }
   #app .screen--top .landing-desktop { display: none !important; }
@@ -630,7 +630,8 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
     gap: 16px;
     height: 100dvh;
     overflow: hidden;
-    overscroll-behavior: none;
+    overscroll-behavior-x: none;
+    overscroll-behavior-y: contain;
     padding: max(clamp(16px, 4dvh, 40px), env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
     background: #fff;
     text-align: center;
