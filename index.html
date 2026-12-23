@@ -958,7 +958,7 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
 #app .detail-info-card .detail-info-edit { display: none; }
 #app .screen--mypage .common-data-value.is-empty { color: #595959 !important; font-weight: 400; }
 #app .account-field :is(input[name="kana"], input[name="postalCode"]) { display: block; width: 100%; }
-#app .standard-screen input[name="postalCode"][aria-invalid="true"] { border-color: #c50000 !important; }
+#app .standard-screen input:is([name="kana"], [name="postalCode"])[aria-invalid="true"] { border-color: #c50000 !important; }
 @media (width < 900px) {
   .detail-info-card .detail-data-heading { display: flex; align-items: center; justify-content: space-between; padding-block: 8px; }
   #app .detail-info-card .detail-info-edit { display: inline-flex; }
@@ -1144,10 +1144,12 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
     ['亡くなった方のまま', '自分（相続人）に変えた', 'わからない']];
   const answers = { city: '〇〇市', address: '' };
   const applicant = { name: '山田 花子', kana: '', postalCode: '', address: '〇〇市 △△町 1-2-3', phone: '090-0000-0000' };
-  const applicantKeys = ['name', 'address', 'phone'];
-  const optionalApplicantFields = [
+  const applicantFields = [
+    { key: 'name', label: '氏名' },
     { key: 'kana', label: 'フリガナ' },
-    { key: 'postalCode', label: '郵便番号' }
+    { key: 'address', label: '現住所' },
+    { key: 'phone', label: '電話番号', rule: 'phone' },
+    { key: 'postalCode', label: '郵便番号', rule: 'postalCode', optional: true }
   ];
   const touchRecord = record => { if (record) record.updatedAt = new Date().toISOString(); };
   function lineIcon(kind, size = 24) {
@@ -1354,11 +1356,9 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
       fields.push({ el, label, required, rule, error });
     };
     if (['profile', 'mypage-edit'].includes(base)) {
-      ['氏名', '現住所', '電話番号'].forEach((label, index) => {
-        const key = applicantKeys[index];
-        add(screen.querySelector(`[name="${key}"]`), label, true, key === 'phone' ? 'phone' : '');
+      applicantFields.forEach(({ key, label, rule, optional }) => {
+        add(screen.querySelector(`[name="${key}"]`), label, !optional, rule);
       });
-      add(screen.querySelector('[name="postalCode"]'), '郵便番号', false, 'postalCode');
       isProceed = target => target.matches('.applicant-save');
     } else if (['login', 'register'].includes(base)) {
       inputs[0].type = 'email'; inputs[0].name = 'email'; inputs[0].inputMode = 'email'; add(inputs[0], 'メールアドレス', true, 'email');
@@ -2269,11 +2269,9 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
       body.append(actions);
     }
     if (base === 'mypage') {
-      app.querySelectorAll('.mypage-details dd').forEach((value, index) => {
-        value.textContent = applicant[applicantKeys[index]];
-      });
-      const addressRow = app.querySelector('.mypage-details').children[1];
-      optionalApplicantFields.forEach(({ key, label }) => {
+      const list = app.querySelector('.mypage-details');
+      list.replaceChildren();
+      applicantFields.forEach(({ key, label }) => {
         const row = document.createElement('div');
         const term = document.createElement('dt');
         const value = document.createElement('dd');
@@ -2281,37 +2279,39 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
         value.textContent = applicant[key].trim() || '未入力';
         value.classList.toggle('is-empty', !applicant[key].trim());
         row.append(term, value);
-        addressRow.before(row);
+        list.append(row);
       });
     }
     if (base === 'profile' || base === 'mypage-edit') {
-      const inputs = Array.from(app.querySelectorAll('.account-field input'));
+      const fields = app.querySelector('.account-fields');
+      const [name, address] = fields.children;
+      const kana = name.cloneNode(true);
+      kana.querySelector('span').firstChild.nodeValue = 'フリガナ';
+      kana.querySelector('input').placeholder = '例：ヤマダ ハナコ';
+      address.before(kana);
+      const postal = name.cloneNode(true);
+      postal.querySelector('span').textContent = '郵便番号（任意）';
+      const postalInput = postal.querySelector('input');
+      postalInput.placeholder = '例：980-0000';
+      postalInput.inputMode = 'numeric';
+      postalInput.autocomplete = 'postal-code';
+      fields.append(postal);
+      const inputs = [...fields.querySelectorAll('input')];
       inputs.forEach((input, index) => {
-        input.name = applicantKeys[index];
+        input.name = applicantFields[index].key;
         if (base === 'mypage-edit') input.value = applicant[input.name];
-      });
-      const addressField = inputs[1].closest('.account-field');
-      optionalApplicantFields.forEach(({ key, label }) => {
-        const field = document.createElement('label');
-        field.className = 'account-field';
-        const input = document.createElement('input');
-        input.type = 'text';
-        input.name = key;
-        if (key === 'postalCode') {
-          input.inputMode = 'numeric';
-          input.autocomplete = 'postal-code';
-        }
-        if (base === 'mypage-edit') input.value = applicant[key];
-        field.append(label + '（任意）', input);
-        addressField.before(field);
       });
       const save = controls().find(el => el.textContent === (base === 'profile' ? '登録して始める' : '保存する'));
       save.classList.add('applicant-save');
-      const notice = document.createElement('p'); notice.className = 'applicant-required-notice'; notice.textContent = '3つすべて入力してください'; notice.setAttribute('aria-live', 'polite'); save.after(notice);
-      const valid = () => inputs.length === 3 && inputs.every(el => el.value.trim().length > 0);
-      const update = () => { save.disabled = save.classList.contains('is-loading') || !valid(); notice.hidden = valid(); };
-      inputs.forEach(input => { input.setAttribute('aria-required', 'true'); input.addEventListener('input', update); });
-      save.addEventListener('click', event => { if (!valid()) { event.preventDefault(); event.stopImmediatePropagation(); } }, true);
+      const notice = document.createElement('p');
+      notice.className = 'applicant-required-notice';
+      notice.textContent = '必須の4項目を入力してください';
+      notice.setAttribute('aria-live', 'polite');
+      save.after(notice);
+      const update = () => {
+        notice.hidden = inputs.every((input, index) => applicantFields[index].optional || input.value.trim());
+      };
+      fields.addEventListener('input', update);
       update();
     }
     if (base === 'properties') {
@@ -2454,11 +2454,9 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
         rows.forEach(row => {
           const name = row.querySelector('.preview-label').textContent;
           const value = row.querySelector('.preview-value');
-          const optionalField = optionalApplicantFields.find(field => field.label === name);
-          if (optionalField) value.textContent = applicant[optionalField.key];
+          const applicantField = applicantFields.find(field => field.label === name);
+          if (applicantField) value.textContent = applicant[applicantField.key];
           if (name === '住所') value.textContent = applicant.address;
-          if (name === '氏名') value.textContent = applicant.name;
-          if (name === '電話番号') value.textContent = applicant.phone;
           if (name === '所在地') value.textContent = record.info[0];
           if (name === '希望種別') value.textContent = record.info[1];
           if (name === '申込者と所有者の関係') value.textContent = record.info[2];
@@ -2469,7 +2467,7 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
       let missing = 0;
       sheet.querySelectorAll('.preview-field').forEach(row => {
         const value = row.querySelector('.preview-value');
-        if (value.textContent.trim() || optionalApplicantFields.some(field => field.label === row.querySelector('.preview-label').textContent)) return;
+        if (value.textContent.trim() || applicantFields.some(field => field.optional && field.label === row.querySelector('.preview-label').textContent)) return;
         missing++;
         row.classList.add('missing-field');
         value.textContent = '未入力';
