@@ -124,32 +124,8 @@
     };
     motionFinishes.add(finish); motionLater(finish, delay);
   }
-  function renderAnalysis() {
-    const body = app.querySelector('.screen-content'); body.replaceChildren();
-    const heading = document.createElement('h1'); heading.className = 'detail-title'; heading.textContent = '状況を整理しています'; body.append(heading);
-    const list = document.createElement('ol'); list.className = 'analysis-steps'; list.setAttribute('aria-label', '整理の進み具合');
-    const messages = ['状況を整理しています', '必要な書類を確認しています', '次にやることを決めています'];
-    messages.forEach(message => {
-      const row = document.createElement('li'), check = lineIcon('chevron');
-      check.firstElementChild.setAttribute('d', 'M5 12 L10 17 L19 7'); check.classList.add('analysis-check');
-      const text = document.createElement('span'); text.textContent = message; row.append(check, text); list.append(row);
-    }); body.append(list);
-    const progress = document.createElement('div'); progress.className = 'analysis-progress'; progress.setAttribute('role', 'progressbar'); progress.setAttribute('aria-label', '状況整理'); progress.setAttribute('aria-valuemin', '0'); progress.setAttribute('aria-valuemax', '3');
-    const fill = document.createElement('div'); progress.append(fill); body.append(progress);
-    const status = document.createElement('p'); status.className = 'analysis-status'; status.setAttribute('role', 'status'); body.append(status);
-    const advance = count => {
-      [...list.children].forEach((row, index) => { row.classList.toggle('is-done', index < count); row.setAttribute('aria-label', messages[index] + (index < count ? '（完了）' : index === count ? '（処理中）' : '（待機中）')); if (index === count) row.setAttribute('aria-current', 'step'); else row.removeAttribute('aria-current'); });
-      progress.setAttribute('aria-valuenow', String(count)); fill.style.width = count / 3 * 100 + '%';
-      status.textContent = count === 3 ? '状況の整理ができました' : messages[count];
-    };
-    let finished = false;
-    const finish = () => { if (finished) return; finished = true; motionFinishes.delete(finish); advance(3); go('result'); };
-    motionFinishes.add(finish); advance(0);
-    if (reducedMotion()) { motionLater(finish, 0); return; }
-    motionLater(() => advance(1), 700); motionLater(() => advance(2), 1400); motionLater(() => advance(3), 2100); motionLater(finish, 2400);
-  }
   function completionMark(preparation = false, animated = true) {
-    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('viewBox', preparation ? '0 0 72 72' : '0 0 96 96'); svg.setAttribute('width', '96'); svg.setAttribute('height', '96'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', '完了'); svg.classList.add('completion-mark');
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('viewBox', preparation ? '0 0 72 72' : '0 0 96 96'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', '完了'); svg.classList.add('completion-mark');
     const circle = document.createElementNS(svg.namespaceURI, 'circle'); circle.setAttribute('cx', preparation ? '36' : '48'); circle.setAttribute('cy', preparation ? '36' : '48'); circle.setAttribute('r', preparation ? '33' : '42'); circle.setAttribute('pathLength', '1'); circle.classList.add('completion-disc');
     const check = document.createElementNS(svg.namespaceURI, 'path'); check.setAttribute('d', preparation ? 'M21 37 L31 47 L51 26' : 'M30 50 L44 64 L68 34'); check.setAttribute('pathLength', '1'); check.classList.add('completion-check'); svg.append(circle, check);
     if (preparation) { svg.classList.add('preparation-mark'); svg.setAttribute('width', '40'); svg.setAttribute('height', '40'); svg.setAttribute('aria-label', '準備完了'); }
@@ -159,32 +135,41 @@
   function renderDocumentGeneration(onComplete) {
     const screen = document.createElement('section');
     screen.className = 'screen standard-screen screen--generating';
-    screen.innerHTML = `
-      <div class="screen-content">
-        <h1 class="detail-title">書類を作成しています</h1>
-        <ol class="generation-steps" aria-live="polite">
-          <li>入力内容の確認</li>
-          <li aria-current="step">書類を作成中</li>
-          <li class="is-pending">完了</li>
-        </ol>
-      </div>`;
-    const [verified, creating, complete] = screen.querySelectorAll('li');
-    verified.prepend(lineIcon('check'));
-    const spinner = lineIcon('spinner');
-    spinner.classList.add('button-spinner');
-    creating.prepend(spinner);
+    const body = document.createElement('div');
+    body.className = 'screen-content';
+    screen.append(body);
     app.replaceChildren(screen);
     window.scrollTo(0, 0);
     app.focus({ preventScroll: true });
+    renderProcessingSteps(body, {
+      heading: '書類を作成しています',
+      verified: '入力内容の確認',
+      processing: '書類を作成中',
+      done: '書類を作成しました'
+    }, onComplete);
+  }
+  function renderProcessingSteps(body, messages, onComplete) {
+    body.innerHTML = `
+      <h1 class="detail-title">${messages.heading}</h1>
+      <ol class="generation-steps" aria-live="polite">
+        <li>${messages.verified}</li>
+        <li aria-current="step">${messages.processing}</li>
+        <li class="is-pending">完了</li>
+      </ol>`;
+    const [verified, processing, complete] = body.querySelectorAll('li');
+    verified.prepend(lineIcon('check'));
+    const spinner = lineIcon('spinner');
+    spinner.classList.add('button-spinner');
+    processing.prepend(spinner);
 
     const finish = () => {
-      if (!motionFinishes.delete(finish) || !screen.isConnected) return;
+      if (!motionFinishes.delete(finish) || !body.isConnected) return;
       onComplete();
     };
     motionLater(() => {
       motionFinishes.add(finish);
-      creating.removeAttribute('aria-current');
-      creating.replaceChildren(lineIcon('check'), '書類を作成しました');
+      processing.removeAttribute('aria-current');
+      processing.replaceChildren(lineIcon('check'), messages.done);
       complete.classList.remove('is-pending');
       complete.setAttribute('aria-current', 'step');
       const mark = completionMark();
@@ -1080,7 +1065,14 @@
   function configureFeatures(base) {
     const record = workingRecord();
     if (base === 'hearing-confirm') renderHearingConfirm(record);
-    if (base === 'analyzing') renderAnalysis();
+    if (base === 'analyzing') {
+      renderProcessingSteps(app.querySelector('.screen-content'), {
+        heading: '状況を整理しています',
+        verified: '回答を受け付けました',
+        processing: '状況を整理しています',
+        done: '状況の整理ができました'
+      }, () => go('result'));
+    }
     if (base === 'unsupported') app.querySelector('.municipal-link').addEventListener('click', event => event.preventDefault());
     if (base === 'complete') {
       const name = record.lastCreatedDocument === 'property' ? '物件情報シート' : '空き家バンク登録申込書';
