@@ -74,6 +74,18 @@ button, input, select, textarea { line-break: inherit; }
 .guide-online-steps { margin: 0 0 16px; padding-left: 24px; line-height: 1.8; }
 .guide-online-steps > li + li { margin-top: 12px; }
 .guide-online-figure { margin: 8px 0 0; padding: 16px; border: 1px solid #d9d9d9; border-radius: 10px; background: #fff; color: #595959; font-size: 14px; }
+.guide-online-placeholder { display: none; }
+.guide-online-figure[hidden] + .guide-online-placeholder {
+  display: block;
+  margin: 8px 0 0;
+  padding: 16px;
+  border: 1px solid #d9d9d9;
+  border-radius: 10px;
+  background: #f2f2f2;
+  color: #595959;
+  font-size: 14px;
+  text-align: center;
+}
 .guide-online-figure img:not([hidden]) { display: block; max-width: 100%; height: auto; margin: 0 auto 8px; }
 .guide-official-link { display: block; color: #09366a; font-size: 14px; margin-top: 6px; }
 .guide-request-info { margin-top: 24px; padding: 18px; border: 1px solid #d9d9d9; border-radius: 8px; background: #fff; }
