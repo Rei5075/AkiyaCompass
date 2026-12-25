@@ -96,6 +96,8 @@ templates.push(clone('<template id="screen-hearing"',
   [['id="screen-hearing"', 'id="screen-hearing-confirm"'],
    ['data-title="S05 ヒアリング"', 'data-title="ヒアリングの回答を確認"']]));
 
+templates.push(readText(path.join(HERE, 'property-register.html')).trim());
+
 const css = readText(path.join(HERE, 'style.css'));
 let js = readText(path.join(HERE, 'app.js'));
 const guideImages = {};
@@ -139,4 +141,4 @@ ${templates.join('\n')}
 </html>
 `;
 fs.writeFileSync(path.join(ROOT, 'AkIya Compass.html'), output, 'utf8');
-console.log(`Built standalone HTML: ${templates.length} base screens with 6 hearing steps`);
+console.log(`Built standalone HTML: ${templates.length} base screens with 5 hearing steps`);

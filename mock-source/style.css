@@ -234,13 +234,8 @@ svg { flex-shrink: 0; max-width: 100%; }
 .screen div[style*="height:52px"] { height: auto !important; min-height: 52px; padding-block: 10px !important; }
 .property-back { color: #09366a; font-size: 14px; flex-shrink: 0; text-decoration: none; }
 .hearing-save-note { display: none; }
-.hearing-compact-progress { font-size: 13px; color: #595959; }
-.hearing-compact-progress > div { display: grid; gap: 4px; }
-@media (width < 900px) {
-  .hearing-compact-progress .hearing-progress-desktop { display: none; }
-}
+.hearing-compact-progress { display: grid; gap: 4px; font-size: 13px; color: #595959; }
 @media (width >= 900px) {
-  .hearing-compact-progress .hearing-progress-mobile { display: none; }
   #app .screen--hearing.standard-screen .question-title {
     color: #1a1a1a !important;
     background: transparent;
@@ -1070,4 +1065,30 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
   #app .detail-info-card .detail-row-action { display: none; }
   .detail-info-card .detail-data-row { grid-template-columns: minmax(0, 1fr); min-height: 56px; padding-block: 4px; row-gap: 0; }
   #app .screen .detail-info-card .detail-data-label { font-size: 13px !important; }
+}
+
+/* 物件登録 */
+#app .screen--property-register .property-header {
+  display: flex; align-items: center; gap: 16px;
+  height: 48px; padding-block: 0 !important;
+  border-bottom: 1px solid #d9d9d9;
+}
+#app .screen--property-register #registration-title {
+  margin: 0; font-size: 16px !important; line-height: 1.4 !important; color: #1a1a1a !important;
+}
+#app .screen--property-register .screen-content {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px;
+  width: 100%; max-width: 600px; margin-inline: auto; padding: 24px 16px 0 !important;
+}
+.screen--property-register h2 { margin: 16px 0 0; font-size: 16px; }
+.screen--property-register label > span:first-child { display: block; margin-bottom: 8px; }
+.screen--property-register :is(input, select) { display: block; width: 100%; min-width: 0; font-family: inherit; }
+#app .screen--property-register.standard-screen :is(input, select)[aria-invalid="true"] { border-color: #c50000 !important; }
+#app .screen--property-register .primary-button { margin-top: 8px; width: 100%; max-width: none; }
+@media (hover: none) {
+  #app .screen--property-register .primary-button:hover:not(:active) { background: #0c447c !important; }
+}
+#app .screen--property-register .primary-button:active { background: #09366a !important; }
+@media (width >= 900px) {
+  .is-authenticated #app .screen--property-register .property-header { padding-inline: 16px !important; }
 }

@@ -7,7 +7,7 @@ foreach ($match in [regex]::Matches($html, '<template id="screen-([^"]+)"[^>]*>(
     if ($templates.ContainsKey($match.Groups[1].Value)) { throw 'Duplicate template ID' }
     $templates[$match.Groups[1].Value] = $match.Groups[2].Value
 }
-if ($templates.Count -ne 21) { throw 'Expected 21 base templates' }
+if ($templates.Count -ne 22) { throw 'Expected 22 base templates' }
 $route = ''
 $count = 0
 foreach ($line in ($js -split "`n")) {
@@ -19,7 +19,7 @@ foreach ($line in ($js -split "`n")) {
             [Net.WebUtility]::HtmlDecode(([regex]::Replace($_.Groups[2].Value, '<[^>]+>', '') -replace '\s+', ''))
         }
         if ($controls -notcontains $label) { throw "Missing control: $route / $label" }
-        if (!$templates.ContainsKey($target) -and $target -ne 'hearing/location') { throw "Missing destination: $target" }
+        if (!$templates.ContainsKey($target)) { throw "Missing destination: $target" }
         $count++
     }
 }
@@ -32,6 +32,6 @@ foreach ($entry in $templates.GetEnumerator()) {
 }
 if ($html -match 'localStorage|sessionStorage|fetch\(|download=|createObjectURL') { throw 'Unexpected storage or network operation' }
 if (!$html.Contains($js.Trim())) { throw 'Generated HTML is out of date' }
-Write-Output "PASS: 21 base templates, 6 hearing steps, $count literal navigation bindings and their destinations"
+Write-Output "PASS: 22 base templates, 5 hearing steps, $count literal navigation bindings and their destinations"
 Write-Output 'PASS: standalone HTML, responsive layout settings, no export runtime, no storage/download/network operations'
 Write-Output 'PASS: device status bars and home indicators removed from all templates; desktop and mobile layouts present'

@@ -1,0 +1,51 @@
+<template id="screen-property-register" data-title="物件登録">
+  <section aria-labelledby="registration-title">
+    <header class="property-header">
+      <a class="property-back" href="#properties">物件一覧</a>
+      <h1 id="registration-title">物件登録</h1>
+    </header>
+    <form class="screen-content" novalidate>
+      <label><span class="document-required">物件名</span>
+        <input name="propertyName" placeholder="例：実家の家" required>
+      </label>
+      <label><span class="document-required">自治体</span>
+        <select name="city" required>
+          <option value=""></option>
+          <option>仙台市</option><option>名取市</option><option>多賀城市</option><option>その他の自治体</option>
+        </select>
+      </label>
+      <label><span class="document-required">所在地</span>
+        <input name="address" placeholder="例：△△町 1-2-3" required>
+      </label>
+      <h2>詳しい情報（任意）</h2>
+      <label><span>郵便番号</span>
+        <input name="postalCode" inputmode="numeric" placeholder="例：980-0000" data-rule="postalCode">
+      </label>
+      <label><span>建物種別</span>
+        <select name="buildingType">
+          <option value=""></option>
+          <option>一戸建て</option><option>長屋</option><option>共同住宅</option><option>その他</option>
+        </select>
+      </label>
+      <label><span>構造</span>
+        <select name="structure">
+          <option value=""></option>
+          <option>木造</option><option>鉄骨造</option><option>鉄筋コンクリート造</option><option>その他</option>
+        </select>
+      </label>
+      <label><span>建築年</span>
+        <input name="year" inputmode="numeric" placeholder="例：1990" data-rule="year">
+      </label>
+      <label><span>土地面積</span>
+        <span class="property-input-unit"><input name="landArea" inputmode="numeric" data-rule="digits">㎡</span>
+      </label>
+      <label><span>延床面積</span>
+        <span class="property-input-unit"><input name="area" inputmode="numeric" data-rule="digits">㎡</span>
+      </label>
+      <label><span>空き家になった時期</span>
+        <input name="vacantSince" placeholder="例：2024年ごろ">
+      </label>
+      <button type="submit" class="primary-button">登録する</button>
+    </form>
+  </section>
+</template>

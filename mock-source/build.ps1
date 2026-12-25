@@ -49,6 +49,7 @@ $templates = for ($i = 0; $i -lt $screens.Count; $i++) {
 }
 $templates += ($templates | Where-Object { $_.StartsWith('<template id="screen-create-document"') }).Replace('id="screen-create-document"', 'id="screen-property-info"').Replace('data-title="S09 書類作成"', 'data-title="物件情報シート"')
 $templates += ($templates | Where-Object { $_.StartsWith('<template id="screen-preview"') }).Replace('id="screen-preview"', 'id="screen-property-preview"').Replace('data-title="S09 プレビュー確認"', 'data-title="物件情報シートのプレビュー"')
+$templates += Get-Content -Raw -Encoding UTF8 (Join-Path $PSScriptRoot 'property-register.html')
 $templates += ($templates | Where-Object { $_.StartsWith('<template id="screen-hearing"') }).Replace('id="screen-hearing"', 'id="screen-hearing-confirm"').Replace('data-title="S05 ヒアリング"', 'data-title="ヒアリングの回答を確認"')
 $css = Get-Content -Raw -Encoding UTF8 (Join-Path $PSScriptRoot 'style.css')
 $js = Get-Content -Raw -Encoding UTF8 (Join-Path $PSScriptRoot 'app.js')
@@ -92,4 +93,4 @@ $($templates -join "`n")
 </html>
 "@
 [IO.File]::WriteAllText((Join-Path $root 'AkIya Compass.html'), $output, [Text.UTF8Encoding]::new($false))
-Write-Output ('Built standalone HTML: ' + $templates.Count + ' base screens with 6 hearing steps')
+Write-Output ('Built standalone HTML: ' + $templates.Count + ' base screens with 5 hearing steps')
