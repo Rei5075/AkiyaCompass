@@ -1072,17 +1072,21 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
   #app .screen .detail-info-card .detail-data-label { font-size: 13px !important; }
 }
 
-/* 物件登録・物件情報編集 */
-.app-shell:has(.screen--property-edit) .sidebar-brand { display: none; }
-#app .screen--property-register .property-header {
+/* 物件登録・物件情報編集・確定済み回答 */
+.detail-info-card .detail-view-answers { margin: 16px; }
+.screen--confirmed-answers .registration-intro p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.screen--confirmed-answers .hearing-confirm-row { grid-template-columns: minmax(0, 1fr); row-gap: 4px; }
+.screen--confirmed-answers .hearing-confirm-row dd { font-weight: 700; }
+.app-shell:has(.screen--property-edit, .screen--confirmed-answers) .sidebar-brand { display: none; }
+#app :is(.screen--property-register, .screen--confirmed-answers) .property-header {
   display: flex; align-items: center; gap: 16px;
-  height: 48px; padding-block: 0 !important;
+  height: 48px !important; min-height: 48px; padding-block: 0 !important;
   border-bottom: 1px solid #d9d9d9;
 }
 .registration-intro { margin: 6px 0 8px; }
 .registration-intro h1 { margin: 0 0 4px; }
 .registration-intro p { margin: 0; color: #595959; }
-#app .screen--property-register .screen-content {
+#app :is(.screen--property-register, .screen--confirmed-answers) .screen-content {
   display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px;
   width: 100%; max-width: 600px; margin-inline: auto; padding: 32px 16px 0 !important;
 }
@@ -1098,6 +1102,6 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
 }
 #app .screen--property-register .primary-button:active { background: #09366a !important; }
 @media (width >= 900px) {
-  .is-authenticated #app .screen--property-register .property-header { padding-inline: 16px !important; }
-  #app .screen--property-register .screen-content { padding-top: 40px !important; }
+  .is-authenticated #app :is(.screen--property-register, .screen--confirmed-answers) .property-header { padding-inline: 16px !important; }
+  #app :is(.screen--property-register, .screen--confirmed-answers) .screen-content { padding-top: 40px !important; }
 }

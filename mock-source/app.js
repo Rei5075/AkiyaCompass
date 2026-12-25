@@ -244,7 +244,7 @@
     form.querySelector('h1').textContent = '物件情報編集';
     form.querySelector('[type="submit"]').textContent = '保存する';
     const note = form.querySelector('.registration-intro p');
-    if (record.hearingConfirmed) {
+    if (record.confirmedAnswers) {
       note.textContent = '回答が確定しているため、物件名と写真以外は変更できません';
     } else {
       note.remove();
@@ -252,7 +252,7 @@
     const values = { ...record.details, propertyName: record.name, city: record.city, address: record.address };
     form.querySelectorAll('[name]').forEach(field => {
       field.value = values[field.name] ?? '';
-      field.disabled = Boolean(record.hearingConfirmed && field.name !== 'propertyName');
+      field.disabled = Boolean(record.confirmedAnswers && field.name !== 'propertyName');
     });
     configurePropertyPhoto(form, record.photo);
   }
@@ -262,7 +262,7 @@
     const item = record || makeRecord('new-' + nextRecordId++, propertyName);
     item.name = propertyName;
     item.photo = form.querySelector('.property-thumbnail').getAttribute('src');
-    if (!item.hearingConfirmed) {
+    if (!item.confirmedAnswers) {
       item.city = city;
       item.address = address;
       item.info[0] = city === 'その他の自治体' || address.startsWith(city) ? address : city + ' ' + address;
@@ -577,22 +577,39 @@
   function hearingAnswerRows(record) {
     return steps.map((key, index) => ({ label: labels[index], value: record.answers[key] || '未回答', route: 'hearing/' + key }));
   }
-  function renderHearingConfirm(record) {
+  function renderHearingConfirm(record, readOnly = false) {
     const body = app.querySelector('.screen-content'); body.replaceChildren();
-    const heading = document.createElement('h1'); heading.className = 'detail-title'; heading.textContent = 'ヒアリングの回答を確認'; body.append(heading);
+    const heading = document.createElement('h1');
+    if (readOnly) {
+      const back = app.querySelector('.property-back');
+      back.href = '#property'; back.textContent = '物件詳細';
+      app.querySelector('.property-header').replaceChildren(back);
+      const intro = document.createElement('div'); intro.className = 'registration-intro';
+      heading.className = 'common-screen-title'; heading.textContent = '回答';
+      const property = document.createElement('p'); property.textContent = record.name;
+      intro.append(heading, property); body.append(intro);
+    } else {
+      heading.className = 'detail-title'; heading.textContent = 'ヒアリングの回答を確認'; body.append(heading);
+    }
     const list = document.createElement('dl'); list.className = 'hearing-confirm-list'; body.append(list);
-    hearingAnswerRows(record).forEach(item => {
+    const items = readOnly ? record.confirmedAnswers : hearingAnswerRows(record);
+    items.forEach(item => {
       const row = document.createElement('div'); row.className = 'hearing-confirm-row';
       const name = document.createElement('dt'); name.textContent = item.label;
       const value = document.createElement('dd'); value.textContent = item.value;
+      row.append(name, value); list.append(row);
+      if (readOnly) return;
       const edit = document.createElement('button'); edit.className = 'document-action'; edit.textContent = '直す'; edit.dataset.route = item.route; edit.setAttribute('aria-label', item.label + 'を直す');
       edit.addEventListener('click', () => {
         hearingEdit = { route: item.route, recordId: record.id, returnRoute: 'hearing/confirm' };
       });
-      row.append(name, value, edit); list.append(row);
+      row.append(edit);
     });
+    if (readOnly) return;
     const proceed = document.createElement('button'); proceed.className = 'primary-button'; proceed.textContent = 'この内容で進める'; proceed.dataset.route = 'analyzing'; proceed.disabled = !hearingComplete(record); body.append(proceed);
-    proceed.addEventListener('click', () => { record.hearingConfirmed = true; });
+    proceed.addEventListener('click', () => {
+      record.confirmedAnswers = steps.map((key, index) => ({ label: questions[index], value: record.answers[key] }));
+    });
   }
   function nextPropertyAction(record) {
     if (!hearingComplete(record)) return { text: '状況を入力する', route: 'hearing/inheritance' };
@@ -729,6 +746,11 @@
     editInfo.href = '#property-edit';
     info.querySelector('.detail-data-heading').append(editInfo);
     info.append(infoRows);
+    if (record.confirmedAnswers) {
+      const view = el('a', 'detail-view-answers secondary-button', '回答を見る');
+      view.href = '#confirmed-answers';
+      info.append(view);
+    }
     const documents = section('進み具合と書類', 'detail-progress-card detail-documents'), metrics = el('dl', 'detail-data-list');
     const canViewDocuments = done || ready || record.completed;
     row(metrics, '進み具合', progress.count + '／' + progress.total + '件', 'documents', '見る', '進み具合を見る', 'detail-progress-count', canViewDocuments);
@@ -1135,7 +1157,7 @@
 
   function configureFeatures(base) {
     const record = workingRecord();
-    if (base === 'hearing-confirm') renderHearingConfirm(record);
+    if (base === 'hearing-confirm' || base === 'confirmed-answers') renderHearingConfirm(record, base === 'confirmed-answers');
     if (base === 'analyzing') {
       renderProcessingSteps(app.querySelector('.screen-content'), {
         heading: '状況を整理しています',
@@ -1599,7 +1621,11 @@
     if (currentRoute === 'hearing') currentRoute = 'hearing/inheritance';
     let base = currentRoute === 'hearing/confirm' ? 'hearing-confirm' : currentRoute.startsWith('hearing/') ? 'hearing' : currentRoute.startsWith('document-guide/') ? 'document-guide' : ['consultation/result', 'consultation/property'].includes(currentRoute) ? 'consultation' : currentRoute;
     if (currentRoute === 'property-edit') base = 'property-register';
-    let template = document.getElementById('screen-' + base);
+    if (base === 'confirmed-answers' && !workingRecord().confirmedAnswers) {
+      currentRoute = base = activeRecord ? 'property' : 'properties';
+      history.replaceState(null, '', '#' + base);
+    }
+    let template = document.getElementById('screen-' + (base === 'confirmed-answers' ? 'hearing-confirm' : base));
     if (!template || (base === 'hearing' && !steps.includes(currentRoute.split('/')[1])) || (base === 'document-guide' && !documentGuides.has(currentRoute))) {
       currentRoute = 'top'; base = 'top'; template = document.getElementById('screen-top');
       history.replaceState(null, '', '#top');
@@ -1648,7 +1674,7 @@
     if (base === 'hearing') renderHearing(steps.indexOf(currentRoute.split('/')[1]));
     else { configureScreen(); restoreFields(); }
     configureFeatures(base);
-    if (authenticated && base !== 'property-register' && !screen.querySelector('.property-navigation')) {
+    if (authenticated && base !== 'property-register' && base !== 'confirmed-answers' && !screen.querySelector('.property-navigation')) {
       const nav = document.getElementById('screen-properties').content.querySelector('.property-navigation').cloneNode(true);
       configurePropertyNavigation(nav); screen.append(nav);
     }
@@ -1666,7 +1692,7 @@
     });
     finishStandardPresentation(base);
     configureFormValidation(base);
-    document.title = (base === 'hearing' ? 'ヒアリング：' + labels[steps.indexOf(currentRoute.split('/')[1])] : base === 'document-guide' ? documentGuides.get(currentRoute).name + 'の取り方' : base === 'property-register' ? screen.querySelector('h1').textContent : template.dataset.title.replace(/^S\S+\s/, '')) + ' | Akiya Compass';
+    document.title = (base === 'hearing' ? 'ヒアリング：' + labels[steps.indexOf(currentRoute.split('/')[1])] : base === 'document-guide' ? documentGuides.get(currentRoute).name + 'の取り方' : ['property-register', 'confirmed-answers'].includes(base) ? screen.querySelector('h1').textContent : template.dataset.title.replace(/^S\S+\s/, '')) + ' | Akiya Compass';
     window.scrollTo(0, 0);
     app.focus({ preventScroll: true });
   }
