@@ -612,6 +612,7 @@
     });
   }
   function nextPropertyAction(record) {
+    if (record.completed) return { text: '市役所の窓口へ提出する', route: 'documents' };
     if (!hearingComplete(record)) return { text: '状況を入力する', route: 'hearing/inheritance' };
     const actions = [
       ['登録申込書を作る', 'create-document'], ['物件情報シートを作る', 'property-info'],
@@ -690,7 +691,7 @@
     const next = el('section', 'detail-next-card detail-situation'), copy = el('div', 'detail-next-copy');
     copy.append(el('p', 'detail-next-label', '次にやること'));
     const guide = documentGuides.get(action.route);
-    const nextTitle = record.completed ? '市役所の窓口へ提出する' : action.text;
+    const nextTitle = action.text;
     const description = record.completed ? '提出は、このサービスでは行いません。市役所の窓口へご自身で提出してください'
       : !done ? '未入力です'
       : ready ? 'すべての書類がそろいました。市役所の窓口へ提出できます'
@@ -705,7 +706,7 @@
     }
     next.append(copy);
     let nextButton;
-    if (record.completed) { nextButton = el('button', 'primary-button', '書類を見る'); nextButton.dataset.route = 'documents'; }
+    if (record.completed) { nextButton = el('button', 'primary-button', '書類を見る'); nextButton.dataset.route = action.route; }
     else if (ready) { nextButton = preparationButton(record); nextButton.textContent = '完了にする'; nextButton.classList.add('property-primary'); }
     else { nextButton = el('button', 'primary-button property-primary', guide ? '取り方を見る' : !done ? '状況を入力する' : '書類を作る'); nextButton.dataset.route = action.route; }
     next.append(nextButton); body.append(next);
@@ -766,10 +767,10 @@
 
   function drawPropertyCard(record) {
     const element = (tag, className, text) => { const el = document.createElement(tag); el.className = className; if (text !== undefined) el.textContent = text; return el; };
-    const card = element('a', 'property-card'); card.href = '#property';
+    const card = element('div', 'property-card');
     card.addEventListener('click', () => selectRecord(record));
     const body = element('div', 'property-card-body');
-    const main = element('div', 'property-card-main');
+    const main = element('a', 'property-card-main'); main.href = '#property';
     const top = element('div', 'property-card-top');
     const icon = element(record.photo ? 'img' : 'div', 'property-thumbnail');
     if (record.photo) { icon.src = record.photo; icon.alt = ''; }
@@ -796,11 +797,11 @@
     const fill = element('div', 'property-card-progress-fill'); fill.style.width = (progress.count / progress.total * 100) + '%'; bar.append(fill);
     row.append(bar, element('span', 'property-card-progress-label', '進み具合　' + progress.count + '／' + progress.total + '件')); main.append(row);
     main.append(element('p', 'property-updated', '最終更新：' + new Intl.DateTimeFormat('ja-JP', { timeZone: 'Asia/Tokyo', year: 'numeric', month: 'long', day: 'numeric' }).format(new Date(record.updatedAt))));
-    const next = element('div', 'property-card-next');
+    const action = nextPropertyAction(record);
+    const next = element('a', 'property-card-next'); next.href = '#' + action.route;
     if (record.completed) body.classList.add('property-card-body--completed');
-    const nextText = record.completed ? '市役所の窓口へ提出する' : nextPropertyAction(record).text;
     const arrow = lineIcon('chevron');
-    next.append(element('span', '', '次にやること：' + nextText), arrow);
+    next.append(element('span', '', '次にやること：' + action.text), arrow);
     body.append(main, next); card.append(body); return card;
   }
   function renderPropertyInfo(record) {

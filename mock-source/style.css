@@ -488,7 +488,7 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
 #app .screen--properties .screen-content { display: grid !important; grid-template-columns: minmax(0, 1fr); align-items: start; align-content: start; gap: 24px !important; padding-top: 32px !important; }
 .screen--properties .property-card-body { border: 1px solid #d9d9d9; border-radius: 10px; }
 .screen--properties .property-card:has(> .property-card-body) { border-radius: 10px; }
-.screen--properties .property-card-main { display: block; padding: 24px; }
+.screen--properties .property-card-main { display: block; flex: 1; padding: 24px; }
 .screen--properties .property-card-top { display: flex; align-items: flex-start; gap: 16px; }
 .property-thumbnail {
   flex: none; width: 80px; height: 80px; border-radius: 8px; object-fit: cover;
