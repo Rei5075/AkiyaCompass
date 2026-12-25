@@ -101,7 +101,7 @@ const css = readText(path.join(HERE, 'style.css'));
 let js = readText(path.join(HERE, 'app.js'));
 const guideImages = {};
 for (const name of ['guide-online-1.png', 'guide-purpose-choice.png',
-                    'guide-purpose-certificate.png', 'guide-online-2.png']) {
+                    'guide-purpose-certificate.png', 'guide-online-input.png', 'guide-online-2.png']) {
   const p = path.join(ROOT, 'assets', name);
   if (fs.existsSync(p)) guideImages[name] = b64Uri('image/png', p);
 }

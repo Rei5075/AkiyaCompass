@@ -59,20 +59,19 @@ const input=(el,value)=>{el.value=value;el.dispatchEvent(new w.Event('input',{bu
       assert.equal(online.querySelector('h2').textContent,'公式サイトでの請求の仕方');
       const onlineSteps=online.querySelector('.guide-online-steps').children;
       assert.equal(onlineSteps.length,7);
-      assert.equal(onlineSteps[0].querySelector('figcaption').textContent,'図：申請システムのトップページ（「申請者情報登録」の場所）');
-      assert.ok(onlineSteps[3].textContent.includes(path === 'document-guide' ? '全部事項証明書' : '「地図・図面証明書」を選び、土地の地番を入力する'));
+      assert.ok(onlineSteps[0].textContent.includes('STEP1「利用場面選択」'));
+      assert.ok(onlineSteps[1].textContent.includes('STEP2「事前準備」'));
+      assert.ok(onlineSteps[1].textContent.includes('申請者IDとパスワードでログインする'));
+      assert.ok(onlineSteps[2].textContent.includes('STEP3「申請情報入力」'));
+      assert.equal(onlineSteps[2].querySelector('figcaption').textContent,'図：申請情報入力（『請求する証明書を入力する』を押すところ）');
+      assert.ok(onlineSteps[3].textContent.includes(path === 'document-guide' ? '請求の対象は「全部事項」' : '「地図・図面証明書」を選ぶ'));
       assert.ok(online.querySelector('.document-submission').textContent.includes('午後11時'));
-      assert.ok(onlineSteps[0].textContent.includes('半角英数字11文字まで') && onlineSteps[0].textContent.includes('8〜20文字') && onlineSteps[0].textContent.includes('質問と答え'));
-      assert.ok(onlineSteps[1].textContent.startsWith('公式トップの「かんたん登記・供託申請」を開き、「利用場面選択」で'));
-      assert.ok(onlineSteps[2].textContent.includes('質問（問診）') && onlineSteps[2].textContent.includes('「事前準備」') && onlineSteps[2].textContent.includes('証明書の請求だけなら電子証明書はいりません'));
-      assert.equal(onlineSteps[4].textContent,'受け取り方法で「郵送」を選び、請求を送信する');
-      for(const term of ['収納機関番号','納付番号','確認番号','税金・各種料金の払込み','支払いには期限','過ぎると請求が取り消されます']) assert.ok(onlineSteps[5].textContent.includes(term));
+      assert.ok(onlineSteps[4].textContent.includes('受取人の郵便番号・住所・氏名'));
+      for(const term of ['収納機関番号','納付番号','確認番号','ペイジー対応ATM','支払いには期限','過ぎると請求が取り消される']) assert.ok(onlineSteps[5].textContent.includes(term));
       assert.ok(!/[0-9０-９]+.*円/.test(onlineSteps[5].textContent));
-      assert.equal(onlineSteps[6].textContent,'納付後、証明書が郵送で届きます（発送は翌日になることがあります）');
-      assert.equal(onlineSteps[1].querySelector('figcaption').textContent,'図：利用場面の選択（「登記事項証明書／地図・図面証明書の交付請求」を選ぶところ）');
-      assert.equal(onlineSteps[1].querySelectorAll('figure').length,2);
-      assert.equal(onlineSteps[1].querySelectorAll('figcaption')[1].textContent,'図：不動産の証明書請求（「この手続を選択」を押すところ）');
-      for (const [index,file,offset=0] of [[0,'guide-online-1.png'],[1,'guide-purpose-choice.png'],[1,'guide-purpose-certificate.png',1],[3,'guide-online-2.png']]) {
+      assert.equal(onlineSteps[6].textContent,'納付後、証明書が郵送で届く（発送は翌日になることがある）');
+      assert.equal(online.querySelectorAll('figure').length,5);
+      for (const [index,file,offset=0] of [[0,'guide-purpose-choice.png'],[0,'guide-purpose-certificate.png',1],[1,'guide-online-1.png'],[2,'guide-online-input.png'],[3,'guide-online-2.png']]) {
         const figure=onlineSteps[index].querySelectorAll('figure')[offset];
         const image=figure.querySelector('img');
         assert.ok(figure.querySelector('figcaption').textContent.startsWith('図：'));
@@ -84,6 +83,7 @@ const input=(el,value)=>{el.value=value;el.dispatchEvent(new w.Event('input',{bu
         assert.equal(figure.hidden,false);
         image.dispatchEvent(new w.Event('error'));
         assert.equal(image.hidden,true);assert.equal(figure.hidden,true);
+        assert.ok(figure.nextElementSibling.matches(".guide-online-placeholder") && figure.nextElementSibling.textContent.trim());
         image.dispatchEvent(new w.Event('load'));assert.equal(figure.hidden,false);
       }
       if(path==='document-guide') {

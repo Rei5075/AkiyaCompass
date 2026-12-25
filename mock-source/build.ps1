@@ -54,7 +54,7 @@ $templates += ($templates | Where-Object { $_.StartsWith('<template id="screen-h
 $css = Get-Content -Raw -Encoding UTF8 (Join-Path $PSScriptRoot 'style.css')
 $js = Get-Content -Raw -Encoding UTF8 (Join-Path $PSScriptRoot 'app.js')
 $guideImages = @{}
-foreach ($name in @('guide-online-1.png', 'guide-purpose-choice.png', 'guide-purpose-certificate.png', 'guide-online-2.png')) {
+foreach ($name in @('guide-online-1.png', 'guide-purpose-choice.png', 'guide-purpose-certificate.png', 'guide-online-input.png', 'guide-online-2.png')) {
     $imagePath = Join-Path $root ('assets/' + $name)
     if (Test-Path -LiteralPath $imagePath) { $guideImages[$name] = 'data:image/png;base64,' + [Convert]::ToBase64String([IO.File]::ReadAllBytes($imagePath)) }
 }
