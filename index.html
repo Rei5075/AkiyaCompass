@@ -1068,6 +1068,7 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
 .generation-steps .completion-check { stroke-width: 7; animation-delay: 300ms; }
 
 #app .detail-info-card .detail-info-edit { display: none; }
+#app .detail-info-card .detail-data-value.is-empty,
 #app .screen--mypage .common-data-value.is-empty { color: #595959 !important; font-weight: 400; }
 #app .account-field :is(input[name="kana"], input[name="postalCode"]) { display: block; width: 100%; }
 #app .standard-screen input:is([name="kana"], [name="postalCode"])[aria-invalid="true"] { border-color: #c50000 !important; }
@@ -1961,9 +1962,26 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
       item.append(term, data, button); list.append(item);
     };
     const info = section('物件の情報', 'detail-info-card detail-hearing'), infoRows = el('dl', 'detail-data-list');
-    const locationRow = el('div', 'detail-data-row');
-    locationRow.append(el('dt', 'detail-data-label', '所在地'), el('dd', 'detail-data-value', record.info[0] || '未入力'));
-    infoRows.append(locationRow);
+    const details = record.details;
+    const registrationRows = [
+      ['自治体', record.city],
+      ['所在地', record.info[0]],
+      ['郵便番号', details.postalCode],
+      ['建物種別', details.buildingType],
+      ['構造', details.structure],
+      ['建築年', details.year],
+      ['土地面積', details.landArea, '㎡'],
+      ['延床面積', details.area, '㎡'],
+      ['空き家になった時期', details.vacantSince]
+    ];
+    registrationRows.forEach(([label, value, unit = '']) => {
+      const item = el('div', 'detail-data-row');
+      const text = value?.trim();
+      const data = el('dd', 'detail-data-value', text ? text + unit : '未入力');
+      if (!text) data.classList.add('is-empty');
+      item.append(el('dt', 'detail-data-label', label), data);
+      infoRows.append(item);
+    });
     hearingAnswerRows(record).forEach(item => {
       row(infoRows, item.label, item.value, done ? item.route : 'hearing/inheritance', '編集', item.label + 'を編集');
     });

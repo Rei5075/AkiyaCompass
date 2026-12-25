@@ -1057,6 +1057,7 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
 .generation-steps .completion-check { stroke-width: 7; animation-delay: 300ms; }
 
 #app .detail-info-card .detail-info-edit { display: none; }
+#app .detail-info-card .detail-data-value.is-empty,
 #app .screen--mypage .common-data-value.is-empty { color: #595959 !important; font-weight: 400; }
 #app .account-field :is(input[name="kana"], input[name="postalCode"]) { display: block; width: 100%; }
 #app .standard-screen input:is([name="kana"], [name="postalCode"])[aria-invalid="true"] { border-color: #c50000 !important; }

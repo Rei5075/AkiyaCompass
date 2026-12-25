@@ -635,9 +635,26 @@
       item.append(term, data, button); list.append(item);
     };
     const info = section('物件の情報', 'detail-info-card detail-hearing'), infoRows = el('dl', 'detail-data-list');
-    const locationRow = el('div', 'detail-data-row');
-    locationRow.append(el('dt', 'detail-data-label', '所在地'), el('dd', 'detail-data-value', record.info[0] || '未入力'));
-    infoRows.append(locationRow);
+    const details = record.details;
+    const registrationRows = [
+      ['自治体', record.city],
+      ['所在地', record.info[0]],
+      ['郵便番号', details.postalCode],
+      ['建物種別', details.buildingType],
+      ['構造', details.structure],
+      ['建築年', details.year],
+      ['土地面積', details.landArea, '㎡'],
+      ['延床面積', details.area, '㎡'],
+      ['空き家になった時期', details.vacantSince]
+    ];
+    registrationRows.forEach(([label, value, unit = '']) => {
+      const item = el('div', 'detail-data-row');
+      const text = value?.trim();
+      const data = el('dd', 'detail-data-value', text ? text + unit : '未入力');
+      if (!text) data.classList.add('is-empty');
+      item.append(el('dt', 'detail-data-label', label), data);
+      infoRows.append(item);
+    });
     hearingAnswerRows(record).forEach(item => {
       row(infoRows, item.label, item.value, done ? item.route : 'hearing/inheritance', '編集', item.label + 'を編集');
     });
