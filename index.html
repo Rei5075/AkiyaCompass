@@ -301,6 +301,7 @@ svg { flex-shrink: 0; max-width: 100%; }
 .mypage-save-status { margin: 8px 0; color: #0c447c; font-size: 14px; font-weight: 400; line-height: 1.7; }
 .document-item { min-width: 0; padding: 12px 0; border-top: 1px solid #d9d9d9; }
 .document-item > .document-row { display: flex; align-items: center; gap: 12px; min-height: 32px; font-size: 16px; }
+.document-row > .status-label { width: calc(4em + 32px); justify-content: center; }
 .document-item input[type="checkbox"] { flex-shrink: 0; }
 .document-item .document-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .document-submission { margin: 6px 0 0; color: #595959; font-size: 14px; font-weight: 400; line-height: 1.7; }
@@ -952,7 +953,7 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
   #app .screen--documents .document-item > .document-row { grid-template-columns: minmax(0, 1fr) 44px; }
   #app .screen--documents .document-name { grid-area: 1 / 1; white-space: normal; }
   #app .screen--documents .document-info-button { grid-area: 1 / 2; }
-  #app .screen--documents .document-row > .status-label { grid-area: 2 / 1; }
+  #app .screen--documents .document-row > .status-label { grid-area: 2 / 1; width: calc(4em + 20px); }
   .screen--documents .document-readiness { margin-top: 12px; padding: 10px 14px; background: #fff; }
 }
 
@@ -1084,12 +1085,12 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
   height: 48px; padding-block: 0 !important;
   border-bottom: 1px solid #d9d9d9;
 }
-#app .screen--property-register #registration-title {
-  margin: 0; font-size: 16px !important; line-height: 1.4 !important; color: #1a1a1a !important;
-}
+.registration-intro { margin: 6px 0 8px; }
+.registration-intro h1 { margin: 0 0 4px; }
+.registration-intro p { margin: 0; color: #595959; }
 #app .screen--property-register .screen-content {
   display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px;
-  width: 100%; max-width: 600px; margin-inline: auto; padding: 24px 16px 0 !important;
+  width: 100%; max-width: 600px; margin-inline: auto; padding: 32px 16px 0 !important;
 }
 .screen--property-register h2 { margin: 16px 0 0; font-size: 16px; }
 .screen--property-register label > span:first-child { display: block; margin-bottom: 8px; }
@@ -1102,6 +1103,7 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
 #app .screen--property-register .primary-button:active { background: #09366a !important; }
 @media (width >= 900px) {
   .is-authenticated #app .screen--property-register .property-header { padding-inline: 16px !important; }
+  #app .screen--property-register .screen-content { padding-top: 40px !important; }
 }
 </style>
 </head>
@@ -1271,9 +1273,12 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
   <section aria-labelledby="registration-title">
     <header class="property-header">
       <a class="property-back" href="#properties">物件一覧</a>
-      <h1 id="registration-title">物件登録</h1>
     </header>
     <form class="screen-content" novalidate>
+      <div class="registration-intro">
+        <h1 id="registration-title" class="common-screen-title">物件登録</h1>
+        <p class="common-support-copy">物件の基本情報を入力してください。詳しい情報は後からでも大丈夫です</p>
+      </div>
       <label><span class="document-required">物件名</span>
         <input name="propertyName" placeholder="例：実家の家" required>
       </label>
