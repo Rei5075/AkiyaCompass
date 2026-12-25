@@ -87,7 +87,8 @@ const input=(el,value)=>{el.value=value;el.dispatchEvent(new w.Event('input',{bu
         image.dispatchEvent(new w.Event('load'));assert.equal(figure.hidden,false);
       }
       if(path==='document-guide') {
-        assert.ok(d.querySelector('.screen-content').textContent.includes('1通520円（手数料500円＋郵送代）'));
+        assert.ok(d.querySelector('.screen-content').textContent.includes('オンライン請求・郵送受取で1通520円です（窓口受取は490円、窓口請求は600円）'));
+        assert.ok(d.querySelector('.screen-content').textContent.includes('証明書の請求だけなら、マイナンバーカードや電子証明書はいりません。サイトの『初めての方へ』で電子証明書の準備が案内されますが、それは登記申請をする人のためのものです。'));
         assert.ok(!d.querySelector('.screen-content').textContent.includes('500円前後'));
       } else assert.ok(d.querySelector('.screen-content').textContent.includes('1件470円'));
     } else {
