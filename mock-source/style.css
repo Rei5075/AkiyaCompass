@@ -1061,20 +1061,19 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
 .generation-steps .completion-disc, .generation-steps .completion-check { fill: none; stroke: #3b6d11; animation-duration: 300ms; }
 .generation-steps .completion-check { stroke-width: 7; animation-delay: 300ms; }
 
-#app .detail-info-card .detail-info-edit { display: none; }
+.detail-info-card .detail-data-heading { display: flex; align-items: center; justify-content: space-between; padding-block: 8px; }
 #app .detail-info-card .detail-data-value.is-empty,
 #app .screen--mypage .common-data-value.is-empty { color: #595959 !important; font-weight: 400; }
 #app .account-field :is(input[name="kana"], input[name="postalCode"]) { display: block; width: 100%; }
 #app .standard-screen input:is([name="kana"], [name="postalCode"])[aria-invalid="true"] { border-color: #c50000 !important; }
 @media (width < 900px) {
-  .detail-info-card .detail-data-heading { display: flex; align-items: center; justify-content: space-between; padding-block: 8px; }
-  #app .detail-info-card .detail-info-edit { display: inline-flex; }
   #app .detail-info-card .detail-row-action { display: none; }
   .detail-info-card .detail-data-row { grid-template-columns: minmax(0, 1fr); min-height: 56px; padding-block: 4px; row-gap: 0; }
   #app .screen .detail-info-card .detail-data-label { font-size: 13px !important; }
 }
 
-/* 物件登録 */
+/* 物件登録・物件情報編集 */
+.app-shell:has(.screen--property-edit) .sidebar-brand { display: none; }
 #app .screen--property-register .property-header {
   display: flex; align-items: center; gap: 16px;
   height: 48px; padding-block: 0 !important;

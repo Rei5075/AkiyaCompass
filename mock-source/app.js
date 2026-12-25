@@ -204,7 +204,7 @@
   function startProperty() {
     go('property-register');
   }
-  function configurePropertyPhoto(form) {
+  function configurePropertyPhoto(form, photo) {
     const input = form.querySelector('input[type="file"]');
     const preview = form.querySelector('.property-thumbnail');
     const select = form.querySelector('.photo-select');
@@ -217,6 +217,7 @@
       preview.hidden = remove.hidden = !src;
       select.textContent = src ? '変更' : addLabel;
     };
+    showPhoto(photo);
     select.addEventListener('click', () => input.click());
     remove.addEventListener('click', () => {
       showPhoto(null);
@@ -235,16 +236,44 @@
       reader.readAsDataURL(file);
     });
   }
-  function registerProperty(form) {
+  function configurePropertyEdit(record) {
+    const form = app.querySelector('form');
+    const back = app.querySelector('.property-back');
+    back.href = '#property';
+    back.textContent = '物件詳細';
+    form.querySelector('h1').textContent = '物件情報編集';
+    form.querySelector('[type="submit"]').textContent = '保存する';
+    const note = form.querySelector('.registration-intro p');
+    if (record.hearingConfirmed) {
+      note.textContent = '回答が確定しているため、物件名と写真以外は変更できません';
+    } else {
+      note.remove();
+    }
+    const values = { ...record.details, propertyName: record.name, city: record.city, address: record.address };
+    form.querySelectorAll('[name]').forEach(field => {
+      field.value = values[field.name] ?? '';
+      field.disabled = Boolean(record.hearingConfirmed && field.name !== 'propertyName');
+    });
+    configurePropertyPhoto(form, record.photo);
+  }
+  function saveProperty(form, record) {
     const values = Array.from(new FormData(form), ([key, value]) => [key, value.trim()]);
     const { propertyName, city, address, ...details } = Object.fromEntries(values);
-    const item = makeRecord('new-' + nextRecordId++, propertyName);
+    const item = record || makeRecord('new-' + nextRecordId++, propertyName);
+    item.name = propertyName;
     item.photo = form.querySelector('.property-thumbnail').getAttribute('src');
-    item.city = city;
-    item.info[0] = city === 'その他の自治体' || address.startsWith(city) ? address : city + ' ' + address;
-    item.details = details;
-    records.push(item);
-    selectRecord(item);
+    if (!item.hearingConfirmed) {
+      item.city = city;
+      item.address = address;
+      item.info[0] = city === 'その他の自治体' || address.startsWith(city) ? address : city + ' ' + address;
+      item.details = { ...item.details, ...details };
+    }
+    if (record) {
+      touchRecord(record);
+    } else {
+      records.push(item);
+      selectRecord(item);
+    }
     go('property');
   }
   function routeControl(text, route) {
@@ -255,7 +284,7 @@
     return el;
   }
   function rememberFields() {
-    if (!currentRoute || ['profile', 'mypage-edit', 'properties', 'property-register', 'create-document', 'property-info', 'documents'].includes(currentRoute)) return;
+    if (!currentRoute || ['profile', 'mypage-edit', 'properties', 'property-register', 'property-edit', 'create-document', 'property-info', 'documents'].includes(currentRoute)) return;
     fieldsByRoute.set(currentRoute, Array.from(app.querySelectorAll('input, textarea, select')).map(el => ({ value: el.value, checked: el.checked })));
   }
   function restoreFields() {
@@ -345,7 +374,7 @@
       screen.querySelector('form').addEventListener('submit', event => {
         event.preventDefault();
         attempted = true;
-        if (validate(true)) registerProperty(event.currentTarget);
+        if (validate(true)) saveProperty(event.currentTarget, currentRoute === 'property-edit' ? workingRecord() : null);
       });
     }
     screen.addEventListener('change', () => validate());
@@ -563,6 +592,7 @@
       row.append(name, value, edit); list.append(row);
     });
     const proceed = document.createElement('button'); proceed.className = 'primary-button'; proceed.textContent = 'この内容で進める'; proceed.dataset.route = 'analyzing'; proceed.disabled = !hearingComplete(record); body.append(proceed);
+    proceed.addEventListener('click', () => { record.hearingConfirmed = true; });
   }
   function nextPropertyAction(record) {
     if (!hearingComplete(record)) return { text: '状況を入力する', route: 'hearing/inheritance' };
@@ -696,7 +726,7 @@
       row(infoRows, item.label, item.value, done ? item.route : 'hearing/inheritance', '編集', item.label + 'を編集');
     });
     const editInfo = el('a', 'detail-info-edit secondary-button', '編集する');
-    editInfo.href = done ? '#hearing/confirm' : '#hearing/inheritance';
+    editInfo.href = '#property-edit';
     info.querySelector('.detail-data-heading').append(editInfo);
     info.append(infoRows);
     const documents = section('進み具合と書類', 'detail-progress-card detail-documents'), metrics = el('dl', 'detail-data-list');
@@ -1460,6 +1490,9 @@
           event.preventDefault(); event.stopPropagation();
           submitWithFeedback(event.currentTarget, 600, '登録しています', () => { saveApplicant(); enteringHome = true; go('properties'); });
         }); break;
+      case 'property-edit':
+        configurePropertyEdit(workingRecord());
+        break;
       case 'property-register':
         configurePropertyPhoto(app.querySelector('form'));
         break;
@@ -1565,6 +1598,7 @@
     currentRoute = location.hash.slice(1) || 'top';
     if (currentRoute === 'hearing') currentRoute = 'hearing/inheritance';
     let base = currentRoute === 'hearing/confirm' ? 'hearing-confirm' : currentRoute.startsWith('hearing/') ? 'hearing' : currentRoute.startsWith('document-guide/') ? 'document-guide' : ['consultation/result', 'consultation/property'].includes(currentRoute) ? 'consultation' : currentRoute;
+    if (currentRoute === 'property-edit') base = 'property-register';
     let template = document.getElementById('screen-' + base);
     if (!template || (base === 'hearing' && !steps.includes(currentRoute.split('/')[1])) || (base === 'document-guide' && !documentGuides.has(currentRoute))) {
       currentRoute = 'top'; base = 'top'; template = document.getElementById('screen-top');
@@ -1601,6 +1635,7 @@
     enteringHome = false;
     screen.classList.add('screen');
     screen.classList.add('screen--' + base);
+    if (currentRoute === 'property-edit') screen.classList.add('screen--property-edit');
     const propertyHeader = screen.querySelector('.property-header');
     const propertyName = propertyHeader?.querySelector('b');
     if (propertyName && propertyHeader.textContent.startsWith('物件')) {
@@ -1631,7 +1666,7 @@
     });
     finishStandardPresentation(base);
     configureFormValidation(base);
-    document.title = (base === 'hearing' ? 'ヒアリング：' + labels[steps.indexOf(currentRoute.split('/')[1])] : base === 'document-guide' ? documentGuides.get(currentRoute).name + 'の取り方' : template.dataset.title.replace(/^S\S+\s/, '')) + ' | Akiya Compass';
+    document.title = (base === 'hearing' ? 'ヒアリング：' + labels[steps.indexOf(currentRoute.split('/')[1])] : base === 'document-guide' ? documentGuides.get(currentRoute).name + 'の取り方' : base === 'property-register' ? screen.querySelector('h1').textContent : template.dataset.title.replace(/^S\S+\s/, '')) + ' | Akiya Compass';
     window.scrollTo(0, 0);
     app.focus({ preventScroll: true });
   }
