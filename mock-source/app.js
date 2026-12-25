@@ -417,48 +417,31 @@
     dialog.append(title, heading, why, ruleLabel, rule, close); app.append(dialog); dialog.showModal(); close.focus();
   }
   function descriptionDraft(record) {
-    const details = record.details || {}, sentences = [], materials = [];
+    const details = record.details || {}, sentences = [];
     const known = value => typeof value === 'string' && value.trim() && value.trim() !== 'わからない' ? value.trim() : '';
-    const add = (label, value, sentence) => { materials.push({ label, value }); sentences.push(sentence); };
     const address = record.locationConfirmed ? propertyAddress(record.answers) : '';
-    if (address) add('所在地（ヒアリングより）', address, address + 'にある家です。');
+    if (address) sentences.push(address + 'にある家です。');
     const structure = known(details.structure), floors = known(details.floors);
-    if (structure) add('構造', structure, structure === 'その他' ? '構造は「その他」と回答しています。' : '構造は' + structure + 'です。');
-    if (floors) add('階数', floors, floors === 'その他' ? '階数は「その他」と回答しています。' : floors + 'です。');
+    if (structure) sentences.push(structure === 'その他' ? '構造は「その他」と回答しています。' : '構造は' + structure + 'です。');
+    if (floors) sentences.push(floors === 'その他' ? '階数は「その他」と回答しています。' : floors + 'です。');
     const currentYear = Number(new Intl.DateTimeFormat('ja-JP', { timeZone: 'Asia/Tokyo', year: 'numeric' }).formatToParts(new Date()).find(part => part.type === 'year').value);
     const year = Number(details.year);
     if (!details.yearUnknown && /^\d{4}$/.test(String(details.year || '').trim()) && year >= 1900 && year <= currentYear) {
-      add('建築年', year + '年（築約' + (currentYear - year) + '年）', year + '年築で、築約' + (currentYear - year) + '年です。');
+      sentences.push(year + '年築で、築約' + (currentYear - year) + '年です。');
     }
     const vacantSince = known(details.vacantSince);
-    if (vacantSince) add('空き家になった時期', vacantSince, '空き家になった時期は' + vacantSince + 'です。');
+    if (vacantSince) sentences.push('空き家になった時期は' + vacantSince + 'です。');
     const repairs = { 'いらない': '補修は不要です。', '少し必要': '補修が少し必要です。', '大きく必要': '大きな補修が必要です。' };
-    if (repairs[details.repair]) add('補修の要否' + (record.repairEdited ? '' : '（ヒアリングより）'), details.repair, repairs[details.repair]);
-    return { text: sentences.join(''), materials };
+    if (repairs[details.repair]) sentences.push(repairs[details.repair]);
+    return sentences.join('');
   }
-  function showDescriptionDraft(trigger) {
-    const draft = descriptionDraft(workingRecord()), dialog = document.createElement('dialog');
-    dialog.className = 'description-draft'; dialog.setAttribute('aria-labelledby', 'description-draft-title');
-    const title = document.createElement('h2'); title.id = 'description-draft-title'; title.textContent = '文章の下書き';
-    const text = document.createElement('p'); text.className = 'description-draft-text';
-    text.textContent = draft.text || '下書きに使える情報がまだありません。所在地や物件情報を入力してください';
-    const sources = document.createElement('section'); sources.className = 'description-draft-materials';
-    const caption = document.createElement('p'); caption.textContent = draft.materials.length ? '材料にした項目' : '材料にした項目はありません'; sources.append(caption);
-    const list = document.createElement('ul');
-    draft.materials.forEach(({ label, value }) => { const item = document.createElement('li'); item.textContent = label + '：' + value; list.append(item); });
-    sources.append(list);
-    const actions = document.createElement('div'); actions.className = 'question-actions';
-    const use = document.createElement('button'); use.type = 'button'; use.className = 'primary-button'; use.textContent = 'この文章を使う'; use.disabled = !draft.text;
-    use.addEventListener('click', () => {
-      const note = app.querySelector('textarea[name="note"]'); note.value = draft.text;
-      note.dispatchEvent(new Event('input', { bubbles: true })); dialog.close();
+  function bindNote(record, field) {
+    field.value = record.shared.note;
+    field.addEventListener('input', () => {
+      record.shared.note = field.value;
+      record.shared.noteEdited = true;
     });
-    const close = document.createElement('button'); close.type = 'button'; close.className = 'back-link secondary-button'; close.textContent = '閉じる'; close.addEventListener('click', () => dialog.close());
-    actions.append(use, close); dialog.append(title, text, sources, actions);
-    dialog.addEventListener('close', () => { dialog.remove(); if (trigger.isConnected) trigger.focus(); });
-    app.append(dialog); dialog.showModal(); (draft.text ? use : close).focus();
   }
-
   function selectRecord(record) {
     workingRecord().answers = { ...answers };
     workingRecord().fields = new Map(fieldsByRoute);
@@ -788,8 +771,8 @@
     chips('補修の要否' + (repairFromHearing ? '（ヒアリングより）' : ''), 'repair', ['いらない', '少し必要', '大きく必要', 'わからない']);
     textField('空き家になった時期', 'vacantSince', '例：2023年ごろ');
     textField('希望価格（万円・任意）', 'price', '例：500', true, '万円');
-    const notes = field('特記事項（任意）', 'notes'); const textarea = document.createElement('textarea'); textarea.className = 'address-field'; textarea.name = 'notes'; textarea.setAttribute('aria-label', '特記事項'); textarea.value = record.shared.note;
-    textarea.addEventListener('input', () => { record.shared.note = textarea.value; }); notes.append(textarea);
+    const notes = field('特記事項（任意）', 'notes'); const textarea = document.createElement('textarea'); textarea.className = 'address-field'; textarea.name = 'notes'; textarea.setAttribute('aria-label', '特記事項');
+    bindNote(record, textarea); notes.append(textarea);
     const hint = document.createElement('p'); hint.className = 'document-submission'; hint.textContent = '水道・下水・ガス・風呂・駐車場の台数・最寄りの駅やバス停・希望価格・特記事項は任意です。入力進捗には含みません。'; body.append(hint);
     const button = document.createElement('button'); button.className = 'primary-button'; button.textContent = 'プレビューを見る'; button.dataset.route = 'property-preview'; body.append(button);
     const back = document.createElement('a'); back.className = 'back-link'; back.href = '#documents'; back.textContent = 'チェックリストに戻る'; body.append(back);
@@ -1278,10 +1261,11 @@
       const note = app.querySelector('textarea');
       availableFrom.name = 'availableFrom'; availableFrom.value = record.shared.availableFrom;
       note.previousElementSibling.append('（任意）');
-      note.name = 'note'; note.value = record.shared.note;
-      const inputs = [availableFrom, note];
-      const save = () => { record.shared.availableFrom = availableFrom.value; record.shared.note = note.value; };
-      inputs.forEach(el => el.addEventListener('input', save));
+      if (!record.shared.noteEdited) record.shared.note = descriptionDraft(record);
+      note.name = 'note';
+      bindNote(record, note);
+      const save = () => { record.shared.availableFrom = availableFrom.value; };
+      availableFrom.addEventListener('input', save);
       controls().find(el => el.textContent === 'プレビューを見る').addEventListener('click', save);
     }
     if (base === 'property-info') {
@@ -1452,7 +1436,7 @@
       }
       case 'create-document':
         routeControl('プレビューを見る', 'preview');
-        controls().find(el => el.textContent === '文章の下書きを作る').addEventListener('click', event => { event.preventDefault(); showDescriptionDraft(event.currentTarget); }); break;
+        break;
       case 'preview':
         routeControl('この内容で書類を作る', 'complete');
         routeControl('戻って直す', 'create-document'); break;

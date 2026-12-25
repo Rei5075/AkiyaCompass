@@ -11,7 +11,6 @@ $templates = for ($i = 0; $i -lt $screens.Count; $i++) {
     $html = [regex]::Match($screens[$i].html, '<x-dc>([\s\S]*?)</x-dc>').Groups[1].Value
     $html = [regex]::Replace($html, '<helmet>[\s\S]*?</helmet>', '')
     $html = $html.Replace('sc-camel-view-box=', 'viewBox=')
-    $html = $html.Replace('チャットで文章をつくる（任意）', '文章の下書きを作る')
     $html = $html.Replace('width:402px', 'width:100%').Replace('width:332px', 'width:100%').Replace('width:260px', 'width:100%')
     $html = $html.Replace('height:874px', 'height:auto;min-height:100svh').Replace('overflow:hidden', 'overflow:visible').Replace('min-height:0', 'min-height:auto')
     $html = $html.Replace('0 35px', '0 var(--gutter)').Replace('14px 35px', '14px var(--gutter)').Replace('12px 35px', '12px var(--gutter)')

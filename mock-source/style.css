@@ -215,7 +215,10 @@ button:is(:hover, :focus-visible):not(:disabled), .button-like:not(.site-sidebar
 .danger-button.button-like:is(:hover, :focus-visible):not(:disabled), button.danger-button:is(:hover, :focus-visible):not(:disabled) { background-color: #c50000 !important; }
 a:not(.button-like):not(.property-card):not(.site-brand):is(:hover, :focus-visible) { text-decoration-line: underline; }
 .property-card:is(:hover, :focus-visible) { text-decoration: none !important; }
-:focus-visible { outline: 2px solid #378add; outline-offset: 2px; }
+:focus-visible, .preview-edit-target:focus { outline: none; }
+@media (hover: hover) and (pointer: fine) {
+  :focus-visible, .preview-edit-target:focus { outline: 2px solid #378add; outline-offset: 2px; }
+}
 .property-card:has(> .property-card-body) { border-radius: 12px; transition: transform 180ms, box-shadow 180ms; }
 .property-card > .property-card-body { transition: border-color 180ms; }
 .screen--properties .property-card:is(:hover, :focus-visible) > .property-card-body { border-color: #0c447c; }
@@ -309,11 +312,6 @@ dialog::backdrop { background: rgb(26 26 26 / 50%); }
 .consultation-memo li { margin-bottom: 6px; line-height: 1.6; }
 dialog h2 { margin-top: 0; font-size: 20px; color: #0c447c; }
 dialog p { line-height: 1.8; }
-.description-draft { max-height: calc(100svh - 48px); overflow-y: auto; }
-.description-draft-text { font-size: 16px; overflow-wrap: anywhere; }
-.description-draft-materials { margin-top: 16px; color: #595959; font-size: 13px; line-height: 1.8; overflow-wrap: anywhere; }
-.description-draft-materials p { margin: 0; font-size: 13px; }
-.description-draft-materials ul { margin: 8px 0 0; padding-left: 24px; }
 .top-web { display: none; }
 @media (min-width: 900px) {
   :root { --gutter: 48px; }
@@ -644,7 +642,7 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
   html, body { overflow-x: clip; overscroll-behavior-y: contain; }
   #app > .screen { min-height: 100dvh !important; }
   #app > :is(.screen--login, .screen--register) { min-height: calc(100dvh - 80px) !important; }
-  .document-explanation, .description-draft { max-height: calc(100dvh - 48px); }
+  .document-explanation { max-height: calc(100dvh - 48px); }
 }
 @media (width < 600px) {
   html:has(> body.is-top),
@@ -894,8 +892,7 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
   #app .screen :is(.common-section-title, .detail-heading, .property-info-section, .property-card-title, .detail-next-title, .detail-data-heading, .document-name, .document-group-heading, .application-section-title, .consultation-guidance h2),
   dialog h3 { font-size: 16px !important; font-weight: 700; line-height: 1.4 !important; }
   #app .screen :is(.common-support-copy, .common-data-label, .detail-data-label, .detail-next-label, .detail-next-note, .detail-documents-note, .property-card-address, .property-card-progress-label, .property-updated, .properties-count, .document-reason, .document-submission, .question-note, .guide-freshness-note, .validation-error, .result-caution, .consultation-material, .preview-label, .property-unknown, .hearing-confirm-row dt) { font-size: 14px !important; line-height: 1.6 !important; }
-  #app .screen :is(.status-label, .property-card-alert, .attention-text, .preview-completeness span, .application-form-number, .application-footnotes, .application-footnotes *, .property-navigation-label, .guide-online-figure, .guide-online-figure figcaption),
-  dialog :is(.description-draft-materials, .description-draft-materials *) { font-size: 12px !important; line-height: 1.6 !important; }
+  #app .screen :is(.status-label, .property-card-alert, .attention-text, .preview-completeness span, .application-form-number, .application-footnotes, .application-footnotes *, .property-navigation-label, .guide-online-figure, .guide-online-figure figcaption) { font-size: 12px !important; line-height: 1.6 !important; }
   #app .screen .document-item > .document-row { display: grid; grid-template-columns: 44px auto minmax(0, 1fr); gap: 8px; }
   #app .screen .document-name { grid-column: 1 / -1; min-width: 0; white-space: nowrap; overflow-wrap: normal; }
   #app .screen .document-info-button { grid-column: 1; grid-row: 2; }
@@ -988,7 +985,6 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
 .preview-field.missing-field { position: relative; }
 .missing-field .preview-value { padding-right: 32px; }
 .preview-edit-link { position: absolute; inset: 0; display: flex; align-items: center; justify-content: flex-end; padding-right: 12px; font-size: 20px; }
-.preview-edit-target:focus { outline: 2px solid #378add; outline-offset: 2px; }
 #preview-missing-warning { margin: 0; color: #c50000; font-size: 14px; line-height: 1.6; }
 #app .standard-screen .preview-create-bar button[aria-describedby="preview-missing-warning"]:disabled { background: #d9d9d9 !important; color: #fff !important; cursor: not-allowed; }
 #app .screen--create-document.standard-screen input[aria-invalid="true"] { border-color: #c50000 !important; }

@@ -39,7 +39,6 @@ screens.forEach((screen, i) => {
   let html = m ? m[1] : '';
   html = html.replace(/<helmet>[\s\S]*?<\/helmet>/g, '');
   html = html.split('sc-camel-view-box=').join('viewBox=');
-  html = html.split('チャットで文章をつくる（任意）').join('文章の下書きを作る');
   html = html.split('width:402px').join('width:100%')
              .split('width:332px').join('width:100%')
              .split('width:260px').join('width:100%');
