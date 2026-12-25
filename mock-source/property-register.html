@@ -11,6 +11,12 @@
       <label><span class="document-required">物件名</span>
         <input name="propertyName" placeholder="例：実家の家" required>
       </label>
+      <div class="property-photo-picker">
+        <input type="file" accept="image/*" aria-label="物件写真" hidden>
+        <img class="property-thumbnail" alt="物件写真" hidden>
+        <button type="button" class="photo-select">写真を追加（任意）</button>
+        <button type="button" class="photo-remove" hidden>削除</button>
+      </div>
       <label><span class="document-required">自治体</span>
         <select name="city" required>
           <option value=""></option>

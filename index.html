@@ -501,6 +501,10 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
 .screen--properties .property-card:has(> .property-card-body) { border-radius: 10px; }
 .screen--properties .property-card-main { display: block; padding: 24px; }
 .screen--properties .property-card-top { display: flex; align-items: flex-start; gap: 16px; }
+.property-thumbnail {
+  flex: none; width: 80px; height: 80px; border-radius: 8px; object-fit: cover;
+  display: grid; place-items: center; background: #f2f2f2; color: #0c447c;
+}
 .screen--properties .property-card-identity { flex: 1; min-width: 0; padding-right: 44px; }
 .screen--properties .property-card-icon { flex-shrink: 0; width: 56px; height: 56px; border: 1px solid #d9d9d9; border-radius: 10px; background: #ffffff; }
 .screen--properties .property-card-icon svg { width: 32px; height: 32px; }
@@ -559,6 +563,7 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
 .screen--property .detail-back svg { width: 24px; height: 24px; }
 .screen--property .screen-content { display: block !important; }
 .screen--property .detail-heading-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.screen--property .detail-photo { display: block; width: 100%; height: 180px; flex: none; margin-top: 16px; border-radius: 12px; object-fit: cover; }
 .screen--property .detail-heading-identity { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; flex: 1; min-width: 0; }
 .screen--property .detail-title { margin: 0; color: #0c447c; font-size: 24px; font-weight: 700; line-height: 32px; overflow-wrap: anywhere; }
 .screen--property .detail-menu { position: relative; flex: 0 0 44px; display: grid; grid-template-columns: 44px; justify-items: end; }
@@ -1094,6 +1099,8 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
   width: 100%; max-width: 600px; margin-inline: auto; padding: 32px 16px 0 !important;
 }
 .screen--property-register h2 { margin: 16px 0 0; font-size: 16px; }
+.property-photo-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+#app .property-photo-picker [hidden] { display: none !important; }
 .screen--property-register label > span:first-child { display: block; margin-bottom: 8px; }
 .screen--property-register :is(input, select) { display: block; width: 100%; min-width: 0; font-family: inherit; }
 #app .screen--property-register.standard-screen :is(input, select)[aria-invalid="true"] { border-color: #c50000 !important; }
@@ -1283,6 +1290,12 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
       <label><span class="document-required">物件名</span>
         <input name="propertyName" placeholder="例：実家の家" required>
       </label>
+      <div class="property-photo-picker">
+        <input type="file" accept="image/*" aria-label="物件写真" hidden>
+        <img class="property-thumbnail" alt="物件写真" hidden>
+        <button type="button" class="photo-select">写真を追加（任意）</button>
+        <button type="button" class="photo-remove" hidden>削除</button>
+      </div>
       <label><span class="document-required">自治体</span>
         <select name="city" required>
           <option value=""></option>
@@ -1531,10 +1544,42 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
   function startProperty() {
     go('property-register');
   }
+  function configurePropertyPhoto(form) {
+    const input = form.querySelector('input[type="file"]');
+    const preview = form.querySelector('.property-thumbnail');
+    const select = form.querySelector('.photo-select');
+    const remove = form.querySelector('.photo-remove');
+    const submit = form.querySelector('[type="submit"]');
+    const addLabel = select.textContent;
+    const showPhoto = src => {
+      if (src) preview.src = src;
+      else preview.removeAttribute('src');
+      preview.hidden = remove.hidden = !src;
+      select.textContent = src ? '変更' : addLabel;
+    };
+    select.addEventListener('click', () => input.click());
+    remove.addEventListener('click', () => {
+      showPhoto(null);
+      select.focus();
+    });
+    input.addEventListener('change', () => {
+      const file = input.files[0];
+      input.value = '';
+      if (!file || !file.type.startsWith('image/')) return;
+      const reader = new FileReader();
+      select.disabled = remove.disabled = submit.disabled = true;
+      reader.addEventListener('load', () => showPhoto(reader.result));
+      reader.addEventListener('loadend', () => {
+        select.disabled = remove.disabled = submit.disabled = false;
+      });
+      reader.readAsDataURL(file);
+    });
+  }
   function registerProperty(form) {
     const values = Array.from(new FormData(form), ([key, value]) => [key, value.trim()]);
     const { propertyName, city, address, ...details } = Object.fromEntries(values);
     const item = makeRecord('new-' + nextRecordId++, propertyName);
+    item.photo = form.querySelector('.property-thumbnail').getAttribute('src');
     item.city = city;
     item.info[0] = city === 'その他の自治体' || address.startsWith(city) ? address : city + ' ' + address;
     item.details = details;
@@ -1593,7 +1638,7 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
       }
       isProceed = target => target.dataset.route === (base === 'login' ? 'properties' : 'profile');
     } else if (base === 'property-register') {
-      screen.querySelectorAll('input, select').forEach(el => {
+      screen.querySelectorAll('input[name], select').forEach(el => {
         add(el, el.labels[0].firstElementChild.textContent, el.required, el.dataset.rule);
       });
     } else if (base === 'create-document') {
@@ -1927,6 +1972,11 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
     const {toggle, menu} = propertyMenuControls(record, () => confirmDeletion(record, app.querySelector('.screen'), () => go('properties')));
     menuBox.append(toggle, menu); header.append(menuBox);
     headingRow.append(identity); body.append(headingRow);
+    if (record.photo) {
+      const photo = el('img', 'detail-photo');
+      photo.src = record.photo; photo.alt = record.name + 'の写真';
+      body.append(photo);
+    }
     if (record.completed) {
       const banner = el('p', 'detail-completion', '準備が完了しました／あとは市役所の窓口へ提出してください'); banner.setAttribute('role', 'status'); body.append(banner);
     }
@@ -2009,7 +2059,9 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
     const body = element('div', 'property-card-body');
     const main = element('div', 'property-card-main');
     const top = element('div', 'property-card-top');
-    const icon = element('div', 'property-card-icon'); icon.append(lineIcon('home', 32));
+    const icon = element(record.photo ? 'img' : 'div', 'property-thumbnail');
+    if (record.photo) { icon.src = record.photo; icon.alt = ''; }
+    else icon.append(lineIcon('home', 32));
     const heading = element('div', 'property-card-heading');
     heading.append(element('h2', 'property-card-title', record.name));
     const identity = element('div', 'property-card-identity'); identity.append(heading);
@@ -2748,6 +2800,9 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
           event.preventDefault(); event.stopPropagation();
           submitWithFeedback(event.currentTarget, 600, '登録しています', () => { saveApplicant(); enteringHome = true; go('properties'); });
         }); break;
+      case 'property-register':
+        configurePropertyPhoto(app.querySelector('form'));
+        break;
       case 'properties': {
         routeControl('物件を追加する', 'property-register');
         configurePropertyNavigation(app.querySelector('.property-navigation'));

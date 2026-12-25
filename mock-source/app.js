@@ -204,10 +204,42 @@
   function startProperty() {
     go('property-register');
   }
+  function configurePropertyPhoto(form) {
+    const input = form.querySelector('input[type="file"]');
+    const preview = form.querySelector('.property-thumbnail');
+    const select = form.querySelector('.photo-select');
+    const remove = form.querySelector('.photo-remove');
+    const submit = form.querySelector('[type="submit"]');
+    const addLabel = select.textContent;
+    const showPhoto = src => {
+      if (src) preview.src = src;
+      else preview.removeAttribute('src');
+      preview.hidden = remove.hidden = !src;
+      select.textContent = src ? '変更' : addLabel;
+    };
+    select.addEventListener('click', () => input.click());
+    remove.addEventListener('click', () => {
+      showPhoto(null);
+      select.focus();
+    });
+    input.addEventListener('change', () => {
+      const file = input.files[0];
+      input.value = '';
+      if (!file || !file.type.startsWith('image/')) return;
+      const reader = new FileReader();
+      select.disabled = remove.disabled = submit.disabled = true;
+      reader.addEventListener('load', () => showPhoto(reader.result));
+      reader.addEventListener('loadend', () => {
+        select.disabled = remove.disabled = submit.disabled = false;
+      });
+      reader.readAsDataURL(file);
+    });
+  }
   function registerProperty(form) {
     const values = Array.from(new FormData(form), ([key, value]) => [key, value.trim()]);
     const { propertyName, city, address, ...details } = Object.fromEntries(values);
     const item = makeRecord('new-' + nextRecordId++, propertyName);
+    item.photo = form.querySelector('.property-thumbnail').getAttribute('src');
     item.city = city;
     item.info[0] = city === 'その他の自治体' || address.startsWith(city) ? address : city + ' ' + address;
     item.details = details;
@@ -266,7 +298,7 @@
       }
       isProceed = target => target.dataset.route === (base === 'login' ? 'properties' : 'profile');
     } else if (base === 'property-register') {
-      screen.querySelectorAll('input, select').forEach(el => {
+      screen.querySelectorAll('input[name], select').forEach(el => {
         add(el, el.labels[0].firstElementChild.textContent, el.required, el.dataset.rule);
       });
     } else if (base === 'create-document') {
@@ -600,6 +632,11 @@
     const {toggle, menu} = propertyMenuControls(record, () => confirmDeletion(record, app.querySelector('.screen'), () => go('properties')));
     menuBox.append(toggle, menu); header.append(menuBox);
     headingRow.append(identity); body.append(headingRow);
+    if (record.photo) {
+      const photo = el('img', 'detail-photo');
+      photo.src = record.photo; photo.alt = record.name + 'の写真';
+      body.append(photo);
+    }
     if (record.completed) {
       const banner = el('p', 'detail-completion', '準備が完了しました／あとは市役所の窓口へ提出してください'); banner.setAttribute('role', 'status'); body.append(banner);
     }
@@ -682,7 +719,9 @@
     const body = element('div', 'property-card-body');
     const main = element('div', 'property-card-main');
     const top = element('div', 'property-card-top');
-    const icon = element('div', 'property-card-icon'); icon.append(lineIcon('home', 32));
+    const icon = element(record.photo ? 'img' : 'div', 'property-thumbnail');
+    if (record.photo) { icon.src = record.photo; icon.alt = ''; }
+    else icon.append(lineIcon('home', 32));
     const heading = element('div', 'property-card-heading');
     heading.append(element('h2', 'property-card-title', record.name));
     const identity = element('div', 'property-card-identity'); identity.append(heading);
@@ -1421,6 +1460,9 @@
           event.preventDefault(); event.stopPropagation();
           submitWithFeedback(event.currentTarget, 600, '登録しています', () => { saveApplicant(); enteringHome = true; go('properties'); });
         }); break;
+      case 'property-register':
+        configurePropertyPhoto(app.querySelector('form'));
+        break;
       case 'properties': {
         routeControl('物件を追加する', 'property-register');
         configurePropertyNavigation(app.querySelector('.property-navigation'));
