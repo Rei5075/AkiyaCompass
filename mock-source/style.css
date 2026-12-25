@@ -433,7 +433,7 @@ a:not(.property-card, .button-like, .site-brand, .sidebar-brand) { color: #0c447
   background: #e6f1fb !important;
   transition: none;
 }
-@media (width >= 900px) and (hover: hover) {
+@media (hover: hover) {
   #app .screen .screen-content :is(.document-action, .document-info-button, .concern-action):hover {
     background: #e6f1fb !important;
   }
