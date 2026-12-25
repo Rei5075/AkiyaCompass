@@ -156,11 +156,11 @@ button, input, select, textarea { line-break: inherit; }
 .result-concerns { color: #0c447c; }
 .result-concerns { padding: 0; list-style: none; }
 .result-concerns li + li { margin-top: 8px; }
-.concern-action { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; padding: 16px; border: 1px solid #d9d9d9; border-radius: 8px; background: #fff; color: #1a1a1a; font-size: 16px; line-height: 1.8; text-align: left; }
-.concern-action > span:first-child { min-width: 0; overflow-wrap: anywhere; }
-.concern-action-label { flex-shrink: 0; color: #0c447c; font-size: 14px; font-weight: 700; }
+.concern-card { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; padding: 16px; border: 1px solid #d9d9d9; border-radius: 8px; background: #fff; color: #1a1a1a; font-size: 16px; line-height: 1.8; text-align: left; }
+.concern-card > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.concern-action-label { min-height: 44px; border: 0; padding: 0; flex-shrink: 0; color: #0c447c; font-size: 14px; font-weight: 700; }
 .attention-link { text-decoration: underline; text-underline-offset: 4px; }
-@media (max-width: 400px) { .concern-action { flex-wrap: wrap; } .concern-action-label { margin-left: auto; } }
+@media (max-width: 400px) { .concern-card { flex-wrap: wrap; } .concern-action-label { margin-left: auto; } }
 .result-caution { color: #595959; font-size: 14px; line-height: 1.7; }
 button:disabled { cursor: not-allowed; filter: none; }
 .primary-button:disabled { background: #f2f2f2; color: #595959; }
@@ -301,15 +301,7 @@ svg { flex-shrink: 0; max-width: 100%; }
 .preview-completeness { width: 100%; max-width: 640px; margin: 12px auto 0; }
 .preview-completeness span { display: inline-block; padding: 4px 10px; border-radius: 4px; font-size: 14px; line-height: 20px; font-weight: 600; background: #eaf3de; color: #3b6d11; }
 .mypage-save-status { margin: 8px 0; color: #0c447c; font-size: 14px; font-weight: 400; line-height: 1.7; }
-.document-item { position: relative; min-width: 0; padding: 12px 0; border-top: 1px solid #d9d9d9; cursor: pointer; }
-.document-row-link { position: absolute; inset: 0; z-index: 1; }
-.document-row-link:focus-visible { outline-offset: -2px; }
-.document-row-link:active { border: 1px solid #d9d9d9; }
-.document-item :is(.document-info-button, .document-action) { position: relative; z-index: 2; }
-#app .screen--documents .document-item:is(:hover, :focus-within) .document-action {
-  background: #e6f1fb !important;
-  border-color: #0c447c !important;
-}
+.document-item { min-width: 0; padding: 12px 0; border-top: 1px solid #d9d9d9; }
 .document-item > .document-row { display: flex; align-items: center; gap: 12px; min-height: 32px; font-size: 16px; }
 .document-item input[type="checkbox"] { flex-shrink: 0; }
 .document-item .document-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
@@ -445,6 +437,18 @@ a:not(.property-card, .button-like, .site-brand, .sidebar-brand) { color: #0c447
 #app :is(.primary-button, .hover-primary):not(.danger-button, .property-add-button):is(:hover, :focus-visible):not(:disabled) { background: #09366a !important; }
 #app .secondary-button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; height: auto !important; padding: 10px 16px !important; border: 1px solid #d9d9d9 !important; background: #ffffff !important; color: #1a1a1a !important; font-size: 16px !important; font-weight: 700; line-height: 1.5; text-decoration: none; }
 #app .secondary-button:is(:hover, :focus-visible):not(:disabled) { background: #f2f2f2 !important; }
+#app .screen .screen-content :is(.document-action, .document-info-button, .concern-action) {
+  background: #fff !important;
+}
+#app .screen .screen-content :is(.document-action, .document-info-button, .concern-action):is(:active, .is-pressed) {
+  background: #e6f1fb !important;
+  transition: none;
+}
+@media (width >= 900px) and (hover: hover) {
+  #app .screen .screen-content :is(.document-action, .document-info-button, .concern-action):hover {
+    background: #e6f1fb !important;
+  }
+}
 #app :is(.primary-button, .hover-primary):disabled { background: #f2f2f2; color: #595959; }
 .attention-text:not([hidden]), .property-card-alert { display: inline-flex; align-items: center; min-height: 32px; padding: 0 16px; border: 0; border-radius: 999px; background: #ffc300; color: #1a1a1a; font-size: 14px; font-weight: 700; line-height: 32px; }
 .status-label, .preview-completeness span { min-height: 32px; padding: 0 16px; border-radius: 999px; font-size: 14px; font-weight: 700; line-height: 32px; }
@@ -933,12 +937,11 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
 .screen--properties .properties-empty-state { padding-inline: 16px; background: #fff; border: 1px solid #d9d9d9; border-radius: 12px; }
 @media (width < 900px) {
   .screen--result .question-title { background: #fff; }
-  #app .screen--result :is(.concern-action, .result-next-section) {
+  #app .screen--result :is(.concern-card, .result-next-section) {
     background: #fff !important;
     border: 1px solid #d9d9d9;
     border-radius: 12px;
   }
-  #app .screen--result .concern-action:is(:active, .is-pressed) { background: #f2f2f2 !important; transition: none; }
   .application-sheet .preview-label { background: #fff; }
   #app .screen--property .screen-content, #app .screen--properties .screen-content { padding-inline: 16px !important; }
   #app .screen .property-header, #app .screen--property .detail-back-row { height: 48px !important; min-height: 48px !important; padding: 0 16px !important; background: #fff; border-bottom: 1px solid #d9d9d9 !important; }
@@ -2250,15 +2253,6 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
     const route = createdDocument
       ? (index === 0 ? 'create-document' : 'property-info')
       : [...documentGuides].find(([, guide]) => guide.index === index - 2)[0];
-    const rowLink = document.createElement('a'); rowLink.className = 'document-row-link'; rowLink.href = '#' + route;
-    rowLink.setAttribute('aria-label', info.name);
-    rowLink.addEventListener('keydown', event => {
-      if (event.key === ' ') {
-        event.preventDefault();
-        if (!event.repeat) rowLink.click();
-      }
-    });
-    row.append(rowLink);
     const heading = document.createElement('div'); heading.className = 'document-row';
     const name = document.createElement(createdDocument ? 'div' : 'span'); name.className = 'document-name'; name.textContent = info.name;
     if (createdDocument) name.style.fontWeight = '700';
@@ -2364,21 +2358,19 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
       add('h2', items.length ? '確認事項 ' + items.length + '件' : '確認事項はありません', 'application-section-title');
       const list = document.createElement('ul'); list.className = 'result-concerns';
       items.forEach(item => {
-        const li = document.createElement('li');
-        const button = document.createElement('button'); button.type = 'button'; button.className = 'concern-action';
+        const li = document.createElement('li'); li.className = 'concern-card';
         const text = document.createElement('span'); text.textContent = item.text;
-        const action = document.createElement('span'); action.className = 'concern-action-label icon-link'; action.textContent = '確認する'; action.append(lineIcon('chevron'));
-        button.append(text, action);
-        button.addEventListener('pointerdown', event => {
-          if (event.pointerType === 'touch') button.classList.add('is-pressed');
-        });
-        button.addEventListener('lostpointercapture', () => button.classList.remove('is-pressed'));
+        const button = document.createElement('button');
+        button.type = 'button'; button.className = 'concern-action concern-action-label icon-link';
+        button.textContent = '確認する'; button.append(lineIcon('chevron'));
+        text.id = 'concern-' + item.step;
+        button.setAttribute('aria-describedby', text.id);
         button.addEventListener('click', () => {
           const route = 'hearing/' + item.step;
           hearingEdit = { route, recordId: record.id, returnRoute: 'result' };
           go(route);
         });
-        li.append(button); list.append(li);
+        li.append(text, button); list.append(li);
       });
       if (items.length) body.append(list);
       const inheritance = { '手続きは終わっている': '相続の手続きは終わっています', '手続きの途中': '相続の手続きは途中です', 'これから行う': '相続の手続きはこれからです', 'わからない': '相続の手続きの進み具合は、まだ確認できていません' };
@@ -2853,6 +2845,15 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
     app.focus({ preventScroll: true });
   }
 
+  // Touch browsers may defer :active until the tap ends.
+  app.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'touch') return;
+    const action = event.target.closest('.document-action, .document-info-button, .concern-action');
+    if (!action) return;
+    action.setPointerCapture(event.pointerId);
+    action.classList.add('is-pressed');
+    action.addEventListener('lostpointercapture', () => action.classList.remove('is-pressed'), { once: true });
+  });
   app.addEventListener('click', event => {
     if (event.target.closest('.answer-option')) touchRecord(activeRecord);
     const target = event.target.closest('[data-route]');

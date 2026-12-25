@@ -993,15 +993,6 @@
     const route = createdDocument
       ? (index === 0 ? 'create-document' : 'property-info')
       : [...documentGuides].find(([, guide]) => guide.index === index - 2)[0];
-    const rowLink = document.createElement('a'); rowLink.className = 'document-row-link'; rowLink.href = '#' + route;
-    rowLink.setAttribute('aria-label', info.name);
-    rowLink.addEventListener('keydown', event => {
-      if (event.key === ' ') {
-        event.preventDefault();
-        if (!event.repeat) rowLink.click();
-      }
-    });
-    row.append(rowLink);
     const heading = document.createElement('div'); heading.className = 'document-row';
     const name = document.createElement(createdDocument ? 'div' : 'span'); name.className = 'document-name'; name.textContent = info.name;
     if (createdDocument) name.style.fontWeight = '700';
@@ -1107,21 +1098,19 @@
       add('h2', items.length ? '確認事項 ' + items.length + '件' : '確認事項はありません', 'application-section-title');
       const list = document.createElement('ul'); list.className = 'result-concerns';
       items.forEach(item => {
-        const li = document.createElement('li');
-        const button = document.createElement('button'); button.type = 'button'; button.className = 'concern-action';
+        const li = document.createElement('li'); li.className = 'concern-card';
         const text = document.createElement('span'); text.textContent = item.text;
-        const action = document.createElement('span'); action.className = 'concern-action-label icon-link'; action.textContent = '確認する'; action.append(lineIcon('chevron'));
-        button.append(text, action);
-        button.addEventListener('pointerdown', event => {
-          if (event.pointerType === 'touch') button.classList.add('is-pressed');
-        });
-        button.addEventListener('lostpointercapture', () => button.classList.remove('is-pressed'));
+        const button = document.createElement('button');
+        button.type = 'button'; button.className = 'concern-action concern-action-label icon-link';
+        button.textContent = '確認する'; button.append(lineIcon('chevron'));
+        text.id = 'concern-' + item.step;
+        button.setAttribute('aria-describedby', text.id);
         button.addEventListener('click', () => {
           const route = 'hearing/' + item.step;
           hearingEdit = { route, recordId: record.id, returnRoute: 'result' };
           go(route);
         });
-        li.append(button); list.append(li);
+        li.append(text, button); list.append(li);
       });
       if (items.length) body.append(list);
       const inheritance = { '手続きは終わっている': '相続の手続きは終わっています', '手続きの途中': '相続の手続きは途中です', 'これから行う': '相続の手続きはこれからです', 'わからない': '相続の手続きの進み具合は、まだ確認できていません' };
@@ -1596,6 +1585,15 @@
     app.focus({ preventScroll: true });
   }
 
+  // Touch browsers may defer :active until the tap ends.
+  app.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'touch') return;
+    const action = event.target.closest('.document-action, .document-info-button, .concern-action');
+    if (!action) return;
+    action.setPointerCapture(event.pointerId);
+    action.classList.add('is-pressed');
+    action.addEventListener('lostpointercapture', () => action.classList.remove('is-pressed'), { once: true });
+  });
   app.addEventListener('click', event => {
     if (event.target.closest('.answer-option')) touchRecord(activeRecord);
     const target = event.target.closest('[data-route]');
