@@ -1930,6 +1930,10 @@
     if (base === 'hearing') renderHearing(steps.indexOf(currentRoute.split('/')[1]));
     else { configureScreen(); restoreFields(); }
     configureFeatures(base, entry);
+    if (propertyName && ['documents', 'result', 'hearing-confirm'].includes(base)) {
+      propertyName.className = 'screen-property-name';
+      screen.querySelector('.screen-content').firstElementChild.after(propertyName);
+    }
     if (authenticated && base !== 'property-register' && !propertyPage && !screen.querySelector('.property-navigation')) {
       const nav = document.getElementById('screen-properties').content.querySelector('.property-navigation').cloneNode(true);
       configurePropertyNavigation(nav); screen.append(nav);
