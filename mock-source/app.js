@@ -19,6 +19,9 @@
   const applicant = { name: '山田 花子', kana: '', postalCode: '', address: '〇〇市 △△町 1-2-3', phone: '090-0000-0000' };
   // The mock starts with an existing applicant for the login flow.
   let profileRegistered = Boolean(applicant.name);
+  const deletedEmails = new Set();
+  const emailKey = value => value.trim().toLowerCase();
+  let accountEmail = '';
   const applicantFields = [
     { key: 'name', label: '氏名' },
     { key: 'kana', label: 'フリガナ' },
@@ -342,6 +345,7 @@
     }
     if (!fields.length) return;
     const year = Number(new Intl.DateTimeFormat('ja-JP', { timeZone: 'Asia/Tokyo', year: 'numeric' }).formatToParts(new Date()).find(part => part.type === 'year').value);
+    let attempted = false;
     const messageFor = field => {
       const { el, label, required, rule } = field, value = el.value.trim();
       if (el.disabled || el.closest('[hidden]')) return '';
@@ -352,13 +356,15 @@
       if (rule === 'postalCode' && !/^\d{3}-?\d{4}$/.test(value)) return '郵便番号は数字7桁で入力してください';
       if (rule === 'phone' && (!/^[0-9-]+$/.test(value) || !/^\d{10,11}$/.test(value.replace(/-/g, '')))) return '電話番号は、数字で 10〜11 桁で入力してください';
       if (rule === 'email' && (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) || el.validity.typeMismatch)) return 'メールアドレスは、name@example.com の形で入力してください';
+      if (rule === 'email' && base === 'login' && attempted && deletedEmails.has(emailKey(value))) {
+        return 'アカウントが見つかりません。新規登録してください';
+      }
       if (rule === 'year' && (!/^\d{4}$/.test(value) || Number(value) < 1900 || Number(value) > year)) return '建築年は、1900〜' + year + '年の4桁の数字で入力してください';
       if (rule === 'digits' && !/^\d+$/.test(value)) return label + 'は、半角の数字だけで入力してください';
       if (rule === 'passwordConfirm' && el.value !== inputs[1].value) return '確認用のパスワードは、上と同じものを入力してください';
       return '';
     };
     const touched = new Set(fields.filter(field => field.el.value.trim()).map(field => field.el));
-    let attempted = false;
     const validate = (focus = false) => {
       const invalid = [];
       fields.forEach(field => {
@@ -517,6 +523,8 @@
   }
 
   function deleteAccount() {
+    if (accountEmail) deletedEmails.add(accountEmail);
+    accountEmail = '';
     profileRegistered = false;
     records.length = 0;
     clearCurrentProperty();
@@ -1751,10 +1759,16 @@
         routeControl('はじめる（新規登録）', 'register');
         routeControl('ログインはこちら', 'login'); break;
       case 'login':
-        routeControl('ログイン', 'auth-callback');
+        routeControl('ログイン', 'auth-callback').addEventListener('click', () => {
+          accountEmail = emailKey(app.querySelector('[name="email"]').value);
+        });
         routeControl('新規登録はこちら', 'register'); break;
       case 'register':
-        routeControl('次へ', 'auth-callback').addEventListener('click', () => { profileRegistered = false; });
+        routeControl('次へ', 'auth-callback').addEventListener('click', () => {
+          accountEmail = emailKey(app.querySelector('[name="email"]').value);
+          deletedEmails.delete(accountEmail);
+          profileRegistered = false;
+        });
         routeControl('ログインはこちら', 'login'); break;
       case 'profile':
         routeControl('登録して始める', 'properties').addEventListener('click', event => {
