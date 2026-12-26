@@ -97,6 +97,7 @@ templates.push(clone('<template id="screen-hearing"',
    ['data-title="S05 ヒアリング"', 'data-title="ヒアリングの回答を確認"']]));
 
 templates.push(readText(path.join(HERE, 'property-register.html')).trim());
+templates.push(readText(path.join(HERE, 'auth-callback.html')).trim());
 
 const css = readText(path.join(HERE, 'style.css'));
 let js = readText(path.join(HERE, 'app.js'));

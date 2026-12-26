@@ -1160,3 +1160,18 @@ article.history-card { flex-wrap: wrap; }
 @media (width < 360px) {
   .account-delete-actions:not([role="status"]) { flex-direction: column; align-items: stretch; }
 }
+
+/* 認証コールバック */
+body:has(#app > .screen--auth-callback) .site-header { display: none; }
+#app > .screen--auth-callback {
+  position: relative; display: grid; place-items: center;
+  min-height: 100dvh !important; padding: 80px 16px; background: #fff;
+}
+.screen--auth-callback > .brand-lockup {
+  position: absolute; top: 24px; width: 156px; height: auto;
+}
+#app .screen--auth-callback .screen-content {
+  display: grid; gap: 24px; width: 100%; max-width: 400px; padding: 0 !important; text-align: center;
+}
+.screen--auth-callback p { margin: 0; }
+.screen--auth-callback .button-spinner { display: block; margin: 0 auto 16px; color: #0c447c; }

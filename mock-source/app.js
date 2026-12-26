@@ -17,6 +17,8 @@
     ['亡くなった方のまま', '自分（相続人）に変えた', 'わからない']];
   const answers = {};
   const applicant = { name: '山田 花子', kana: '', postalCode: '', address: '〇〇市 △△町 1-2-3', phone: '090-0000-0000' };
+  // The mock starts with an existing applicant for the login flow.
+  let profileRegistered = Boolean(applicant.name);
   const applicantFields = [
     { key: 'name', label: '氏名' },
     { key: 'kana', label: 'フリガナ' },
@@ -55,6 +57,7 @@
     app.querySelectorAll('.account-field input').forEach(input => {
       applicant[input.name] = input.value;
     });
+    profileRegistered = true;
     records.forEach(touchRecord);
   }
   const makeRecord = (id, name) => ({ id, name, updatedAt: new Date().toISOString(), completed: false, applicationCreated: false, propertyCreated: false, drafts: {}, generated: [], shared: { availableFrom: '2027年3月ごろ', note: '築40年の木造住宅です。いまは誰も住んでいなくて、荷物が少し残っています。' }, info: ['', '売却', '相続人'], answers: {}, fields: new Map() });
@@ -325,7 +328,7 @@
         confirmation.type = 'password'; confirmation.name = 'passwordConfirm';
         add(confirmation, '確認用のパスワード', true, 'passwordConfirm');
       }
-      isProceed = target => target.dataset.route === (base === 'login' ? 'properties' : 'profile');
+      isProceed = target => target.dataset.route === 'auth-callback';
     } else if (base === 'property-register') {
       screen.querySelectorAll('input[name], select').forEach(el => {
         add(el, el.labels[0].firstElementChild.textContent, el.required, el.dataset.rule);
@@ -514,6 +517,7 @@
   }
 
   function deleteAccount() {
+    profileRegistered = false;
     records.length = 0;
     clearCurrentProperty();
     applicantFields.forEach(({ key }) => { applicant[key] = ''; });
@@ -1362,6 +1366,7 @@
 
   function configureFeatures(base, entry) {
     const record = workingRecord();
+    if (base === 'auth-callback') return renderAuthCallback();
     if (base === 'document-history' || base === 'history-preview') {
       renderDocumentHistory(record, entry);
       return;
@@ -1717,19 +1722,40 @@
     });
   }
 
+  function renderAuthCallback() {
+    const screen = app.firstElementChild;
+    screen.prepend(document.querySelector('.site-brand .brand-lockup').cloneNode(true));
+    const message = screen.querySelector('[role="status"]');
+    const params = new URLSearchParams(currentRoute.split('?')[1]);
+    if (params.get('error') === '1') {
+      message.textContent = 'ログインできませんでした。もう一度お試しください';
+      const back = document.createElement('button');
+      back.className = 'primary-button';
+      back.textContent = 'トップに戻る';
+      back.dataset.route = 'top';
+      message.after(back);
+      return;
+    }
+    const spinner = lineIcon('spinner', 32);
+    spinner.classList.add('button-spinner');
+    message.prepend(spinner);
+    motionLater(() => {
+      enteringHome = profileRegistered;
+      location.replace(profileRegistered ? '#properties' : '#profile');
+    }, 800);
+  }
+
   function configureScreen() {
     switch (currentRoute) {
       case 'top':
         routeControl('はじめる（新規登録）', 'register');
         routeControl('ログインはこちら', 'login'); break;
       case 'login':
-        routeControl('ログイン', 'properties').addEventListener('click', event => {
-          event.preventDefault(); event.stopPropagation();
-          submitWithFeedback(event.currentTarget, 600, 'ログインしています', () => { enteringHome = true; go('properties'); });
-        });
+        routeControl('ログイン', 'auth-callback');
         routeControl('新規登録はこちら', 'register'); break;
       case 'register':
-        routeControl('次へ', 'profile'); routeControl('ログインはこちら', 'login'); break;
+        routeControl('次へ', 'auth-callback').addEventListener('click', () => { profileRegistered = false; });
+        routeControl('ログインはこちら', 'login'); break;
       case 'profile':
         routeControl('登録して始める', 'properties').addEventListener('click', event => {
           event.preventDefault(); event.stopPropagation();
@@ -1843,6 +1869,7 @@
     currentRoute = location.hash.slice(1) || 'top';
     if (currentRoute === 'hearing') currentRoute = 'hearing/inheritance';
     let base = currentRoute === 'hearing/confirm' ? 'hearing-confirm' : currentRoute.startsWith('hearing/') ? 'hearing' : currentRoute.startsWith('document-guide/') ? 'document-guide' : ['consultation/result', 'consultation/property'].includes(currentRoute) ? 'consultation' : currentRoute;
+    if (currentRoute.startsWith('auth-callback?')) base = 'auth-callback';
     if (currentRoute === 'property-edit') base = 'property-register';
     if (base === 'confirmed-answers' && !workingRecord().confirmedAnswers) {
       currentRoute = base = activeRecord ? 'property' : 'properties';
@@ -1861,7 +1888,7 @@
     }
     if (hearingEdit && (hearingEdit.route !== currentRoute || hearingEdit.recordId !== workingRecord().id)) hearingEdit = null;
     document.querySelectorAll('dialog').forEach(el => el.remove());
-    const authenticated = !['top', 'login', 'register', 'profile'].includes(base);
+    const authenticated = !['top', 'login', 'register', 'auth-callback', 'profile'].includes(base);
     document.body.classList.toggle('is-authenticated', authenticated);
     document.body.classList.toggle('is-top', base === 'top');
     document.querySelector('.site-sidebar').hidden = !authenticated;
