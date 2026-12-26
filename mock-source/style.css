@@ -1140,3 +1140,23 @@ article.history-card { flex-wrap: wrap; }
 @media (hover: hover) {
   #app :is(.screen .document-history-link, .screen a.history-card, .screen .draft-actions > *, .draft-delete-dialog button, :is(.screen--document-history, .screen--history-preview) .property-back):hover { background: #e6f1fb !important; }
 }
+
+/* アカウント削除 */
+#app .screen--mypage .account-delete-link {
+  align-self: center; margin-top: 24px; min-height: 44px; padding: 8px;
+  border: 0; background: transparent; color: #c50000; font-size: 14px; font-weight: 400;
+}
+.account-delete-link:is(:hover, :focus-visible) { text-decoration: underline !important; }
+.account-delete-dialog h2 { margin-bottom: 16px; color: #1a1a1a; }
+.account-delete-dialog ul { margin: 0; padding-inline-start: 24px; line-height: 1.6; }
+.account-delete-dialog p { margin: 16px 0 24px; }
+.account-delete-actions {
+  display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px;
+}
+#app .account-delete-actions button {
+  flex: 1; min-height: 48px; padding: 10px 8px !important; white-space: nowrap;
+}
+.account-delete-actions .danger-button { border: 0; }
+@media (width < 360px) {
+  .account-delete-actions:not([role="status"]) { flex-direction: column; align-items: stretch; }
+}

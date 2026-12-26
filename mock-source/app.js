@@ -504,6 +504,71 @@
     Object.keys(answers).forEach(key => delete answers[key]);
     Object.assign(answers, record.answers);
   }
+  function clearCurrentProperty() {
+    activeRecord = null;
+    detachedRecord = makeRecord('empty', '');
+    detachedRecord.shared = { availableFrom: '', note: '' };
+    detachedRecord.info = ['', '', ''];
+    fieldsByRoute.clear();
+    Object.keys(answers).forEach(key => delete answers[key]);
+  }
+
+  function deleteAccount() {
+    records.length = 0;
+    clearCurrentProperty();
+    applicantFields.forEach(({ key }) => { applicant[key] = ''; });
+    hearingEdit = acquiredFeedback = null;
+    showMypageSaved = enteringHome = false;
+  }
+
+  function confirmAccountDeletion(trigger) {
+    const dialog = document.createElement('dialog');
+    dialog.className = 'account-delete-dialog';
+    dialog.setAttribute('aria-labelledby', 'account-delete-title');
+    dialog.setAttribute('aria-describedby', 'account-delete-items account-delete-warning');
+    dialog.innerHTML = `
+      <h2 id="account-delete-title">アカウントを削除しますか</h2>
+      <ul id="account-delete-items">
+        <li>登録した物件</li>
+        <li>ヒアリングの回答</li>
+        <li>生成した書類</li>
+        <li>下書き</li>
+      </ul>
+      <p id="account-delete-warning">削除すると元に戻せません</p>
+      <div class="account-delete-actions">
+        <button type="button" class="secondary-button" autofocus>キャンセル</button>
+        <button type="button" class="danger-button">削除する</button>
+      </div>`;
+    const actions = dialog.querySelector('.account-delete-actions');
+    const [cancel, remove] = actions.querySelectorAll('button');
+    let deleting = false;
+    cancel.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('cancel', event => {
+      if (deleting) event.preventDefault();
+    });
+    dialog.addEventListener('click', event => {
+      if (deleting || event.target !== dialog) return;
+      const rect = dialog.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right ||
+          event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+      dialog.remove();
+      if (!deleting && trigger.isConnected) trigger.focus({ preventScroll: true });
+    });
+    remove.addEventListener('click', () => {
+      deleting = true;
+      const spinner = lineIcon('spinner', 18);
+      spinner.classList.add('button-spinner');
+      actions.setAttribute('role', 'status');
+      actions.replaceChildren(spinner, '削除しています');
+      deleteAccount();
+      motionLater(() => { dialog.close(); go('top'); }, 800);
+    });
+    app.append(dialog);
+    dialog.showModal();
+  }
+
   function confirmDeletion(record, wrapper, onDelete) {
     const dialog = document.createElement('dialog');
     const heading = document.createElement('h2');
@@ -519,15 +584,7 @@
     cancel.addEventListener('click', () => dialog.close());
     remove.addEventListener('click', () => {
       records.splice(records.indexOf(record), 1);
-      if (activeRecord === record) {
-        activeRecord = null;
-        detachedRecord = makeRecord('empty', '');
-        detachedRecord.shared = { availableFrom: '', note: '' };
-        detachedRecord.info = ['', '', ''];
-        fieldsByRoute.clear();
-        Object.keys(answers).forEach(key => delete answers[key]);
-        Object.assign(answers, detachedRecord.answers);
-      }
+      if (activeRecord === record) clearCurrentProperty();
       wrapper.remove();
       onDelete();
       dialog.close();
@@ -1385,6 +1442,12 @@
         row.append(term, value);
         list.append(row);
       });
+      const removeAccount = document.createElement('button');
+      removeAccount.className = 'account-delete-link';
+      removeAccount.textContent = 'アカウントを削除する';
+      removeAccount.setAttribute('aria-haspopup', 'dialog');
+      removeAccount.addEventListener('click', () => confirmAccountDeletion(removeAccount));
+      app.querySelector('.screen-content').append(removeAccount);
     }
     if (base === 'profile' || base === 'mypage-edit') {
       const fields = app.querySelector('.account-fields');
@@ -1853,7 +1916,7 @@
       el.classList.add('button-like');
       if (!el.matches('.danger-button, .property-add-button') && (el.classList.contains('primary-button') || el.style.backgroundColor === 'rgb(12, 68, 124)')) el.classList.add('hover-primary');
     });
-    app.querySelectorAll('button:not(.primary-button, .hover-primary, .danger-button, .property-add-button, .property-menu-toggle, .property-delete, .property-rename, .document-info-button, .answer-option, .concern-action, .attention-text), .detail-secondary, .top-web-secondary').forEach(el => {
+    app.querySelectorAll('button:not(.primary-button, .hover-primary, .danger-button, .account-delete-link, .property-add-button, .property-menu-toggle, .property-delete, .property-rename, .document-info-button, .answer-option, .concern-action, .attention-text), .detail-secondary, .top-web-secondary').forEach(el => {
       if (!el.closest('.property-options')) el.classList.add('secondary-button');
     });
     finishStandardPresentation(base);
