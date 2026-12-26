@@ -346,7 +346,7 @@ dialog p { line-height: 1.8; }
   .top-web-example-grid figure { display: flex; flex-direction: column; justify-content: flex-end; min-height: 120px; margin: 0; padding: 12px; border: 1px solid #d9d9d9; border-radius: 12px; background: #f2f2f2; color: #595959; font-size: 14px; }
   .top-web-example-grid img:not([hidden]) { display: block; max-width: 100%; height: auto; margin-bottom: 8px; border-radius: 12px; }
   .screen--login .screen-content, .screen--register .screen-content, .screen--profile .screen-content, .screen--mypage .screen-content, .screen--mypage-edit .screen-content { max-width: 656px; }
-  .app-shell:has(#app > :is(.screen--properties, .screen--property, .screen--documents, .screen--mypage)) { background: #f2f2f2; }
+  .app-shell:has(#app > :is(.screen--properties, .screen--property, .screen--documents, .screen--mypage, .screen--document-history)) { background: #f2f2f2; }
   #app .screen--property .detail-next-card { border: 1px solid #d9d9d9; background: #fff; }
   .screen--documents .document-readiness { background: #fff; }
   .screen--properties .screen-content, .screen--documents .screen-content, .screen--properties .properties-header > div { width: min(1080px, 100% - 24px); max-width: 1080px; margin-inline: auto; }
@@ -919,7 +919,7 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
   body:has(#app > .screen:not(.screen--top, .screen--login, .screen--register)) .site-header { display: none; }
   #app > .screen { background: #fff !important; }
 }
-#app > :is(.screen--properties, .screen--property, .screen--documents, .screen--mypage) { background: #f2f2f2 !important; }
+#app > :is(.screen--properties, .screen--property, .screen--documents, .screen--mypage, .screen--document-history) { background: #f2f2f2 !important; }
 .screen--properties .properties-header { background: transparent !important; }
 .screen--properties .properties-empty-state { padding-inline: 16px; background: #fff; border: 1px solid #d9d9d9; border-radius: 12px; }
 @media (width < 900px) {
@@ -1074,11 +1074,11 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
 
 /* 物件登録・物件情報編集・確定済み回答 */
 .detail-info-card .detail-view-answers { margin: 16px; }
-.screen--confirmed-answers .registration-intro p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+:is(.screen--confirmed-answers, .screen--document-history, .screen--history-preview) .registration-intro p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .screen--confirmed-answers .hearing-confirm-row { grid-template-columns: minmax(0, 1fr); row-gap: 4px; }
 .screen--confirmed-answers .hearing-confirm-row dd { font-weight: 700; }
-.app-shell:has(.screen--property-edit, .screen--confirmed-answers) .sidebar-brand { display: none; }
-#app :is(.screen--property-register, .screen--confirmed-answers) .property-header {
+.app-shell:has(.screen--property-edit, .screen--confirmed-answers, .screen--document-history, .screen--history-preview) .sidebar-brand { display: none; }
+#app :is(.screen--property-register, .screen--confirmed-answers, .screen--document-history, .screen--history-preview) .property-header {
   display: flex; align-items: center; gap: 16px;
   height: 48px !important; min-height: 48px; padding-block: 0 !important;
   border-bottom: 1px solid #d9d9d9;
@@ -1086,7 +1086,7 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
 .registration-intro { margin: 6px 0 8px; }
 .registration-intro h1 { margin: 0 0 4px; }
 .registration-intro p { margin: 0; color: #595959; }
-#app :is(.screen--property-register, .screen--confirmed-answers) .screen-content {
+#app :is(.screen--property-register, .screen--confirmed-answers, .screen--document-history, .screen--history-preview) .screen-content {
   display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px;
   width: 100%; max-width: 600px; margin-inline: auto; padding: 32px 16px 0 !important;
 }
@@ -1102,6 +1102,41 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
 }
 #app .screen--property-register .primary-button:active { background: #09366a !important; }
 @media (width >= 900px) {
-  .is-authenticated #app :is(.screen--property-register, .screen--confirmed-answers) .property-header { padding-inline: 16px !important; }
-  #app :is(.screen--property-register, .screen--confirmed-answers) .screen-content { padding-top: 40px !important; }
+  .is-authenticated #app :is(.screen--property-register, .screen--confirmed-answers, .screen--document-history, .screen--history-preview) .property-header { padding-inline: 16px !important; }
+  #app :is(.screen--property-register, .screen--confirmed-answers, .screen--document-history, .screen--history-preview) .screen-content { padding-top: 40px !important; }
+}
+
+/* 生成書類履歴 */
+.document-history-link { margin: 16px; }
+#app .screen--document-history .property-header { background: #fff; }
+.history-empty { margin: 0; color: #595959; }
+.history-group { display: grid; gap: 12px; min-width: 0; }
+.history-group h2 { margin: 0; color: #1a1a1a; font-size: 16px; }
+.history-card {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-width: 0; padding: 16px; border: 1px solid #d9d9d9; border-radius: 12px; background: #fff;
+}
+article.history-card { flex-wrap: wrap; }
+.history-copy { min-width: 0; color: #1a1a1a; overflow-wrap: anywhere; }
+.history-copy time { display: block; margin-top: 4px; font-size: 14px; color: #595959; }
+.history-card .status-label { width: calc(4em + 32px); justify-content: center; }
+.draft-actions { display: flex; gap: 8px; }
+#app .draft-actions > *, .draft-delete-dialog button {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; min-width: 44px;
+  padding: 8px 16px; border: 1px solid #d9d9d9; border-radius: 8px;
+  background: #fff; font: inherit; font-weight: 700; cursor: pointer;
+}
+#app .draft-delete { color: #c50000 !important; }
+.draft-delete-dialog button + button { margin-left: 8px; }
+@media (width < 900px) {
+  .history-group h2 { font-size: 13px; }
+  .history-card .status-label { width: calc(4em + 20px); }
+}
+@media (hover: none) {
+  #app .screen :is(.document-history-link, .draft-delete):hover:not(:active),
+  #app .draft-delete-dialog button:hover:not(:active) { background: #fff !important; }
+}
+#app :is(.screen .document-history-link, .screen a.history-card, .screen .draft-actions > *, .draft-delete-dialog button, :is(.screen--document-history, .screen--history-preview) .property-back):active { background: #e6f1fb !important; }
+@media (hover: hover) {
+  #app :is(.screen .document-history-link, .screen a.history-card, .screen .draft-actions > *, .draft-delete-dialog button, :is(.screen--document-history, .screen--history-preview) .property-back):hover { background: #e6f1fb !important; }
 }

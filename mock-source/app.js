@@ -57,7 +57,7 @@
     });
     records.forEach(touchRecord);
   }
-  const makeRecord = (id, name) => ({ id, name, updatedAt: new Date().toISOString(), completed: false, applicationCreated: false, propertyCreated: false, shared: { availableFrom: '2027年3月ごろ', note: '築40年の木造住宅です。いまは誰も住んでいなくて、荷物が少し残っています。' }, info: ['', '売却', '相続人'], answers: {}, fields: new Map() });
+  const makeRecord = (id, name) => ({ id, name, updatedAt: new Date().toISOString(), completed: false, applicationCreated: false, propertyCreated: false, drafts: {}, generated: [], shared: { availableFrom: '2027年3月ごろ', note: '築40年の木造住宅です。いまは誰も住んでいなくて、荷物が少し残っています。' }, info: ['', '売却', '相続人'], answers: {}, fields: new Map() });
   const records = [];
   let activeRecord = null;
   let nextRecordId = 1;
@@ -758,7 +758,9 @@
     row(metrics, '必要な書類', progress.total + '件（そろった書類 ' + progress.count + '件）', 'documents', '見る', 'チェックリストを見る', '', canViewDocuments);
     row(metrics, '作成した書類', [record.applicationCreated, record.propertyCreated].filter(Boolean).length + '件', 'documents', '見る', '作成した書類を見る', 'detail-created-count', canViewDocuments);
     row(metrics, '確認事項', count + '件', 'result', '見る', '結果を見る', 'detail-concern-count', done);
-    documents.append(metrics);
+    const historyLink = el('a', 'document-history-link secondary-button', '生成書類履歴');
+    historyLink.href = '#document-history';
+    documents.append(metrics, historyLink);
 
     const consultation = section('相談先', 'detail-consultation');
     const consultationLink = el('a', 'detail-secondary secondary-button detail-consultation-link', 'この物件の相談先を見る'); consultationLink.href = '#consultation/property'; consultation.append(consultationLink);
@@ -804,6 +806,151 @@
     next.append(element('span', '', '次にやること：' + action.text), arrow);
     body.append(main, next); card.append(body); return card;
   }
+  const documentNames = {
+    'create-document': documentExplanations[0].name,
+    'property-info': documentExplanations[1].name
+  };
+  let nextHistoryId = 1;
+  const historyDate = new Intl.DateTimeFormat('ja-JP', {
+    timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', second: '2-digit'
+  });
+
+  // The forms already save directly to the record. Keep the previous values
+  // of edited fields so discarding a draft preserves unrelated property data.
+  function trackDocumentDraft(record, route) {
+    const screen = app.firstElementChild;
+    const initial = { details: { ...record.details }, shared: { ...record.shared }, repairEdited: record.repairEdited };
+    const save = (group, key) => {
+      const draft = record.drafts[route] ??= { changes: new Map() };
+      draft.savedAt = new Date();
+      const field = group + '.' + key;
+      const before = group ? initial[group][key] : initial[key];
+      const value = group ? record[group][key] : record[key];
+      const change = draft.changes.get(field) || { group, key, before };
+      change.value = value;
+      draft.changes.set(field, change);
+    };
+    const saveInput = event => {
+      const input = event.target;
+      if (!input.name) return;
+      if (input.name === 'note' || input.name === 'notes') {
+        const draft = record.drafts[route] ??= { changes: new Map() };
+        // Both documents use the same note. Keep each draft's own edit for resuming.
+        const existing = Object.values(record.drafts).find(item => item.note);
+        draft.note = {
+          before: existing?.note.before ?? { note: initial.shared.note, noteEdited: initial.shared.noteEdited },
+          value: { note: record.shared.note, noteEdited: true }
+        };
+        draft.savedAt = new Date();
+      } else {
+        save(input.name === 'availableFrom' ? 'shared' : 'details', input.name);
+      }
+    };
+    screen.addEventListener('input', saveInput);
+    screen.addEventListener('change', saveInput);
+    screen.addEventListener('click', event => {
+      const key = event.target.closest('.property-options button')?.closest('[data-field]')?.dataset.field;
+      if (!key) return;
+      save('details', key);
+      if (key === 'repair') save('', 'repairEdited');
+    });
+  }
+
+  function confirmDraftDeletion(record, route) {
+    const dialog = document.createElement('dialog');
+    dialog.className = 'draft-delete-dialog';
+    const heading = document.createElement('h2');
+    heading.id = 'draft-delete-title';
+    heading.textContent = documentNames[route] + 'の下書きを削除しますか？';
+    dialog.setAttribute('aria-labelledby', heading.id);
+    const cancel = document.createElement('button');
+    cancel.textContent = 'キャンセル';
+    const remove = document.createElement('button');
+    remove.textContent = '削除';
+    remove.className = 'draft-delete';
+    cancel.addEventListener('click', () => dialog.close());
+    remove.addEventListener('click', () => {
+      const draft = record.drafts[route];
+      for (const { group, key, before, value } of draft.changes.values()) {
+        const target = group ? record[group] : record;
+        if (target[key] === value) target[key] = before;
+      }
+      delete record.drafts[route];
+      if (draft.note && record.shared.note === draft.note.value.note) {
+        const other = Object.values(record.drafts).find(item => item.note);
+        Object.assign(record.shared, other?.note.value ?? draft.note.before);
+      }
+      dialog.close();
+      render();
+    });
+    dialog.addEventListener('close', () => dialog.remove());
+    dialog.append(heading, cancel, remove);
+    app.append(dialog);
+    dialog.showModal();
+    cancel.focus();
+  }
+
+  function renderDocumentHistory(record, entry) {
+    const body = app.querySelector('.screen-content');
+    const back = app.querySelector('.property-back');
+    back.href = entry ? '#document-history' : '#property';
+    back.textContent = entry ? '生成書類履歴' : '物件詳細';
+    app.querySelector('.property-header').replaceChildren(back);
+    body.replaceChildren();
+    const add = (parent, tag, className, text) => {
+      const node = document.createElement(tag);
+      node.className = className;
+      if (text) node.textContent = text;
+      parent.append(node);
+      return node;
+    };
+    const intro = add(body, 'div', 'registration-intro');
+    add(intro, 'h1', 'common-screen-title', entry ? 'プレビュー' : '生成書類履歴');
+    add(intro, 'p', '', record.name);
+    if (entry) {
+      body.append(entry.sheet.cloneNode(true));
+      return;
+    }
+    const drafts = Object.entries(record.drafts);
+    if (!drafts.length && !record.generated.length) {
+      add(body, 'p', 'history-empty', 'まだ生成した書類はありません');
+      return;
+    }
+    const section = title => {
+      const group = add(body, 'section', 'history-group');
+      add(group, 'h2', '', title);
+      return group;
+    };
+    const card = (parent, tag, route, date) => {
+      const item = add(parent, tag, 'history-card');
+      const copy = add(item, 'div', 'history-copy');
+      add(copy, 'strong', '', documentNames[route]);
+      add(copy, 'time', '', historyDate.format(date)).dateTime = date.toISOString();
+      return item;
+    };
+    if (drafts.length) {
+      const saved = section('保存中の下書き');
+      for (const [route, draft] of drafts) {
+        const item = card(saved, 'article', route, draft.savedAt);
+        const actions = add(item, 'div', 'draft-actions');
+        const resume = add(actions, 'a', 'draft-resume', '再開する');
+        resume.href = '#' + route;
+        resume.addEventListener('click', () => {
+          if (draft.note) Object.assign(record.shared, draft.note.value);
+        });
+        const remove = add(actions, 'button', 'draft-delete', '削除');
+        remove.addEventListener('click', () => confirmDraftDeletion(record, route));
+      }
+    }
+    const generated = section('生成した書類');
+    for (const item of record.generated) {
+      const link = card(generated, 'a', item.route, item.createdAt);
+      link.href = '#document-history/' + item.id;
+      add(link, 'span', 'status-label status-complete', '作成済み');
+    }
+  }
+
   function renderPropertyInfo(record) {
     const body = app.querySelector('.screen-content'); body.replaceChildren();
     const heading = document.createElement('h1'); heading.className = 'question-title'; heading.textContent = '物件情報の入力';
@@ -1156,8 +1303,12 @@
     target.scrollIntoView({ block: 'center' });
   }
 
-  function configureFeatures(base) {
+  function configureFeatures(base, entry) {
     const record = workingRecord();
+    if (base === 'document-history' || base === 'history-preview') {
+      renderDocumentHistory(record, entry);
+      return;
+    }
     if (base === 'hearing-confirm' || base === 'confirmed-answers') renderHearingConfirm(record, base === 'confirmed-answers');
     if (base === 'analyzing') {
       renderProcessingSteps(app.querySelector('.screen-content'), {
@@ -1375,6 +1526,7 @@
     if (base === 'property-info') {
       renderPropertyInfo(record);
     }
+    if (base === 'create-document' || base === 'property-info') trackDocumentDraft(record, base);
     if (base === 'preview' || base === 'property-preview') {
       const property = base === 'property-preview';
       const sheet = app.querySelector('.application-sheet');
@@ -1469,7 +1621,14 @@
       create.addEventListener('click', event => {
         event.preventDefault(); event.stopPropagation();
         if (create.disabled || !create.isConnected) return;
+        const route = property ? 'property-info' : 'create-document';
+        const snapshot = sheet.cloneNode(true);
         renderDocumentGeneration(() => {
+          record.generated.unshift({ id: nextHistoryId++, route, createdAt: new Date(), sheet: snapshot });
+          delete record.drafts[route];
+          for (const draft of Object.values(record.drafts)) {
+            if (draft.note) draft.note.before = { note: record.shared.note, noteEdited: record.shared.noteEdited };
+          }
           if (property) record.propertyCreated = true; else record.applicationCreated = true;
           record.lastCreatedDocument = property ? 'property' : 'application';
           touchRecord(record); go('complete');
@@ -1626,7 +1785,13 @@
       currentRoute = base = activeRecord ? 'property' : 'properties';
       history.replaceState(null, '', '#' + base);
     }
-    let template = document.getElementById('screen-' + (base === 'confirmed-answers' ? 'hearing-confirm' : base));
+    let entry;
+    if (currentRoute.startsWith('document-history/')) {
+      entry = workingRecord().generated.find(item => currentRoute === 'document-history/' + item.id);
+      base = entry ? 'history-preview' : 'document-history';
+    }
+    const propertyPage = ['confirmed-answers', 'document-history', 'history-preview'].includes(base);
+    let template = document.getElementById('screen-' + (propertyPage ? 'hearing-confirm' : base));
     if (!template || (base === 'hearing' && !steps.includes(currentRoute.split('/')[1])) || (base === 'document-guide' && !documentGuides.has(currentRoute))) {
       currentRoute = 'top'; base = 'top'; template = document.getElementById('screen-top');
       history.replaceState(null, '', '#top');
@@ -1674,8 +1839,8 @@
     }
     if (base === 'hearing') renderHearing(steps.indexOf(currentRoute.split('/')[1]));
     else { configureScreen(); restoreFields(); }
-    configureFeatures(base);
-    if (authenticated && base !== 'property-register' && base !== 'confirmed-answers' && !screen.querySelector('.property-navigation')) {
+    configureFeatures(base, entry);
+    if (authenticated && base !== 'property-register' && !propertyPage && !screen.querySelector('.property-navigation')) {
       const nav = document.getElementById('screen-properties').content.querySelector('.property-navigation').cloneNode(true);
       configurePropertyNavigation(nav); screen.append(nav);
     }
@@ -1693,7 +1858,7 @@
     });
     finishStandardPresentation(base);
     configureFormValidation(base);
-    document.title = (base === 'hearing' ? 'ヒアリング：' + labels[steps.indexOf(currentRoute.split('/')[1])] : base === 'document-guide' ? documentGuides.get(currentRoute).name + 'の取り方' : ['property-register', 'confirmed-answers'].includes(base) ? screen.querySelector('h1').textContent : template.dataset.title.replace(/^S\S+\s/, '')) + ' | Akiya Compass';
+    document.title = (base === 'hearing' ? 'ヒアリング：' + labels[steps.indexOf(currentRoute.split('/')[1])] : base === 'document-guide' ? documentGuides.get(currentRoute).name + 'の取り方' : base === 'property-register' || propertyPage ? screen.querySelector('h1').textContent : template.dataset.title.replace(/^S\S+\s/, '')) + ' | Akiya Compass';
     window.scrollTo(0, 0);
     app.focus({ preventScroll: true });
   }
