@@ -137,16 +137,44 @@
       note: '証明書の請求だけなら、マイナンバーカードや電子証明書はいりません。サイトの『初めての方へ』で電子証明書の準備が案内されますが、それは登記申請をする人のためのものです。',
       onlineSteps: onlineClaimSteps('直接入力の場合は、土地は所在と地番、建物は所在と家屋番号を入力する。管轄登記所は「登記所を選択する」から選ぶ。証明書の種類は「登記事項証明書」、請求の対象は「全部事項」を選ぶ', '地番・家屋番号'),
       onlineHours: '使える時間は、平日は午前8時30分から午後11時まで、休日は午前8時30分から午後6時までです（12月29日から1月3日を除く）' }],
-    ['document-guide/tax', { requestInfo: 'property', name: '固定資産税の証明', index: 1, received: '物件の住所と、滞納の表示がないか見てください', where: '市役所の窓口', steps: ['窓口で請求する', '受け取る', '手元にそろったら、下の「取得した」を押す'], needed: 'この物件の固定資産税の証明', neededNote: '本人確認書類と相続関係が分かる戸籍が必要です。代理の場合は委任状も必要です。', methods: ['市役所の税務担当窓口で請求する'] }],
-    ['document-guide/identity', { name: '本人確認書類', index: 2, received: 'コピーが読み取れる明るさか見てください', where: '市役所の窓口、またはコンビニ交付（マイナンバーカードがある場合）', steps: ['免許証やマイナンバーカードを用意する', 'コピーを取る', '手元にそろったら、下の「取得した」を押す'], needed: '申請者の本人確認書類', methods: ['手元の本人確認書類を用意する。再発行が必要な場合は、発行元の窓口で確認する'] }],
+    ['document-guide/tax', { requestInfo: 'property', name: '固定資産税の証明', index: 1, received: '物件の住所と、滞納の表示がないか見てください', where: '市役所の窓口',
+      supplies: [['id-card', '本人確認書類'], ['people', '相続関係が分かる戸籍'], ['pen', '委任状（代理の場合）']],
+      cardSteps: [
+        ['building', '窓口で請求する', '市役所の税務担当窓口で請求します'],
+        ['document', '証明書を受け取る', 'この物件の固定資産税の証明を受け取ります']
+      ]
+    }],
+    ['document-guide/identity', { name: '本人確認書類', index: 2, received: 'コピーが読み取れる明るさか見てください', where: '市役所の窓口、またはコンビニ交付（マイナンバーカードがある場合）',
+      supplies: [['id-card', '申請者の免許証やマイナンバーカード']],
+      cardSteps: [
+        ['id-card', '本人確認書類を用意する', '再発行は発行元の窓口に確認します'],
+        ['print', 'コピーを取る', '文字が読み取れる明るさでコピーします']
+      ]
+    }],
     ['document-guide/map', { requestInfo: 'property', name: '公図・測量図', index: 3, received: '物件の場所と形が合っているか見てください', where: '法務局の窓口、またはオンライン', steps: ['請求する', '受け取る', '手元にそろったら、下の「取得した」を押す'], needed: 'この物件の公図・測量図', neededNote: '土地の地番が必要です（分からなければ法務局で調べられます）。オンラインの登録には、受け取れるメールアドレスも必要です。', methods: ['オンラインで請求する（郵送で届きます）', '法務局の窓口で請求する'], official: onlineClaimUrl, fee: '手数料の目安：オンライン請求・郵送は1件470円',
       note: '測量図は、土地によっては無い場合があります。見つからないときは、提出先の自治体に相談してください',
       conditions: '公図は土地の位置関係を見るための参考図です。正確な境界や面積を示すものではありません',
       onlineSteps: onlineClaimSteps('直接入力の場合は、土地の所在と地番を入力する。管轄登記所は「登記所を選択する」から選ぶ。証明書の種類で「地図・図面証明書」を選ぶ', '地番'),
       onlineHours: '使える時間は、平日は午前8時30分から午後11時まで、休日は午前8時30分から午後6時までです（12月29日から1月3日を除く）' }],
-    ['document-guide/inheritance', { requestInfo: 'applicant', name: '相続の確認書類', index: 4, received: '亡くなった方から相続人までのつながりが、途切れていないか見てください', where: '市役所の窓口（戸籍の請求）', steps: ['窓口で戸籍を請求する', '受け取る', '手元にそろったら、下の「取得した」を押す'], needed: '亡くなった方の出生から死亡までの戸籍と、相続人全員の現在の戸籍です。あわせて、請求する方の本人確認書類（免許証など）が必要です', methods: ['市役所の戸籍担当窓口で請求する'], note: '2024年3月からは、本籍地でなくても最寄りの市役所で取れます（広域交付）', conditions: '広域交付には請求できる人・戸籍の範囲に条件があります。別戸籍の兄弟姉妹などは対象外のため、窓口で確認してください。' }]
+    ['document-guide/inheritance', { requestInfo: 'applicant', name: '相続の確認書類', index: 4, received: '亡くなった方から相続人までのつながりが、途切れていないか見てください', where: '市役所の窓口（戸籍の請求）',
+      supplies: [['id-card', '請求する方の本人確認書類（免許証など）']],
+      cardSteps: [
+        ['building', '戸籍を請求する', '市役所の戸籍担当窓口で請求します'],
+        ['document', '亡くなった方の戸籍を取る', '出生から死亡までの戸籍をそろえます'],
+        ['people', '相続人の戸籍を取る', '相続人全員の現在の戸籍をそろえます']
+      ], note: '2024年3月からは、本籍地でなくても最寄りの市役所で取れます（広域交付）', conditions: '広域交付には請求できる人・戸籍の範囲に条件があります。別戸籍の兄弟姉妹などは対象外のため、窓口で確認してください。'
+    }]
   ]);
-  documentGuides.set('document-guide/division', { name: '遺産分割協議書', index: 5, where: '相続人全員で話し合って作ります（作り方が分からなければ司法書士に相談します）', methods: ['すでに手元にある場合は、全員の署名と実印があるか確認する', 'ない場合は、相続人全員で話し合い、内容を書面にする'], needed: '相続人全員の実印と印鑑証明書、誰が相続人か分かる戸籍などの資料、手元にある相続の書類', steps: ['手元に書類があるか確認する', 'ない場合は、相続人全員で話し合って用意する', '手元にそろったら、下の「取得した」を押す'], received: '相続人全員の署名と実印があり、話し合いの内容と合っているか確認してください' });
+  documentGuides.set('document-guide/division', { name: '遺産分割協議書', index: 5, where: '相続人全員で話し合って作ります（作り方が分からなければ司法書士に相談します）',
+    supplies: [
+      ['stamp', '相続人全員の実印'], ['document', '相続人全員の印鑑証明書'],
+      ['people', '相続人が分かる戸籍などの資料'], ['document', '手元にある相続の書類']
+    ],
+    cardSteps: [
+      ['document', '手元の協議書を確認する', 'あれば相続人全員の署名と実印を確認します'],
+      ['pen', 'なければ協議書を作る', '相続人全員で話し合い、内容を書面にします']
+    ],
+    received: '相続人全員の署名と実印があり、話し合いの内容と合っているか確認してください' });
   let currentRoute = '';
   const motionTimers = new Set(), motionFinishes = new Set();
   let enteringHome = false, acquiredFeedback = null;
@@ -1283,42 +1311,63 @@
     }
     add('h2', 'どこで', 'detail-heading');
     add('p', guide.where, 'guide-where');
-    add('h2', '取り方', 'detail-heading');
-    const methods = document.createElement('ol'); methods.className = 'guide-methods'; body.append(methods);
-    guide.methods.forEach((method, index) => {
-      const item = add('li', method, '', methods);
-      if (index === 0 && guide.official) { const link = add('a', '公式サイトで請求する', 'guide-official-link icon-link', item); link.append(lineIcon('chevron')); link.href = guide.official; link.target = '_blank'; link.rel = 'noopener noreferrer'; }
-    });
-    if (guide.fee) add('p', guide.fee, 'document-submission');
-    if (guide.onlineSteps) {
-      const online = add('section', '', 'guide-online');
-      add('h2', '公式サイトでの請求の仕方', 'detail-heading', online);
-      const list = add('ol', '', 'guide-online-steps', online);
-      guide.onlineSteps.forEach(({ text, figure, figures }) => {
-        const item = add('li', text, '', list);
-        (figures || (figure ? [figure] : [])).forEach(figure => {
-          const frame = add('figure', '', 'guide-online-figure', item);
-          const image = document.createElement('img');
-          image.alt = '';
-          image.hidden = true;
-          frame.append(image);
-          add('figcaption', figure.caption, '', frame);
-          const fallback = guide.index === 0 && figure.file === 'guide-online-2.png'
-            ? '所在地・地番・家屋番号を入力する画面' : figure.caption;
-          add('p', fallback, 'guide-online-placeholder', item);
-          loadOptionalImage(image, guideImageSources[figure.file] || 'assets/' + figure.file, frame);
-        });
+    if (guide.cardSteps) {
+      const addCard = (list, icon, label, description) => {
+        const card = add('li', '', 'guide-card', list);
+        const image = document.createElement('img');
+        image.alt = '';
+        image.src = guideImageSources[icon + '.svg'];
+        add('span', '', 'guide-card-icon', card).append(image);
+        add('strong', label, '', card);
+        if (description) add('span', description, 'guide-card-description', card);
+      };
+      add('h2', '必要なもの', 'detail-heading');
+      const supplies = add('ul', '', 'guide-supplies', body);
+      guide.supplies.forEach(item => addCard(supplies, ...item));
+      if (guide.note) add('p', guide.note);
+      if (guide.conditions) add('p', guide.conditions, 'document-submission');
+      add('h2', '手順', 'detail-heading');
+      const steps = add('ol', '', 'guide-card-steps', body);
+      guide.cardSteps.forEach(step => addCard(steps, ...step));
+      addCard(steps, 'check', '取得済みにする', 'そろったら下の「取得した」を押します');
+    } else {
+      add('h2', '取り方', 'detail-heading');
+      const methods = document.createElement('ol'); methods.className = 'guide-methods'; body.append(methods);
+      guide.methods.forEach((method, index) => {
+        const item = add('li', method, '', methods);
+        if (index === 0 && guide.official) { const link = add('a', '公式サイトで請求する', 'guide-official-link icon-link', item); link.append(lineIcon('chevron')); link.href = guide.official; link.target = '_blank'; link.rel = 'noopener noreferrer'; }
       });
-      add('p', guide.onlineHours, 'document-submission', online);
+      if (guide.fee) add('p', guide.fee, 'document-submission');
+      if (guide.onlineSteps) {
+        const online = add('section', '', 'guide-online');
+        add('h2', '公式サイトでの請求の仕方', 'detail-heading', online);
+        const list = add('ol', '', 'guide-online-steps', online);
+        guide.onlineSteps.forEach(({ text, figure, figures }) => {
+          const item = add('li', text, '', list);
+          (figures || (figure ? [figure] : [])).forEach(figure => {
+            const frame = add('figure', '', 'guide-online-figure', item);
+            const image = document.createElement('img');
+            image.alt = '';
+            image.hidden = true;
+            frame.append(image);
+            add('figcaption', figure.caption, '', frame);
+            const fallback = guide.index === 0 && figure.file === 'guide-online-2.png'
+              ? '所在地・地番・家屋番号を入力する画面' : figure.caption;
+            add('p', fallback, 'guide-online-placeholder', item);
+            loadOptionalImage(image, guideImageSources[figure.file] || 'assets/' + figure.file, frame);
+          });
+        });
+        add('p', guide.onlineHours, 'document-submission', online);
+      }
+      add('h2', '必要なもの', 'detail-heading');
+      add('p', guide.needed, 'document-guide-name');
+      if (guide.neededNote) add('p', guide.neededNote, 'document-submission guide-needed-note');
+      if (guide.note) add('p', guide.note);
+      if (guide.conditions) add('p', guide.conditions, 'document-submission');
+      add('h2', '手順', 'detail-heading');
+      const steps = document.createElement('ol'); steps.className = 'guide-steps'; body.append(steps);
+      guide.steps.forEach(step => add('li', step, '', steps));
     }
-    add('h2', '必要なもの', 'detail-heading');
-    add('p', guide.needed, 'document-guide-name');
-    if (guide.neededNote) add('p', guide.neededNote, 'document-submission guide-needed-note');
-    if (guide.note) add('p', guide.note);
-    if (guide.conditions) add('p', guide.conditions, 'document-submission');
-    add('h2', '手順', 'detail-heading');
-    const steps = document.createElement('ol'); steps.className = 'guide-steps'; body.append(steps);
-    guide.steps.forEach(step => add('li', step, '', steps));
     if (guide.requestInfo) {
       const info = add('section', '', 'guide-request-info');
       add('h2', '請求に使う情報', 'detail-heading', info);

@@ -59,6 +59,9 @@ foreach ($name in @('guide-online-1.png', 'guide-purpose-choice.png', 'guide-pur
     $imagePath = Join-Path $root ('assets/' + $name)
     if (Test-Path -LiteralPath $imagePath) { $guideImages[$name] = 'data:image/png;base64,' + [Convert]::ToBase64String([IO.File]::ReadAllBytes($imagePath)) }
 }
+foreach ($icon in Get-ChildItem -LiteralPath (Join-Path $root 'assets/icons') -Filter '*.svg') {
+    $guideImages[$icon.Name] = 'data:image/svg+xml;base64,' + [Convert]::ToBase64String([IO.File]::ReadAllBytes($icon.FullName))
+}
 $js = 'const guideImageSources = ' + ($guideImages | ConvertTo-Json -Compress) + ";`n" + $js
 $output = @"
 <!DOCTYPE html>

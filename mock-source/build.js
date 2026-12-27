@@ -108,6 +108,10 @@ for (const name of ['guide-online-1.png', 'guide-purpose-choice.png',
   const p = path.join(ROOT, 'assets', name);
   if (fs.existsSync(p)) guideImages[name] = b64Uri('image/png', p);
 }
+const iconDir = path.join(ROOT, 'assets/icons');
+for (const name of fs.readdirSync(iconDir).filter(name => name.endsWith('.svg'))) {
+  guideImages[name] = b64Uri('image/svg+xml', path.join(iconDir, name));
+}
 js = 'const guideImageSources = ' + JSON.stringify(guideImages) + ';\n' + js;
 
 const output = `<!DOCTYPE html>
