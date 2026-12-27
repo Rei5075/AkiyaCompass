@@ -1972,7 +1972,6 @@
     switch (currentRoute) {
       case 'top':
         app.querySelector('.landing-steps').before(preparationSteps());
-        app.querySelector('.landing-mobile').append(preparationSteps());
         routeControl('はじめる（新規登録）', 'register');
         routeControl('ログインはこちら', 'login'); break;
       case 'login':

@@ -728,7 +728,7 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
 .landing-description { margin: 16px 0 0; color: #1a1a1a; font-size: 16px; line-height: 28px; }
 .landing-steps { grid-area: steps; display: grid; grid-auto-rows: 1fr; gap: 16px; margin: 0; padding: 0; list-style: none; }
 .landing-steps li { display: flex; align-items: center; gap: 16px; padding: 16px; border: 1px solid #d9d9d9; border-radius: 12px; background: #fff; }
-.landing-flow { max-width: none; }
+.landing-flow { display: none; max-width: none; }
 .landing-step-note { display: none; }
 .landing-steps h2 { margin: 0; color: #1a1a1a; font-size: 18px; font-weight: 700; line-height: 28px; }
 .landing-steps p { margin: 0; color: #595959; font-size: 14px; line-height: 24px; }
@@ -922,7 +922,7 @@ a:is(.guide-official-link, .municipal-link), :is(.screen--login, .screen--regist
   .landing-start-actions { flex-direction: row; margin: 0; }
   #app .landing-action { min-height: 56px; }
   .landing-notes { grid-area: notes; font-size: 13px; line-height: 1.7; }
-  .landing-flow { grid-area: flow; margin-top: 8px; }
+  .landing-flow { display: grid; grid-area: flow; margin-top: 8px; }
   .landing-flow .detail-step { font-size: 16px; font-weight: 700; }
   .landing-step-note { display: block; color: #595959; font-size: 14px; font-weight: 400; }
   .site-brand, .landing-brand {
@@ -1122,7 +1122,7 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
   .site-header, #app .screen :is(.property-header, .property-navigation, .preview-create-bar),
   #app .screen--property .detail-back-row { padding-inline: var(--tablet-gutter) !important; }
   #app .screen--top .landing-desktop {
-    grid-template: "intro" auto "art" auto "flow" auto "steps" auto "start" auto "notes" auto / minmax(0, 1fr);
+    grid-template: "intro" auto "art" auto "steps" auto "start" auto "notes" auto / minmax(0, 1fr);
     align-content: start;
     gap: 0;
     max-width: 600px;
@@ -1134,7 +1134,6 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
   #app .screen--top .landing-introduction h1 { margin-top: 12px; font-size: 24px !important; line-height: 1.45 !important; }
   #app .screen--top .landing-description { margin-top: 14px; line-height: 1.8 !important; }
   .landing-desktop-art { grid-area: art; margin-top: 24px; height: clamp(168px, 17dvh, 240px); }
-  .landing-flow { grid-area: flow; margin-top: 24px; }
   .landing-steps { margin-top: 16px; }
   .landing-steps li { padding: 20px; }
   .landing-steps h2 { margin-bottom: 6px; }
@@ -3557,7 +3556,6 @@ body:has(#app > .screen--auth-callback) .site-header { display: none; }
     switch (currentRoute) {
       case 'top':
         app.querySelector('.landing-steps').before(preparationSteps());
-        app.querySelector('.landing-mobile').append(preparationSteps());
         routeControl('はじめる（新規登録）', 'register');
         routeControl('ログインはこちら', 'login'); break;
       case 'login':
