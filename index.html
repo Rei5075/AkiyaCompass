@@ -2660,6 +2660,10 @@ body:has(#app > .screen--auth-callback) .site-header { display: none; }
   }
   window.visualViewport?.addEventListener('resize', keepDocumentInputVisible);
 
+  function propertySheetUsage(record) {
+    return record.details.usage ?? record.info[1];
+  }
+
   function renderPropertyInfo(record) {
     const body = app.querySelector('.screen-content'); body.replaceChildren();
     const heading = document.createElement('h1'); heading.className = 'question-title'; heading.textContent = '物件情報の入力';
@@ -2667,22 +2671,22 @@ body:has(#app > .screen--auth-callback) .site-header { display: none; }
     body.append(heading, description);
     const details = record.details;
     const updateProgress = setupDocumentProgress(() => [
-      record.info[0], record.info[1], propertyFieldValue(details, 'landArea'), details.structure,
+      record.info[0], propertySheetUsage(record), propertyFieldValue(details, 'landArea'), details.structure,
       details.floors, propertyFieldValue(details, 'year'), propertyFieldValue(details, 'area'),
       details.layout, details.toilet, details.parking, details.repair, details.vacantSince
     ]);
     const auto = document.createElement('dl'); auto.className = 'mypage-details property-auto';
-    [['所在地', record.info[0]], ['希望種別', record.info[1]]].forEach(([name, value]) => {
-      const row = document.createElement('div'); const label = document.createElement('dt'); label.textContent = name + (name === '所在地' ? '（物件登録より）' : '（ヒアリングより）'); label.className = 'document-required';
-      const text = document.createElement('dd'); text.textContent = value; row.append(label, text); auto.append(row);
-    }); body.append(auto);
+    const addressRow = el('div', '');
+    addressRow.append(el('dt', 'document-required', '所在地（物件登録より）'), el('dd', '', record.info[0]));
+    auto.append(addressRow);
+    body.append(auto);
     const section = name => { const h = document.createElement('h2'); h.className = 'property-info-section'; h.textContent = name; body.append(h); };
     const field = (name, key) => { const box = document.createElement('fieldset'); box.className = 'property-info-field'; box.dataset.field = key; const legend = document.createElement('legend'); legend.textContent = name; if (!optionalDocumentFields.has(name.split('（')[0])) legend.className = 'document-required'; box.append(legend); body.append(box); return box; };
-    const chips = (name, key, options) => {
+    const chips = (name, key, options, selected = details[key]) => {
       const box = field(name, key); const group = document.createElement('div'); group.className = 'property-options'; box.append(group);
       options.forEach(value => {
         const button = document.createElement('button'); button.type = 'button'; button.textContent = value;
-        button.setAttribute('aria-pressed', String(details[key] === value));
+        button.setAttribute('aria-pressed', String(selected === value));
         button.addEventListener('click', () => {
           details[key] = value; if (key === 'repair') { record.repairEdited = true; box.querySelector('legend').textContent = '補修の要否'; }
           group.querySelectorAll('button').forEach(el => el.setAttribute('aria-pressed', String(el === button)));
@@ -2706,6 +2710,9 @@ body:has(#app > .screen--auth-callback) .site-header { display: none; }
         label.append(check, 'わからない'); box.append(label);
       } return box;
     };
+    const usageOptions = ['売却', '賃貸', '未定'];
+    if (record.info[1] === '自己使用') usageOptions.push('自己使用');
+    chips('希望種別', 'usage', usageOptions, propertySheetUsage(record));
     section('土地と建物のこと');
     textField('土地面積', 'landArea', '例：200', true, '㎡', true);
     chips('構造', 'structure', ['木造', '鉄骨造', ...(details.structure === '鉄筋コンクリート造' ? [details.structure] : []), 'その他', 'わからない']);
@@ -2983,7 +2990,7 @@ body:has(#app > .screen--auth-callback) .site-header { display: none; }
     history.pushState(null, '', property ? '#property-info' : '#create-document');
     render();
     const fieldKeys = {
-      '土地面積': 'landArea', '構造': 'structure', '階数': 'floors', '建築年': 'year',
+      '希望種別': 'usage', '土地面積': 'landArea', '構造': 'structure', '階数': 'floors', '建築年': 'year',
       '延床面積': 'area', '間取り': 'layout', 'トイレ': 'toilet', '水道': 'water',
       '下水': 'sewage', 'ガス': 'gas', '風呂': 'bath', '駐車場': 'parking',
       '補修の要否': 'repair', '空き家になった時期': 'vacantSince', '希望価格': 'price',
@@ -3261,7 +3268,7 @@ body:has(#app > .screen--auth-callback) .site-header { display: none; }
         const title = document.createElement('h2'); title.className = 'application-title'; title.id = 'application-title'; title.textContent = '物件情報シート'; sheet.append(title);
         const fields = document.createElement('dl'); fields.className = 'application-fields';
         const details = record.details;
-        const rows = [['所在地', record.info[0]], ['希望種別', record.info[1]], ['希望価格', details.price], ['構造', details.structure], ['階数', details.floors], ['建築年', propertyFieldValue(details, 'year', '年')], ['延床面積', propertyFieldValue(details, 'area', '㎡')], ['間取り', details.layout], ['トイレ', details.toilet], ['駐車場', details.parking === 'ある' && details.parkingCount?.trim() ? 'ある（' + details.parkingCount + '台）' : details.parking], ['補修の要否', details.repair], ['空き家になった時期', details.vacantSince], ['利用可能時期', record.shared.availableFrom], ['特記事項', record.shared.note]];
+        const rows = [['所在地', record.info[0]], ['希望種別', propertySheetUsage(record)], ['希望価格', details.price], ['構造', details.structure], ['階数', details.floors], ['建築年', propertyFieldValue(details, 'year', '年')], ['延床面積', propertyFieldValue(details, 'area', '㎡')], ['間取り', details.layout], ['トイレ', details.toilet], ['駐車場', details.parking === 'ある' && details.parkingCount?.trim() ? 'ある（' + details.parkingCount + '台）' : details.parking], ['補修の要否', details.repair], ['空き家になった時期', details.vacantSince], ['利用可能時期', record.shared.availableFrom], ['特記事項', record.shared.note]];
         rows.find(([name]) => name === '希望価格')[1] = details.price?.trim() ? details.price + '万円' : '';
         rows.splice(2, 0, ['土地面積', propertyFieldValue(details, 'landArea', '㎡')]);
         rows.splice(rows.findIndex(([name]) => name === 'トイレ') + 1, 0, ['水道', details.water], ['下水', details.sewage], ['ガス', details.gas], ['風呂', details.bath]);
