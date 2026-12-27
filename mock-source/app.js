@@ -761,8 +761,21 @@
       motionLater(finish, 450 + 600);
     });
   }
+  const el = (tag, cls, text) => { const node = document.createElement(tag); node.className = cls; if (text !== undefined) node.textContent = text; return node; };
+  function preparationSteps(current) {
+    const steps = el('ol', 'detail-steps');
+    ['質問に答える', '書類をそろえる', '準備完了'].forEach((label, index) => {
+      const number = index + 1, finished = number < current;
+      const step = el('li', finished ? 'detail-step is-finished' : 'detail-step');
+      if (number === current) step.setAttribute('aria-current', 'step');
+      const mark = el('span', 'detail-step-mark', finished ? '✓' : number);
+      if (finished) mark.setAttribute('aria-label', '完了');
+      step.append(mark, label);
+      steps.append(step);
+    });
+    return steps;
+  }
   function renderPropertyDetail(record) {
-    const el = (tag, cls, text) => { const node = document.createElement(tag); node.className = cls; if (text !== undefined) node.textContent = text; return node; };
     const body = app.querySelector('.screen-content'); body.replaceChildren();
     const done = hearingComplete(record), progress = progressFor(record), ready = progress.count === progress.total;
     const count = concerns(record.answers).length, action = nextPropertyAction(record);
@@ -785,17 +798,7 @@
       const banner = el('p', 'detail-completion', '準備が完了しました／あとは市役所の窓口へ提出してください'); banner.setAttribute('role', 'status'); body.append(banner);
     }
     const next = el('section', 'detail-next-card');
-    const steps = el('ol', 'detail-steps');
-    const current = record.completed ? 4 : !done ? 1 : ready ? 3 : 2;
-    ['質問に答える', '書類をそろえる', '準備完了'].forEach((label, index) => {
-      const number = index + 1, finished = number < current;
-      const step = el('li', finished ? 'detail-step is-finished' : 'detail-step');
-      if (number === current) step.setAttribute('aria-current', 'step');
-      const mark = el('span', 'detail-step-mark', finished ? '✓' : number);
-      if (finished) mark.setAttribute('aria-label', '完了');
-      step.append(mark, label);
-      steps.append(step);
-    });
+    const steps = preparationSteps(record.completed ? 4 : !done ? 1 : ready ? 3 : 2);
     const guide = documentGuides.get(action.route);
     const nextLine = el('h2', 'detail-next-line', '次は');
     nextLine.append(el('span', 'detail-next-title', action.text));
@@ -1537,36 +1540,40 @@
       const actions = body.lastElementChild;
       body.replaceChildren();
       const add = (tag, text, className, parent = body) => { const el = document.createElement(tag); el.textContent = text; if (className) el.className = className; parent.append(el); return el; };
-      add('h1', 'あなたの状況', 'question-title');
+      add('h1', 'あなたの状況', 'common-screen-title');
+      body.append(preparationSteps(2));
       const items = concerns(record.answers);
-      add('h2', items.length ? '確認事項 ' + items.length + '件' : '確認事項はありません', 'application-section-title');
-      const list = document.createElement('ul'); list.className = 'result-concerns';
-      items.forEach(item => {
-        const li = document.createElement('li'); li.className = 'concern-card';
-        const text = document.createElement('span'); text.textContent = item.text;
-        const button = document.createElement('button');
-        button.type = 'button'; button.className = 'concern-action concern-action-label icon-link';
-        button.textContent = '確認する'; button.append(lineIcon('chevron'));
-        text.id = 'concern-' + item.step;
-        button.setAttribute('aria-describedby', text.id);
-        button.addEventListener('click', () => {
-          const route = 'hearing/' + item.step;
-          hearingEdit = { route, recordId: record.id, returnRoute: 'result' };
-          go(route);
+      if (items.length) {
+        const warning = add('section', '', 'result-warning');
+        add('h2', '⚠ 確認が' + items.length + '件あります', 'application-section-title', warning);
+        const list = add('ul', '', 'result-concerns', warning);
+        const shortText = {
+          inheritance: '名義が亡くなった方のままかもしれません',
+          building: '建物の状態が未確認です',
+          heirs: '遺産分割協議書を確認してください'
+        };
+        items.forEach(item => {
+          const li = document.createElement('li'); li.className = 'concern-card';
+          const text = document.createElement('span'); text.textContent = shortText[item.step];
+          const button = document.createElement('button');
+          button.type = 'button'; button.className = 'concern-action concern-action-label icon-link';
+          button.textContent = '確認する'; button.append(lineIcon('chevron'));
+          text.id = 'concern-' + item.step;
+          button.setAttribute('aria-describedby', text.id);
+          button.addEventListener('click', () => {
+            const route = 'hearing/' + item.step;
+            hearingEdit = { route, recordId: record.id, returnRoute: 'result' };
+            go(route);
+          });
+          li.append(text, button); list.append(li);
         });
-        li.append(text, button); list.append(li);
-      });
-      if (items.length) body.append(list);
+      }
       const inheritance = { '手続きは終わっている': '相続の手続きは終わっています', '手続きの途中': '相続の手続きは途中です', 'これから行う': '相続の手続きはこれからです', 'わからない': '相続の手続きの進み具合は、まだ確認できていません' };
       const building = { 'そのまま使えそう': '建物はそのまま使えそうです', '修繕が必要': '建物には修繕が必要です', '建物の状態を確認していない': '建物の状態は確かめられていません', 'わからない': '建物の状態は、まだ確認できていません' };
-      add('h2', 'いまの状況', 'application-section-title');
-      add('p', (inheritance[record.answers.inheritance] || '相続状況は未回答です') + '。' + (building[record.answers.building] || '建物の状態は未回答です') + '。', 'result-summary');
-      const nextSection = document.createElement('section'); nextSection.className = 'result-next-section';
-      add('h2', '次にやること', 'application-section-title', nextSection);
-      const next = record.answers.inheritance === '手続きは終わっている' ? '必要な書類をそろえる' : record.answers.inheritance === 'わからない' ? '名義の状態を確認する' : '名義の手続きを相談する';
-      const todo = document.createElement('ol'); todo.className = 'result-next'; const li = document.createElement('li'); li.textContent = next; todo.append(li); nextSection.append(todo);
-      if (record.answers.inheritance !== '手続きは終わっている') add('p', '名義の手続きが終わるまで、登録は進められません', 'result-caution', nextSection);
-      body.append(nextSection);
+      const summary = add('section', '', 'result-summary-card');
+      add('h2', 'いまの状況', 'application-section-title', summary);
+      add('p', (inheritance[record.answers.inheritance] || '相続状況は未回答です') + '。' + (building[record.answers.building] || '建物の状態は未回答です') + '。', 'result-summary', summary);
+      if (record.answers.inheritance !== '手続きは終わっている') add('p', '名義の手続きが終わるまで、登録は進められません', 'result-caution', summary);
       body.append(actions);
     }
     if (base === 'mypage') {

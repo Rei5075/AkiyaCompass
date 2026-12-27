@@ -161,15 +161,13 @@ button, input, select, textarea { line-break: inherit; }
 .property-info-field textarea { min-height: 120px; }
 .property-info-field input:disabled { background: #f2f2f2; color: #595959; }
 .attention-text[hidden] { display: none; }
-.result-summary, .result-next, .result-concerns { font-size: 16px; line-height: 1.8; margin: 8px 0 0; }
-.result-concerns { color: #0c447c; }
+.result-summary, .result-concerns { font-size: 16px; line-height: 1.8; margin: 8px 0 0; }
 .result-concerns { padding: 0; list-style: none; }
-.result-concerns li + li { margin-top: 8px; }
-.concern-card { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; padding: 16px; border: 1px solid #d9d9d9; border-radius: 8px; background: #fff; color: #1a1a1a; font-size: 16px; line-height: 1.8; text-align: left; }
+.concern-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.concern-card + .concern-card { margin-top: 8px; }
 .concern-card > span:first-child { min-width: 0; overflow-wrap: anywhere; }
-.concern-action-label { min-height: 44px; border: 0; padding: 0; flex-shrink: 0; color: #0c447c; font-size: 14px; font-weight: 700; }
+.concern-action-label { min-height: 44px; border: 0; padding: 0 8px; flex-shrink: 0; color: #0c447c; font-size: 14px; font-weight: 700; }
 .attention-link { text-decoration: underline; text-underline-offset: 4px; }
-@media (max-width: 400px) { .concern-card { flex-wrap: wrap; } .concern-action-label { margin-left: auto; } }
 .result-caution { color: #595959; font-size: 14px; line-height: 1.7; }
 button:disabled { cursor: not-allowed; filter: none; }
 .primary-button:disabled { background: #f2f2f2; color: #595959; }
@@ -745,7 +743,7 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
 .standard-screen :is(.question-note, .document-reason, .document-submission, .guide-freshness-note, .result-caution, .consultation-material) { font-size: 14px; line-height: 24px; }
 .standard-screen :is(.mypage-save-status, .guide-official-link, .application-form-number, .application-footnotes) { font-size: 14px; line-height: 24px; }
 .standard-screen :is(.consultation-empty, .document-readiness, .hearing-confirm-row dd) { font-size: 16px; line-height: 28px; }
-.standard-screen :is(.result-summary, .result-next, .guide-where, .guide-steps, .guide-methods, .guide-received-point) { font-size: 16px; line-height: 28px; }
+.standard-screen :is(.result-summary, .guide-where, .guide-steps, .guide-methods, .guide-received-point) { font-size: 16px; line-height: 28px; }
 .standard-screen .property-back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: #0c447c; font-size: 16px; font-weight: 700; }
 #app .standard-screen :is(input:not([type="checkbox"]):not([type="hidden"]), textarea, select) { min-height: 48px; padding: 12px 16px !important; border: 1px solid #d9d9d9 !important; border-radius: 8px !important; background: #ffffff; color: #1a1a1a; font-size: 16px !important; line-height: 24px; }
 .standard-screen input::placeholder, .standard-screen textarea::placeholder { color: #595959; }
@@ -770,11 +768,14 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
 .document-required::after, .required-mark { margin-inline-start: 4px; color: #c50000; }
 #app .standard-screen :is(input:not([type="checkbox"]):not([type="hidden"]), textarea, select):focus { border-color: #0c447c !important; }
 #app .standard-screen :is(input, textarea, select, button):disabled { background-color: #f2f2f2 !important; color: #595959 !important; }
-.screen--result .question-title { margin: 0; background: #e6f1fb; border: 1px solid #d9d9d9; }
-.screen--result .screen-content > h2 { margin: 24px 0 0; }
-.result-next-section { margin-top: 24px; padding: 16px; border: 1px solid #d9d9d9; border-radius: 10px; background: #e6f1fb; }
-.result-next-section .application-section-title { margin: 0; }
-.result-next-section .result-caution { margin: 8px 0 0; }
+.screen--result .common-screen-title { margin: 0; }
+.screen--result .detail-steps { margin: 20px auto 4px; }
+.result-warning, .result-summary-card { margin-top: 16px; padding: 16px; border-radius: 12px; }
+.result-warning { background: #ffc300; }
+.result-summary-card { border: 1px solid #d9d9d9; background: #fff; }
+.screen--result .application-section-title { margin: 0; }
+.result-summary-card .result-caution { margin: 8px 0 0; }
+#app .screen--result .screen-content [data-route="documents"] { min-height: 56px; }
 #app :is(.screen--result, .screen--complete) .screen-content > div[style*="margin-top:auto"] { margin-top: 24px !important; padding-top: 0; }
 
 .screen--property .detail-progress-card .detail-data-heading { border-radius: 9px 9px 0 0; }
@@ -923,7 +924,7 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
 @media (width < 900px) {
   #app > .screen, dialog { font-size: 16px; line-height: 1.6; }
   #app .screen :not(svg, svg *), dialog :not(svg, svg *) { line-height: 1.6 !important; }
-  #app .screen :is(button, input:not([type="checkbox"]), textarea, select, .common-body-copy, .preview-value, .result-summary, .result-next, .guide-where, .guide-steps, .guide-methods, .guide-online-steps, .guide-received-point, .hearing-confirm-row dd, .document-readiness, .common-data-value, .detail-data-value, .application-date, .application-recipient, .application-statement, .application-consent),
+  #app .screen :is(button, input:not([type="checkbox"]), textarea, select, .common-body-copy, .preview-value, .result-summary, .guide-where, .guide-steps, .guide-methods, .guide-online-steps, .guide-received-point, .hearing-confirm-row dd, .document-readiness, .common-data-value, .detail-data-value, .application-date, .application-recipient, .application-statement, .application-consent),
   #app .screen .property-add-label, dialog :is(p, button, input, textarea, select) { font-size: 16px !important; line-height: 1.6 !important; }
   #app .screen :is(.common-screen-title, h1, .question-title, .login-heading, .detail-title, .properties-list-title, .properties-empty-title, .application-title),
   dialog h2 { font-size: 20px !important; font-weight: 700; line-height: 1.4 !important; }
@@ -959,12 +960,6 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
 .screen--properties .properties-header { background: transparent !important; }
 .screen--properties .properties-empty-state { padding-inline: 16px; background: #fff; border: 1px solid #d9d9d9; border-radius: 12px; }
 @media (width < 900px) {
-  .screen--result .question-title { background: #fff; }
-  #app .screen--result :is(.concern-card, .result-next-section) {
-    background: #fff !important;
-    border: 1px solid #d9d9d9;
-    border-radius: 12px;
-  }
   .application-sheet .preview-label { background: #fff; }
   #app .screen--property .screen-content, #app .screen--properties .screen-content { padding-inline: 16px !important; }
   #app .screen .property-header, #app .screen--property .detail-back-row { height: 48px !important; min-height: 48px !important; padding: 0 16px !important; background: #fff; border-bottom: 1px solid #d9d9d9 !important; }

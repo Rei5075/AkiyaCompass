@@ -172,15 +172,13 @@ button, input, select, textarea { line-break: inherit; }
 .property-info-field textarea { min-height: 120px; }
 .property-info-field input:disabled { background: #f2f2f2; color: #595959; }
 .attention-text[hidden] { display: none; }
-.result-summary, .result-next, .result-concerns { font-size: 16px; line-height: 1.8; margin: 8px 0 0; }
-.result-concerns { color: #0c447c; }
+.result-summary, .result-concerns { font-size: 16px; line-height: 1.8; margin: 8px 0 0; }
 .result-concerns { padding: 0; list-style: none; }
-.result-concerns li + li { margin-top: 8px; }
-.concern-card { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; padding: 16px; border: 1px solid #d9d9d9; border-radius: 8px; background: #fff; color: #1a1a1a; font-size: 16px; line-height: 1.8; text-align: left; }
+.concern-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.concern-card + .concern-card { margin-top: 8px; }
 .concern-card > span:first-child { min-width: 0; overflow-wrap: anywhere; }
-.concern-action-label { min-height: 44px; border: 0; padding: 0; flex-shrink: 0; color: #0c447c; font-size: 14px; font-weight: 700; }
+.concern-action-label { min-height: 44px; border: 0; padding: 0 8px; flex-shrink: 0; color: #0c447c; font-size: 14px; font-weight: 700; }
 .attention-link { text-decoration: underline; text-underline-offset: 4px; }
-@media (max-width: 400px) { .concern-card { flex-wrap: wrap; } .concern-action-label { margin-left: auto; } }
 .result-caution { color: #595959; font-size: 14px; line-height: 1.7; }
 button:disabled { cursor: not-allowed; filter: none; }
 .primary-button:disabled { background: #f2f2f2; color: #595959; }
@@ -756,7 +754,7 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
 .standard-screen :is(.question-note, .document-reason, .document-submission, .guide-freshness-note, .result-caution, .consultation-material) { font-size: 14px; line-height: 24px; }
 .standard-screen :is(.mypage-save-status, .guide-official-link, .application-form-number, .application-footnotes) { font-size: 14px; line-height: 24px; }
 .standard-screen :is(.consultation-empty, .document-readiness, .hearing-confirm-row dd) { font-size: 16px; line-height: 28px; }
-.standard-screen :is(.result-summary, .result-next, .guide-where, .guide-steps, .guide-methods, .guide-received-point) { font-size: 16px; line-height: 28px; }
+.standard-screen :is(.result-summary, .guide-where, .guide-steps, .guide-methods, .guide-received-point) { font-size: 16px; line-height: 28px; }
 .standard-screen .property-back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: #0c447c; font-size: 16px; font-weight: 700; }
 #app .standard-screen :is(input:not([type="checkbox"]):not([type="hidden"]), textarea, select) { min-height: 48px; padding: 12px 16px !important; border: 1px solid #d9d9d9 !important; border-radius: 8px !important; background: #ffffff; color: #1a1a1a; font-size: 16px !important; line-height: 24px; }
 .standard-screen input::placeholder, .standard-screen textarea::placeholder { color: #595959; }
@@ -781,11 +779,14 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
 .document-required::after, .required-mark { margin-inline-start: 4px; color: #c50000; }
 #app .standard-screen :is(input:not([type="checkbox"]):not([type="hidden"]), textarea, select):focus { border-color: #0c447c !important; }
 #app .standard-screen :is(input, textarea, select, button):disabled { background-color: #f2f2f2 !important; color: #595959 !important; }
-.screen--result .question-title { margin: 0; background: #e6f1fb; border: 1px solid #d9d9d9; }
-.screen--result .screen-content > h2 { margin: 24px 0 0; }
-.result-next-section { margin-top: 24px; padding: 16px; border: 1px solid #d9d9d9; border-radius: 10px; background: #e6f1fb; }
-.result-next-section .application-section-title { margin: 0; }
-.result-next-section .result-caution { margin: 8px 0 0; }
+.screen--result .common-screen-title { margin: 0; }
+.screen--result .detail-steps { margin: 20px auto 4px; }
+.result-warning, .result-summary-card { margin-top: 16px; padding: 16px; border-radius: 12px; }
+.result-warning { background: #ffc300; }
+.result-summary-card { border: 1px solid #d9d9d9; background: #fff; }
+.screen--result .application-section-title { margin: 0; }
+.result-summary-card .result-caution { margin: 8px 0 0; }
+#app .screen--result .screen-content [data-route="documents"] { min-height: 56px; }
 #app :is(.screen--result, .screen--complete) .screen-content > div[style*="margin-top:auto"] { margin-top: 24px !important; padding-top: 0; }
 
 .screen--property .detail-progress-card .detail-data-heading { border-radius: 9px 9px 0 0; }
@@ -934,7 +935,7 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
 @media (width < 900px) {
   #app > .screen, dialog { font-size: 16px; line-height: 1.6; }
   #app .screen :not(svg, svg *), dialog :not(svg, svg *) { line-height: 1.6 !important; }
-  #app .screen :is(button, input:not([type="checkbox"]), textarea, select, .common-body-copy, .preview-value, .result-summary, .result-next, .guide-where, .guide-steps, .guide-methods, .guide-online-steps, .guide-received-point, .hearing-confirm-row dd, .document-readiness, .common-data-value, .detail-data-value, .application-date, .application-recipient, .application-statement, .application-consent),
+  #app .screen :is(button, input:not([type="checkbox"]), textarea, select, .common-body-copy, .preview-value, .result-summary, .guide-where, .guide-steps, .guide-methods, .guide-online-steps, .guide-received-point, .hearing-confirm-row dd, .document-readiness, .common-data-value, .detail-data-value, .application-date, .application-recipient, .application-statement, .application-consent),
   #app .screen .property-add-label, dialog :is(p, button, input, textarea, select) { font-size: 16px !important; line-height: 1.6 !important; }
   #app .screen :is(.common-screen-title, h1, .question-title, .login-heading, .detail-title, .properties-list-title, .properties-empty-title, .application-title),
   dialog h2 { font-size: 20px !important; font-weight: 700; line-height: 1.4 !important; }
@@ -970,12 +971,6 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
 .screen--properties .properties-header { background: transparent !important; }
 .screen--properties .properties-empty-state { padding-inline: 16px; background: #fff; border: 1px solid #d9d9d9; border-radius: 12px; }
 @media (width < 900px) {
-  .screen--result .question-title { background: #fff; }
-  #app .screen--result :is(.concern-card, .result-next-section) {
-    background: #fff !important;
-    border: 1px solid #d9d9d9;
-    border-radius: 12px;
-  }
   .application-sheet .preview-label { background: #fff; }
   #app .screen--property .screen-content, #app .screen--properties .screen-content { padding-inline: 16px !important; }
   #app .screen .property-header, #app .screen--property .detail-back-row { height: 48px !important; min-height: 48px !important; padding: 0 16px !important; background: #fff; border-bottom: 1px solid #d9d9d9 !important; }
@@ -2248,8 +2243,21 @@ body:has(#app > .screen--auth-callback) .site-header { display: none; }
       motionLater(finish, 450 + 600);
     });
   }
+  const el = (tag, cls, text) => { const node = document.createElement(tag); node.className = cls; if (text !== undefined) node.textContent = text; return node; };
+  function preparationSteps(current) {
+    const steps = el('ol', 'detail-steps');
+    ['質問に答える', '書類をそろえる', '準備完了'].forEach((label, index) => {
+      const number = index + 1, finished = number < current;
+      const step = el('li', finished ? 'detail-step is-finished' : 'detail-step');
+      if (number === current) step.setAttribute('aria-current', 'step');
+      const mark = el('span', 'detail-step-mark', finished ? '✓' : number);
+      if (finished) mark.setAttribute('aria-label', '完了');
+      step.append(mark, label);
+      steps.append(step);
+    });
+    return steps;
+  }
   function renderPropertyDetail(record) {
-    const el = (tag, cls, text) => { const node = document.createElement(tag); node.className = cls; if (text !== undefined) node.textContent = text; return node; };
     const body = app.querySelector('.screen-content'); body.replaceChildren();
     const done = hearingComplete(record), progress = progressFor(record), ready = progress.count === progress.total;
     const count = concerns(record.answers).length, action = nextPropertyAction(record);
@@ -2272,17 +2280,7 @@ body:has(#app > .screen--auth-callback) .site-header { display: none; }
       const banner = el('p', 'detail-completion', '準備が完了しました／あとは市役所の窓口へ提出してください'); banner.setAttribute('role', 'status'); body.append(banner);
     }
     const next = el('section', 'detail-next-card');
-    const steps = el('ol', 'detail-steps');
-    const current = record.completed ? 4 : !done ? 1 : ready ? 3 : 2;
-    ['質問に答える', '書類をそろえる', '準備完了'].forEach((label, index) => {
-      const number = index + 1, finished = number < current;
-      const step = el('li', finished ? 'detail-step is-finished' : 'detail-step');
-      if (number === current) step.setAttribute('aria-current', 'step');
-      const mark = el('span', 'detail-step-mark', finished ? '✓' : number);
-      if (finished) mark.setAttribute('aria-label', '完了');
-      step.append(mark, label);
-      steps.append(step);
-    });
+    const steps = preparationSteps(record.completed ? 4 : !done ? 1 : ready ? 3 : 2);
     const guide = documentGuides.get(action.route);
     const nextLine = el('h2', 'detail-next-line', '次は');
     nextLine.append(el('span', 'detail-next-title', action.text));
@@ -3024,36 +3022,40 @@ body:has(#app > .screen--auth-callback) .site-header { display: none; }
       const actions = body.lastElementChild;
       body.replaceChildren();
       const add = (tag, text, className, parent = body) => { const el = document.createElement(tag); el.textContent = text; if (className) el.className = className; parent.append(el); return el; };
-      add('h1', 'あなたの状況', 'question-title');
+      add('h1', 'あなたの状況', 'common-screen-title');
+      body.append(preparationSteps(2));
       const items = concerns(record.answers);
-      add('h2', items.length ? '確認事項 ' + items.length + '件' : '確認事項はありません', 'application-section-title');
-      const list = document.createElement('ul'); list.className = 'result-concerns';
-      items.forEach(item => {
-        const li = document.createElement('li'); li.className = 'concern-card';
-        const text = document.createElement('span'); text.textContent = item.text;
-        const button = document.createElement('button');
-        button.type = 'button'; button.className = 'concern-action concern-action-label icon-link';
-        button.textContent = '確認する'; button.append(lineIcon('chevron'));
-        text.id = 'concern-' + item.step;
-        button.setAttribute('aria-describedby', text.id);
-        button.addEventListener('click', () => {
-          const route = 'hearing/' + item.step;
-          hearingEdit = { route, recordId: record.id, returnRoute: 'result' };
-          go(route);
+      if (items.length) {
+        const warning = add('section', '', 'result-warning');
+        add('h2', '⚠ 確認が' + items.length + '件あります', 'application-section-title', warning);
+        const list = add('ul', '', 'result-concerns', warning);
+        const shortText = {
+          inheritance: '名義が亡くなった方のままかもしれません',
+          building: '建物の状態が未確認です',
+          heirs: '遺産分割協議書を確認してください'
+        };
+        items.forEach(item => {
+          const li = document.createElement('li'); li.className = 'concern-card';
+          const text = document.createElement('span'); text.textContent = shortText[item.step];
+          const button = document.createElement('button');
+          button.type = 'button'; button.className = 'concern-action concern-action-label icon-link';
+          button.textContent = '確認する'; button.append(lineIcon('chevron'));
+          text.id = 'concern-' + item.step;
+          button.setAttribute('aria-describedby', text.id);
+          button.addEventListener('click', () => {
+            const route = 'hearing/' + item.step;
+            hearingEdit = { route, recordId: record.id, returnRoute: 'result' };
+            go(route);
+          });
+          li.append(text, button); list.append(li);
         });
-        li.append(text, button); list.append(li);
-      });
-      if (items.length) body.append(list);
+      }
       const inheritance = { '手続きは終わっている': '相続の手続きは終わっています', '手続きの途中': '相続の手続きは途中です', 'これから行う': '相続の手続きはこれからです', 'わからない': '相続の手続きの進み具合は、まだ確認できていません' };
       const building = { 'そのまま使えそう': '建物はそのまま使えそうです', '修繕が必要': '建物には修繕が必要です', '建物の状態を確認していない': '建物の状態は確かめられていません', 'わからない': '建物の状態は、まだ確認できていません' };
-      add('h2', 'いまの状況', 'application-section-title');
-      add('p', (inheritance[record.answers.inheritance] || '相続状況は未回答です') + '。' + (building[record.answers.building] || '建物の状態は未回答です') + '。', 'result-summary');
-      const nextSection = document.createElement('section'); nextSection.className = 'result-next-section';
-      add('h2', '次にやること', 'application-section-title', nextSection);
-      const next = record.answers.inheritance === '手続きは終わっている' ? '必要な書類をそろえる' : record.answers.inheritance === 'わからない' ? '名義の状態を確認する' : '名義の手続きを相談する';
-      const todo = document.createElement('ol'); todo.className = 'result-next'; const li = document.createElement('li'); li.textContent = next; todo.append(li); nextSection.append(todo);
-      if (record.answers.inheritance !== '手続きは終わっている') add('p', '名義の手続きが終わるまで、登録は進められません', 'result-caution', nextSection);
-      body.append(nextSection);
+      const summary = add('section', '', 'result-summary-card');
+      add('h2', 'いまの状況', 'application-section-title', summary);
+      add('p', (inheritance[record.answers.inheritance] || '相続状況は未回答です') + '。' + (building[record.answers.building] || '建物の状態は未回答です') + '。', 'result-summary', summary);
+      if (record.answers.inheritance !== '手続きは終わっている') add('p', '名義の手続きが終わるまで、登録は進められません', 'result-caution', summary);
       body.append(actions);
     }
     if (base === 'mypage') {
