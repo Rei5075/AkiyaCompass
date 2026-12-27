@@ -781,7 +781,13 @@
     if (record.completed) { nextButton = el('button', 'primary-button', '書類を見る'); nextButton.dataset.route = action.route; }
     else if (ready) { nextButton = preparationButton(record); nextButton.textContent = '完了にする'; nextButton.classList.add('property-primary'); }
     else { nextButton = el('button', 'primary-button property-primary', guide ? '取り方を見る' : !done ? '状況を入力する' : '書類を作る'); nextButton.dataset.route = action.route; }
-    next.append(nextButton); body.append(next);
+    next.append(nextButton);
+    if (record.completed) {
+      const link = el('a', 'submission-link button-like', '提出のしかたを見る');
+      link.href = '#submission';
+      next.append(link);
+    }
+    body.append(next);
     const section = (name, cls) => { const box = el('section', 'detail-data-card ' + cls); box.append(el('h2', 'detail-data-heading', name)); body.append(box); return box; };
     const row = (list, label, value, route, actionLabel, ariaLabel, valueClass = '', enabled = true) => {
       const item = el('div', 'detail-data-row');
@@ -951,7 +957,58 @@
     cancel.focus();
   }
 
-  function renderDocumentHistory(record, entry) {
+  function renderSubmission(record, body, add) {
+    const status = add(body, 'div', 'submission-ready');
+    add(status, 'span', '', '✓').setAttribute('aria-hidden', 'true');
+    add(status, 'strong', '', '準備できました');
+    const group = title => {
+      const section = add(body, 'section', 'submission-group');
+      add(section, 'h2', '', title);
+      return section;
+    };
+    add(group('提出先'), 'p', '', record.city + 'の空き家バンク窓口');
+    const list = add(group('提出する書類'), 'ul', 'submission-list');
+    const sheets = [];
+    progressFor(record).completed.forEach((done, index) => {
+      if (!done) return;
+      const info = documentExplanations[index];
+      const sheet = record.generated.find(item => documentNames[item.route] === info.name)?.sheet;
+      if (sheet) sheets.push(sheet);
+      const row = add(list, 'li', '');
+      const open = add(row, 'button', 'submission-document');
+      add(open, 'span', '', '✓');
+      open.append(info.name, lineIcon('chevron'));
+      open.addEventListener('click', () => {
+        const preview = add(app, 'dialog', 'submission-preview');
+        preview.setAttribute('aria-label', info.name + 'のプレビュー');
+        const close = add(preview, 'button', 'secondary-button', '閉じる');
+        close.addEventListener('click', () => preview.close());
+        if (sheet) preview.append(sheet.cloneNode(true));
+        else {
+          const summary = add(preview, 'article', 'application-sheet');
+          add(summary, 'h2', 'application-title', info.name);
+          add(summary, 'p', '', info.why);
+        }
+        preview.addEventListener('close', () => preview.remove());
+        preview.showModal();
+      });
+    });
+    const belongings = group('持っていくもの');
+    for (const name of ['本人確認書類', '印鑑']) {
+      const label = add(belongings, 'label', '');
+      add(label, 'input', '').type = 'checkbox';
+      label.append(name);
+    }
+    add(body, 'p', 'submission-note', 'このサービスでは提出できません。窓口か郵送で提出してください。提出方法は自治体の案内を確認してください');
+    const print = add(body, 'button', 'primary-button', '書類を印刷する');
+    print.addEventListener('click', () => {
+      const pages = add(document.body, 'div', 'submission-print');
+      for (const sheet of sheets) pages.append(sheet.cloneNode(true));
+      try { window.print(); } finally { pages.remove(); }
+    });
+  }
+
+  function renderPropertyDocuments(record, entry, submission) {
     const body = app.querySelector('.screen-content');
     const back = app.querySelector('.property-back');
     back.href = entry ? '#document-history' : '#property';
@@ -966,8 +1023,9 @@
       return node;
     };
     const intro = add(body, 'div', 'registration-intro');
-    add(intro, 'h1', 'common-screen-title', entry ? 'プレビュー' : '生成書類履歴');
+    add(intro, 'h1', 'common-screen-title', submission ? '提出のしかた' : entry ? 'プレビュー' : '生成書類履歴');
     add(intro, 'p', '', record.name);
+    if (submission) return renderSubmission(record, body, add);
     if (entry) {
       body.append(entry.sheet.cloneNode(true));
       return;
@@ -1372,8 +1430,8 @@
   function configureFeatures(base, entry) {
     const record = workingRecord();
     if (base === 'auth-callback') return renderAuthCallback();
-    if (base === 'document-history' || base === 'history-preview') {
-      renderDocumentHistory(record, entry);
+    if (base === 'document-history' || base === 'history-preview' || base === 'submission') {
+      renderPropertyDocuments(record, entry, base === 'submission');
       return;
     }
     if (base === 'hearing-confirm' || base === 'confirmed-answers') renderHearingConfirm(record, base === 'confirmed-answers');
@@ -1886,7 +1944,7 @@
     let base = currentRoute === 'hearing/confirm' ? 'hearing-confirm' : currentRoute.startsWith('hearing/') ? 'hearing' : currentRoute.startsWith('document-guide/') ? 'document-guide' : ['consultation/result', 'consultation/property'].includes(currentRoute) ? 'consultation' : currentRoute;
     if (currentRoute.startsWith('auth-callback?')) base = 'auth-callback';
     if (currentRoute === 'property-edit') base = 'property-register';
-    if (base === 'confirmed-answers' && !workingRecord().confirmedAnswers) {
+    if ((base === 'confirmed-answers' && !workingRecord().confirmedAnswers) || (base === 'submission' && !workingRecord().completed)) {
       currentRoute = base = activeRecord ? 'property' : 'properties';
       history.replaceState(null, '', '#' + base);
     }
@@ -1895,7 +1953,7 @@
       entry = workingRecord().generated.find(item => currentRoute === 'document-history/' + item.id);
       base = entry ? 'history-preview' : 'document-history';
     }
-    const propertyPage = ['confirmed-answers', 'document-history', 'history-preview'].includes(base);
+    const propertyPage = ['confirmed-answers', 'document-history', 'history-preview', 'submission'].includes(base);
     let template = document.getElementById('screen-' + (propertyPage ? 'hearing-confirm' : base));
     if (!template || (base === 'hearing' && !steps.includes(currentRoute.split('/')[1])) || (base === 'document-guide' && !documentGuides.has(currentRoute))) {
       currentRoute = 'top'; base = 'top'; template = document.getElementById('screen-top');
@@ -1962,7 +2020,7 @@
       el.classList.add('button-like');
       if (!el.matches('.danger-button, .property-add-button') && (el.classList.contains('primary-button') || el.style.backgroundColor === 'rgb(12, 68, 124)')) el.classList.add('hover-primary');
     });
-    app.querySelectorAll('button:not(.primary-button, .hover-primary, .danger-button, .account-delete-link, .property-add-button, .property-menu-toggle, .property-delete, .property-rename, .document-info-button, .answer-option, .concern-action, .attention-text), .detail-secondary, .top-web-secondary').forEach(el => {
+    app.querySelectorAll('button:not(.primary-button, .hover-primary, .danger-button, .account-delete-link, .property-add-button, .property-menu-toggle, .property-delete, .property-rename, .document-info-button, .answer-option, .concern-action, .submission-document, .attention-text), .detail-secondary, .top-web-secondary').forEach(el => {
       if (!el.closest('.property-options')) el.classList.add('secondary-button');
     });
     finishStandardPresentation(base);

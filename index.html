@@ -1100,11 +1100,11 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
 
 /* 物件登録・物件情報編集・確定済み回答 */
 .detail-info-card .detail-view-answers { margin: 16px; }
-:is(.screen--confirmed-answers, .screen--document-history, .screen--history-preview) .registration-intro p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+:is(.screen--confirmed-answers, .screen--document-history, .screen--history-preview, .screen--submission) .registration-intro p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .screen--confirmed-answers .hearing-confirm-row { grid-template-columns: minmax(0, 1fr); row-gap: 4px; }
 .screen--confirmed-answers .hearing-confirm-row dd { font-weight: 700; }
-.app-shell:has(.screen--property-edit, .screen--confirmed-answers, .screen--document-history, .screen--history-preview) .sidebar-brand { display: none; }
-#app :is(.screen--property-register, .screen--confirmed-answers, .screen--document-history, .screen--history-preview) .property-header {
+.app-shell:has(.screen--property-edit, .screen--confirmed-answers, .screen--document-history, .screen--history-preview, .screen--submission) .sidebar-brand { display: none; }
+#app :is(.screen--property-register, .screen--confirmed-answers, .screen--document-history, .screen--history-preview, .screen--submission) .property-header {
   display: flex; align-items: center; gap: 16px;
   height: 48px !important; min-height: 48px; padding-block: 0 !important;
   border-bottom: 1px solid #d9d9d9;
@@ -1112,7 +1112,7 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
 .registration-intro { margin: 6px 0 8px; }
 .registration-intro h1 { margin: 0 0 4px; }
 .registration-intro p { margin: 0; color: #595959; }
-#app :is(.screen--property-register, .screen--confirmed-answers, .screen--document-history, .screen--history-preview) .screen-content {
+#app :is(.screen--property-register, .screen--confirmed-answers, .screen--document-history, .screen--history-preview, .screen--submission) .screen-content {
   display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px;
   width: 100%; max-width: 600px; margin-inline: auto; padding: 32px 16px 0 !important;
 }
@@ -1128,8 +1128,8 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
 }
 #app .screen--property-register .primary-button:active { background: #09366a !important; }
 @media (width >= 900px) {
-  .is-authenticated #app :is(.screen--property-register, .screen--confirmed-answers, .screen--document-history, .screen--history-preview) .property-header { padding-inline: 16px !important; }
-  #app :is(.screen--property-register, .screen--confirmed-answers, .screen--document-history, .screen--history-preview) .screen-content { padding-top: 40px !important; }
+  .is-authenticated #app :is(.screen--property-register, .screen--confirmed-answers, .screen--document-history, .screen--history-preview, .screen--submission) .property-header { padding-inline: 16px !important; }
+  #app :is(.screen--property-register, .screen--confirmed-answers, .screen--document-history, .screen--history-preview, .screen--submission) .screen-content { padding-top: 40px !important; }
 }
 
 /* 生成書類履歴 */
@@ -1201,6 +1201,39 @@ body:has(#app > .screen--auth-callback) .site-header { display: none; }
 }
 .screen--auth-callback p { margin: 0; }
 .screen--auth-callback .button-spinner { display: block; margin: 0 auto 16px; color: #0c447c; }
+
+/* 提出のしかた */
+#app .detail-next-card .submission-link {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 56px;
+  padding: 12px 24px; border-radius: 8px; background: #3b6d11; color: #fff; font-weight: 700;
+}
+@media (width < 900px) { .submission-link { width: 100%; } }
+@media (hover: hover) { #app .detail-next-card .submission-link:hover { background: #305a0d; } }
+.submission-ready { display: grid; justify-items: center; color: #3b6d11; font-size: 20px; }
+.submission-ready span { font-size: 48px; font-weight: 700; }
+.submission-group h2 { margin: 8px 0; font-size: 18px; }
+.submission-group p, .submission-note { margin: 0; line-height: 1.7; }
+.submission-list { margin: 0; padding: 0; list-style: none; border: 1px solid #d9d9d9; border-radius: 12px; overflow: hidden; }
+.submission-list li + li { border-top: 1px solid #d9d9d9; }
+.submission-group label, #app .submission-list .submission-document {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; cursor: pointer;
+}
+#app .submission-list .submission-document {
+  padding: 12px 16px; background: white; border: 0; border-radius: 0; font: inherit; text-align: left; color: #1a1a1a;
+}
+.submission-document span { color: #3b6d11; font-weight: 700; }
+.submission-document svg { margin-left: auto; }
+.submission-document:focus-visible { outline-offset: -3px; }
+@media (hover: hover) { #app .submission-list .submission-document:hover { background: #e6f1fb !important; } }
+.submission-group input { width: 22px; height: 22px; margin: 0; accent-color: #0c447c; }
+.submission-preview { width: min(680px, calc(100% - 32px)); padding: 16px; }
+.submission-preview button { display: block; margin-left: auto; min-height: 44px; padding-inline: 16px; }
+.submission-print { display: none; }
+@media print {
+  body:has(> .submission-print) > :not(.submission-print) { display: none !important; }
+  .submission-print { display: block; }
+  .submission-print .application-sheet + .application-sheet { break-before: page; }
+}
 </style>
 </head>
 <body>
@@ -2216,7 +2249,13 @@ body:has(#app > .screen--auth-callback) .site-header { display: none; }
     if (record.completed) { nextButton = el('button', 'primary-button', '書類を見る'); nextButton.dataset.route = action.route; }
     else if (ready) { nextButton = preparationButton(record); nextButton.textContent = '完了にする'; nextButton.classList.add('property-primary'); }
     else { nextButton = el('button', 'primary-button property-primary', guide ? '取り方を見る' : !done ? '状況を入力する' : '書類を作る'); nextButton.dataset.route = action.route; }
-    next.append(nextButton); body.append(next);
+    next.append(nextButton);
+    if (record.completed) {
+      const link = el('a', 'submission-link button-like', '提出のしかたを見る');
+      link.href = '#submission';
+      next.append(link);
+    }
+    body.append(next);
     const section = (name, cls) => { const box = el('section', 'detail-data-card ' + cls); box.append(el('h2', 'detail-data-heading', name)); body.append(box); return box; };
     const row = (list, label, value, route, actionLabel, ariaLabel, valueClass = '', enabled = true) => {
       const item = el('div', 'detail-data-row');
@@ -2386,7 +2425,58 @@ body:has(#app > .screen--auth-callback) .site-header { display: none; }
     cancel.focus();
   }
 
-  function renderDocumentHistory(record, entry) {
+  function renderSubmission(record, body, add) {
+    const status = add(body, 'div', 'submission-ready');
+    add(status, 'span', '', '✓').setAttribute('aria-hidden', 'true');
+    add(status, 'strong', '', '準備できました');
+    const group = title => {
+      const section = add(body, 'section', 'submission-group');
+      add(section, 'h2', '', title);
+      return section;
+    };
+    add(group('提出先'), 'p', '', record.city + 'の空き家バンク窓口');
+    const list = add(group('提出する書類'), 'ul', 'submission-list');
+    const sheets = [];
+    progressFor(record).completed.forEach((done, index) => {
+      if (!done) return;
+      const info = documentExplanations[index];
+      const sheet = record.generated.find(item => documentNames[item.route] === info.name)?.sheet;
+      if (sheet) sheets.push(sheet);
+      const row = add(list, 'li', '');
+      const open = add(row, 'button', 'submission-document');
+      add(open, 'span', '', '✓');
+      open.append(info.name, lineIcon('chevron'));
+      open.addEventListener('click', () => {
+        const preview = add(app, 'dialog', 'submission-preview');
+        preview.setAttribute('aria-label', info.name + 'のプレビュー');
+        const close = add(preview, 'button', 'secondary-button', '閉じる');
+        close.addEventListener('click', () => preview.close());
+        if (sheet) preview.append(sheet.cloneNode(true));
+        else {
+          const summary = add(preview, 'article', 'application-sheet');
+          add(summary, 'h2', 'application-title', info.name);
+          add(summary, 'p', '', info.why);
+        }
+        preview.addEventListener('close', () => preview.remove());
+        preview.showModal();
+      });
+    });
+    const belongings = group('持っていくもの');
+    for (const name of ['本人確認書類', '印鑑']) {
+      const label = add(belongings, 'label', '');
+      add(label, 'input', '').type = 'checkbox';
+      label.append(name);
+    }
+    add(body, 'p', 'submission-note', 'このサービスでは提出できません。窓口か郵送で提出してください。提出方法は自治体の案内を確認してください');
+    const print = add(body, 'button', 'primary-button', '書類を印刷する');
+    print.addEventListener('click', () => {
+      const pages = add(document.body, 'div', 'submission-print');
+      for (const sheet of sheets) pages.append(sheet.cloneNode(true));
+      try { window.print(); } finally { pages.remove(); }
+    });
+  }
+
+  function renderPropertyDocuments(record, entry, submission) {
     const body = app.querySelector('.screen-content');
     const back = app.querySelector('.property-back');
     back.href = entry ? '#document-history' : '#property';
@@ -2401,8 +2491,9 @@ body:has(#app > .screen--auth-callback) .site-header { display: none; }
       return node;
     };
     const intro = add(body, 'div', 'registration-intro');
-    add(intro, 'h1', 'common-screen-title', entry ? 'プレビュー' : '生成書類履歴');
+    add(intro, 'h1', 'common-screen-title', submission ? '提出のしかた' : entry ? 'プレビュー' : '生成書類履歴');
     add(intro, 'p', '', record.name);
+    if (submission) return renderSubmission(record, body, add);
     if (entry) {
       body.append(entry.sheet.cloneNode(true));
       return;
@@ -2807,8 +2898,8 @@ body:has(#app > .screen--auth-callback) .site-header { display: none; }
   function configureFeatures(base, entry) {
     const record = workingRecord();
     if (base === 'auth-callback') return renderAuthCallback();
-    if (base === 'document-history' || base === 'history-preview') {
-      renderDocumentHistory(record, entry);
+    if (base === 'document-history' || base === 'history-preview' || base === 'submission') {
+      renderPropertyDocuments(record, entry, base === 'submission');
       return;
     }
     if (base === 'hearing-confirm' || base === 'confirmed-answers') renderHearingConfirm(record, base === 'confirmed-answers');
@@ -3321,7 +3412,7 @@ body:has(#app > .screen--auth-callback) .site-header { display: none; }
     let base = currentRoute === 'hearing/confirm' ? 'hearing-confirm' : currentRoute.startsWith('hearing/') ? 'hearing' : currentRoute.startsWith('document-guide/') ? 'document-guide' : ['consultation/result', 'consultation/property'].includes(currentRoute) ? 'consultation' : currentRoute;
     if (currentRoute.startsWith('auth-callback?')) base = 'auth-callback';
     if (currentRoute === 'property-edit') base = 'property-register';
-    if (base === 'confirmed-answers' && !workingRecord().confirmedAnswers) {
+    if ((base === 'confirmed-answers' && !workingRecord().confirmedAnswers) || (base === 'submission' && !workingRecord().completed)) {
       currentRoute = base = activeRecord ? 'property' : 'properties';
       history.replaceState(null, '', '#' + base);
     }
@@ -3330,7 +3421,7 @@ body:has(#app > .screen--auth-callback) .site-header { display: none; }
       entry = workingRecord().generated.find(item => currentRoute === 'document-history/' + item.id);
       base = entry ? 'history-preview' : 'document-history';
     }
-    const propertyPage = ['confirmed-answers', 'document-history', 'history-preview'].includes(base);
+    const propertyPage = ['confirmed-answers', 'document-history', 'history-preview', 'submission'].includes(base);
     let template = document.getElementById('screen-' + (propertyPage ? 'hearing-confirm' : base));
     if (!template || (base === 'hearing' && !steps.includes(currentRoute.split('/')[1])) || (base === 'document-guide' && !documentGuides.has(currentRoute))) {
       currentRoute = 'top'; base = 'top'; template = document.getElementById('screen-top');
@@ -3397,7 +3488,7 @@ body:has(#app > .screen--auth-callback) .site-header { display: none; }
       el.classList.add('button-like');
       if (!el.matches('.danger-button, .property-add-button') && (el.classList.contains('primary-button') || el.style.backgroundColor === 'rgb(12, 68, 124)')) el.classList.add('hover-primary');
     });
-    app.querySelectorAll('button:not(.primary-button, .hover-primary, .danger-button, .account-delete-link, .property-add-button, .property-menu-toggle, .property-delete, .property-rename, .document-info-button, .answer-option, .concern-action, .attention-text), .detail-secondary, .top-web-secondary').forEach(el => {
+    app.querySelectorAll('button:not(.primary-button, .hover-primary, .danger-button, .account-delete-link, .property-add-button, .property-menu-toggle, .property-delete, .property-rename, .document-info-button, .answer-option, .concern-action, .submission-document, .attention-text), .detail-secondary, .top-web-secondary').forEach(el => {
       if (!el.closest('.property-options')) el.classList.add('secondary-button');
     });
     finishStandardPresentation(base);
