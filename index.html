@@ -134,7 +134,24 @@ button, input, select, textarea { line-break: inherit; }
 .detail-progress-count { color: #595959; font-size: 14px; }
 .property-primary { max-width: 400px; margin-top: 16px; }
 .detail-actions { padding: 0 0 16px; }
-.property-info-progress { margin: 8px 0 20px; color: #0c447c; font-size: 16px; font-weight: 700; }
+.document-input-progress {
+  position: sticky; top: 0; z-index: 5; flex: none;
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px;
+  padding: 12px 16px; background: #e6f1fb; color: #1a1a1a;
+}
+.document-input-progress strong { font-size: 20px; font-weight: 700; line-height: 1.4; }
+.document-input-progress span { font-variant-numeric: tabular-nums; }
+.document-input-progress progress {
+  grid-column: 1 / -1; appearance: none; width: 100%; height: 8px;
+  border: 0; border-radius: 4px; overflow: hidden; background: #fff; pointer-events: none;
+}
+.document-input-progress progress::-webkit-progress-bar { background: #fff; }
+.document-input-progress progress::-webkit-progress-value { background: #0c447c; }
+.document-input-progress progress::-moz-progress-bar { background: #0c447c; }
+.document-input-progress ~ .screen-content :is(input, textarea, button, a) { scroll-margin-top: 88px; }
+@media (600px <= width < 900px) {
+  .document-input-progress { padding-inline: var(--tablet-gutter); }
+}
 .property-auto { margin-top: 0; }
 .property-info-section { margin: 32px 0 8px; padding-bottom: 10px; border-bottom: 1px solid #d9d9d9; color: #1a1a1a; font-size: 19px; }
 .property-info-field { margin: 0; padding: 18px 0; min-width: 0; border: 0; }
@@ -769,7 +786,6 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
 #app :is(.screen--result, .screen--complete) .screen-content > div[style*="margin-top:auto"] { margin-top: 24px !important; padding-top: 0; }
 
 .screen--property .detail-progress-card .detail-data-heading { border-radius: 9px 9px 0 0; }
-.property-info-progress { margin: 8px 0 0; padding: 8px 16px; border-radius: 10px; background: #e6f1fb; }
 .property-info-section { margin-top: 24px; }
 #app .screen--documents .document-group-heading { margin: 24px 0 8px !important; }
 .icon-link svg, .site-sidebar nav a[aria-current="page"] svg, .property-navigation > a[aria-current="page"] svg { color: #378add; }
@@ -2543,18 +2559,60 @@ body:has(#app > .screen--auth-callback) .site-header { display: none; }
     return value?.trim() ? value + unit : '';
   }
 
+  function setupDocumentProgress(requiredValues) {
+    const screen = app.firstElementChild;
+    const band = document.createElement('div');
+    band.className = 'document-input-progress';
+    const status = document.createElement('strong');
+    status.setAttribute('role', 'status');
+    const count = document.createElement('span');
+    const bar = document.createElement('progress');
+    bar.setAttribute('aria-label', '必須項目の入力状況');
+    band.append(status, count, bar);
+    screen.querySelector('.property-header').after(band);
+
+    function update() {
+      const values = requiredValues();
+      const filled = values.filter(value => String(value ?? '').trim()).length;
+      if (bar.max === values.length && bar.value === filled) return;
+      const remaining = values.length - filled;
+      status.textContent = remaining ? 'あと' + remaining + '項目' : '入力できました';
+      count.textContent = filled + ' / ' + values.length;
+      bar.max = values.length;
+      bar.value = filled;
+    }
+    screen.addEventListener('input', update);
+    screen.addEventListener('change', update);
+    screen.addEventListener('focusin', () => requestAnimationFrame(keepDocumentInputVisible));
+    update();
+    return update;
+  }
+
+  function keepDocumentInputVisible() {
+    const input = document.activeElement;
+    if (!input.matches('input:not([type="checkbox"]), textarea')) return;
+    const band = input.closest('.screen')?.querySelector('.document-input-progress');
+    if (!band) return;
+    const viewport = window.visualViewport;
+    const top = Math.max(band.getBoundingClientRect().bottom, viewport?.offsetTop || 0) + 12;
+    const bottom = viewport ? viewport.offsetTop + viewport.height : window.innerHeight;
+    const rect = input.getBoundingClientRect();
+    if (rect.top < top) window.scrollBy(0, rect.top - top);
+    else if (rect.bottom > bottom) window.scrollBy(0, Math.min(rect.top - top, rect.bottom - bottom + 12));
+  }
+  window.visualViewport?.addEventListener('resize', keepDocumentInputVisible);
+
   function renderPropertyInfo(record) {
     const body = app.querySelector('.screen-content'); body.replaceChildren();
     const heading = document.createElement('h1'); heading.className = 'question-title'; heading.textContent = '物件情報の入力';
     const description = document.createElement('p'); description.textContent = '物件情報シートに使う情報です。分かる分だけで大丈夫です';
-    const progress = document.createElement('p'); progress.className = 'property-info-progress'; progress.setAttribute('role', 'status');
-    body.append(heading, description, progress);
+    body.append(heading, description);
     const details = record.details;
-    const complete = value => String(value || '').trim() !== '';
-    const updateProgress = () => {
-      const values = [record.info[0], record.info[1], propertyFieldValue(details, 'landArea'), details.structure, details.floors, propertyFieldValue(details, 'year'), propertyFieldValue(details, 'area'), details.layout, details.toilet, details.parking, details.repair, details.vacantSince];
-      progress.textContent = '入力済み ' + values.filter(complete).length + ' / ' + values.length + ' 項目';
-    };
+    const updateProgress = setupDocumentProgress(() => [
+      record.info[0], record.info[1], propertyFieldValue(details, 'landArea'), details.structure,
+      details.floors, propertyFieldValue(details, 'year'), propertyFieldValue(details, 'area'),
+      details.layout, details.toilet, details.parking, details.repair, details.vacantSince
+    ]);
     const auto = document.createElement('dl'); auto.className = 'mypage-details property-auto';
     [['所在地', record.info[0]], ['希望種別', record.info[1]]].forEach(([name, value]) => {
       const row = document.createElement('div'); const label = document.createElement('dt'); label.textContent = name + (name === '所在地' ? '（物件登録より）' : '（ヒアリングより）'); label.className = 'document-required';
@@ -2580,13 +2638,13 @@ body:has(#app > .screen--auth-callback) .site-header { display: none; }
       const input = document.createElement('input'); input.className = 'address-field'; input.type = 'text'; input.name = key;
       input.setAttribute('aria-label', name); input.placeholder = placeholder; input.value = details[key] || '';
       if (numeric) input.inputMode = 'numeric';
-      input.addEventListener('input', () => { details[key] = input.value; updateProgress(); }); row.append(input);
+      input.addEventListener('input', () => { details[key] = input.value; }); row.append(input);
       if (unit) { const suffix = document.createElement('span'); suffix.textContent = unit; row.append(suffix); } box.append(row);
       if (unknown) {
         const label = document.createElement('label'); label.className = 'property-unknown';
         const check = document.createElement('input'); check.type = 'checkbox'; check.name = key + 'Unknown'; check.checked = Boolean(details[key + 'Unknown']);
         input.disabled = check.checked;
-        check.addEventListener('change', () => { details[key + 'Unknown'] = check.checked; input.disabled = check.checked; updateProgress(); });
+        check.addEventListener('change', () => { details[key + 'Unknown'] = check.checked; input.disabled = check.checked; });
         label.append(check, 'わからない'); box.append(label);
       } return box;
     };
@@ -2619,7 +2677,6 @@ body:has(#app > .screen--auth-callback) .site-header { display: none; }
     const hint = document.createElement('p'); hint.className = 'document-submission'; hint.textContent = '水道・下水・ガス・風呂・駐車場の台数・最寄りの駅やバス停・希望価格・特記事項は任意です。入力進捗には含みません。'; body.append(hint);
     const button = document.createElement('button'); button.className = 'primary-button'; button.textContent = 'プレビューを見る'; button.dataset.route = 'property-preview'; body.append(button);
     const back = document.createElement('a'); back.className = 'back-link'; back.href = '#documents'; back.textContent = 'チェックリストに戻る'; body.append(back);
-    updateProgress();
   }
   function loadOptionalImage(image, source, frame) {
     const show = visible => { image.hidden = !visible; if (frame) frame.hidden = !visible; };
@@ -3125,6 +3182,10 @@ body:has(#app > .screen--auth-callback) .site-header { display: none; }
       bindNote(record, note);
       const save = () => { record.shared.availableFrom = availableFrom.value; };
       availableFrom.addEventListener('input', save);
+      setupDocumentProgress(() => [
+        applicant.name.trim() && applicant.address.trim() && applicant.phone.trim(),
+        record.info[0], record.info[1], availableFrom.value
+      ]);
       controls().find(el => el.textContent === 'プレビューを見る').addEventListener('click', save);
     }
     if (base === 'property-info') {

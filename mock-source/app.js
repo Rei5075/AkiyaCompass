@@ -1075,18 +1075,60 @@
     return value?.trim() ? value + unit : '';
   }
 
+  function setupDocumentProgress(requiredValues) {
+    const screen = app.firstElementChild;
+    const band = document.createElement('div');
+    band.className = 'document-input-progress';
+    const status = document.createElement('strong');
+    status.setAttribute('role', 'status');
+    const count = document.createElement('span');
+    const bar = document.createElement('progress');
+    bar.setAttribute('aria-label', '必須項目の入力状況');
+    band.append(status, count, bar);
+    screen.querySelector('.property-header').after(band);
+
+    function update() {
+      const values = requiredValues();
+      const filled = values.filter(value => String(value ?? '').trim()).length;
+      if (bar.max === values.length && bar.value === filled) return;
+      const remaining = values.length - filled;
+      status.textContent = remaining ? 'あと' + remaining + '項目' : '入力できました';
+      count.textContent = filled + ' / ' + values.length;
+      bar.max = values.length;
+      bar.value = filled;
+    }
+    screen.addEventListener('input', update);
+    screen.addEventListener('change', update);
+    screen.addEventListener('focusin', () => requestAnimationFrame(keepDocumentInputVisible));
+    update();
+    return update;
+  }
+
+  function keepDocumentInputVisible() {
+    const input = document.activeElement;
+    if (!input.matches('input:not([type="checkbox"]), textarea')) return;
+    const band = input.closest('.screen')?.querySelector('.document-input-progress');
+    if (!band) return;
+    const viewport = window.visualViewport;
+    const top = Math.max(band.getBoundingClientRect().bottom, viewport?.offsetTop || 0) + 12;
+    const bottom = viewport ? viewport.offsetTop + viewport.height : window.innerHeight;
+    const rect = input.getBoundingClientRect();
+    if (rect.top < top) window.scrollBy(0, rect.top - top);
+    else if (rect.bottom > bottom) window.scrollBy(0, Math.min(rect.top - top, rect.bottom - bottom + 12));
+  }
+  window.visualViewport?.addEventListener('resize', keepDocumentInputVisible);
+
   function renderPropertyInfo(record) {
     const body = app.querySelector('.screen-content'); body.replaceChildren();
     const heading = document.createElement('h1'); heading.className = 'question-title'; heading.textContent = '物件情報の入力';
     const description = document.createElement('p'); description.textContent = '物件情報シートに使う情報です。分かる分だけで大丈夫です';
-    const progress = document.createElement('p'); progress.className = 'property-info-progress'; progress.setAttribute('role', 'status');
-    body.append(heading, description, progress);
+    body.append(heading, description);
     const details = record.details;
-    const complete = value => String(value || '').trim() !== '';
-    const updateProgress = () => {
-      const values = [record.info[0], record.info[1], propertyFieldValue(details, 'landArea'), details.structure, details.floors, propertyFieldValue(details, 'year'), propertyFieldValue(details, 'area'), details.layout, details.toilet, details.parking, details.repair, details.vacantSince];
-      progress.textContent = '入力済み ' + values.filter(complete).length + ' / ' + values.length + ' 項目';
-    };
+    const updateProgress = setupDocumentProgress(() => [
+      record.info[0], record.info[1], propertyFieldValue(details, 'landArea'), details.structure,
+      details.floors, propertyFieldValue(details, 'year'), propertyFieldValue(details, 'area'),
+      details.layout, details.toilet, details.parking, details.repair, details.vacantSince
+    ]);
     const auto = document.createElement('dl'); auto.className = 'mypage-details property-auto';
     [['所在地', record.info[0]], ['希望種別', record.info[1]]].forEach(([name, value]) => {
       const row = document.createElement('div'); const label = document.createElement('dt'); label.textContent = name + (name === '所在地' ? '（物件登録より）' : '（ヒアリングより）'); label.className = 'document-required';
@@ -1112,13 +1154,13 @@
       const input = document.createElement('input'); input.className = 'address-field'; input.type = 'text'; input.name = key;
       input.setAttribute('aria-label', name); input.placeholder = placeholder; input.value = details[key] || '';
       if (numeric) input.inputMode = 'numeric';
-      input.addEventListener('input', () => { details[key] = input.value; updateProgress(); }); row.append(input);
+      input.addEventListener('input', () => { details[key] = input.value; }); row.append(input);
       if (unit) { const suffix = document.createElement('span'); suffix.textContent = unit; row.append(suffix); } box.append(row);
       if (unknown) {
         const label = document.createElement('label'); label.className = 'property-unknown';
         const check = document.createElement('input'); check.type = 'checkbox'; check.name = key + 'Unknown'; check.checked = Boolean(details[key + 'Unknown']);
         input.disabled = check.checked;
-        check.addEventListener('change', () => { details[key + 'Unknown'] = check.checked; input.disabled = check.checked; updateProgress(); });
+        check.addEventListener('change', () => { details[key + 'Unknown'] = check.checked; input.disabled = check.checked; });
         label.append(check, 'わからない'); box.append(label);
       } return box;
     };
@@ -1151,7 +1193,6 @@
     const hint = document.createElement('p'); hint.className = 'document-submission'; hint.textContent = '水道・下水・ガス・風呂・駐車場の台数・最寄りの駅やバス停・希望価格・特記事項は任意です。入力進捗には含みません。'; body.append(hint);
     const button = document.createElement('button'); button.className = 'primary-button'; button.textContent = 'プレビューを見る'; button.dataset.route = 'property-preview'; body.append(button);
     const back = document.createElement('a'); back.className = 'back-link'; back.href = '#documents'; back.textContent = 'チェックリストに戻る'; body.append(back);
-    updateProgress();
   }
   function loadOptionalImage(image, source, frame) {
     const show = visible => { image.hidden = !visible; if (frame) frame.hidden = !visible; };
@@ -1657,6 +1698,10 @@
       bindNote(record, note);
       const save = () => { record.shared.availableFrom = availableFrom.value; };
       availableFrom.addEventListener('input', save);
+      setupDocumentProgress(() => [
+        applicant.name.trim() && applicant.address.trim() && applicant.phone.trim(),
+        record.info[0], record.info[1], availableFrom.value
+      ]);
       controls().find(el => el.textContent === 'プレビューを見る').addEventListener('click', save);
     }
     if (base === 'property-info') {
