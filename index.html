@@ -975,7 +975,14 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
 
 #app .screen--documents .document-item .document-action { display: inline-flex; justify-content: center; align-items: center; min-height: 44px; min-width: 136px; width: fit-content; padding: 8px 16px; border-radius: 8px; font-size: 16px; text-decoration: none; }
 .document-progress, .hearing-compact-progress progress { pointer-events: none; }
-.document-progress { display: block; width: 100%; height: 8px; margin-top: 4px; accent-color: #3b6d11; }
+.document-progress {
+  display: block; appearance: none; width: 100%; height: 8px; margin-block: 4px;
+  border: 0; border-radius: 4px; overflow: hidden; background: #e6f1fb;
+}
+.document-progress::-webkit-progress-bar { background: #e6f1fb; }
+.document-progress::-webkit-progress-value { background: #0c447c; }
+.document-progress::-moz-progress-bar { background: #0c447c; }
+.document-progress-label { color: #595959; font-size: 12px; font-weight: 400; line-height: 1.6; }
 @media (width >= 900px) {
   #app .screen--documents :is(.common-screen-title, .document-group-heading) { color: #1a1a1a !important; }
   #app .document-readiness .preparation-complete { display: block; width: fit-content; margin-inline: auto; }
@@ -3204,7 +3211,10 @@ body:has(#app > .screen--auth-callback) .site-header { display: none; }
       bar.max = progress.total;
       bar.value = progress.count;
       bar.setAttribute('aria-label', '書類の準備状況');
-      banner.append(status, bar);
+      const progressLabel = document.createElement('p');
+      progressLabel.className = 'document-progress-label';
+      progressLabel.textContent = progress.count + ' / ' + progress.total + '件 そろっています';
+      banner.append(status, bar, progressLabel);
       if (!remaining && !record.completed) banner.append(preparationButton(record));
       app.querySelector('.screen-content').insertBefore(banner, app.querySelector('.screen-content').children[1]);
       acquiredFeedback = null;

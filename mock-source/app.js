@@ -1699,7 +1699,10 @@
       bar.max = progress.total;
       bar.value = progress.count;
       bar.setAttribute('aria-label', '書類の準備状況');
-      banner.append(status, bar);
+      const progressLabel = document.createElement('p');
+      progressLabel.className = 'document-progress-label';
+      progressLabel.textContent = progress.count + ' / ' + progress.total + '件 そろっています';
+      banner.append(status, bar, progressLabel);
       if (!remaining && !record.completed) banner.append(preparationButton(record));
       app.querySelector('.screen-content').insertBefore(banner, app.querySelector('.screen-content').children[1]);
       acquiredFeedback = null;
