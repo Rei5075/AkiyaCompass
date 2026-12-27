@@ -1874,7 +1874,7 @@
           touchRecord(record); go('complete');
         });
       });
-      controls().find(el => el.textContent === '戻って直す').dataset.route = property ? 'property-info' : 'create-document';
+      routeControl('戻って直す', property ? 'property-info' : 'create-document').classList.add('return-button');
     }
   }
 
@@ -1902,7 +1902,7 @@
     if (params.get('error') === '1') {
       message.textContent = 'ログインできませんでした。もう一度お試しください';
       const back = document.createElement('button');
-      back.className = 'primary-button';
+      back.className = 'primary-button return-button';
       back.textContent = 'トップに戻る';
       back.dataset.route = 'top';
       message.after(back);
@@ -1979,15 +1979,14 @@
         routeControl('プレビューを見る', 'preview');
         break;
       case 'preview':
-        routeControl('この内容で書類を作る', 'complete');
-        routeControl('戻って直す', 'create-document'); break;
+        routeControl('この内容で書類を作る', 'complete'); break;
       case 'complete':
-        routeControl('チェックリストに戻る', 'documents');
+        routeControl('チェックリストに戻る', 'documents').classList.add('return-button');
         routeControl('物件一覧を見る', 'properties'); break;
       case 'consultation/result':
       case 'consultation/property':
       case 'consultation':
-        routeControl('状況の整理に戻る', 'result'); break;
+        routeControl('状況の整理に戻る', 'result').classList.add('return-button'); break;
       case 'mypage':
         if (showMypageSaved) {
           const status = app.querySelector('#mypage-save-status');
@@ -2000,7 +1999,7 @@
         routeControl('保存する', 'mypage').addEventListener('click', () => { saveApplicant(); showMypageSaved = true; });
         routeControl('キャンセル', 'mypage'); break;
       case 'unsupported':
-        routeControl('物件一覧に戻る', 'properties');
+        routeControl('物件一覧に戻る', 'properties').classList.add('return-button');
         routeControl('所在地を入れ直す', 'property-register'); break;
     }
   }
@@ -2140,7 +2139,7 @@
   // Touch browsers may defer :active until the tap ends.
   app.addEventListener('pointerdown', event => {
     if (event.pointerType !== 'touch') return;
-    const action = event.target.closest('.document-action, .document-info-button, .submission-link, .property-card-body--completed .property-card-main');
+    const action = event.target.closest('a.property-back, a.back-link:not(.municipal-link), .return-button, .document-action, .document-info-button, .submission-link, .property-card-body--completed .property-card-main');
     if (!action) return;
     action.setPointerCapture(event.pointerId);
     action.classList.add('is-pressed');

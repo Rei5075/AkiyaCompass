@@ -434,6 +434,12 @@ body:has(#app > :is(.screen--properties, .screen--documents)) .site-header { bor
 .site-brand .brand-icon { width: 40px; height: 40px; margin: 0; }
 a, a:is(:hover, :focus-visible), .attention-link, .preparation-undo { color: #0c447c; text-decoration: none !important; }
 a:not(.property-card, .button-like, .site-brand, .sidebar-brand) { color: #0c447c !important; }
+#app a:is(.property-back, .back-link:not(.municipal-link)):is(:active, .is-pressed),
+#app a.property-back:is(:active, .is-pressed) svg { color: #09366a !important; }
+@media (hover: hover) {
+  #app a:is(.property-back, .back-link:not(.municipal-link)):hover,
+  #app a.property-back:hover svg { color: #09366a !important; }
+}
 .document-info-button { color: #0c447c; }
 .property-menu-toggle { color: #1a1a1a; }
 .property-menu-toggle::before { content: none; }
@@ -443,6 +449,12 @@ a:not(.property-card, .button-like, .site-brand, .sidebar-brand) { color: #0c447
 #app :is(.primary-button, .hover-primary):not(.danger-button, .property-add-button):is(:hover, :focus-visible):not(:disabled) { background: #09366a !important; }
 #app .secondary-button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; height: auto !important; padding: 10px 16px !important; border: 1px solid #d9d9d9 !important; background: #ffffff !important; color: #1a1a1a !important; font-size: 16px !important; font-weight: 700; line-height: 1.5; text-decoration: none; }
 #app .secondary-button:is(:hover, :focus-visible):not(:disabled) { background: #f2f2f2 !important; }
+#app .screen .return-button.hover-primary:is(:active, .is-pressed) { background: #09366a !important; }
+#app .screen .return-button.secondary-button:is(:active, .is-pressed) { background: #f2f2f2 !important; }
+@media (hover: none) {
+  #app .screen .return-button.hover-primary:hover:not(:active, .is-pressed) { background: #0c447c !important; }
+  #app .screen .return-button.secondary-button:hover:not(:active, .is-pressed) { background: #fff !important; }
+}
 #app .screen .screen-content :is(.document-action, .document-info-button) {
   background: #fff !important;
 }
@@ -1212,9 +1224,9 @@ article.history-card { flex-wrap: wrap; }
   #app .screen :is(.document-history-link, .draft-delete):hover:not(:active),
   #app .draft-delete-dialog button:hover:not(:active) { background: #fff !important; }
 }
-#app :is(.screen .document-history-link, .screen a.history-card, .screen .draft-actions > *, .draft-delete-dialog button, :is(.screen--document-history, .screen--history-preview) .property-back):active { background: #e6f1fb !important; }
+#app :is(.screen .document-history-link, .screen a.history-card, .screen .draft-actions > *, .draft-delete-dialog button):active { background: #e6f1fb !important; }
 @media (hover: hover) {
-  #app :is(.screen .document-history-link, .screen a.history-card, .screen .draft-actions > *, .draft-delete-dialog button, :is(.screen--document-history, .screen--history-preview) .property-back):hover { background: #e6f1fb !important; }
+  #app :is(.screen .document-history-link, .screen a.history-card, .screen .draft-actions > *, .draft-delete-dialog button):hover { background: #e6f1fb !important; }
 }
 
 /* アカウント削除 */
