@@ -1261,14 +1261,15 @@ body:has(#app > .screen--auth-callback) .site-header { display: none; }
   #app .detail-completed-actions .submission-link:hover { background: #2c5210 !important; }
 }
 #app .detail-completed-actions .submission-link.is-pressed { background: #2c5210 !important; transition: none; }
-.submission-ready { display: grid; justify-items: center; color: #3b6d11; font-size: 20px; }
-.submission-ready span { font-size: 48px; font-weight: 700; }
+.submission-ready { display: grid; justify-items: center; gap: 8px; text-align: center; color: #3b6d11; font-size: 20px; }
+.submission-ready svg { box-sizing: border-box; padding: 8px; border-radius: 50%; background: #3b6d11; color: #fff; }
 .submission-group h2 { margin: 8px 0; font-size: 18px; }
 .submission-group p, .submission-note { margin: 0; line-height: 1.7; }
 .submission-list { margin: 0; padding: 0; list-style: none; border: 1px solid #d9d9d9; border-radius: 12px; overflow: hidden; }
 .submission-list li + li { border-top: 1px solid #d9d9d9; }
+.submission-group label, .submission-list button { cursor: pointer; }
 .submission-group label, #app .submission-list .submission-document {
-  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; cursor: pointer;
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px;
 }
 #app .submission-list .submission-document {
   padding: 12px 16px; background: white; border: 0; border-radius: 0; font: inherit; text-align: left; color: #1a1a1a;
@@ -1276,7 +1277,7 @@ body:has(#app > .screen--auth-callback) .site-header { display: none; }
 .submission-document span { color: #3b6d11; font-weight: 700; }
 .submission-document svg { margin-left: auto; }
 .submission-document:focus-visible { outline-offset: -3px; }
-@media (hover: hover) { #app .submission-list .submission-document:hover { background: #e6f1fb !important; } }
+@media (hover: hover) { #app .submission-list button.submission-document:hover { background: #e6f1fb !important; } }
 .submission-group input { width: 22px; height: 22px; margin: 0; accent-color: #0c447c; }
 .submission-preview { width: min(680px, calc(100% - 32px)); padding: 16px; }
 .submission-preview button { display: block; margin-left: auto; min-height: 44px; padding-inline: 16px; }
@@ -2514,7 +2515,7 @@ body:has(#app > .screen--auth-callback) .site-header { display: none; }
 
   function renderSubmission(record, body, add) {
     const status = add(body, 'div', 'submission-ready');
-    add(status, 'span', '', '✓').setAttribute('aria-hidden', 'true');
+    status.append(lineIcon('check', 64));
     add(status, 'strong', '', '準備できました');
     const group = title => {
       const section = add(body, 'section', 'submission-group');
@@ -2528,22 +2529,19 @@ body:has(#app > .screen--auth-callback) .site-header { display: none; }
       if (!done) return;
       const info = documentExplanations[index];
       const sheet = record.generated.find(item => documentNames[item.route] === info.name)?.sheet;
-      if (sheet) sheets.push(sheet);
       const row = add(list, 'li', '');
-      const open = add(row, 'button', 'submission-document');
-      add(open, 'span', '', '✓');
-      open.append(info.name, lineIcon('chevron'));
-      open.addEventListener('click', () => {
+      const item = add(row, sheet ? 'button' : 'div', 'submission-document');
+      add(item, 'span', '', '✓');
+      item.append(info.name);
+      if (!sheet) return;
+      sheets.push(sheet);
+      item.append(lineIcon('chevron'));
+      item.addEventListener('click', () => {
         const preview = add(app, 'dialog', 'submission-preview');
         preview.setAttribute('aria-label', info.name + 'のプレビュー');
         const close = add(preview, 'button', 'secondary-button', '閉じる');
         close.addEventListener('click', () => preview.close());
-        if (sheet) preview.append(sheet.cloneNode(true));
-        else {
-          const summary = add(preview, 'article', 'application-sheet');
-          add(summary, 'h2', 'application-title', info.name);
-          add(summary, 'p', '', info.why);
-        }
+        preview.append(sheet.cloneNode(true));
         preview.addEventListener('close', () => preview.remove());
         preview.showModal();
       });

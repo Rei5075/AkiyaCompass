@@ -993,7 +993,7 @@
 
   function renderSubmission(record, body, add) {
     const status = add(body, 'div', 'submission-ready');
-    add(status, 'span', '', '✓').setAttribute('aria-hidden', 'true');
+    status.append(lineIcon('check', 64));
     add(status, 'strong', '', '準備できました');
     const group = title => {
       const section = add(body, 'section', 'submission-group');
@@ -1007,22 +1007,19 @@
       if (!done) return;
       const info = documentExplanations[index];
       const sheet = record.generated.find(item => documentNames[item.route] === info.name)?.sheet;
-      if (sheet) sheets.push(sheet);
       const row = add(list, 'li', '');
-      const open = add(row, 'button', 'submission-document');
-      add(open, 'span', '', '✓');
-      open.append(info.name, lineIcon('chevron'));
-      open.addEventListener('click', () => {
+      const item = add(row, sheet ? 'button' : 'div', 'submission-document');
+      add(item, 'span', '', '✓');
+      item.append(info.name);
+      if (!sheet) return;
+      sheets.push(sheet);
+      item.append(lineIcon('chevron'));
+      item.addEventListener('click', () => {
         const preview = add(app, 'dialog', 'submission-preview');
         preview.setAttribute('aria-label', info.name + 'のプレビュー');
         const close = add(preview, 'button', 'secondary-button', '閉じる');
         close.addEventListener('click', () => preview.close());
-        if (sheet) preview.append(sheet.cloneNode(true));
-        else {
-          const summary = add(preview, 'article', 'application-sheet');
-          add(summary, 'h2', 'application-title', info.name);
-          add(summary, 'p', '', info.why);
-        }
+        preview.append(sheet.cloneNode(true));
         preview.addEventListener('close', () => preview.remove());
         preview.showModal();
       });
