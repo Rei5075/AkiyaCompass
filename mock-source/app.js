@@ -199,30 +199,34 @@
     body.innerHTML = `
       <h1 class="detail-title">${messages.heading}</h1>
       <ol class="generation-steps" aria-live="polite">
-        <li>${messages.verified}</li>
-        <li aria-current="step">${messages.processing}</li>
-        <li class="is-pending">完了</li>
+        <li class="is-finished"><span class="generation-mark" aria-label="完了">✓</span>${messages.verified}</li>
+        <li aria-current="step"><span class="generation-mark">2</span>${messages.processing}</li>
+        <li class="is-pending"><span class="generation-mark">3</span>完了</li>
       </ol>`;
-    const [verified, processing, complete] = body.querySelectorAll('li');
-    verified.prepend(lineIcon('check'));
-    const spinner = lineIcon('spinner');
-    spinner.classList.add('button-spinner');
-    processing.prepend(spinner);
-
+    const processing = body.querySelector('[aria-current="step"]');
+    const complete = body.querySelector('.is-pending');
+    const markFinished = row => {
+      row.removeAttribute('aria-current');
+      row.classList.add('is-finished');
+      row.firstElementChild.textContent = '✓';
+      row.firstElementChild.setAttribute('aria-label', '完了');
+    };
     const finish = () => {
       if (!motionFinishes.delete(finish) || !body.isConnected) return;
       onComplete();
     };
     motionLater(() => {
       motionFinishes.add(finish);
-      processing.removeAttribute('aria-current');
-      processing.replaceChildren(lineIcon('check'), messages.done);
+      markFinished(processing);
+      processing.lastChild.textContent = messages.done;
       complete.classList.remove('is-pending');
       complete.setAttribute('aria-current', 'step');
-      const mark = completionMark();
-      mark.querySelector('.completion-check').addEventListener('animationend', finish, { once: true });
-      complete.prepend(mark);
-      motionLater(finish, reducedMotion() ? 600 : 750);
+      if (reducedMotion()) {
+        markFinished(complete);
+      } else {
+        motionLater(() => markFinished(complete), 400);
+      }
+      motionLater(finish, 600);
     }, 1500);
   }
   let showMypageSaved = false;
