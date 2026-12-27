@@ -665,14 +665,10 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
 .landing-mobile { display: none; }
 #app .screen--top .landing-desktop {
   display: grid !important;
-  grid-template: "intro art" auto "start art" auto "flow art" auto "notes ." auto / minmax(0, 560px) minmax(336px, 42%);
   justify-content: center;
-  gap: 24px clamp(24px, 3vw, 48px);
   width: 100%;
-  max-width: 1200px;
   min-height: 100svh;
   margin-inline: auto;
-  padding: 72px clamp(24px, 4vw, 48px) 48px !important;
 }
 .landing-introduction { grid-area: intro; }
 .landing-audience { margin: 24px 0 0; color: #595959; font-size: 14px; line-height: 24px; }
@@ -865,7 +861,14 @@ a:is(.guide-official-link, .municipal-link), :is(.screen--login, .screen--regist
 
 /* Desktop tap targets: offset the added height to preserve the surrounding layout. */
 @media (min-width: 900px) {
-  #app .screen--top .landing-desktop { align-content: start; }
+  #app .screen--top .landing-desktop {
+    grid-template: "intro art" auto "start art" auto "flow art" auto "notes art" auto / minmax(420px, 9fr) minmax(0, 10fr);
+    align-content: start;
+    gap: 24px 64px;
+    width: 93%;
+    max-width: 1280px;
+    padding: 72px 0 48px !important;
+  }
   .landing-description, .landing-steps, .landing-start h2, .landing-notes strong { display: none; }
   .landing-introduction h1 { font-size: clamp(30px, 3vw, 38px); line-height: 1.4; text-wrap: balance; }
   .landing-duration { margin: 16px 0 0; font-size: 18px; font-weight: 700; }
