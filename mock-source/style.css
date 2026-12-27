@@ -163,10 +163,7 @@ button, input, select, textarea { line-break: inherit; }
 .attention-text[hidden] { display: none; }
 .result-summary, .result-concerns { font-size: 16px; line-height: 1.8; margin: 8px 0 0; }
 .result-concerns { padding: 0; list-style: none; }
-.concern-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.concern-card + .concern-card { margin-top: 8px; }
-.concern-card > span:first-child { min-width: 0; overflow-wrap: anywhere; }
-.concern-action-label { min-height: 44px; border: 0; padding: 0 8px; flex-shrink: 0; color: #0c447c; font-size: 14px; font-weight: 700; }
+.result-concerns li + li, .result-concerns-note { margin: 8px 0 0; }
 .attention-link { text-decoration: underline; text-underline-offset: 4px; }
 .result-caution { color: #595959; font-size: 14px; line-height: 1.7; }
 button:disabled { cursor: not-allowed; filter: none; }
@@ -446,15 +443,15 @@ a:not(.property-card, .button-like, .site-brand, .sidebar-brand) { color: #0c447
 #app :is(.primary-button, .hover-primary):not(.danger-button, .property-add-button):is(:hover, :focus-visible):not(:disabled) { background: #09366a !important; }
 #app .secondary-button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; height: auto !important; padding: 10px 16px !important; border: 1px solid #d9d9d9 !important; background: #ffffff !important; color: #1a1a1a !important; font-size: 16px !important; font-weight: 700; line-height: 1.5; text-decoration: none; }
 #app .secondary-button:is(:hover, :focus-visible):not(:disabled) { background: #f2f2f2 !important; }
-#app .screen .screen-content :is(.document-action, .document-info-button, .concern-action) {
+#app .screen .screen-content :is(.document-action, .document-info-button) {
   background: #fff !important;
 }
-#app .screen .screen-content :is(.document-action, .document-info-button, .concern-action):is(:active, .is-pressed) {
+#app .screen .screen-content :is(.document-action, .document-info-button):is(:active, .is-pressed) {
   background: #e6f1fb !important;
   transition: none;
 }
 @media (hover: hover) {
-  #app .screen .screen-content :is(.document-action, .document-info-button, .concern-action):hover {
+  #app .screen .screen-content :is(.document-action, .document-info-button):hover {
     background: #e6f1fb !important;
   }
 }
@@ -753,7 +750,7 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
 .standard-screen .document-group-heading { font-size: 14px !important; line-height: 24px; }
 .standard-screen .document-info-button { min-width: 44px; min-height: 44px; padding: 10px; border-radius: 8px; }
 .standard-screen .document-info-button svg { width: 24px; height: 24px; }
-.standard-screen :is(.answer-option, .document-action, .concern-action, .property-options button) { border-radius: 8px; font-size: 16px; }
+.standard-screen :is(.answer-option, .document-action, .property-options button) { border-radius: 8px; font-size: 16px; }
 .standard-screen .answer-option { min-height: 48px; padding: 12px 16px; font-weight: 500; }
 .standard-screen .answer-option[aria-pressed="true"] { font-weight: 700; }
 .standard-screen .answer-options { gap: 16px; }

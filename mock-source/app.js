@@ -1550,23 +1550,10 @@
         const shortText = {
           inheritance: '名義が亡くなった方のままかもしれません',
           building: '建物の状態が未確認です',
-          heirs: '遺産分割協議書を確認してください'
+          heirs: 'ほかの相続人がいるため、遺産分割協議書が必要です。'
         };
-        items.forEach(item => {
-          const li = document.createElement('li'); li.className = 'concern-card';
-          const text = document.createElement('span'); text.textContent = shortText[item.step];
-          const button = document.createElement('button');
-          button.type = 'button'; button.className = 'concern-action concern-action-label icon-link';
-          button.textContent = '確認する'; button.append(lineIcon('chevron'));
-          text.id = 'concern-' + item.step;
-          button.setAttribute('aria-describedby', text.id);
-          button.addEventListener('click', () => {
-            const route = 'hearing/' + item.step;
-            hearingEdit = { route, recordId: record.id, returnRoute: 'result' };
-            go(route);
-          });
-          li.append(text, button); list.append(li);
-        });
+        items.forEach(item => add('li', shortText[item.step], '', list));
+        add('p', '必要な書類の一覧に入っています', 'result-concerns-note', warning);
       }
       const inheritance = { '手続きは終わっている': '相続の手続きは終わっています', '手続きの途中': '相続の手続きは途中です', 'これから行う': '相続の手続きはこれからです', 'わからない': '相続の手続きの進み具合は、まだ確認できていません' };
       const building = { 'そのまま使えそう': '建物はそのまま使えそうです', '修繕が必要': '建物には修繕が必要です', '建物の状態を確認していない': '建物の状態は確かめられていません', 'わからない': '建物の状態は、まだ確認できていません' };
@@ -2102,7 +2089,7 @@
       el.classList.add('button-like');
       if (!el.matches('.danger-button, .property-add-button') && (el.classList.contains('primary-button') || el.style.backgroundColor === 'rgb(12, 68, 124)')) el.classList.add('hover-primary');
     });
-    app.querySelectorAll('button:not(.primary-button, .hover-primary, .danger-button, .account-delete-link, .property-add-button, .property-menu-toggle, .property-delete, .property-rename, .document-info-button, .answer-option, .concern-action, .submission-document, .attention-text), .detail-secondary, .top-web-secondary').forEach(el => {
+    app.querySelectorAll('button:not(.primary-button, .hover-primary, .danger-button, .account-delete-link, .property-add-button, .property-menu-toggle, .property-delete, .property-rename, .document-info-button, .answer-option, .submission-document, .attention-text), .detail-secondary, .top-web-secondary').forEach(el => {
       if (!el.closest('.property-options')) el.classList.add('secondary-button');
     });
     finishStandardPresentation(base);
@@ -2115,7 +2102,7 @@
   // Touch browsers may defer :active until the tap ends.
   app.addEventListener('pointerdown', event => {
     if (event.pointerType !== 'touch') return;
-    const action = event.target.closest('.document-action, .document-info-button, .concern-action, .property-card-body--completed .property-card-main');
+    const action = event.target.closest('.document-action, .document-info-button, .property-card-body--completed .property-card-main');
     if (!action) return;
     action.setPointerCapture(event.pointerId);
     action.classList.add('is-pressed');
