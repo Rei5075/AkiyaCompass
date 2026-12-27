@@ -1111,7 +1111,12 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
 }
 .generation-mark {
   display: grid; place-items: center; width: var(--step-icon-size); height: var(--step-icon-size);
-  border-radius: 50%; background: #0c447c; color: #fff; font-size: 22px; font-weight: 700;
+  border-radius: 50%; color: #fff; font-size: 22px; font-weight: 700;
+}
+.generation-steps [aria-current="step"] .generation-mark {
+  border: 4px solid #0c447c;
+  border-right-color: #e6f1fb;
+  animation: button-wait 800ms linear infinite;
 }
 .generation-steps .is-finished .generation-mark { background: #3b6d11; }
 .generation-steps .is-pending { color: #595959; }

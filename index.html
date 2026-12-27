@@ -1122,7 +1122,12 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
 }
 .generation-mark {
   display: grid; place-items: center; width: var(--step-icon-size); height: var(--step-icon-size);
-  border-radius: 50%; background: #0c447c; color: #fff; font-size: 22px; font-weight: 700;
+  border-radius: 50%; color: #fff; font-size: 22px; font-weight: 700;
+}
+.generation-steps [aria-current="step"] .generation-mark {
+  border: 4px solid #0c447c;
+  border-right-color: #e6f1fb;
+  animation: button-wait 800ms linear infinite;
 }
 .generation-steps .is-finished .generation-mark { background: #3b6d11; }
 .generation-steps .is-pending { color: #595959; }
@@ -1735,7 +1740,7 @@ body:has(#app > .screen--auth-callback) .site-header { display: none; }
       <h1 class="detail-title">${messages.heading}</h1>
       <ol class="generation-steps" aria-live="polite">
         <li class="is-finished"><span class="generation-mark" aria-label="完了">✓</span>${messages.verified}</li>
-        <li aria-current="step"><span class="generation-mark">2</span>${messages.processing}</li>
+        <li aria-current="step"><span class="generation-mark"></span>${messages.processing}</li>
         <li class="is-pending"><span class="generation-mark">3</span>完了</li>
       </ol>`;
     const processing = body.querySelector('[aria-current="step"]');
@@ -1756,6 +1761,7 @@ body:has(#app > .screen--auth-callback) .site-header { display: none; }
       processing.lastChild.textContent = messages.done;
       complete.classList.remove('is-pending');
       complete.setAttribute('aria-current', 'step');
+      complete.firstElementChild.textContent = '';
       if (reducedMotion()) {
         markFinished(complete);
       } else {
