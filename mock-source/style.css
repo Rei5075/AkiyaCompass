@@ -1141,7 +1141,7 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
 
 .screen--generating { display: grid; align-content: center; background: #fff; }
 #app :is(.screen--generating, .screen--analyzing) .screen-content { width: 100%; max-width: 448px; margin-inline: auto; padding: 24px 16px !important; }
-.generation-steps { --step-icon-size: 44px; margin: 24px 0 0; padding: 0; list-style: none; }
+.generation-steps { --check-duration: 600ms; --step-icon-size: 44px; margin: 24px 0 0; padding: 0; list-style: none; }
 .generation-steps li { position: relative; display: grid; grid-template-columns: var(--step-icon-size) minmax(0, 1fr); align-items: center; gap: 16px; min-height: 72px; font-size: 16px; }
 @media (width >= 600px) {
   #app :is(.screen--generating, .screen--analyzing) .screen-content { max-width: 512px; justify-content: center; }
@@ -1165,8 +1165,8 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
 .generation-steps .is-finished .generation-mark { background: #3b6d11; }
 .generation-mark svg { width: 100%; height: 100%; }
 .generation-mark path {
-  fill: none; stroke: currentColor; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round;
-  stroke-dasharray: 1; animation: completion-check 160ms ease-out both;
+  fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 1; animation: completion-check var(--check-duration) ease-out both;
 }
 .generation-steps .is-pending { color: #595959; }
 .generation-steps .is-pending .generation-mark { background: #f2f2f2; color: #595959; }
@@ -1177,7 +1177,7 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
   background: #d9d9d9;
 }
 .generation-steps li.is-finished:not(:last-child)::after {
-  background: #0c447c; transform-origin: top; animation: generation-line 400ms ease-out both;
+  background: #0c447c; transform-origin: top; animation: generation-line 400ms ease-out var(--check-duration) both;
 }
 @keyframes generation-line { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 

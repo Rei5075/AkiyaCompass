@@ -226,7 +226,7 @@
     }, onComplete);
   }
   function renderProcessingSteps(body, messages, onComplete) {
-    const check = '<svg viewBox="0 0 96 96" aria-hidden="true"><path d="M30 50 L44 64 L68 34" pathLength="1"/></svg>';
+    const check = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 17l6 6L25 9" pathLength="1"/></svg>';
     body.innerHTML = `
       <h1 class="detail-title">${messages.heading}</h1>
       <ol class="generation-steps" aria-live="polite">
@@ -255,10 +255,16 @@
       complete.firstElementChild.textContent = '';
       if (reducedMotion()) {
         markFinished(complete);
-      } else {
-        motionLater(() => markFinished(complete), 400);
+        motionLater(finish, 600);
+        return;
       }
-      motionLater(finish, 600);
+      processing.addEventListener('animationend', event => {
+        if (event.animationName !== 'generation-line') return;
+        markFinished(complete);
+        complete.querySelector('path').addEventListener('animationend', finish, { once: true });
+      });
+      // Keep the flow moving if the browser suppresses animation events.
+      motionLater(finish, 1900);
     }, 1500);
   }
   let showMypageSaved = false;
