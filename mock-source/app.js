@@ -226,10 +226,11 @@
     }, onComplete);
   }
   function renderProcessingSteps(body, messages, onComplete) {
+    const check = '<svg viewBox="0 0 96 96" aria-hidden="true"><path d="M30 50 L44 64 L68 34" pathLength="1"/></svg>';
     body.innerHTML = `
       <h1 class="detail-title">${messages.heading}</h1>
       <ol class="generation-steps" aria-live="polite">
-        <li class="is-finished"><span class="generation-mark" aria-label="完了">✓</span>${messages.verified}</li>
+        <li class="is-finished"><span class="generation-mark" aria-label="完了">${check}</span>${messages.verified}</li>
         <li aria-current="step"><span class="generation-mark"></span>${messages.processing}</li>
         <li class="is-pending"><span class="generation-mark">3</span>完了</li>
       </ol>`;
@@ -238,7 +239,7 @@
     const markFinished = row => {
       row.removeAttribute('aria-current');
       row.classList.add('is-finished');
-      row.firstElementChild.textContent = '✓';
+      row.firstElementChild.innerHTML = check;
       row.firstElementChild.setAttribute('aria-label', '完了');
     };
     const finish = () => {
