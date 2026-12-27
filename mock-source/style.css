@@ -1141,7 +1141,7 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
 
 .screen--generating { display: grid; align-content: center; background: #fff; }
 #app :is(.screen--generating, .screen--analyzing) .screen-content { width: 100%; max-width: 448px; margin-inline: auto; padding: 24px 16px !important; }
-.generation-steps { --check-duration: 600ms; --step-icon-size: 44px; margin: 24px 0 0; padding: 0; list-style: none; }
+.generation-steps { --check-duration: 500ms; --step-icon-size: 44px; margin: 24px 0 0; padding: 0; list-style: none; }
 .generation-steps li { position: relative; display: grid; grid-template-columns: var(--step-icon-size) minmax(0, 1fr); align-items: center; gap: 16px; min-height: 72px; font-size: 16px; }
 @media (width >= 600px) {
   #app :is(.screen--generating, .screen--analyzing) .screen-content { max-width: 512px; justify-content: center; }
@@ -1162,8 +1162,16 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
   border-right-color: #e6f1fb;
   animation: button-wait 800ms linear infinite;
 }
-.generation-steps .is-finished .generation-mark { background: #3b6d11; }
-.generation-mark svg { width: 100%; height: 100%; }
+.generation-steps .is-finished .generation-mark {
+  background: #3b6d11;
+  animation: generation-pulse 300ms ease-in-out;
+}
+@keyframes generation-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+/* The stroke spans 20 of the 32 viewBox units: 88% × 20/32 = 55%. */
+.generation-mark svg { width: 88%; height: 88%; }
 .generation-mark path {
   fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
   stroke-dasharray: 1; animation: completion-check var(--check-duration) ease-out both;
