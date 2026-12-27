@@ -874,9 +874,18 @@
     row(metrics, '必要な書類', progress.total + '件（そろった書類 ' + progress.count + '件）', 'documents', '見る', 'チェックリストを見る', '', canViewDocuments);
     row(metrics, '作成した書類', [record.applicationCreated, record.propertyCreated].filter(Boolean).length + '件', 'documents', '見る', '作成した書類を見る', 'detail-created-count', canViewDocuments);
     row(metrics, '確認事項', count + '件', 'result', '見る', '結果を見る', 'detail-concern-count', done);
-    const historyLink = el('a', 'document-history-link secondary-button', '生成書類履歴');
+    documents.append(metrics);
+
+    const recent = section('作成した書類', 'detail-recent-documents');
+    const historyLink = el('a', 'document-history-link icon-link', 'すべて見る');
     historyLink.href = '#document-history';
-    documents.append(metrics, historyLink);
+    historyLink.append(lineIcon('chevron'));
+    recent.querySelector('.detail-data-heading').append(historyLink);
+    if (record.generated.length) {
+      for (const item of record.generated.slice(0, 2)) recent.append(generatedDocumentCard(item));
+    } else {
+      recent.append(el('p', 'history-empty', 'まだ作成した書類はありません'));
+    }
 
     const consultation = section('相談先', 'detail-consultation');
     const consultationLink = el('a', 'detail-secondary secondary-button detail-consultation-link', 'この物件の相談先を見る'); consultationLink.href = '#consultation/property'; consultation.append(consultationLink);
@@ -1075,17 +1084,11 @@
       add(group, 'h2', '', title);
       return group;
     };
-    const card = (parent, tag, route, date) => {
-      const item = add(parent, tag, 'history-card');
-      const copy = add(item, 'div', 'history-copy');
-      add(copy, 'strong', '', documentNames[route]);
-      add(copy, 'time', '', historyDate.format(date)).dateTime = date.toISOString();
-      return item;
-    };
     if (drafts.length) {
       const saved = section('保存中の下書き');
       for (const [route, draft] of drafts) {
-        const item = card(saved, 'article', route, draft.savedAt);
+        const item = historyCard('article', route, draft.savedAt);
+        saved.append(item);
         const actions = add(item, 'div', 'draft-actions');
         const resume = add(actions, 'a', 'draft-resume', '再開する');
         resume.href = '#' + route;
@@ -1097,11 +1100,24 @@
       }
     }
     const generated = section('生成した書類');
-    for (const item of record.generated) {
-      const link = card(generated, 'a', item.route, item.createdAt);
-      link.href = '#document-history/' + item.id;
-      add(link, 'span', 'status-label status-complete', '作成済み');
-    }
+    for (const item of record.generated) generated.append(generatedDocumentCard(item));
+  }
+
+  function historyCard(tag, route, date) {
+    const card = el(tag, 'history-card');
+    const copy = el('div', 'history-copy');
+    const time = el('time', '', historyDate.format(date));
+    time.dateTime = date.toISOString();
+    copy.append(el('strong', '', documentNames[route]), time);
+    card.append(copy);
+    return card;
+  }
+
+  function generatedDocumentCard(item) {
+    const link = historyCard('a', item.route, item.createdAt);
+    link.href = '#document-history/' + item.id;
+    link.append(el('span', 'status-label status-complete', '作成済み'));
+    return link;
   }
 
   function propertyFieldValue(details, key, unit = '') {

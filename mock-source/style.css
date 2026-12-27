@@ -1127,7 +1127,7 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
 }
 @keyframes generation-line { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 
-.detail-info-card .detail-data-heading { display: flex; align-items: center; justify-content: space-between; padding-block: 8px; }
+:is(.detail-info-card, .detail-recent-documents) .detail-data-heading { display: flex; align-items: center; justify-content: space-between; padding-block: 8px; }
 #app .detail-info-card .detail-data-value.is-empty,
 #app .screen--mypage .common-data-value.is-empty { color: #595959 !important; font-weight: 400; }
 #app .account-field :is(input[name="kana"], input[name="postalCode"]) { display: block; width: 100%; }
@@ -1173,7 +1173,12 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
 }
 
 /* 生成書類履歴 */
-.document-history-link { margin: 16px; }
+.document-history-link { min-height: 44px; gap: 4px; color: #0c447c; font-size: 14px; white-space: nowrap; }
+.detail-recent-documents :is(.history-empty, .history-card) { padding: 16px; border: 0; border-top: 1px solid #d9d9d9; border-radius: 0; }
+.detail-recent-documents .history-card:last-child { border-radius: 0 0 10px 10px; }
+@media (min-width: 900px) {
+  .detail-recent-documents :is(.history-empty, .history-card) { padding-inline: 24px; }
+}
 #app :is(.screen--document-history, .screen--property, .screen--documents) > .property-header { background: inherit; }
 .history-empty { margin: 0; color: #595959; }
 .history-group { display: grid; gap: 12px; min-width: 0; }

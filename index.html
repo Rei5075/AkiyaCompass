@@ -1138,7 +1138,7 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
 }
 @keyframes generation-line { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 
-.detail-info-card .detail-data-heading { display: flex; align-items: center; justify-content: space-between; padding-block: 8px; }
+:is(.detail-info-card, .detail-recent-documents) .detail-data-heading { display: flex; align-items: center; justify-content: space-between; padding-block: 8px; }
 #app .detail-info-card .detail-data-value.is-empty,
 #app .screen--mypage .common-data-value.is-empty { color: #595959 !important; font-weight: 400; }
 #app .account-field :is(input[name="kana"], input[name="postalCode"]) { display: block; width: 100%; }
@@ -1184,7 +1184,12 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
 }
 
 /* 生成書類履歴 */
-.document-history-link { margin: 16px; }
+.document-history-link { min-height: 44px; gap: 4px; color: #0c447c; font-size: 14px; white-space: nowrap; }
+.detail-recent-documents :is(.history-empty, .history-card) { padding: 16px; border: 0; border-top: 1px solid #d9d9d9; border-radius: 0; }
+.detail-recent-documents .history-card:last-child { border-radius: 0 0 10px 10px; }
+@media (min-width: 900px) {
+  .detail-recent-documents :is(.history-empty, .history-card) { padding-inline: 24px; }
+}
 #app :is(.screen--document-history, .screen--property, .screen--documents) > .property-header { background: inherit; }
 .history-empty { margin: 0; color: #595959; }
 .history-group { display: grid; gap: 12px; min-width: 0; }
@@ -2404,9 +2409,18 @@ body:has(#app > .screen--auth-callback) .site-header { display: none; }
     row(metrics, '必要な書類', progress.total + '件（そろった書類 ' + progress.count + '件）', 'documents', '見る', 'チェックリストを見る', '', canViewDocuments);
     row(metrics, '作成した書類', [record.applicationCreated, record.propertyCreated].filter(Boolean).length + '件', 'documents', '見る', '作成した書類を見る', 'detail-created-count', canViewDocuments);
     row(metrics, '確認事項', count + '件', 'result', '見る', '結果を見る', 'detail-concern-count', done);
-    const historyLink = el('a', 'document-history-link secondary-button', '生成書類履歴');
+    documents.append(metrics);
+
+    const recent = section('作成した書類', 'detail-recent-documents');
+    const historyLink = el('a', 'document-history-link icon-link', 'すべて見る');
     historyLink.href = '#document-history';
-    documents.append(metrics, historyLink);
+    historyLink.append(lineIcon('chevron'));
+    recent.querySelector('.detail-data-heading').append(historyLink);
+    if (record.generated.length) {
+      for (const item of record.generated.slice(0, 2)) recent.append(generatedDocumentCard(item));
+    } else {
+      recent.append(el('p', 'history-empty', 'まだ作成した書類はありません'));
+    }
 
     const consultation = section('相談先', 'detail-consultation');
     const consultationLink = el('a', 'detail-secondary secondary-button detail-consultation-link', 'この物件の相談先を見る'); consultationLink.href = '#consultation/property'; consultation.append(consultationLink);
@@ -2605,17 +2619,11 @@ body:has(#app > .screen--auth-callback) .site-header { display: none; }
       add(group, 'h2', '', title);
       return group;
     };
-    const card = (parent, tag, route, date) => {
-      const item = add(parent, tag, 'history-card');
-      const copy = add(item, 'div', 'history-copy');
-      add(copy, 'strong', '', documentNames[route]);
-      add(copy, 'time', '', historyDate.format(date)).dateTime = date.toISOString();
-      return item;
-    };
     if (drafts.length) {
       const saved = section('保存中の下書き');
       for (const [route, draft] of drafts) {
-        const item = card(saved, 'article', route, draft.savedAt);
+        const item = historyCard('article', route, draft.savedAt);
+        saved.append(item);
         const actions = add(item, 'div', 'draft-actions');
         const resume = add(actions, 'a', 'draft-resume', '再開する');
         resume.href = '#' + route;
@@ -2627,11 +2635,24 @@ body:has(#app > .screen--auth-callback) .site-header { display: none; }
       }
     }
     const generated = section('生成した書類');
-    for (const item of record.generated) {
-      const link = card(generated, 'a', item.route, item.createdAt);
-      link.href = '#document-history/' + item.id;
-      add(link, 'span', 'status-label status-complete', '作成済み');
-    }
+    for (const item of record.generated) generated.append(generatedDocumentCard(item));
+  }
+
+  function historyCard(tag, route, date) {
+    const card = el(tag, 'history-card');
+    const copy = el('div', 'history-copy');
+    const time = el('time', '', historyDate.format(date));
+    time.dateTime = date.toISOString();
+    copy.append(el('strong', '', documentNames[route]), time);
+    card.append(copy);
+    return card;
+  }
+
+  function generatedDocumentCard(item) {
+    const link = historyCard('a', item.route, item.createdAt);
+    link.href = '#document-history/' + item.id;
+    link.append(el('span', 'status-label status-complete', '作成済み'));
+    return link;
   }
 
   function propertyFieldValue(details, key, unit = '') {
