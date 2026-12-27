@@ -1651,7 +1651,6 @@
         countLabel.textContent = records.length + '件';
         const query = normalize(search.value);
         const noProperties = records.length === 0;
-        headerAdd.hidden = noProperties;
         emptyState.hidden = !noProperties || Boolean(query);
         parent.classList.toggle('is-empty', noProperties && !query);
         add.parentElement.hidden = noProperties;

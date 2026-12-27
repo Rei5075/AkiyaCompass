@@ -381,9 +381,8 @@ dialog p { line-height: 1.8; }
   .screen--properties .screen-content, .screen--documents .screen-content, .screen--properties .properties-header > div { width: min(1080px, 100% - 24px); max-width: 1080px; margin-inline: auto; }
   .screen--properties .screen-content, .screen--documents .screen-content { padding: 24px 0 32px !important; }
   .screen--properties .screen-content { display: grid !important; grid-template-columns: repeat(2, minmax(420px, 1fr)); grid-auto-rows: auto; gap: 20px !important; align-content: start; align-items: start; }
-  .screen--properties .screen-content > .property-add-wrapper { grid-column: auto; display: grid; align-self: stretch; width: 100% !important; margin: 0 !important; padding: 0 !important; }
-  .property-add-wrapper .property-add-button { width: 100% !important; height: auto !important; padding: 24px !important; border: 1px dashed #d9d9d9 !important; border-radius: 12px; background: #fff !important; color: #0c447c !important; }
-  #app .property-add-wrapper .property-add-button:is(:hover, :focus-visible) { background: #fff !important; border-color: #0c447c !important; }
+  .screen--properties .screen-content > .property-add-wrapper,
+  .screen--properties .properties-empty-add { display: none !important; }
 
   .property-card-main, .property-card-next { padding: 24px; }
   .screen--properties .property-card-body, .screen--properties .property-card-next { border-color: #d9d9d9; }
