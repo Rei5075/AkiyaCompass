@@ -39,6 +39,9 @@ button, input, select, textarea { line-break: inherit; }
 .applicant-save:disabled { background: #f2f2f2 !important; color: #595959 !important; cursor: not-allowed; }
 .guide-received { margin-top: 24px; padding: 18px; background: #ffffff; border: 1px solid #d9d9d9; border-radius: 8px; }
 .guide-received-point { margin: 0 0 12px; font-size: 16px; line-height: 1.8; }
+.document-term { ruby-position: over; }
+.document-term rt { color: #595959; font-size: 10px; font-weight: 400; }
+.screen--document-guide .document-guide-title + .document-reason { margin-top: 12px; }
 .document-reason { margin: 8px 0 0; color: #595959; font-size: 14px; font-weight: 400; line-height: 1.7; }
 .document-info-button { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; min-width: 32px; min-height: 32px; padding: 2px; border: 0; border-radius: 4px; background: transparent; color: #09366a; font-size: 24px; line-height: 1; }
 .document-explanation { max-height: calc(100svh - 48px); overflow-y: auto; }

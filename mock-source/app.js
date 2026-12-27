@@ -70,15 +70,38 @@
   const workingRecord = () => activeRecord || detachedRecord;
   let detachedRecord = makeRecord('empty', '');
   const fieldsByRoute = new Map();
+  const documentReadings = new Map([
+    ['登記事項証明書', 'とうきじこうしょうめいしょ'],
+    ['遺産分割協議書', 'いさんぶんかつきょうぎしょ'],
+    ['固定資産税', 'こていしさんぜい'],
+    ['戸籍謄本', 'こせきとうほん']
+  ]);
+  const documentTerms = new RegExp('(' + [...documentReadings.keys()].join('|') + ')', 'g');
+  function appendDocumentText(parent, text) {
+    for (const part of text.split(documentTerms)) {
+      const reading = documentReadings.get(part);
+      if (!reading) {
+        if (part) parent.append(part);
+        continue;
+      }
+      const ruby = document.createElement('ruby');
+      ruby.className = 'document-term';
+      const rt = document.createElement('rt');
+      rt.textContent = reading;
+      ruby.append(part, rt);
+      parent.append(ruby);
+    }
+  }
+
   const documentExplanations = [
-    { name: '空き家バンク登録申込書', reason: '登録を申し込むための、中心の書類です', why: '空き家バンクへの登録は、この申込書を市に出すところから始まります', rule: '市の空き家バンク実施要綱' },
-    { name: '物件情報シート', reason: '物件の内容を市に伝え、掲載のもとになります', why: '申込書と一緒に出す、物件の詳しい情報です。載った情報が、そのまま市のホームページなどで公開されます', rule: '市の空き家バンク実施要綱' },
-    { name: '登記事項証明書', reason: '名義が誰か、公的に確かめるためです', why: '家と土地の名義が誰かを、国の記録で確かめます。名義が亡くなった方のままだと、登録できない市が多いです', rule: '不動産登記法（相続登記は2024年4月から義務です）' },
-    { name: '固定資産税の証明', reason: '税金の滞納がないか確かめるためです', why: '固定資産税を滞納していると、登録できない市が多いため、その確認に使います', rule: '市の空き家バンク実施要綱' },
-    { name: '本人確認書類', reason: '申込者が本人か確かめるためです', why: 'なりすましを防ぐため、申込者が本人であることを確かめます', rule: '市の空き家バンク実施要綱' },
-    { name: '公図・測量図', reason: '土地の場所と形を確かめるためです', why: '土地のおおよその位置と形が分かる地図です。隣の土地との境を確かめるもとになります', rule: '不動産登記法' },
-    { name: '相続の確認書類', reason: '相続の関係と、権利があるか確かめるためです', why: '亡くなった方と相続人の関係をたどり、登録する権利があるか確かめます。相続人が複数いる場合は、全員の同意が必要になることがあります', rule: '民法（相続）' },
-    { name: '遺産分割協議書', reason: 'ほかの相続人との話し合いの内容を確かめるためです', why: 'ほかの相続人との話し合いの結果を、全員の合意として残すためです。名義の変更（相続登記）の手続きにも使います', rule: '民法（遺産分割）' }
+    { name: '空き家バンク登録申込書', reason: '空き家バンクへの登録を申し込む書類です', why: '空き家バンクへの登録は、この申込書を市に出すところから始まります', rule: '市の空き家バンク実施要綱' },
+    { name: '物件情報シート', reason: '市が空き家を紹介できるように、家のことを書いて伝える書類です', why: '申込書と一緒に出す、物件の詳しい情報です。載った情報が、そのまま市のホームページなどで公開されます', rule: '市の空き家バンク実施要綱' },
+    { name: '登記事項証明書', reason: '家の持ち主が誰か分かる、法務局の書類です', why: '家と土地の名義が誰かを、国の記録で確かめます。名義が亡くなった方のままだと、登録できない市が多いです', rule: '不動産登記法（相続登記は2024年4月から義務です）' },
+    { name: '固定資産税の証明', reason: '納めていない税金がないか確かめる書類です', why: '固定資産税を滞納していると、登録できない市が多いため、その確認に使います', rule: '市の空き家バンク実施要綱' },
+    { name: '本人確認書類', reason: '申し込む人が本人かどうかを確かめる書類です', why: 'なりすましを防ぐため、申込者が本人であることを確かめます', rule: '市の空き家バンク実施要綱' },
+    { name: '公図・測量図', reason: '土地の場所と形が分かる図です', why: '土地のおおよその位置と形が分かる地図です。隣の土地との境を確かめるもとになります', rule: '不動産登記法' },
+    { name: '相続の確認書類', reason: '亡くなった方との関係と、家を登録できる人かどうかを確かめる書類です', why: '亡くなった方と相続人の関係をたどり、登録する権利があるか確かめます。相続人が複数いる場合は、全員の同意が必要になることがあります', rule: '民法（相続）' },
+    { name: '遺産分割協議書', reason: '相続人みんなで、誰が家をもらうか決めた書類です', why: 'ほかの相続人との話し合いの結果を、全員の合意として残すためです。名義の変更（相続登記）の手続きにも使います', rule: '民法（遺産分割）' }
   ];
   const onlineClaimUrl = 'https://www.touki-kyoutaku-online.moj.go.jp/';
   const onlineClaimSteps = (certificateStep, numberCaption) => [
@@ -471,7 +494,7 @@
 
   function showDocumentExplanation(info, trigger) {
     const dialog = document.createElement('dialog'); dialog.className = 'document-explanation';
-    const title = document.createElement('h2'); title.id = 'document-explanation-title'; title.textContent = info.name;
+    const title = document.createElement('h2'); title.id = 'document-explanation-title'; appendDocumentText(title, info.name);
     const heading = document.createElement('h3'); heading.textContent = 'なぜ必要か';
     const why = document.createElement('p'); why.className = 'document-explanation-why'; why.textContent = info.why;
     const ruleLabel = document.createElement('h3'); ruleLabel.textContent = '決まり';
@@ -1204,8 +1227,16 @@
 
   function renderDocumentGuide(guide, record) {
     const body = app.querySelector('.screen-content'); body.replaceChildren();
-    const add = (tag, text, className, parent = body) => { const el = document.createElement(tag); el.textContent = text; if (className) el.className = className; parent.append(el); return el; };
+    const add = (tag, text, className, parent = body) => {
+      const el = document.createElement(tag);
+      if (tag === 'dd') el.textContent = text;
+      else appendDocumentText(el, text);
+      if (className) el.className = className;
+      parent.append(el);
+      return el;
+    };
     add('h1', guide.name + 'の取り方', 'document-guide-title detail-title');
+    add('p', documentExplanations[guide.index + 2].reason, 'document-reason');
     if (guide.index === 0 && ['亡くなった方のまま', 'わからない'].includes(record.answers.ownership)) {
       const flag = add('section', '', 'guide-registration-flag'); flag.setAttribute('role', 'note');
       add('h2', '相続登記の確認が必要です', 'detail-heading', flag);
@@ -1403,7 +1434,7 @@
       ? (index === 0 ? 'create-document' : 'property-info')
       : [...documentGuides].find(([, guide]) => guide.index === index - 2)[0];
     const heading = document.createElement('div'); heading.className = 'document-row';
-    const name = document.createElement(createdDocument ? 'div' : 'span'); name.className = 'document-name'; name.textContent = info.name;
+    const name = document.createElement(createdDocument ? 'div' : 'span'); name.className = 'document-name'; appendDocumentText(name, info.name);
     if (createdDocument) name.style.fontWeight = '700';
     const explanation = document.createElement('button'); explanation.type = 'button'; explanation.className = 'document-info-button'; explanation.append(lineIcon('info'));
     explanation.setAttribute('aria-label', info.name + 'が必要な理由'); explanation.setAttribute('aria-haspopup', 'dialog');
