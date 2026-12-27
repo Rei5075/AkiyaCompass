@@ -1246,12 +1246,21 @@ body:has(#app > .screen--auth-callback) .site-header { display: none; }
 .screen--auth-callback .button-spinner { display: block; margin: 0 auto 16px; color: #0c447c; }
 
 /* 提出のしかた */
-#app .detail-next-card .submission-link {
-  display: inline-flex; align-items: center; justify-content: center; min-height: 56px;
-  padding: 12px 24px; border-radius: 8px; background: #3b6d11; color: #fff; font-weight: 700;
+.detail-completed-actions { display: grid; gap: 12px; width: 100%; }
+@media (min-width: 600px) {
+  .detail-completed-actions { grid-template-columns: repeat(2, 1fr); max-width: 520px; }
 }
-@media (width < 900px) { .submission-link { width: 100%; } }
-@media (hover: hover) { #app .detail-next-card .submission-link:hover { background: #305a0d; } }
+#app .detail-completed-actions .secondary-button {
+  min-height: 56px; border-color: #0c447c !important; color: #0c447c !important;
+}
+#app .detail-completed-actions .submission-link {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 56px;
+  padding: 12px 24px; border-radius: 8px; background: #3b6d11 !important; color: #fff; font-weight: 700;
+}
+@media (hover: hover) {
+  #app .detail-completed-actions .submission-link:hover { background: #2c5210 !important; }
+}
+#app .detail-completed-actions .submission-link.is-pressed { background: #2c5210 !important; transition: none; }
 .submission-ready { display: grid; justify-items: center; color: #3b6d11; font-size: 20px; }
 .submission-ready span { font-size: 48px; font-weight: 700; }
 .submission-group h2 { margin: 8px 0; font-size: 18px; }
@@ -2319,15 +2328,19 @@ body:has(#app > .screen--auth-callback) .site-header { display: none; }
     const nextLine = el('h2', 'detail-next-line', '次は');
     nextLine.append(el('span', 'detail-next-title', action.text));
     next.append(el('p', 'detail-next-label', '次にやること'), steps, nextLine);
-    let nextButton;
-    if (record.completed) { nextButton = el('button', 'primary-button', '書類を見る'); nextButton.dataset.route = action.route; }
-    else if (ready) { nextButton = preparationButton(record); nextButton.textContent = '完了にする'; nextButton.classList.add('property-primary'); }
-    else { nextButton = el('button', 'primary-button property-primary', guide ? '取り方を見る' : !done ? '状況を入力する' : '書類を作る'); nextButton.dataset.route = action.route; }
-    next.append(nextButton);
     if (record.completed) {
+      const actions = el('div', 'detail-completed-actions');
       const link = el('a', 'submission-link button-like', '提出のしかたを見る');
       link.href = '#submission';
-      next.append(link);
+      const documents = el('button', 'secondary-button', '書類を見る');
+      documents.dataset.route = action.route;
+      actions.append(link, documents);
+      next.append(actions);
+    } else {
+      let nextButton;
+      if (ready) { nextButton = preparationButton(record); nextButton.textContent = '完了にする'; nextButton.classList.add('property-primary'); }
+      else { nextButton = el('button', 'primary-button property-primary', guide ? '取り方を見る' : !done ? '状況を入力する' : '書類を作る'); nextButton.dataset.route = action.route; }
+      next.append(nextButton);
     }
     body.append(next);
     const section = (name, cls) => { const box = el('section', 'detail-data-card ' + cls); box.append(el('h2', 'detail-data-heading', name)); body.append(box); return box; };
@@ -3630,7 +3643,7 @@ body:has(#app > .screen--auth-callback) .site-header { display: none; }
   // Touch browsers may defer :active until the tap ends.
   app.addEventListener('pointerdown', event => {
     if (event.pointerType !== 'touch') return;
-    const action = event.target.closest('.document-action, .document-info-button, .property-card-body--completed .property-card-main');
+    const action = event.target.closest('.document-action, .document-info-button, .submission-link, .property-card-body--completed .property-card-main');
     if (!action) return;
     action.setPointerCapture(event.pointerId);
     action.classList.add('is-pressed');

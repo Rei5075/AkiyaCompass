@@ -807,15 +807,19 @@
     const nextLine = el('h2', 'detail-next-line', '次は');
     nextLine.append(el('span', 'detail-next-title', action.text));
     next.append(el('p', 'detail-next-label', '次にやること'), steps, nextLine);
-    let nextButton;
-    if (record.completed) { nextButton = el('button', 'primary-button', '書類を見る'); nextButton.dataset.route = action.route; }
-    else if (ready) { nextButton = preparationButton(record); nextButton.textContent = '完了にする'; nextButton.classList.add('property-primary'); }
-    else { nextButton = el('button', 'primary-button property-primary', guide ? '取り方を見る' : !done ? '状況を入力する' : '書類を作る'); nextButton.dataset.route = action.route; }
-    next.append(nextButton);
     if (record.completed) {
+      const actions = el('div', 'detail-completed-actions');
       const link = el('a', 'submission-link button-like', '提出のしかたを見る');
       link.href = '#submission';
-      next.append(link);
+      const documents = el('button', 'secondary-button', '書類を見る');
+      documents.dataset.route = action.route;
+      actions.append(link, documents);
+      next.append(actions);
+    } else {
+      let nextButton;
+      if (ready) { nextButton = preparationButton(record); nextButton.textContent = '完了にする'; nextButton.classList.add('property-primary'); }
+      else { nextButton = el('button', 'primary-button property-primary', guide ? '取り方を見る' : !done ? '状況を入力する' : '書類を作る'); nextButton.dataset.route = action.route; }
+      next.append(nextButton);
     }
     body.append(next);
     const section = (name, cls) => { const box = el('section', 'detail-data-card ' + cls); box.append(el('h2', 'detail-data-heading', name)); body.append(box); return box; };
@@ -2118,7 +2122,7 @@
   // Touch browsers may defer :active until the tap ends.
   app.addEventListener('pointerdown', event => {
     if (event.pointerType !== 'touch') return;
-    const action = event.target.closest('.document-action, .document-info-button, .property-card-body--completed .property-card-main');
+    const action = event.target.closest('.document-action, .document-info-button, .submission-link, .property-card-body--completed .property-card-main');
     if (!action) return;
     action.setPointerCapture(event.pointerId);
     action.classList.add('is-pressed');

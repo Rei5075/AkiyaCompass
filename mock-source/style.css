@@ -1235,12 +1235,21 @@ body:has(#app > .screen--auth-callback) .site-header { display: none; }
 .screen--auth-callback .button-spinner { display: block; margin: 0 auto 16px; color: #0c447c; }
 
 /* 提出のしかた */
-#app .detail-next-card .submission-link {
-  display: inline-flex; align-items: center; justify-content: center; min-height: 56px;
-  padding: 12px 24px; border-radius: 8px; background: #3b6d11; color: #fff; font-weight: 700;
+.detail-completed-actions { display: grid; gap: 12px; width: 100%; }
+@media (min-width: 600px) {
+  .detail-completed-actions { grid-template-columns: repeat(2, 1fr); max-width: 520px; }
 }
-@media (width < 900px) { .submission-link { width: 100%; } }
-@media (hover: hover) { #app .detail-next-card .submission-link:hover { background: #305a0d; } }
+#app .detail-completed-actions .secondary-button {
+  min-height: 56px; border-color: #0c447c !important; color: #0c447c !important;
+}
+#app .detail-completed-actions .submission-link {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 56px;
+  padding: 12px 24px; border-radius: 8px; background: #3b6d11 !important; color: #fff; font-weight: 700;
+}
+@media (hover: hover) {
+  #app .detail-completed-actions .submission-link:hover { background: #2c5210 !important; }
+}
+#app .detail-completed-actions .submission-link.is-pressed { background: #2c5210 !important; transition: none; }
 .submission-ready { display: grid; justify-items: center; color: #3b6d11; font-size: 20px; }
 .submission-ready span { font-size: 48px; font-weight: 700; }
 .submission-group h2 { margin: 8px 0; font-size: 18px; }
