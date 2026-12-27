@@ -851,33 +851,21 @@
     if (record.photo) { icon.src = record.photo; icon.alt = ''; }
     else icon.append(lineIcon('home', 32));
     const heading = element('div', 'property-card-heading');
-    heading.append(element('h2', 'property-card-title', record.name));
+    heading.append(element('h3', 'property-card-title', record.name));
     const identity = element('div', 'property-card-identity'); identity.append(heading);
-    const count = concerns(record.answers).length;
-    const address = record.info[0];
-    identity.append(element('p', 'property-card-address', address || '所在地はまだ入力していません'));
-    top.append(icon, identity); main.append(top);
-    const progress = progressFor(record);
-    if (count || progress.count === progress.total) {
-      const chips = element('div', 'property-card-chips');
-      if (count) chips.append(element('span', 'property-card-alert attention-text', '要確認 ' + count + '件'));
-      if (progress.count === progress.total) chips.append(element('span', 'status-label status-complete', '書類がそろいました'));
-      main.append(chips);
+    top.append(icon, identity); main.append(top); body.append(main);
+    if (record.completed) {
+      body.classList.add('property-card-body--completed');
+      identity.append(element('p', 'property-card-ready', '✓ 準備できました'));
+    } else {
+      identity.append(element('p', 'property-card-address', record.info[0] || '所在地はまだ入力していません'));
+      const next = element('a', 'property-card-next');
+      next.href = '#' + nextPropertyAction(record).route;
+      const label = hearingComplete(record) ? '書類をそろえる' : '状況を入力する';
+      next.append(element('span', '', '次：' + label), lineIcon('chevron'));
+      body.append(next);
     }
-    body.classList.toggle('is-ready', progress.count === progress.total);
-    const row = element('div', 'property-card-progress');
-    const bar = element('div', 'property-card-progress-bar');
-    bar.setAttribute('role', 'progressbar'); bar.setAttribute('aria-label', '書類の進み具合');
-    bar.setAttribute('aria-valuemin', '0'); bar.setAttribute('aria-valuemax', String(progress.total)); bar.setAttribute('aria-valuenow', String(progress.count));
-    const fill = element('div', 'property-card-progress-fill'); fill.style.width = (progress.count / progress.total * 100) + '%'; bar.append(fill);
-    row.append(bar, element('span', 'property-card-progress-label', '進み具合　' + progress.count + '／' + progress.total + '件')); main.append(row);
-    main.append(element('p', 'property-updated', '最終更新：' + new Intl.DateTimeFormat('ja-JP', { timeZone: 'Asia/Tokyo', year: 'numeric', month: 'long', day: 'numeric' }).format(new Date(record.updatedAt))));
-    const action = nextPropertyAction(record);
-    const next = element('a', 'property-card-next'); next.href = '#' + action.route;
-    if (record.completed) body.classList.add('property-card-body--completed');
-    const arrow = lineIcon('chevron');
-    next.append(element('span', '', '次にやること：' + action.text), arrow);
-    body.append(main, next); card.append(body); return card;
+    card.append(body); return card;
   }
   const documentNames = {
     'create-document': documentExplanations[0].name,
@@ -1531,27 +1519,32 @@
         emptyState.hidden = !noProperties || Boolean(query);
         parent.classList.toggle('is-empty', noProperties && !query);
         add.parentElement.hidden = noProperties;
-        let hasMatch = false;
-        parent.querySelectorAll('.property-card-wrapper').forEach(wrapper => {
-          const fields = wrapper.querySelectorAll('.property-card-title, .property-card-address');
-          const matches = !query || [...fields].some(field => normalize(field.textContent).includes(query));
-          wrapper.hidden = !matches;
-          if (matches) hasMatch = true;
-        });
-        if (hasMatch || !query && records.length === 0) {
+        parent.querySelectorAll('.property-group').forEach(group => group.remove());
+        const visible = records.filter(item => !query ||
+          [item.name, item.info[0]].some(value => normalize(value).includes(query)));
+        for (const completed of [false, true]) {
+          const items = visible.filter(item => item.completed === completed);
+          if (!items.length) continue;
+          const group = document.createElement('section');
+          group.className = 'property-group';
+          const heading = document.createElement('h2');
+          heading.textContent = (completed ? '準備できました' : '準備中') + '（' + items.length + '件）';
+          group.append(heading);
+          items.forEach(item => {
+            const wrapper = document.createElement('div'); wrapper.className = 'property-card-wrapper';
+            const {toggle, menu} = propertyMenuControls(item, () => confirmDeletion(item, wrapper, filterCards));
+            wrapper.append(drawPropertyCard(item), toggle, menu);
+            group.append(wrapper);
+          });
+          parent.insertBefore(group, before);
+        }
+        if (visible.length || !query && noProperties) {
           message.remove();
         } else {
           message.textContent = query ? '『' + search.value + '』に合う物件がありません' : '物件がありません';
           parent.insertBefore(message, before);
         }
       };
-      const orderedRecords = [...records].sort((first, second) => Number(first.completed) - Number(second.completed));
-      orderedRecords.forEach(item => {
-        const card = drawPropertyCard(item);
-        const wrapper = document.createElement('div'); wrapper.className = 'property-card-wrapper';
-        const {toggle, menu} = propertyMenuControls(item, () => confirmDeletion(item, wrapper, filterCards));
-        wrapper.append(card, toggle, menu); parent.insertBefore(wrapper, before);
-      });
       search.addEventListener('input', filterCards);
       filterCards();
       add.addEventListener('click', startProperty);
