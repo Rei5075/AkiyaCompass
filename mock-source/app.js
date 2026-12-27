@@ -761,23 +761,22 @@
     if (record.completed) {
       const banner = el('p', 'detail-completion', '準備が完了しました／あとは市役所の窓口へ提出してください'); banner.setAttribute('role', 'status'); body.append(banner);
     }
-    const next = el('section', 'detail-next-card detail-situation'), copy = el('div', 'detail-next-copy');
-    copy.append(el('p', 'detail-next-label', '次にやること'));
+    const next = el('section', 'detail-next-card');
+    const steps = el('ol', 'detail-steps');
+    const current = record.completed ? 4 : !done ? 1 : ready ? 3 : 2;
+    ['質問に答える', '書類をそろえる', '準備完了'].forEach((label, index) => {
+      const number = index + 1, finished = number < current;
+      const step = el('li', finished ? 'detail-step is-finished' : 'detail-step');
+      if (number === current) step.setAttribute('aria-current', 'step');
+      const mark = el('span', 'detail-step-mark', finished ? '✓' : number);
+      if (finished) mark.setAttribute('aria-label', '完了');
+      step.append(mark, label);
+      steps.append(step);
+    });
     const guide = documentGuides.get(action.route);
-    const nextTitle = action.text;
-    const description = record.completed ? '提出は、このサービスでは行いません。市役所の窓口へご自身で提出してください'
-      : !done ? '未入力です'
-      : ready ? 'すべての書類がそろいました。市役所の窓口へ提出できます'
-      : guide ? guide.where + 'で取得します' : '';
-    copy.append(el('h2', 'detail-next-title', nextTitle));
-    if (description) copy.append(el('p', 'detail-next-note', description));
-    if (!done && !record.completed) {
-      const title = copy.querySelector('.detail-next-title');
-      title.replaceChildren(el('span', 'desktop-next-title', nextTitle), el('span', 'mobile-next-title', 'まずは状況を教えてください'));
-      copy.querySelector('.detail-next-note').classList.add('detail-situation-status');
-      copy.append(el('p', 'field-explanation', '5つの質問に答えると、状況と必要な書類が分かります'));
-    }
-    next.append(copy);
+    const nextLine = el('h2', 'detail-next-line', '次は');
+    nextLine.append(el('span', 'detail-next-title', action.text));
+    next.append(el('p', 'detail-next-label', '次にやること'), steps, nextLine);
     let nextButton;
     if (record.completed) { nextButton = el('button', 'primary-button', '書類を見る'); nextButton.dataset.route = action.route; }
     else if (ready) { nextButton = preparationButton(record); nextButton.textContent = '完了にする'; nextButton.classList.add('property-primary'); }

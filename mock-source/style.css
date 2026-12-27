@@ -570,11 +570,16 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
 .screen--property .detail-menu > .property-menu { position: absolute; z-index: 3; top: 100%; right: 0; margin-top: 8px; width: min(208px, 100vw - 48px); min-width: 0; padding: 8px; border: 1px solid #d9d9d9; border-radius: 12px; background: #ffffff; }
 .screen--property .property-menu :is(.property-rename, .property-delete) { display: block; width: 100%; min-height: 44px; padding: 10px 16px; border: 0; border-radius: 0; background: #ffffff; color: #1a1a1a; font-size: 16px; font-weight: 400; line-height: 24px; text-align: left; text-decoration: none; }
 .screen--property .property-menu .property-delete { border-top: 1px solid #d9d9d9; color: #c50000; font-weight: 700; }
-.screen--property .detail-next-card { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 24px; padding: 24px; border-radius: 10px; background: #e6f1fb; }
-.screen--property .detail-next-copy { flex: 1; min-width: 0; }
+.screen--property .detail-next-card { display: flex; flex-direction: column; align-items: center; gap: 16px; margin-top: 24px; padding: 24px; border-radius: 10px; background: #e6f1fb; }
 .screen--property .detail-next-label { margin: 0; color: #595959; font-size: 14px; line-height: 20px; }
-.screen--property .detail-next-title { margin: 8px 0 0; color: #1a1a1a; font-size: 18px; font-weight: 700; line-height: 28px; overflow-wrap: anywhere; }
-.screen--property .detail-next-note { margin: 8px 0 0; color: #595959; font-size: 14px; line-height: 22px; overflow-wrap: anywhere; }
+.detail-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; max-width: 540px; margin: 0; padding: 0; list-style: none; }
+.detail-step { position: relative; text-align: center; font-size: 14px; line-height: 1.5; }
+.detail-step-mark { display: grid; place-items: center; width: 52px; height: 52px; margin: 0 auto 8px; border-radius: 50%; background: #f2f2f2; color: #595959; font-size: 22px; font-weight: 700; }
+.detail-step[aria-current="step"] .detail-step-mark { background: #0c447c; color: #fff; }
+.detail-step.is-finished .detail-step-mark { background: #3b6d11; color: #fff; }
+.detail-step:not(:last-child)::after { content: ''; position: absolute; top: 25px; left: calc(50% + 26px); width: calc(100% - 52px); height: 2px; background: #d9d9d9; }
+.detail-step.is-finished::after { background: #0c447c; }
+.screen--property .detail-next-line { margin: 0; color: #1a1a1a; font-size: 18px; font-weight: 700; line-height: 1.5; text-align: center; overflow-wrap: anywhere; }
 #app .screen--property .detail-next-card > .primary-button { width: auto; flex-shrink: 0; max-width: 100%; margin: 0; }
 .screen--property .detail-data-card { margin-top: 24px; border: 1px solid #d9d9d9; border-radius: 10px; background: #ffffff; }
 .screen--property .detail-data-heading { margin: 0; padding: 24px; color: #1a1a1a; font-size: 18px; font-weight: 700; line-height: 28px; }
@@ -597,9 +602,9 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
   #app > .screen--property { padding: 0 !important; }
   #app .screen--property .screen-content { padding: 8px 0 0 !important; }
   .screen--property .detail-heading-identity { flex-direction: column; align-items: flex-start; gap: 8px; }
-  .screen--property .detail-next-card { flex-direction: column; align-items: stretch; gap: 8px; padding: 16px; }
-  .screen--property .detail-next-title { margin: 8px 0 0; }
-  .screen--property .detail-next-note:not(.detail-situation-status) { display: none; }
+  .screen--property .detail-next-card { padding: 16px; }
+  .detail-step { font-size: 13px; }
+  .screen--property .detail-next-line { font-size: 16px; }
   #app .screen--property .detail-next-card > .primary-button { width: 100%; }
   .screen--property .detail-data-heading { padding: 16px; }
   .screen--property .detail-data-row { grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; row-gap: 4px; padding: 8px 16px; }
@@ -898,9 +903,9 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
   #app .screen .property-add-label, dialog :is(p, button, input, textarea, select) { font-size: 16px !important; line-height: 1.6 !important; }
   #app .screen :is(.common-screen-title, h1, .question-title, .login-heading, .detail-title, .properties-list-title, .properties-empty-title, .application-title),
   dialog h2 { font-size: 20px !important; font-weight: 700; line-height: 1.4 !important; }
-  #app .screen :is(.common-section-title, .detail-heading, .property-info-section, .property-card-title, .detail-next-title, .detail-data-heading, .document-name, .document-group-heading, .application-section-title, .consultation-guidance h2),
+  #app .screen :is(.common-section-title, .detail-heading, .property-info-section, .property-card-title, .detail-next-line, .detail-data-heading, .document-name, .document-group-heading, .application-section-title, .consultation-guidance h2),
   dialog h3 { font-size: 16px !important; font-weight: 700; line-height: 1.4 !important; }
-  #app .screen :is(.common-support-copy, .common-data-label, .detail-data-label, .detail-next-label, .detail-next-note, .detail-documents-note, .property-card-address, .property-card-progress-label, .property-updated, .properties-count, .document-reason, .document-submission, .question-note, .guide-freshness-note, .validation-error, .result-caution, .consultation-material, .preview-label, .property-unknown, .hearing-confirm-row dt) { font-size: 14px !important; line-height: 1.6 !important; }
+  #app .screen :is(.common-support-copy, .common-data-label, .detail-data-label, .detail-next-label, .detail-documents-note, .property-card-address, .property-card-progress-label, .property-updated, .properties-count, .document-reason, .document-submission, .question-note, .guide-freshness-note, .validation-error, .result-caution, .consultation-material, .preview-label, .property-unknown, .hearing-confirm-row dt) { font-size: 14px !important; line-height: 1.6 !important; }
   #app .screen :is(.status-label, .property-card-alert, .attention-text, .preview-completeness span, .application-form-number, .application-footnotes, .application-footnotes *, .property-navigation-label, .guide-online-figure, .guide-online-figure figcaption) { font-size: 12px !important; line-height: 1.6 !important; }
   #app .screen .document-item > .document-row { display: grid; grid-template-columns: 44px auto minmax(0, 1fr); gap: 8px; }
   #app .screen .document-name { grid-column: 1 / -1; min-width: 0; white-space: nowrap; overflow-wrap: normal; }
@@ -913,7 +918,6 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
 #app .screen--documents .document-item .document-action { display: inline-flex; justify-content: center; align-items: center; min-height: 44px; min-width: 136px; width: fit-content; padding: 8px 16px; border-radius: 8px; font-size: 16px; text-decoration: none; }
 .document-progress, .hearing-compact-progress progress { pointer-events: none; }
 .document-progress { display: block; width: 100%; height: 8px; margin-top: 4px; accent-color: #3b6d11; }
-.mobile-next-title { display: none; }
 @media (width >= 900px) {
   #app .screen--documents :is(.common-screen-title, .document-group-heading) { color: #1a1a1a !important; }
   #app .document-readiness .preparation-complete { display: block; width: fit-content; margin-inline: auto; }
@@ -946,8 +950,6 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
   #app .screen :is(.common-data-list, .consultation-list, .document-group, .detail-data-card, .detail-next-card, .property-card, .common-surface) { background-color: #fff; border-radius: 12px !important; }
   #app .screen .property-navigation-label { font-size: 11px !important; line-height: 14px !important; white-space: nowrap; }
   #app .property-navigation svg { width: 22px; height: 22px; }
-  .desktop-next-title { display: none; }
-  .mobile-next-title { display: inline; }
   #app .screen--documents .document-group-heading { font-size: 13px !important; }
   .screen--documents .document-group { display: block; border: 1px solid #d9d9d9; overflow: hidden; }
   .screen--documents .document-item { padding: 12px 16px; border-top: 0; }
