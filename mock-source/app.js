@@ -1975,7 +1975,7 @@
   // Touch browsers may defer :active until the tap ends.
   app.addEventListener('pointerdown', event => {
     if (event.pointerType !== 'touch') return;
-    const action = event.target.closest('.document-action, .document-info-button, .concern-action');
+    const action = event.target.closest('.document-action, .document-info-button, .concern-action, .property-card-body--completed .property-card-main');
     if (!action) return;
     action.setPointerCapture(event.pointerId);
     action.classList.add('is-pressed');
