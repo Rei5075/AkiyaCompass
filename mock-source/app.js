@@ -83,7 +83,7 @@
   const onlineClaimUrl = 'https://www.touki-kyoutaku-online.moj.go.jp/';
   const onlineClaimSteps = (certificateStep, numberCaption) => [
     {
-      text: '公式トップの「かんたん登記・供託申請」を開き、STEP1「利用場面選択」で「登記事項証明書や地図・図面証明書を請求したい」の「この手続を選択」を押す',
+      text: '公式トップの「かんたん登記・供託申請」を開き、STEP1「利用場面選択」で「登記事項証明書や地図・図面証明書を請求したい」の「この手続を選択」を押す。最初に準備確認の画面が出たら、右上の×か『閉じる』で閉じてください。証明書の請求だけなら電子証明書の準備はいりません',
       figures: [
         { file: 'guide-purpose-choice.png', caption: '図：利用場面の選択（「登記事項証明書／地図・図面証明書の交付請求」を選ぶところ）' },
         { file: 'guide-purpose-certificate.png', caption: '図：不動産の証明書請求（「この手続を選択」を押すところ）' }
@@ -91,7 +91,11 @@
     },
     {
       text: 'STEP2「事前準備」を確認して「進む（申請情報入力）」を押す。ログイン画面が出るので、申請者IDとパスワードでログインする。IDがない人は「申請者情報登録」から登録する（名前・住所・メールアドレス。申請者IDとパスワードは自分で決める。メールで届く認証は30分以内に行う）。',
-      figure: { file: 'guide-online-1.png', caption: '図：申請システムのトップページ（「申請者情報登録」の場所）' }
+      figures: [
+        { file: 'guide-preparation.png', caption: '図：STEP2 事前準備（「進む」を押すところ）' },
+        { file: 'guide-login.png', caption: '図：ログイン画面（申請者IDとパスワードを入れるところ）' },
+        { file: 'guide-online-1.png', caption: '図：申請システムのトップページ（「申請者情報登録」の場所）' }
+      ]
     },
     {
       text: 'STEP3「申請情報入力」で請求者氏名を入れ、「請求する証明書を入力する」ボタンを押す。',
