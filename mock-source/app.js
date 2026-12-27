@@ -762,15 +762,19 @@
     });
   }
   const el = (tag, cls, text) => { const node = document.createElement(tag); node.className = cls; if (text !== undefined) node.textContent = text; return node; };
-  function preparationSteps(current) {
-    const steps = el('ol', 'detail-steps');
+  function preparationSteps(current = null) {
+    const overview = current === null;
+    const steps = el('ol', overview ? 'detail-steps landing-flow' : 'detail-steps');
+    const notes = ['5問・約5分', '必要な書類を案内', '提出のしかたまで'];
     ['質問に答える', '書類をそろえる', '準備完了'].forEach((label, index) => {
-      const number = index + 1, finished = number < current;
+      const number = index + 1, finished = overview ? number === 3 : number < current;
       const step = el('li', finished ? 'detail-step is-finished' : 'detail-step');
       if (number === current) step.setAttribute('aria-current', 'step');
       const mark = el('span', 'detail-step-mark', finished ? '✓' : number);
-      if (finished) mark.setAttribute('aria-label', '完了');
+      if (overview) mark.setAttribute('aria-hidden', 'true');
+      else if (finished) mark.setAttribute('aria-label', '完了');
       step.append(mark, label);
+      if (overview) step.append(el('span', 'landing-step-note', notes[index]));
       steps.append(step);
     });
     return steps;
@@ -1884,6 +1888,8 @@
   function configureScreen() {
     switch (currentRoute) {
       case 'top':
+        app.querySelector('.landing-steps').before(preparationSteps());
+        app.querySelector('.landing-mobile').append(preparationSteps());
         routeControl('はじめる（新規登録）', 'register');
         routeControl('ログインはこちら', 'login'); break;
       case 'login':

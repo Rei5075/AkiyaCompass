@@ -591,13 +591,26 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
 .screen--property .property-menu .property-delete { border-top: 1px solid #d9d9d9; color: #c50000; font-weight: 700; }
 .screen--property .detail-next-card { display: flex; flex-direction: column; align-items: center; gap: 16px; margin-top: 24px; padding: 24px; border-radius: 10px; background: #e6f1fb; }
 .screen--property .detail-next-label { margin: 0; color: #595959; font-size: 14px; line-height: 20px; }
-.detail-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; max-width: 540px; margin: 0; padding: 0; list-style: none; }
+.detail-steps {
+  --step-size: 52px;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%; max-width: 540px; margin: 0; padding: 0; list-style: none;
+}
+@media (min-width: 600px) { .detail-steps { --step-size: 56px; } }
+@media (min-width: 900px) { .detail-steps { --step-size: 64px; } }
 .detail-step { position: relative; text-align: center; font-size: 14px; line-height: 1.5; }
-.detail-step-mark { display: grid; place-items: center; width: 52px; height: 52px; margin: 0 auto 8px; border-radius: 50%; background: #f2f2f2; color: #595959; font-size: 22px; font-weight: 700; }
-.detail-step[aria-current="step"] .detail-step-mark { background: #0c447c; color: #fff; }
+.detail-step-mark {
+  display: grid; place-items: center; width: var(--step-size); height: var(--step-size);
+  margin: 0 auto 8px; border-radius: 50%; background: #f2f2f2; color: #595959; font-size: 22px; font-weight: 700;
+}
+.detail-step[aria-current="step"] .detail-step-mark, .landing-flow .detail-step-mark { background: #0c447c; color: #fff; }
 .detail-step.is-finished .detail-step-mark { background: #3b6d11; color: #fff; }
-.detail-step:not(:last-child)::after { content: ''; position: absolute; top: 25px; left: calc(50% + 26px); width: calc(100% - 52px); height: 2px; background: #d9d9d9; }
-.detail-step.is-finished::after { background: #0c447c; }
+.detail-step:not(:last-child)::after {
+  content: ''; position: absolute; top: calc(var(--step-size) / 2 - 2px);
+  left: calc(50% + var(--step-size) / 2); width: calc(100% - var(--step-size));
+  height: 4px; background: #d9d9d9;
+}
+.detail-step.is-finished::after, .landing-flow .detail-step::after { background: #0c447c; }
 .screen--property .detail-next-line { margin: 0; color: #1a1a1a; font-size: 18px; font-weight: 700; line-height: 1.5; text-align: center; overflow-wrap: anywhere; }
 #app .screen--property .detail-next-card > .primary-button { width: auto; flex-shrink: 0; max-width: 100%; margin: 0; }
 .screen--property .detail-data-card { margin-top: 24px; border: 1px solid #d9d9d9; border-radius: 10px; background: #ffffff; }
@@ -663,7 +676,8 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
 .landing-description { margin: 16px 0 0; color: #1a1a1a; font-size: 16px; line-height: 28px; }
 .landing-steps { grid-area: steps; display: grid; grid-auto-rows: 1fr; gap: 16px; margin: 0; padding: 0; list-style: none; }
 .landing-steps li { display: flex; align-items: center; gap: 16px; padding: 16px; border: 1px solid #d9d9d9; border-radius: 12px; background: #fff; }
-.landing-step-number { display: grid; place-items: center; flex-shrink: 0; width: 40px; height: 40px; border-radius: 999px; background: #0c447c; color: #ffffff; font-size: 18px; font-weight: 700; line-height: 28px; }
+.landing-flow { max-width: none; }
+.landing-step-note { display: none; }
 .landing-steps h2 { margin: 0; color: #1a1a1a; font-size: 18px; font-weight: 700; line-height: 28px; }
 .landing-steps p { margin: 0; color: #595959; font-size: 14px; line-height: 24px; }
 .landing-start { padding: 24px; border: 1px solid #d9d9d9; border-radius: 10px; background: #ffffff; }
@@ -672,7 +686,7 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
 #app .landing-action { min-height: 48px; display: flex; align-items: center; justify-content: center; width: 100%; text-align: center; }
 .landing-note { margin: 16px 0 0; color: #595959; font-size: 12px; line-height: 20px; }
 @media (width < 900px) {
-  .landing-duration, .landing-flow { display: none; }
+  .landing-duration { display: none; }
   html, body { overflow-x: clip; overscroll-behavior-y: contain; }
   #app > .screen { min-height: 100dvh !important; }
   #app > :is(.screen--login, .screen--register) { min-height: calc(100dvh - 80px) !important; }
@@ -849,18 +863,9 @@ a:is(.guide-official-link, .municipal-link), :is(.screen--login, .screen--regist
   .landing-start-actions { flex-direction: row; margin: 0; }
   #app .landing-action { min-height: 56px; }
   .landing-notes { grid-area: notes; font-size: 13px; line-height: 1.7; }
-  .landing-flow {
-    grid-area: flow; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-    padding: 0; margin: 8px 0 0; list-style: none;
-  }
-  .landing-flow li { position: relative; text-align: center; font-size: 14px; color: #595959; line-height: 1.6; }
-  .landing-flow strong { display: block; color: #1a1a1a; font-size: 16px; }
-  .landing-flow .landing-step-number { width: 56px; height: 56px; margin: 0 auto 10px; font-size: 24px; }
-  .landing-flow li:last-child .landing-step-number { background: #3b6d11; }
-  .landing-flow li:not(:last-child)::after {
-    content: ''; position: absolute; top: 27px; left: calc(50% + 28px);
-    width: calc(100% - 56px); height: 2px; background: #0c447c;
-  }
+  .landing-flow { grid-area: flow; margin-top: 8px; }
+  .landing-flow .detail-step { font-size: 16px; font-weight: 700; }
+  .landing-step-note { display: block; color: #595959; font-size: 14px; font-weight: 400; }
   .site-brand, .landing-brand {
     min-height: 44px;
     margin-block: -2px;
@@ -1051,7 +1056,7 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
   .site-header, #app .screen :is(.property-header, .property-navigation, .preview-create-bar),
   #app .screen--property .detail-back-row { padding-inline: var(--tablet-gutter) !important; }
   #app .screen--top .landing-desktop {
-    grid-template: "intro" auto "art" auto "steps" auto "start" auto "notes" auto / minmax(0, 1fr);
+    grid-template: "intro" auto "art" auto "flow" auto "steps" auto "start" auto "notes" auto / minmax(0, 1fr);
     align-content: start;
     gap: 0;
     max-width: 600px;
@@ -1063,6 +1068,7 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
   #app .screen--top .landing-introduction h1 { margin-top: 12px; font-size: 24px !important; line-height: 1.45 !important; }
   #app .screen--top .landing-description { margin-top: 14px; line-height: 1.8 !important; }
   .landing-desktop-art { grid-area: art; margin-top: 24px; height: clamp(168px, 17dvh, 240px); }
+  .landing-flow { grid-area: flow; margin-top: 24px; }
   .landing-steps { margin-top: 16px; }
   .landing-steps li { padding: 20px; }
   .landing-steps h2 { margin-bottom: 6px; }
