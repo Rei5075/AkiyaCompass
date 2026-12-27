@@ -1020,6 +1020,12 @@
     }
   }
 
+  function propertyFieldValue(details, key, unit = '') {
+    if (details[key + 'Unknown']) return 'わからない';
+    const value = details[key];
+    return value?.trim() ? value + unit : '';
+  }
+
   function renderPropertyInfo(record) {
     const body = app.querySelector('.screen-content'); body.replaceChildren();
     const heading = document.createElement('h1'); heading.className = 'question-title'; heading.textContent = '物件情報の入力';
@@ -1027,9 +1033,9 @@
     const progress = document.createElement('p'); progress.className = 'property-info-progress'; progress.setAttribute('role', 'status');
     body.append(heading, description, progress);
     const details = record.details;
-    const complete = value => String(value || '').trim() !== '' && value !== 'わからない';
+    const complete = value => String(value || '').trim() !== '';
     const updateProgress = () => {
-      const values = [record.info[0], record.info[1], details.landAreaUnknown ? '' : details.landArea, details.structure, details.floors, details.yearUnknown ? '' : details.year, details.areaUnknown ? '' : details.area, details.layout, details.toilet, details.parking, details.repair, details.vacantSince];
+      const values = [record.info[0], record.info[1], propertyFieldValue(details, 'landArea'), details.structure, details.floors, propertyFieldValue(details, 'year'), propertyFieldValue(details, 'area'), details.layout, details.toilet, details.parking, details.repair, details.vacantSince];
       progress.textContent = '入力済み ' + values.filter(complete).length + ' / ' + values.length + ' 項目';
     };
     const auto = document.createElement('dl'); auto.className = 'mypage-details property-auto';
@@ -1613,12 +1619,11 @@
         const title = document.createElement('h2'); title.className = 'application-title'; title.id = 'application-title'; title.textContent = '物件情報シート'; sheet.append(title);
         const fields = document.createElement('dl'); fields.className = 'application-fields';
         const details = record.details;
-        const known = value => value === 'わからない' ? '' : (value || '');
-        const rows = [['所在地', record.info[0]], ['希望種別', record.info[1]], ['希望価格', details.price], ['構造', known(details.structure)], ['階数', details.floors], ['建築年', details.yearUnknown ? '' : details.year?.trim() && details.year + '年'], ['延床面積', details.areaUnknown ? '' : details.area?.trim() && details.area + '㎡'], ['間取り', details.layout], ['トイレ', known(details.toilet)], ['駐車場', details.parking === 'ある' && details.parkingCount?.trim() ? 'ある（' + details.parkingCount + '台）' : details.parking], ['補修の要否', known(details.repair)], ['空き家になった時期', details.vacantSince], ['利用可能時期', record.shared.availableFrom], ['特記事項', record.shared.note]];
+        const rows = [['所在地', record.info[0]], ['希望種別', record.info[1]], ['希望価格', details.price], ['構造', details.structure], ['階数', details.floors], ['建築年', propertyFieldValue(details, 'year', '年')], ['延床面積', propertyFieldValue(details, 'area', '㎡')], ['間取り', details.layout], ['トイレ', details.toilet], ['駐車場', details.parking === 'ある' && details.parkingCount?.trim() ? 'ある（' + details.parkingCount + '台）' : details.parking], ['補修の要否', details.repair], ['空き家になった時期', details.vacantSince], ['利用可能時期', record.shared.availableFrom], ['特記事項', record.shared.note]];
         rows.find(([name]) => name === '希望価格')[1] = details.price?.trim() ? details.price + '万円' : '';
-        rows.splice(2, 0, ['土地面積', details.landAreaUnknown ? '' : details.landArea?.trim() ? details.landArea + '㎡' : '']);
-        rows.splice(rows.findIndex(([name]) => name === 'トイレ') + 1, 0, ['水道', known(details.water)], ['下水', known(details.sewage)], ['ガス', known(details.gas)], ['風呂', known(details.bath)]);
-        rows.splice(rows.findIndex(([name]) => name === '利用可能時期'), 0, ['最寄りの駅・バス停', details.transportUnknown ? '' : known(details.transport)]);
+        rows.splice(2, 0, ['土地面積', propertyFieldValue(details, 'landArea', '㎡')]);
+        rows.splice(rows.findIndex(([name]) => name === 'トイレ') + 1, 0, ['水道', details.water], ['下水', details.sewage], ['ガス', details.gas], ['風呂', details.bath]);
+        rows.splice(rows.findIndex(([name]) => name === '利用可能時期'), 0, ['最寄りの駅・バス停', propertyFieldValue(details, 'transport')]);
         rows.forEach(([name, text]) => {
           const row = document.createElement('div'); row.className = 'preview-field';
           const label = document.createElement('dt'); label.className = 'preview-label'; label.textContent = name;
