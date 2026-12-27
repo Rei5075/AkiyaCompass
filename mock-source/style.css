@@ -641,7 +641,7 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
 .landing-mobile { display: none; }
 #app .screen--top .landing-desktop {
   display: grid !important;
-  grid-template: "intro right" auto "steps right" 1fr / minmax(0, 560px) minmax(336px, 42%);
+  grid-template: "intro art" auto "start art" auto "flow art" auto "notes ." auto / minmax(0, 560px) minmax(336px, 42%);
   justify-content: center;
   gap: 24px clamp(24px, 3vw, 48px);
   width: 100%;
@@ -652,7 +652,7 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
 }
 .landing-introduction { grid-area: intro; }
 .landing-audience { margin: 24px 0 0; color: #595959; font-size: 14px; line-height: 24px; }
-.landing-right { grid-area: right; display: grid; grid-template-rows: minmax(200px, 1fr) auto auto; gap: 16px; }
+.landing-right { display: contents; }
 .landing-desktop-art { width: 100%; height: 100%; min-height: 0; object-fit: contain; border-radius: 16px; background: #e6f1fb; }
 .landing-notes { color: #595959; font-size: 14px; line-height: 24px; }
 .landing-notes strong { color: #1a1a1a; }
@@ -672,6 +672,7 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
 #app .landing-action { min-height: 48px; display: flex; align-items: center; justify-content: center; width: 100%; text-align: center; }
 .landing-note { margin: 16px 0 0; color: #595959; font-size: 12px; line-height: 20px; }
 @media (width < 900px) {
+  .landing-duration, .landing-flow { display: none; }
   html, body { overflow-x: clip; overscroll-behavior-y: contain; }
   #app > .screen { min-height: 100dvh !important; }
   #app > :is(.screen--login, .screen--register) { min-height: calc(100dvh - 80px) !important; }
@@ -839,10 +840,27 @@ a:is(.guide-official-link, .municipal-link), :is(.screen--login, .screen--regist
 
 /* Desktop tap targets: offset the added height to preserve the surrounding layout. */
 @media (min-width: 900px) {
-  #app .screen--top .landing-desktop { align-content: start; grid-template-rows: auto auto; }
-  .landing-right { align-self: start; grid-template-rows: auto auto auto; }
-  .landing-desktop-art { height: auto; }
-  .landing-steps { align-self: start; grid-auto-rows: auto; }
+  #app .screen--top .landing-desktop { align-content: start; }
+  .landing-description, .landing-steps, .landing-start h2, .landing-notes strong { display: none; }
+  .landing-introduction h1 { font-size: clamp(30px, 3vw, 38px); line-height: 1.4; text-wrap: balance; }
+  .landing-duration { margin: 16px 0 0; font-size: 18px; font-weight: 700; }
+  .landing-desktop-art { grid-area: art; align-self: center; height: auto; }
+  .landing-start { grid-area: start; padding: 0; border: 0; }
+  .landing-start-actions { flex-direction: row; margin: 0; }
+  #app .landing-action { min-height: 56px; }
+  .landing-notes { grid-area: notes; font-size: 13px; line-height: 1.7; }
+  .landing-flow {
+    grid-area: flow; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 0; margin: 8px 0 0; list-style: none;
+  }
+  .landing-flow li { position: relative; text-align: center; font-size: 14px; color: #595959; line-height: 1.6; }
+  .landing-flow strong { display: block; color: #1a1a1a; font-size: 16px; }
+  .landing-flow .landing-step-number { width: 56px; height: 56px; margin: 0 auto 10px; font-size: 24px; }
+  .landing-flow li:last-child .landing-step-number { background: #3b6d11; }
+  .landing-flow li:not(:last-child)::after {
+    content: ''; position: absolute; top: 27px; left: calc(50% + 28px);
+    width: calc(100% - 56px); height: 2px; background: #0c447c;
+  }
   .site-brand, .landing-brand {
     min-height: 44px;
     margin-block: -2px;
@@ -1044,7 +1062,6 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
   .landing-audience { margin-top: 20px; }
   #app .screen--top .landing-introduction h1 { margin-top: 12px; font-size: 24px !important; line-height: 1.45 !important; }
   #app .screen--top .landing-description { margin-top: 14px; line-height: 1.8 !important; }
-  .landing-right { display: contents; }
   .landing-desktop-art { grid-area: art; margin-top: 24px; height: clamp(168px, 17dvh, 240px); }
   .landing-steps { margin-top: 16px; }
   .landing-steps li { padding: 20px; }

@@ -652,7 +652,7 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
 .landing-mobile { display: none; }
 #app .screen--top .landing-desktop {
   display: grid !important;
-  grid-template: "intro right" auto "steps right" 1fr / minmax(0, 560px) minmax(336px, 42%);
+  grid-template: "intro art" auto "start art" auto "flow art" auto "notes ." auto / minmax(0, 560px) minmax(336px, 42%);
   justify-content: center;
   gap: 24px clamp(24px, 3vw, 48px);
   width: 100%;
@@ -663,7 +663,7 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
 }
 .landing-introduction { grid-area: intro; }
 .landing-audience { margin: 24px 0 0; color: #595959; font-size: 14px; line-height: 24px; }
-.landing-right { grid-area: right; display: grid; grid-template-rows: minmax(200px, 1fr) auto auto; gap: 16px; }
+.landing-right { display: contents; }
 .landing-desktop-art { width: 100%; height: 100%; min-height: 0; object-fit: contain; border-radius: 16px; background: #e6f1fb; }
 .landing-notes { color: #595959; font-size: 14px; line-height: 24px; }
 .landing-notes strong { color: #1a1a1a; }
@@ -683,6 +683,7 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
 #app .landing-action { min-height: 48px; display: flex; align-items: center; justify-content: center; width: 100%; text-align: center; }
 .landing-note { margin: 16px 0 0; color: #595959; font-size: 12px; line-height: 20px; }
 @media (width < 900px) {
+  .landing-duration, .landing-flow { display: none; }
   html, body { overflow-x: clip; overscroll-behavior-y: contain; }
   #app > .screen { min-height: 100dvh !important; }
   #app > :is(.screen--login, .screen--register) { min-height: calc(100dvh - 80px) !important; }
@@ -850,10 +851,27 @@ a:is(.guide-official-link, .municipal-link), :is(.screen--login, .screen--regist
 
 /* Desktop tap targets: offset the added height to preserve the surrounding layout. */
 @media (min-width: 900px) {
-  #app .screen--top .landing-desktop { align-content: start; grid-template-rows: auto auto; }
-  .landing-right { align-self: start; grid-template-rows: auto auto auto; }
-  .landing-desktop-art { height: auto; }
-  .landing-steps { align-self: start; grid-auto-rows: auto; }
+  #app .screen--top .landing-desktop { align-content: start; }
+  .landing-description, .landing-steps, .landing-start h2, .landing-notes strong { display: none; }
+  .landing-introduction h1 { font-size: clamp(30px, 3vw, 38px); line-height: 1.4; text-wrap: balance; }
+  .landing-duration { margin: 16px 0 0; font-size: 18px; font-weight: 700; }
+  .landing-desktop-art { grid-area: art; align-self: center; height: auto; }
+  .landing-start { grid-area: start; padding: 0; border: 0; }
+  .landing-start-actions { flex-direction: row; margin: 0; }
+  #app .landing-action { min-height: 56px; }
+  .landing-notes { grid-area: notes; font-size: 13px; line-height: 1.7; }
+  .landing-flow {
+    grid-area: flow; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 0; margin: 8px 0 0; list-style: none;
+  }
+  .landing-flow li { position: relative; text-align: center; font-size: 14px; color: #595959; line-height: 1.6; }
+  .landing-flow strong { display: block; color: #1a1a1a; font-size: 16px; }
+  .landing-flow .landing-step-number { width: 56px; height: 56px; margin: 0 auto 10px; font-size: 24px; }
+  .landing-flow li:last-child .landing-step-number { background: #3b6d11; }
+  .landing-flow li:not(:last-child)::after {
+    content: ''; position: absolute; top: 27px; left: calc(50% + 28px);
+    width: calc(100% - 56px); height: 2px; background: #0c447c;
+  }
   .site-brand, .landing-brand {
     min-height: 44px;
     margin-block: -2px;
@@ -1055,7 +1073,6 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
   .landing-audience { margin-top: 20px; }
   #app .screen--top .landing-introduction h1 { margin-top: 12px; font-size: 24px !important; line-height: 1.45 !important; }
   #app .screen--top .landing-description { margin-top: 14px; line-height: 1.8 !important; }
-  .landing-right { display: contents; }
   .landing-desktop-art { grid-area: art; margin-top: 24px; height: clamp(168px, 17dvh, 240px); }
   .landing-steps { margin-top: 16px; }
   .landing-steps li { padding: 20px; }
@@ -1266,6 +1283,7 @@ body:has(#app > .screen--auth-callback) .site-header { display: none; }
       <a class="landing-brand" href="#top" aria-label="Akiya Compass トップ"><img class="brand-icon" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAiIGhlaWdodD0iMjQwIiB2aWV3Qm94PSIwIDAgMjQwIDI0MCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlIj4KICA8dGl0bGU+QWtpeWEgQ29tcGFzcyDigJQg5Zyw5Z+f44KS56S644GZ5Zyw5Zuz44OU44OzPC90aXRsZT4KICA8cmVjdCB4PSI0IiB5PSI0IiB3aWR0aD0iMjMyIiBoZWlnaHQ9IjIzMiIgcng9IjUyIiBmaWxsPSIjMEM0NDdDIi8+CiAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cGF0aCBkPSJNMTIwIDE5NiBDMTAzIDE3NSA1NiAxMzMgNTYgMTAzIEE2NCA2NCAwIDAgMSAxODQgMTAzIEMxODQgMTMzIDEzNyAxNzUgMTIwIDE5NiBaIi8+CiAgICA8cGF0aCBkPSJNODggMTI0IFYxMDEgTDEyMCA3NSBMMTUyIDEwMSBWMTI0IFoiLz4KICA8L2c+Cjwvc3ZnPgo=" width="40" height="40" alt=""><span class="brand-wordmark">AkIya<span>Compass</span></span></a>
       <p class="landing-audience">相続で空き家を持った方へ</p>
       <h1 id="landing-heading">空き家の手続きを、順番にお手伝いします</h1>
+      <p class="landing-duration">質問は5問、約5分です</p>
       <p class="landing-description">相続で空き家を持ったけれど、何から始めればよいか分からない。そんな方のために、必要な手続きと書類を、順番にご案内します。</p>
     </section>
     <div class="landing-right">
@@ -1283,6 +1301,11 @@ body:has(#app > .screen--auth-callback) .site-header { display: none; }
         <p>書類を作るところまでが、このサービスです。提出はご自身で行います。</p>
       </div>
     </div>
+    <ol class="landing-flow">
+      <li><span class="landing-step-number" aria-hidden="true">1</span><strong>質問に答える</strong><span>5問・約5分</span></li>
+      <li><span class="landing-step-number" aria-hidden="true">2</span><strong>書類をそろえる</strong><span>必要な書類を案内</span></li>
+      <li><span class="landing-step-number" aria-hidden="true">✓</span><strong>準備完了</strong><span>提出のしかたまで</span></li>
+    </ol>
     <ol class="landing-steps">
       <li><span class="landing-step-number" aria-hidden="true">1</span><div><h2>質問に答えて状況を整理する</h2><p>相続の状況や家の状態を5つの質問で確認します。分からない項目は「わからない」で進められます。</p></div></li>
       <li><span class="landing-step-number" aria-hidden="true">2</span><div><h2>必要な書類を確認する</h2><p>状況に合わせて必要な書類の一覧と、取得先の案内を表示します。</p></div></li>
