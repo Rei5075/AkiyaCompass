@@ -873,7 +873,7 @@
       button.setAttribute('aria-label', enabled ? ariaLabel : label + 'の案内は状況入力後に表示します');
       item.append(term, data, button); list.append(item);
     };
-    const info = section('物件の情報', 'detail-info-card detail-hearing'), infoRows = el('dl', 'detail-data-list');
+    const info = section('物件の情報', 'detail-info-card'), infoRows = el('dl', 'detail-data-list');
     const details = record.details;
     const registrationRows = [
       ['自治体', record.city],
@@ -894,18 +894,22 @@
       item.append(el('dt', 'detail-data-label', label), data);
       infoRows.append(item);
     });
-    hearingAnswerRows(record).forEach(item => {
-      row(infoRows, item.label, item.value, done ? item.route : 'hearing/inheritance', '編集', item.label + 'を編集');
-    });
     const editInfo = el('a', 'detail-info-edit secondary-button', '編集する');
     editInfo.href = '#property-edit';
     info.querySelector('.detail-data-heading').append(editInfo);
     info.append(infoRows);
-    if (record.confirmedAnswers) {
-      const view = el('a', 'detail-view-answers secondary-button', '回答を見る');
-      view.href = '#confirmed-answers';
-      info.append(view);
-    }
+
+    const hearing = section('ヒアリングの回答', 'detail-info-card detail-hearing');
+    const answerRows = el('dl', 'detail-data-list');
+    hearingAnswerRows(record).forEach(item => {
+      row(answerRows, item.label, item.value, done ? item.route : 'hearing/inheritance', '編集', item.label + 'を編集');
+    });
+    const view = el('a', 'detail-view-answers secondary-button',
+      record.confirmedAnswers ? '回答を見る' : done ? '回答を確認する' : '回答する');
+    view.href = record.confirmedAnswers ? '#confirmed-answers' : done ? '#hearing/confirm' : '#hearing/inheritance';
+    hearing.querySelector('.detail-data-heading').append(view);
+    hearing.append(answerRows);
+
     const documents = section('進み具合と書類', 'detail-progress-card detail-documents'), metrics = el('dl', 'detail-data-list');
     const canViewDocuments = done || ready || record.completed;
     row(metrics, '進み具合', progress.count + '／' + progress.total + '件', 'documents', '見る', '進み具合を見る', 'detail-progress-count', canViewDocuments);

@@ -1232,7 +1232,6 @@ html:has(#app > :is(.screen--generating, .screen--analyzing)) {
 }
 
 /* 物件登録・物件情報編集・確定済み回答 */
-.detail-info-card .detail-view-answers { margin: 16px; }
 :is(.screen--confirmed-answers, .screen--document-history, .screen--history-preview, .screen--submission) .registration-intro p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .screen--confirmed-answers .hearing-confirm-row { grid-template-columns: minmax(0, 1fr); row-gap: 4px; }
 .screen--confirmed-answers .hearing-confirm-row dd { font-weight: 700; }
