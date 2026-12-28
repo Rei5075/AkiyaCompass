@@ -1360,7 +1360,13 @@ body:has(#app > .screen--auth-callback) .site-header { display: none; }
 .submission-document span { color: #3b6d11; font-weight: 700; }
 .submission-document svg { margin-left: auto; }
 .submission-document:focus-visible { outline-offset: -3px; }
-@media (hover: hover) { #app .submission-list button.submission-document:hover { background: #e6f1fb !important; } }
+#app .submission-list button.submission-document:is(:active, .is-pressed) { background: #f2f2f2 !important; transition: none; }
+@media (hover: hover) {
+  #app .submission-list button.submission-document:hover { background: #f2f2f2 !important; }
+}
+@media (hover: none) {
+  #app .submission-list button.submission-document:hover:not(:active, .is-pressed) { background: white !important; }
+}
 .submission-group input { width: 22px; height: 22px; margin: 0; accent-color: #0c447c; }
 .submission-preview { width: min(680px, calc(100% - 32px)); padding: 16px; }
 .submission-preview button { display: block; margin-left: auto; min-height: 44px; padding-inline: 16px; }
@@ -3802,7 +3808,7 @@ body:has(#app > .screen--auth-callback) .site-header { display: none; }
   // Touch browsers may defer :active until the tap ends.
   app.addEventListener('pointerdown', event => {
     if (event.pointerType !== 'touch') return;
-    const action = event.target.closest('a.property-back, a.icon-link, a.history-card, a.back-link:not(.municipal-link), .return-button, .document-action, .document-info-button, .submission-link, .property-menu-toggle--completed, .property-card-body--completed .property-card-main');
+    const action = event.target.closest('a.property-back, a.icon-link, a.history-card, a.back-link:not(.municipal-link), .return-button, .document-action, .document-info-button, .submission-link, button.submission-document, .property-menu-toggle--completed, .property-card-body--completed .property-card-main');
     if (!action) return;
     action.setPointerCapture(event.pointerId);
     action.classList.add('is-pressed');
