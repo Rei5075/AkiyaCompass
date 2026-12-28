@@ -1208,7 +1208,7 @@ html:has(#app > :is(.screen--generating, .screen--analyzing)) {
   stroke-dasharray: 1; animation: completion-check var(--check-duration) ease-out both;
 }
 .generation-steps .is-pending { color: #595959; }
-.generation-steps .is-pending .generation-mark { background: #f2f2f2; color: #595959; }
+.generation-steps .is-pending .generation-mark { background: #f2f2f2; border: 1px solid #d9d9d9; }
 .generation-steps li:not(:last-child)::before,
 .generation-steps li.is-finished:not(:last-child)::after {
   content: ''; position: absolute; left: calc(var(--step-icon-size) / 2 - 2px);

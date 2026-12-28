@@ -232,7 +232,7 @@
       <ol class="generation-steps" aria-live="polite">
         <li class="is-finished"><span class="generation-mark" aria-label="完了">${check}</span>${messages.verified}</li>
         <li aria-current="step"><span class="generation-mark"></span>${messages.processing}</li>
-        <li class="is-pending"><span class="generation-mark">3</span>完了</li>
+        <li class="is-pending"><span class="generation-mark"></span>完了</li>
       </ol>`;
     const processing = body.querySelector('[aria-current="step"]');
     const complete = body.querySelector('.is-pending');
@@ -252,7 +252,6 @@
       processing.lastChild.textContent = messages.done;
       complete.classList.remove('is-pending');
       complete.setAttribute('aria-current', 'step');
-      complete.firstElementChild.textContent = '';
       if (reducedMotion()) {
         markFinished(complete);
         motionLater(finish, 600);
