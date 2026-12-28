@@ -1275,9 +1275,11 @@ article.history-card { flex-wrap: wrap; }
   #app .screen .draft-delete:hover:not(:active),
   #app .draft-delete-dialog button:hover:not(:active) { background: #fff !important; }
 }
-#app :is(.screen a.history-card, .screen .draft-actions > *, .draft-delete-dialog button):active { background: #e6f1fb !important; }
+#app .screen a.history-card:is(:active, .is-pressed) { background: #f2f2f2; }
+#app :is(.screen .draft-actions > *, .draft-delete-dialog button):active { background: #e6f1fb !important; }
 @media (hover: hover) {
-  #app :is(.screen a.history-card, .screen .draft-actions > *, .draft-delete-dialog button):hover { background: #e6f1fb !important; }
+  #app .screen a.history-card:hover { background: #f2f2f2; }
+  #app :is(.screen .draft-actions > *, .draft-delete-dialog button):hover { background: #e6f1fb !important; }
 }
 
 /* アカウント削除 */
