@@ -965,7 +965,9 @@
     }
 
     const consultation = section('相談先', 'detail-consultation');
-    const consultationLink = el('a', 'detail-secondary secondary-button detail-consultation-link', 'この物件の相談先を見る'); consultationLink.href = '#consultation/property'; consultation.append(consultationLink);
+    const consultationLink = el('a', 'detail-consultation-link secondary-button', 'この物件の相談先を見る');
+    consultationLink.href = '#consultation/property';
+    consultation.querySelector('.detail-data-heading').append(consultationLink);
     if (record.completed) { const actions = el('div', 'detail-actions'); actions.append(preparationButton(record, false)); body.append(actions); }
   }
 
