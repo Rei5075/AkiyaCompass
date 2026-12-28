@@ -507,22 +507,31 @@ a:not(.property-card, .button-like, .site-brand, .sidebar-brand) { color: #0c447
 #app :is(.primary-button, .hover-primary):not(.danger-button, .property-add-button) { min-height: 48px; height: auto !important; padding: 12px 24px !important; border: 0; border-radius: 8px !important; background: #0c447c; color: #ffffff; font-size: 16px !important; font-weight: 700; line-height: 1.5; }
 #app :is(.primary-button, .hover-primary):not(.danger-button, .property-add-button):is(:hover, :focus-visible):not(:disabled) { background: #09366a !important; }
 #app .secondary-button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; height: auto !important; padding: 10px 16px !important; border: 1px solid #d9d9d9 !important; background: #ffffff !important; color: #1a1a1a !important; font-size: 16px !important; font-weight: 700; line-height: 1.5; text-decoration: none; }
-#app .secondary-button:is(:hover, :focus-visible):not(:disabled) { background: #f2f2f2 !important; }
 #app .screen .return-button.hover-primary:is(:active, .is-pressed) { background: #09366a !important; }
-#app .screen .return-button.secondary-button:is(:active, .is-pressed) { background: #f2f2f2 !important; }
 @media (hover: none) {
   #app .screen .return-button.hover-primary:hover:not(:active, .is-pressed) { background: #0c447c !important; }
-  #app .screen .return-button.secondary-button:hover:not(:active, .is-pressed) { background: #fff !important; }
 }
-#app .screen .screen-content :is(.document-action, .document-info-button) {
+#app :is(.secondary-button:not(.draft-delete), .draft-resume, .draft-cancel, .landing-mobile-login):not(:disabled) {
+  background: #fff !important; border: 1px solid #0c447c !important;
+  color: #0c447c !important; border-radius: 8px !important;
+}
+#app :is(.secondary-button:not(.draft-delete), .draft-resume, .draft-cancel, .landing-mobile-login):not(:disabled):is(:active, .is-pressed) {
+  background: #e6f1fb !important; transition: none;
+}
+@media (hover: hover) {
+  #app :is(.secondary-button:not(.draft-delete), .draft-resume, .draft-cancel, .landing-mobile-login):not(:disabled):hover {
+    background: #e6f1fb !important;
+  }
+}
+#app .screen .screen-content .document-info-button {
   background: #fff !important;
 }
-#app .screen .screen-content :is(.document-action, .document-info-button):is(:active, .is-pressed) {
+#app .screen .screen-content .document-info-button:is(:active, .is-pressed) {
   background: #e6f1fb !important;
   transition: none;
 }
 @media (hover: hover) {
-  #app .screen .screen-content :is(.document-action, .document-info-button):hover {
+  #app .screen .screen-content .document-info-button:hover {
     background: #e6f1fb !important;
   }
 }
@@ -816,8 +825,7 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
     border-radius: 10px !important;
     font-weight: 700;
   }
-  #app .screen--top .landing-mobile-login { background: #fff; border: 1.5px solid #0c447c; color: #0c447c; font-size: 15px; text-decoration: none !important; }
-  #app .screen--top .landing-mobile-login:is(:hover, :focus-visible) { background: #f2f2f2; }
+  #app .screen--top .landing-mobile-login { font-size: 15px; text-decoration: none !important; }
   @media (height < 700px) {
     .landing-mobile { padding-block: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-bottom)); }
   }
@@ -1227,10 +1235,8 @@ html:has(#app > :is(.screen--generating, .screen--analyzing)) {
 @keyframes generation-line { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 
 :is(.detail-info-card, .detail-recent-documents) .detail-data-heading { display: flex; align-items: center; justify-content: space-between; padding-block: 8px; }
-.detail-hearing .hearing-retry { margin: 16px 24px; }
-@media (width < 900px) {
-  .detail-hearing .hearing-retry { margin-inline: 16px; }
-}
+.detail-hearing .detail-data-heading { flex-wrap: wrap; gap: 8px; }
+.detail-hearing .hearing-retry { margin-left: auto; }
 .hearing-retry-dialog[open] { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .hearing-retry-dialog p { grid-column: 1 / -1; margin: 0 0 8px; }
 @media (width < 380px) {
@@ -1317,13 +1323,13 @@ article.history-card { flex-wrap: wrap; }
 }
 @media (hover: none) {
   #app .screen .draft-delete:hover:not(:active),
-  #app .draft-delete-dialog button:hover:not(:active) { background: #fff !important; }
+  #app .draft-delete-dialog .draft-delete:hover:not(:active) { background: #fff !important; }
 }
 #app .screen a.history-card:is(:active, .is-pressed) { background: #f2f2f2; }
-#app :is(.screen .draft-actions > *, .draft-delete-dialog button):active { background: #e6f1fb !important; }
+#app :is(.screen .draft-actions > .draft-delete, .draft-delete-dialog .draft-delete):active { background: #e6f1fb !important; }
 @media (hover: hover) {
   #app .screen a.history-card:hover { background: #f2f2f2; }
-  #app :is(.screen .draft-actions > *, .draft-delete-dialog button):hover { background: #e6f1fb !important; }
+  #app :is(.screen .draft-actions > .draft-delete, .draft-delete-dialog .draft-delete):hover { background: #e6f1fb !important; }
 }
 
 /* アカウント削除 */

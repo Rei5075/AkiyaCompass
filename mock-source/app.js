@@ -931,17 +931,19 @@
       if (!record.answers[steps[index]]) return missingAnswers.push(item.label);
       row(answerRows, item.label, item.value, done ? item.route : 'hearing/inheritance', '編集', item.label + 'を編集');
     });
-    const view = el('a', 'detail-view-answers secondary-button',
-      record.confirmedAnswers ? '回答を見る' : done ? '回答を確認する' : '回答する');
-    view.href = record.confirmedAnswers ? '#confirmed-answers' : done ? '#hearing/confirm' : '#hearing/inheritance';
-    hearing.querySelector('.detail-data-heading').append(view);
-    appendDetails(hearing, answerRows, missingAnswers, '未回答');
+    const hearingHeading = hearing.querySelector('.detail-data-heading');
+    if (!record.confirmedAnswers) {
+      const answer = el('a', 'detail-view-answers secondary-button', done ? '回答を確認する' : '回答する');
+      answer.href = done ? '#hearing/confirm' : '#hearing/inheritance';
+      hearingHeading.append(answer);
+    }
     if (done) {
       const retry = el('button', 'hearing-retry secondary-button', '回答をやり直す');
       retry.setAttribute('aria-haspopup', 'dialog');
       retry.addEventListener('click', confirmHearingRetry);
-      hearing.append(retry);
+      hearingHeading.append(retry);
     }
+    appendDetails(hearing, answerRows, missingAnswers, '未回答');
 
     const documents = section('進み具合と書類', 'detail-progress-card detail-documents'), metrics = el('dl', 'detail-data-list');
     const canViewDocuments = done || ready || record.completed;
@@ -1053,6 +1055,7 @@
     heading.textContent = documentNames[route] + 'の下書きを削除しますか？';
     dialog.setAttribute('aria-labelledby', heading.id);
     const cancel = document.createElement('button');
+    cancel.className = 'draft-cancel';
     cancel.textContent = 'キャンセル';
     const remove = document.createElement('button');
     remove.textContent = '削除';
@@ -2265,7 +2268,7 @@
   app.addEventListener('pointerdown', event => {
     if (event.pointerType !== 'touch') return;
     const tab = matchMedia('(width < 600px)').matches && event.target.closest('.property-navigation > a:not([aria-current])');
-    const action = tab || event.target.closest('a.property-back, a.icon-link, a.history-card, .consultation-toggle, a.back-link:not(.municipal-link), .return-button, .document-action, .document-info-button, .submission-link, button.submission-document, .property-menu-toggle--completed, .property-card-body--completed .property-card-main');
+    const action = tab || event.target.closest('.secondary-button:not(.draft-delete), .draft-resume, .draft-cancel, .landing-mobile-login, a.property-back, a.icon-link, a.history-card, .consultation-toggle, a.back-link:not(.municipal-link), .return-button, .document-action, .document-info-button, .submission-link, button.submission-document, .property-menu-toggle--completed, .property-card-body--completed .property-card-main');
     if (!action) return;
     action.setPointerCapture(event.pointerId);
     action.classList.add('is-pressed');
