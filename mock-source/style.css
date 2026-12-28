@@ -467,11 +467,11 @@ body:has(#app > :is(.screen--properties, .screen--documents)) .site-header { bor
 .site-brand .brand-icon { width: 40px; height: 40px; margin: 0; }
 a, a:is(:hover, :focus-visible), .attention-link, .preparation-undo { color: #0c447c; text-decoration: none !important; }
 a:not(.property-card, .button-like, .site-brand, .sidebar-brand) { color: #0c447c !important; }
-#app a:is(.property-back, .back-link:not(.municipal-link)):is(:active, .is-pressed),
-#app a.property-back:is(:active, .is-pressed) svg { color: #09366a !important; }
+#app a:is(.property-back, .icon-link, .back-link:not(.municipal-link)):is(:active, .is-pressed),
+#app a:is(.property-back, .icon-link):is(:active, .is-pressed) svg { color: #09366a !important; }
 @media (hover: hover) {
-  #app a:is(.property-back, .back-link:not(.municipal-link)):hover,
-  #app a.property-back:hover svg { color: #09366a !important; }
+  #app a:is(.property-back, .icon-link, .back-link:not(.municipal-link)):hover,
+  #app a:is(.property-back, .icon-link):hover svg { color: #09366a !important; }
 }
 .document-info-button { color: #0c447c; }
 .property-menu-toggle { color: #1a1a1a; }
@@ -1266,12 +1266,12 @@ article.history-card { flex-wrap: wrap; }
   .history-card .status-label { width: calc(4em + 20px); }
 }
 @media (hover: none) {
-  #app .screen :is(.document-history-link, .draft-delete):hover:not(:active),
+  #app .screen .draft-delete:hover:not(:active),
   #app .draft-delete-dialog button:hover:not(:active) { background: #fff !important; }
 }
-#app :is(.screen .document-history-link, .screen a.history-card, .screen .draft-actions > *, .draft-delete-dialog button):active { background: #e6f1fb !important; }
+#app :is(.screen a.history-card, .screen .draft-actions > *, .draft-delete-dialog button):active { background: #e6f1fb !important; }
 @media (hover: hover) {
-  #app :is(.screen .document-history-link, .screen a.history-card, .screen .draft-actions > *, .draft-delete-dialog button):hover { background: #e6f1fb !important; }
+  #app :is(.screen a.history-card, .screen .draft-actions > *, .draft-delete-dialog button):hover { background: #e6f1fb !important; }
 }
 
 /* アカウント削除 */
