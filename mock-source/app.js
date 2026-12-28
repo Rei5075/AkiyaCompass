@@ -1478,9 +1478,6 @@
     if (fields.some(([, value]) => !value)) {
       dialog.append(el('p', '', '未入力の項目を入力してください'));
     }
-    const print = el('button', 'primary-button', '印刷する');
-    print.type = 'button';
-    print.addEventListener('click', () => window.print());
     const back = el('button', 'secondary-button', '相談先に戻る');
     back.type = 'button';
     back.addEventListener('click', () => dialog.close());
@@ -1488,7 +1485,7 @@
       dialog.remove();
       if (trigger.isConnected) trigger.focus();
     });
-    dialog.append(print, back);
+    dialog.append(back);
     app.append(dialog);
     dialog.showModal();
   }

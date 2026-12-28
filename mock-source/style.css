@@ -382,13 +382,6 @@ dialog::backdrop { background: rgb(26 26 26 / 50%); }
 .topic-memo .mypage-details dt { margin: 0; align-self: center; }
 .topic-memo p { color: #595959; }
 .topic-memo button { width: 100%; }
-.topic-memo button + button { margin-top: 10px; }
-@media print {
-  body:has(.topic-memo[open]) :is(.site-header, .site-sidebar, #app > .screen, .topic-memo button) { display: none !important; }
-  body:has(.topic-memo[open]) .app-shell { min-height: 0; padding: 0; }
-  .topic-memo[open] { position: static; width: 100%; max-width: none; max-height: none; overflow: visible; animation: none; }
-  .topic-memo::backdrop { display: none; }
-}
 .consultation-toggle:is(:active, .is-pressed) { background: #f2f2f2; }
 @media (hover: hover) {
   .consultation-toggle:hover { background: #f2f2f2; }

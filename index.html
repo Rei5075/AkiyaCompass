@@ -393,13 +393,6 @@ dialog::backdrop { background: rgb(26 26 26 / 50%); }
 .topic-memo .mypage-details dt { margin: 0; align-self: center; }
 .topic-memo p { color: #595959; }
 .topic-memo button { width: 100%; }
-.topic-memo button + button { margin-top: 10px; }
-@media print {
-  body:has(.topic-memo[open]) :is(.site-header, .site-sidebar, #app > .screen, .topic-memo button) { display: none !important; }
-  body:has(.topic-memo[open]) .app-shell { min-height: 0; padding: 0; }
-  .topic-memo[open] { position: static; width: 100%; max-width: none; max-height: none; overflow: visible; animation: none; }
-  .topic-memo::backdrop { display: none; }
-}
 .consultation-toggle:is(:active, .is-pressed) { background: #f2f2f2; }
 @media (hover: hover) {
   .consultation-toggle:hover { background: #f2f2f2; }
@@ -3120,9 +3113,6 @@ body:has(#app > .screen--auth-callback) .site-header { display: none; }
     if (fields.some(([, value]) => !value)) {
       dialog.append(el('p', '', '未入力の項目を入力してください'));
     }
-    const print = el('button', 'primary-button', '印刷する');
-    print.type = 'button';
-    print.addEventListener('click', () => window.print());
     const back = el('button', 'secondary-button', '相談先に戻る');
     back.type = 'button';
     back.addEventListener('click', () => dialog.close());
@@ -3130,7 +3120,7 @@ body:has(#app > .screen--auth-callback) .site-header { display: none; }
       dialog.remove();
       if (trigger.isConnected) trigger.focus();
     });
-    dialog.append(print, back);
+    dialog.append(back);
     app.append(dialog);
     dialog.showModal();
   }
