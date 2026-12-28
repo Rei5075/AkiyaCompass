@@ -1746,6 +1746,7 @@
           items.forEach(item => {
             const wrapper = document.createElement('div'); wrapper.className = 'property-card-wrapper';
             const {toggle, menu} = propertyMenuControls(item, () => confirmDeletion(item, wrapper, filterCards));
+            if (completed) toggle.classList.add('property-menu-toggle--completed');
             wrapper.append(drawPropertyCard(item), toggle, menu);
             group.append(wrapper);
           });
@@ -2196,7 +2197,7 @@
   // Touch browsers may defer :active until the tap ends.
   app.addEventListener('pointerdown', event => {
     if (event.pointerType !== 'touch') return;
-    const action = event.target.closest('a.property-back, a.icon-link, a.back-link:not(.municipal-link), .return-button, .document-action, .document-info-button, .submission-link, .property-card-body--completed .property-card-main');
+    const action = event.target.closest('a.property-back, a.icon-link, a.back-link:not(.municipal-link), .return-button, .document-action, .document-info-button, .submission-link, .property-menu-toggle--completed, .property-card-body--completed .property-card-main');
     if (!action) return;
     action.setPointerCapture(event.pointerId);
     action.classList.add('is-pressed');

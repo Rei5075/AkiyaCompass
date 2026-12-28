@@ -585,6 +585,13 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
 .screen--properties .property-updated { margin: 8px 0 0; color: #595959; font-size: 14px; line-height: 24px; }
 .screen--properties .property-card-next { min-height: 48px; padding: 12px 24px; border-top: 1px solid #d9d9d9; border-radius: 0 0 9px 9px; background: #fff; color: #0c447c; font-size: 16px; font-weight: 700; line-height: 24px; text-align: left; }
 .screen--properties .property-menu-toggle { top: 24px; right: 24px; }
+#app .property-menu-toggle--completed:is(:active, .is-pressed) { background: #cfe3b8 !important; transition: none; }
+@media (hover: hover) {
+  #app .property-menu-toggle--completed:hover { background: #cfe3b8 !important; }
+}
+@media (hover: none) {
+  #app .property-menu-toggle--completed:hover:not(:active, .is-pressed) { background: transparent !important; }
+}
 .screen--properties .property-menu { top: 80px; right: 24px; width: 208px; min-width: 0; padding: 8px; border: 1px solid #d9d9d9; border-radius: 10px; background: #ffffff; }
 .screen--properties .property-menu :is(.property-delete, .property-rename) { display: block; width: 100%; min-height: 44px; padding: 10px 16px; border: 0; border-radius: 0; background: #ffffff; color: #1a1a1a; font-size: 16px; font-weight: 400; line-height: 24px; text-align: left; text-decoration: none; }
 .screen--properties .property-menu .property-delete { border-top: 1px solid #d9d9d9; color: #c50000; font-weight: 700; }
