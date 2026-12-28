@@ -1965,29 +1965,28 @@ body:has(#app > .screen--auth-callback) .site-header { display: none; }
     form.querySelector('[type="submit"]').textContent = '保存する';
     const note = form.querySelector('.registration-intro p');
     if (record.confirmedAnswers) {
-      note.textContent = '回答が確定しているため、物件名と写真以外は変更できません';
+      note.textContent = '回答が確定しているため、記入済みの項目は変更できません。未記入の項目は入力できます';
     } else {
       note.remove();
     }
     const values = { ...record.details, propertyName: record.name, city: record.city, address: record.address };
     form.querySelectorAll('[name]').forEach(field => {
       field.value = values[field.name] ?? '';
-      field.disabled = Boolean(record.confirmedAnswers && field.name !== 'propertyName');
+      field.disabled = Boolean(record.confirmedAnswers && field.name !== 'propertyName' && field.value.trim());
     });
     configurePropertyPhoto(form, record.photo);
   }
   function saveProperty(form, record) {
     const values = Array.from(new FormData(form), ([key, value]) => [key, value.trim()]);
-    const { propertyName, city, address, ...details } = Object.fromEntries(values);
+    // FormData omits disabled fields. Keep their saved values.
+    const { propertyName, city = record?.city, address = record?.address, ...details } = Object.fromEntries(values);
     const item = record || makeRecord('new-' + nextRecordId++, propertyName);
     item.name = propertyName;
     item.photo = form.querySelector('.property-thumbnail').getAttribute('src');
-    if (!item.confirmedAnswers) {
-      item.city = city;
-      item.address = address;
-      item.info[0] = city === 'その他の自治体' || address.startsWith(city) ? address : city + ' ' + address;
-      item.details = { ...item.details, ...details };
-    }
+    item.city = city;
+    item.address = address;
+    item.info[0] = city === 'その他の自治体' || address.startsWith(city) ? address : city + ' ' + address;
+    item.details = { ...item.details, ...details };
     if (record) {
       touchRecord(record);
     } else {
