@@ -1157,6 +1157,15 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
   #app .screen button { min-height: 44px; }
 }
 
+html:has(#app > :is(.screen--generating, .screen--analyzing)) {
+  overflow-y: hidden;
+  overscroll-behavior-y: none;
+}
+#app:has(> :is(.screen--generating, .screen--analyzing)) {
+  height: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior-y: none;
+}
 .screen--generating { display: grid; align-content: center; background: #fff; }
 #app :is(.screen--generating, .screen--analyzing) .screen-content { width: 100%; max-width: 448px; margin-inline: auto; padding: 24px 16px !important; }
 .generation-steps { --check-duration: 500ms; --step-icon-size: 44px; margin: 24px 0 0; padding: 0; list-style: none; }
