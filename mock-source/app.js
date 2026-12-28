@@ -2240,7 +2240,8 @@
   // Touch browsers may defer :active until the tap ends.
   app.addEventListener('pointerdown', event => {
     if (event.pointerType !== 'touch') return;
-    const action = event.target.closest('a.property-back, a.icon-link, a.history-card, .consultation-toggle, a.back-link:not(.municipal-link), .return-button, .document-action, .document-info-button, .submission-link, button.submission-document, .property-menu-toggle--completed, .property-card-body--completed .property-card-main');
+    const tab = matchMedia('(width < 600px)').matches && event.target.closest('.property-navigation > a:not([aria-current])');
+    const action = tab || event.target.closest('a.property-back, a.icon-link, a.history-card, .consultation-toggle, a.back-link:not(.municipal-link), .return-button, .document-action, .document-info-button, .submission-link, button.submission-document, .property-menu-toggle--completed, .property-card-body--completed .property-card-main');
     if (!action) return;
     action.setPointerCapture(event.pointerId);
     action.classList.add('is-pressed');

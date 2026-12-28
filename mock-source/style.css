@@ -643,6 +643,12 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
   #app > .screen:has(> .property-navigation) { padding-bottom: calc(72px + env(safe-area-inset-bottom)) !important; }
 }
 
+@media (width < 600px) {
+  #app .property-navigation > a { background: #fff !important; transition-property: color, transform; }
+  #app .property-navigation > a[aria-current="page"] { background: #e6f1fb !important; }
+  #app .property-navigation > a:not([aria-current]):is(:active, .is-pressed) { background: #f2f2f2 !important; }
+}
+
 /* R38-4: true zero-property state, separate from an unmatched filter. */
 .screen--properties .properties-empty-state { grid-column: 1 / -1; justify-self: center; width: 100%; max-width: 560px; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 48px 0; text-align: center; }
 .screen--properties :is(.properties-empty-state, .properties-count, .properties-header-add, .property-add-wrapper)[hidden] { display: none !important; }
