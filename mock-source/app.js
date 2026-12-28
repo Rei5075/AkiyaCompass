@@ -1473,44 +1473,41 @@
       const topBack = header.querySelector('a'); topBack.href = '#' + origin; topBack.textContent = back.textContent;
     }
     const list = app.querySelector('.consultation-list');
-    const materials = ['この画面下の相談メモ', '相続人の一覧と、話し合いの経過', '固定資産税の証明', '登録申込書と物件情報シート'];
-    [...list.children].forEach((row, index) => {
-      const item = document.createElement('p'); item.className = 'consultation-material';
-      item.textContent = '相談のときに持っていくもの：' + (!propertyMode && index === 0 ? '相談メモ' : materials[index]);
-      row.firstElementChild.append(item);
-    });
-    if (!propertyMode || !registered || !hearingComplete(record)) {
-      const notice = document.createElement('p'); notice.className = 'consultation-empty';
-      notice.textContent = propertyMode ? '状況を整理すると、あなたに合った相談先を表示します' : '物件を登録して状況を入力すると、あなたに合った相談先を表示します';
-      list.before(notice);
-      if (propertyMode || records.length === 0) {
-        const add = document.createElement('button'); add.type = 'button'; add.className = 'primary-button consultation-add';
-        add.textContent = propertyMode ? '状況を入力する' : '物件を追加する';
-        add.addEventListener('click', propertyMode ? () => go('hearing/inheritance') : startProperty);
-        list.before(add);
-      }
-      if (propertyMode) list.hidden = true;
-      return;
-    }
+    const materials = ['相談メモ', '相続人の一覧と話し合いの経過', '固定資産税の証明', '登録申込書と物件情報シート'];
+    const topics = [...list.children].map((row, index) => ({
+      title: row.firstElementChild.textContent,
+      advisor: row.lastElementChild.textContent,
+      material: '相談のときに持っていくもの：' + materials[index]
+    }));
+    list.before(el('h2', 'consultation-question', '何に困っていますか'));
+    list.replaceChildren(...topics.map(topic => {
+      const row = el('details', 'consultation-topic');
+      row.setAttribute('name', 'consultation-topic');
+      const summary = el('summary', 'consultation-toggle', topic.title);
+      const arrow = el('span', '', '›');
+      arrow.setAttribute('aria-hidden', 'true');
+      summary.append(arrow);
+      row.append(summary, el('p', '', '相談先は' + topic.advisor + 'です'),
+        el('p', 'consultation-material', topic.material));
+      return row;
+    }));
+
+    if (!propertyMode || !registered || !hearingComplete(record)) return;
     const items = concerns(record.answers);
-    const recommendScrivener = items.some(item => item.step === 'inheritance') ||
-      ['手続きの途中', 'これから行う', 'わからない'].includes(record.answers.inheritance);
-    if (recommendScrivener) {
-      const guidance = document.createElement('section');
-      guidance.className = 'consultation-guidance';
-      const heading = document.createElement('h2');
-      heading.textContent = 'あなたの場合';
-      const recommendation = document.createElement('p');
-      recommendation.textContent = '名義・相続のこと → 司法書士がおすすめです';
-      const reason = document.createElement('p');
-      reason.textContent = '名義の手続きが終わるまで、空き家バンクの登録は進められません';
-      guidance.append(heading, recommendation, reason);
+    const { inheritance, ownership, heirs } = record.answers;
+    let recommendation;
+    if (inheritance !== '手続きは終わっている' || ['亡くなった方のまま', 'わからない'].includes(ownership)) {
+      recommendation = [topics[0], '名義や相続手続きの確認が必要です'];
+    } else if (heirs === 'ほかにいる') {
+      recommendation = [topics[1], 'ほかの相続人との話し合いが必要です'];
+    }
+    if (recommendation) {
+      const [topic, reason] = recommendation;
+      const guidance = el('section', 'consultation-guidance');
+      guidance.append(el('h2', '', 'あなたの場合は' + topic.advisor),
+        el('p', '', reason), el('p', 'consultation-material', topic.material));
       list.before(guidance);
     }
-
-    [...list.children].forEach((row, index) => {
-      row.hidden = index !== 3 && !(recommendScrivener && (index === 0 || index === 1));
-    });
 
     const memo = document.createElement('button');
     memo.type = 'button';
@@ -2072,16 +2069,6 @@
 
       });
     }
-    if (base === 'consultation') {
-      let visible = 0;
-      screen.querySelectorAll('.consultation-list > div').forEach(row => {
-        row.classList.add('common-consultation-row');
-        row.classList.toggle('is-first-row', !row.hidden && visible++ === 0);
-        row.firstElementChild.classList.add('common-consultation-copy');
-        row.firstElementChild.firstElementChild.classList.add('common-data-label');
-        row.lastElementChild.classList.add('common-data-value');
-      });
-    }
     screen.querySelectorAll('.property-back').forEach(back => {
       const label = back.textContent.replace(/^[‹\s]+/, '').trim();
       back.classList.add('icon-link'); back.replaceChildren(lineIcon('back'), document.createTextNode(label));
@@ -2197,7 +2184,7 @@
   // Touch browsers may defer :active until the tap ends.
   app.addEventListener('pointerdown', event => {
     if (event.pointerType !== 'touch') return;
-    const action = event.target.closest('a.property-back, a.icon-link, a.history-card, a.back-link:not(.municipal-link), .return-button, .document-action, .document-info-button, .submission-link, button.submission-document, .property-menu-toggle--completed, .property-card-body--completed .property-card-main');
+    const action = event.target.closest('a.property-back, a.icon-link, a.history-card, .consultation-toggle, a.back-link:not(.municipal-link), .return-button, .document-action, .document-info-button, .submission-link, button.submission-document, .property-menu-toggle--completed, .property-card-body--completed .property-card-main');
     if (!action) return;
     action.setPointerCapture(event.pointerId);
     action.classList.add('is-pressed');

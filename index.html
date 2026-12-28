@@ -370,7 +370,24 @@ svg { flex-shrink: 0; max-width: 100%; }
 .mypage-details dd { margin: 0; color: #1a1a1a; font-size: 16px; font-weight: 400; line-height: 1.8; overflow-wrap: anywhere; }
 dialog { width: min(440px, calc(100% - 32px)); border: 0; border-radius: 12px; padding: 24px; color: #1a1a1a; }
 dialog::backdrop { background: rgb(26 26 26 / 50%); }
-.consultation-guidance { margin-top: 12px; padding: 16px; border: 1px solid #d9d9d9; border-radius: 12px; background: #fff; }
+.consultation-question { margin: 24px 0 0; font-size: 18px; line-height: 1.5; }
+.consultation-guidance { margin-top: 16px; padding: 16px; border-radius: 12px; background: #e6f1fb; }
+.consultation-list { overflow: hidden; }
+.consultation-topic + .consultation-topic { border-top: 1px solid #d9d9d9; }
+.consultation-toggle {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 56px; padding: 12px 16px; font-size: 16px; font-weight: 700; line-height: 1.5;
+  cursor: pointer; list-style: none; outline-offset: -3px;
+}
+.consultation-toggle::-webkit-details-marker { display: none; }
+.consultation-toggle span { font-size: 24px; color: #595959; line-height: 1; }
+.consultation-topic[open] .consultation-toggle span { transform: rotate(90deg); }
+.consultation-topic p { margin: 0; padding-inline: 16px; }
+.consultation-topic .consultation-material { margin-top: 4px; padding-bottom: 16px; }
+.consultation-toggle:is(:active, .is-pressed) { background: #f2f2f2; }
+@media (hover: hover) {
+  .consultation-toggle:hover { background: #f2f2f2; }
+}
 .consultation-guidance h2 { margin: 0; font-size: 18px; color: #1a1a1a; }
 .consultation-guidance p { margin: 6px 0 0; line-height: 1.7; }
 .consultation-material { margin: 4px 0 0; font-size: 14px; line-height: 1.6; color: #595959; }
@@ -870,23 +887,12 @@ a:is(.guide-official-link, .municipal-link), :is(.screen--login, .screen--regist
 #app .standard-screen .common-data-value { min-width: 0; margin: 0; color: #1a1a1a !important; font-size: 16px !important; font-weight: 700; line-height: 24px; overflow-wrap: anywhere; }
 #app .screen--mypage .mypage-edit-action { margin-top: 24px; width: 100%; }
 .field-explanation { margin: 8px 0 0; color: #595959; font-size: 14px; line-height: 1.6; }
-#app .screen--consultation .common-consultation-row { display: grid !important; grid-template-columns: 160px minmax(0, 1fr); align-items: center; column-gap: 16px !important; row-gap: 4px !important; min-height: 64px; padding: 8px 24px !important; border: 0 !important; border-top: 1px solid #d9d9d9 !important; }
-#app .screen--consultation .common-consultation-row[hidden] { display: none !important; }
-#app .screen--consultation .common-consultation-row.is-first-row { border-top: 0 !important; }
-.common-consultation-copy { display: contents; }
-.common-consultation-row .common-data-label { grid-column: 1; grid-row: 1 / 3; }
-.common-consultation-row .common-data-value { grid-column: 2; grid-row: 1; }
-.common-consultation-row .consultation-material { grid-column: 2; grid-row: 2; margin: 0; }
 @media (width < 900px) {
   #app .standard-screen .screen-content { padding-inline: 16px !important; }
   #app .screen--mypage .common-data-row { grid-template-columns: minmax(0, 1fr); column-gap: 16px; row-gap: 4px; padding: 8px 16px; }
   .screen--mypage .common-data-label { grid-column: 1; grid-row: 1; }
   .screen--mypage .common-data-value { grid-column: 1; grid-row: 2; }
 
-  #app .screen--consultation .common-consultation-row { grid-template-columns: minmax(0, 1fr); padding: 8px 16px !important; }
-  .common-consultation-row .common-data-label { grid-column: 1; grid-row: 1; }
-  .common-consultation-row .common-data-value { grid-column: 1; grid-row: 2; }
-  .common-consultation-row .consultation-material { grid-column: 1; grid-row: 3; }
 }
 
 /* The compact account header uses the same logo artwork and type as the mobile top. */
@@ -3093,44 +3099,41 @@ body:has(#app > .screen--auth-callback) .site-header { display: none; }
       const topBack = header.querySelector('a'); topBack.href = '#' + origin; topBack.textContent = back.textContent;
     }
     const list = app.querySelector('.consultation-list');
-    const materials = ['この画面下の相談メモ', '相続人の一覧と、話し合いの経過', '固定資産税の証明', '登録申込書と物件情報シート'];
-    [...list.children].forEach((row, index) => {
-      const item = document.createElement('p'); item.className = 'consultation-material';
-      item.textContent = '相談のときに持っていくもの：' + (!propertyMode && index === 0 ? '相談メモ' : materials[index]);
-      row.firstElementChild.append(item);
-    });
-    if (!propertyMode || !registered || !hearingComplete(record)) {
-      const notice = document.createElement('p'); notice.className = 'consultation-empty';
-      notice.textContent = propertyMode ? '状況を整理すると、あなたに合った相談先を表示します' : '物件を登録して状況を入力すると、あなたに合った相談先を表示します';
-      list.before(notice);
-      if (propertyMode || records.length === 0) {
-        const add = document.createElement('button'); add.type = 'button'; add.className = 'primary-button consultation-add';
-        add.textContent = propertyMode ? '状況を入力する' : '物件を追加する';
-        add.addEventListener('click', propertyMode ? () => go('hearing/inheritance') : startProperty);
-        list.before(add);
-      }
-      if (propertyMode) list.hidden = true;
-      return;
-    }
+    const materials = ['相談メモ', '相続人の一覧と話し合いの経過', '固定資産税の証明', '登録申込書と物件情報シート'];
+    const topics = [...list.children].map((row, index) => ({
+      title: row.firstElementChild.textContent,
+      advisor: row.lastElementChild.textContent,
+      material: '相談のときに持っていくもの：' + materials[index]
+    }));
+    list.before(el('h2', 'consultation-question', '何に困っていますか'));
+    list.replaceChildren(...topics.map(topic => {
+      const row = el('details', 'consultation-topic');
+      row.setAttribute('name', 'consultation-topic');
+      const summary = el('summary', 'consultation-toggle', topic.title);
+      const arrow = el('span', '', '›');
+      arrow.setAttribute('aria-hidden', 'true');
+      summary.append(arrow);
+      row.append(summary, el('p', '', '相談先は' + topic.advisor + 'です'),
+        el('p', 'consultation-material', topic.material));
+      return row;
+    }));
+
+    if (!propertyMode || !registered || !hearingComplete(record)) return;
     const items = concerns(record.answers);
-    const recommendScrivener = items.some(item => item.step === 'inheritance') ||
-      ['手続きの途中', 'これから行う', 'わからない'].includes(record.answers.inheritance);
-    if (recommendScrivener) {
-      const guidance = document.createElement('section');
-      guidance.className = 'consultation-guidance';
-      const heading = document.createElement('h2');
-      heading.textContent = 'あなたの場合';
-      const recommendation = document.createElement('p');
-      recommendation.textContent = '名義・相続のこと → 司法書士がおすすめです';
-      const reason = document.createElement('p');
-      reason.textContent = '名義の手続きが終わるまで、空き家バンクの登録は進められません';
-      guidance.append(heading, recommendation, reason);
+    const { inheritance, ownership, heirs } = record.answers;
+    let recommendation;
+    if (inheritance !== '手続きは終わっている' || ['亡くなった方のまま', 'わからない'].includes(ownership)) {
+      recommendation = [topics[0], '名義や相続手続きの確認が必要です'];
+    } else if (heirs === 'ほかにいる') {
+      recommendation = [topics[1], 'ほかの相続人との話し合いが必要です'];
+    }
+    if (recommendation) {
+      const [topic, reason] = recommendation;
+      const guidance = el('section', 'consultation-guidance');
+      guidance.append(el('h2', '', 'あなたの場合は' + topic.advisor),
+        el('p', '', reason), el('p', 'consultation-material', topic.material));
       list.before(guidance);
     }
-
-    [...list.children].forEach((row, index) => {
-      row.hidden = index !== 3 && !(recommendScrivener && (index === 0 || index === 1));
-    });
 
     const memo = document.createElement('button');
     memo.type = 'button';
@@ -3692,16 +3695,6 @@ body:has(#app > .screen--auth-callback) .site-header { display: none; }
 
       });
     }
-    if (base === 'consultation') {
-      let visible = 0;
-      screen.querySelectorAll('.consultation-list > div').forEach(row => {
-        row.classList.add('common-consultation-row');
-        row.classList.toggle('is-first-row', !row.hidden && visible++ === 0);
-        row.firstElementChild.classList.add('common-consultation-copy');
-        row.firstElementChild.firstElementChild.classList.add('common-data-label');
-        row.lastElementChild.classList.add('common-data-value');
-      });
-    }
     screen.querySelectorAll('.property-back').forEach(back => {
       const label = back.textContent.replace(/^[‹\s]+/, '').trim();
       back.classList.add('icon-link'); back.replaceChildren(lineIcon('back'), document.createTextNode(label));
@@ -3817,7 +3810,7 @@ body:has(#app > .screen--auth-callback) .site-header { display: none; }
   // Touch browsers may defer :active until the tap ends.
   app.addEventListener('pointerdown', event => {
     if (event.pointerType !== 'touch') return;
-    const action = event.target.closest('a.property-back, a.icon-link, a.history-card, a.back-link:not(.municipal-link), .return-button, .document-action, .document-info-button, .submission-link, button.submission-document, .property-menu-toggle--completed, .property-card-body--completed .property-card-main');
+    const action = event.target.closest('a.property-back, a.icon-link, a.history-card, .consultation-toggle, a.back-link:not(.municipal-link), .return-button, .document-action, .document-info-button, .submission-link, button.submission-document, .property-menu-toggle--completed, .property-card-body--completed .property-card-main');
     if (!action) return;
     action.setPointerCapture(event.pointerId);
     action.classList.add('is-pressed');
