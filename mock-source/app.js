@@ -819,6 +819,25 @@
     });
     return steps;
   }
+  function confirmHearingRetry() {
+    const dialog = el('dialog', 'hearing-retry-dialog');
+    const message = el('p', '', '回答を変えると、必要な書類の判定が変わります。作成済みの書類は作り直しになる場合があります。続けますか');
+    message.id = 'hearing-retry-message';
+    dialog.setAttribute('aria-labelledby', message.id);
+    const cancel = el('button', 'secondary-button', 'キャンセル');
+    const proceed = el('button', 'primary-button', '続ける');
+    cancel.addEventListener('click', () => dialog.close());
+    proceed.addEventListener('click', () => {
+      dialog.close();
+      go('hearing/inheritance');
+    });
+    dialog.addEventListener('close', () => dialog.remove());
+    dialog.append(message, cancel, proceed);
+    app.append(dialog);
+    dialog.showModal();
+    cancel.focus();
+  }
+
   function renderPropertyDetail(record) {
     const body = app.querySelector('.screen-content'); body.replaceChildren();
     const done = hearingComplete(record), progress = progressFor(record), ready = progress.count === progress.total;
@@ -917,6 +936,12 @@
     view.href = record.confirmedAnswers ? '#confirmed-answers' : done ? '#hearing/confirm' : '#hearing/inheritance';
     hearing.querySelector('.detail-data-heading').append(view);
     appendDetails(hearing, answerRows, missingAnswers, '未回答');
+    if (done) {
+      const retry = el('button', 'hearing-retry secondary-button', '回答をやり直す');
+      retry.setAttribute('aria-haspopup', 'dialog');
+      retry.addEventListener('click', confirmHearingRetry);
+      hearing.append(retry);
+    }
 
     const documents = section('進み具合と書類', 'detail-progress-card detail-documents'), metrics = el('dl', 'detail-data-list');
     const canViewDocuments = done || ready || record.completed;
