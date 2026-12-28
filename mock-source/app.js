@@ -1458,6 +1458,41 @@
     close.focus();
   }
 
+  function showTopicMemo(record, topic, trigger) {
+    const dialog = el('dialog', 'topic-memo');
+    const title = el('h2', '', '相談メモ');
+    title.id = 'topic-memo-title';
+    dialog.setAttribute('aria-labelledby', title.id);
+    const fields = [
+      ['物件名', record.name], ['所在地', record.info[0]],
+      ['相続状況', record.answers.inheritance], ['名義', record.answers.ownership],
+      ['困りごと', topic.title], ['相談先', topic.advisor]
+    ];
+    const list = el('dl', 'mypage-details');
+    for (const [label, value] of fields) {
+      const row = el('div', '');
+      row.append(el('dt', '', label), el('dd', '', value || '未入力'));
+      list.append(row);
+    }
+    dialog.append(title, list);
+    if (fields.some(([, value]) => !value)) {
+      dialog.append(el('p', '', '未入力の項目を入力してください'));
+    }
+    const print = el('button', 'primary-button', '印刷する');
+    print.type = 'button';
+    print.addEventListener('click', () => window.print());
+    const back = el('button', 'secondary-button', '相談先に戻る');
+    back.type = 'button';
+    back.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => {
+      dialog.remove();
+      if (trigger.isConnected) trigger.focus();
+    });
+    dialog.append(print, back);
+    app.append(dialog);
+    dialog.showModal();
+  }
+
   function renderConsultation(record) {
     const propertyMode = currentRoute !== 'consultation';
     const registered = records.includes(record);
@@ -1474,9 +1509,16 @@
     }
     const list = app.querySelector('.consultation-list');
     const materials = ['相談メモ', '相続人の一覧と話し合いの経過', '固定資産税の証明', '登録申込書と物件情報シート'];
+    const searchTips = [
+      '司法書士会の相談窓口や、法テラスで紹介を受けられます',
+      '弁護士会の法律相談窓口に問い合わせてください',
+      '税理士会の相談窓口に問い合わせてください',
+      '市役所の代表電話で空き家バンクの担当窓口をお尋ねください'
+    ];
     const topics = [...list.children].map((row, index) => ({
       title: row.firstElementChild.textContent,
       advisor: row.lastElementChild.textContent,
+      searchTip: '探し方：' + searchTips[index],
       material: '相談のときに持っていくもの：' + materials[index]
     }));
     list.before(el('h2', 'consultation-question', '何に困っていますか'));
@@ -1487,8 +1529,12 @@
       const arrow = el('span', '', '›');
       arrow.setAttribute('aria-hidden', 'true');
       summary.append(arrow);
+      const create = el('button', 'primary-button', '相談メモを作る');
+      create.type = 'button';
+      create.addEventListener('click', () => showTopicMemo(record, topic, create));
       row.append(summary, el('p', '', '相談先は' + topic.advisor + 'です'),
-        el('p', 'consultation-material', topic.material));
+        el('p', 'consultation-material', topic.searchTip),
+        el('p', 'consultation-material', topic.material), create);
       return row;
     }));
 
