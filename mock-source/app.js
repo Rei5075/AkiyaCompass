@@ -843,11 +843,11 @@
       const banner = el('p', 'detail-completion', '準備が完了しました／あとは市役所の窓口へ提出してください'); banner.setAttribute('role', 'status'); body.append(banner);
     }
     const next = el('section', 'detail-next-card');
-    const steps = preparationSteps(record.completed ? 4 : !done ? 1 : ready ? 3 : 2);
+    const progressSteps = preparationSteps(record.completed ? 4 : !done ? 1 : ready ? 3 : 2);
     const guide = documentGuides.get(action.route);
     const nextLine = el('h2', 'detail-next-line', '次は');
     nextLine.append(el('span', 'detail-next-title', action.text));
-    next.append(el('p', 'detail-next-label', '次にやること'), steps, nextLine);
+    next.append(el('p', 'detail-next-label', '次にやること'), progressSteps, nextLine);
     if (record.completed) {
       const actions = el('div', 'detail-completed-actions');
       const link = el('a', 'submission-link button-like', '提出のしかたを見る');
@@ -872,6 +872,13 @@
       button.setAttribute('aria-label', enabled ? ariaLabel : label + 'の案内は状況入力後に表示します');
       item.append(term, data, button); list.append(item);
     };
+    const appendDetails = (card, rows, missing, label) => {
+      if (rows.childElementCount) card.append(rows);
+      if (!missing.length) return;
+      const names = missing.slice(0, 2).join('・');
+      const more = missing.length > 2 ? 'ほか' + (missing.length - 2) + '件' : '';
+      card.append(el('p', 'detail-missing-summary', label + '：' + names + more));
+    };
     const info = section('物件の情報', 'detail-info-card'), infoRows = el('dl', 'detail-data-list');
     const details = record.details;
     const registrationRows = [
@@ -885,29 +892,32 @@
       ['延床面積', details.area, '㎡'],
       ['空き家になった時期', details.vacantSince]
     ];
+    const missingInfo = [];
     registrationRows.forEach(([label, value, unit = '']) => {
-      const item = el('div', 'detail-data-row');
       const text = value?.trim();
-      const data = el('dd', 'detail-data-value', text ? text + unit : '未入力');
-      if (!text) data.classList.add('is-empty');
+      if (!text) return missingInfo.push(label);
+      const item = el('div', 'detail-data-row');
+      const data = el('dd', 'detail-data-value', text + unit);
       item.append(el('dt', 'detail-data-label', label), data);
       infoRows.append(item);
     });
     const editInfo = el('a', 'detail-info-edit secondary-button', '編集する');
     editInfo.href = '#property-edit';
     info.querySelector('.detail-data-heading').append(editInfo);
-    info.append(infoRows);
+    appendDetails(info, infoRows, missingInfo, '未入力');
 
     const hearing = section('ヒアリングの回答', 'detail-info-card detail-hearing');
     const answerRows = el('dl', 'detail-data-list');
-    hearingAnswerRows(record).forEach(item => {
+    const missingAnswers = [];
+    hearingAnswerRows(record).forEach((item, index) => {
+      if (!record.answers[steps[index]]) return missingAnswers.push(item.label);
       row(answerRows, item.label, item.value, done ? item.route : 'hearing/inheritance', '編集', item.label + 'を編集');
     });
     const view = el('a', 'detail-view-answers secondary-button',
       record.confirmedAnswers ? '回答を見る' : done ? '回答を確認する' : '回答する');
     view.href = record.confirmedAnswers ? '#confirmed-answers' : done ? '#hearing/confirm' : '#hearing/inheritance';
     hearing.querySelector('.detail-data-heading').append(view);
-    hearing.append(answerRows);
+    appendDetails(hearing, answerRows, missingAnswers, '未回答');
 
     const documents = section('進み具合と書類', 'detail-progress-card detail-documents'), metrics = el('dl', 'detail-data-list');
     const canViewDocuments = done || ready || record.completed;

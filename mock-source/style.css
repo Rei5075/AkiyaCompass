@@ -1221,7 +1221,13 @@ html:has(#app > :is(.screen--generating, .screen--analyzing)) {
 @keyframes generation-line { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 
 :is(.detail-info-card, .detail-recent-documents) .detail-data-heading { display: flex; align-items: center; justify-content: space-between; padding-block: 8px; }
-#app .detail-info-card .detail-data-value.is-empty,
+.detail-missing-summary {
+  margin: 0; padding: 12px 24px; border-top: 1px solid #d9d9d9;
+  color: #595959; font-size: 14px; line-height: 1.6;
+}
+@media (width < 900px) {
+  .detail-missing-summary { padding-inline: 16px; }
+}
 #app .screen--mypage .common-data-value.is-empty { color: #595959 !important; font-weight: 400; }
 #app .account-field :is(input[name="kana"], input[name="postalCode"]) { display: block; width: 100%; }
 #app .standard-screen input:is([name="kana"], [name="postalCode"])[aria-invalid="true"] { border-color: #c50000 !important; }
