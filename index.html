@@ -282,9 +282,9 @@ a:not(.button-like):not(.property-card):not(.site-brand):is(:hover, :focus-visib
 .property-card > .property-card-body { transition: border-color 180ms; }
 .screen--properties .property-card:focus-visible > .property-card-body,
 .screen--properties .property-card:hover > .property-card-body:not(.property-card-body--completed) { border-color: #0c447c; }
-.screen--properties .property-card > .property-card-body--completed:has(.is-pressed) { border-color: #0c447c; transition: none; }
+.screen--properties .property-card > .property-card-body--completed:is(:active, :has(.is-pressed)) { border-color: #0c447c; transition: none; }
 @media (hover: hover) {
-  .screen--properties .property-card:hover > .property-card-body--completed { border-color: #0c447c; }
+  .screen--properties .property-card > .property-card-body--completed:hover { border-color: #0c447c; transition: none; }
 }
 .property-menu-toggle { background: transparent; isolation: isolate; }
 .property-menu-toggle::before { content: ''; position: absolute; z-index: -1; width: 36px; height: 36px; border-radius: 50%; background: transparent; }
