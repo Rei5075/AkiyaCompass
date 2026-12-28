@@ -1323,7 +1323,7 @@
         const card = add('li', '', 'guide-card', list);
         const image = document.createElement('img');
         image.alt = '';
-        image.src = guideImageSources[icon + '.svg'];
+        image.src = 'assets/icons/' + icon + '.svg';
         add('span', '', 'guide-card-icon', card).append(image);
         add('strong', label, '', card);
         if (description) add('span', description, 'guide-card-description', card);
