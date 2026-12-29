@@ -83,7 +83,7 @@ $output = @"
 <aside class="site-sidebar" aria-label="サイドバー" hidden>
 <a class="sidebar-brand" href="#top" aria-label="Akiya Compass トップ">$brandMark$wordmark</a>
 <nav aria-label="メインナビゲーション"><a href="#properties">物件一覧</a><a href="#consultation">相談先</a><a href="#mypage">マイページ</a></nav>
-<section class="sidebar-applicant" aria-label="本人情報"><p class="sidebar-applicant-label">本人情報</p><p class="sidebar-applicant-name"></p><p class="sidebar-applicant-address"></p><a href="#mypage">マイページで直す</a></section>
+<div class="sidebar-applicant"><a href="#mypage">マイページで直す</a></div>
 </aside>
 <main id="app" tabindex="-1" aria-label="Akiya Compass"></main>
 </div>

@@ -177,7 +177,7 @@
     received: '相続人全員の署名と実印があり、話し合いの内容と合っているか確認してください' });
   let currentRoute = '';
   const motionTimers = new Set(), motionFinishes = new Set();
-  let enteringHome = false, acquiredFeedback = null;
+  let acquiredFeedback = null;
   const reducedMotion = () => Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
   const motionLater = (callback, delay) => {
     const id = setTimeout(() => { motionTimers.delete(id); callback(); }, delay);
@@ -392,8 +392,13 @@
       isProceed = target => target.matches('.applicant-save');
     } else if (['login', 'register'].includes(base)) {
       inputs[0].type = 'email'; inputs[0].name = 'email'; inputs[0].inputMode = 'email'; add(inputs[0], 'メールアドレス', true, 'email');
-      inputs[1].type = 'password'; inputs[1].name = 'password'; add(inputs[1], 'パスワード', true);
+      inputs[1].type = 'password'; inputs[1].name = 'password'; add(inputs[1], 'パスワード', true, base === 'register' ? 'newPassword' : '');
       if (base === 'register') {
+        inputs[1].minLength = 8;
+        const hint = el('small', 'password-hint', '8文字以上で入力してください');
+        hint.id = 'password-hint';
+        inputs[1].after(hint);
+        inputs[1].setAttribute('aria-describedby', hint.id + ' ' + inputs[1].getAttribute('aria-describedby'));
         const confirmation = inputs[2];
         confirmation.type = 'password'; confirmation.name = 'passwordConfirm';
         add(confirmation, '確認用のパスワード', true, 'passwordConfirm');
@@ -428,6 +433,7 @@
       }
       if (rule === 'year' && (!/^\d{4}$/.test(value) || Number(value) < 1900 || Number(value) > year)) return '建築年は、1900〜' + year + '年の4桁の数字で入力してください';
       if (rule === 'digits' && !/^\d+$/.test(value)) return label + 'は、半角の数字だけで入力してください';
+      if (rule === 'newPassword' && el.value.length < el.minLength) return '8文字以上で入力してください';
       if (rule === 'passwordConfirm' && el.value !== inputs[1].value) return '確認用のパスワードは、上と同じものを入力してください';
       return '';
     };
@@ -597,7 +603,7 @@
     clearCurrentProperty();
     applicantFields.forEach(({ key }) => { applicant[key] = ''; });
     hearingEdit = acquiredFeedback = null;
-    showMypageSaved = enteringHome = false;
+    showMypageSaved = false;
   }
 
   function confirmAccountDeletion(trigger) {
@@ -1209,26 +1215,32 @@
     return value?.trim() ? value + unit : '';
   }
 
-  function setupDocumentProgress(requiredValues) {
+  function setupDocumentProgress(fields) {
     const screen = app.firstElementChild;
     const band = document.createElement('div');
     band.className = 'document-input-progress';
     const status = document.createElement('strong');
     status.setAttribute('role', 'status');
-    const count = document.createElement('span');
     const bar = document.createElement('progress');
     bar.setAttribute('aria-label', '必須項目の入力状況');
-    band.append(status, count, bar);
+    band.append(status, bar);
     screen.querySelector('.property-header').after(band);
 
     function update() {
-      const values = requiredValues();
-      const filled = values.filter(value => String(value ?? '').trim()).length;
-      if (bar.max === values.length && bar.value === filled) return;
-      const remaining = values.length - filled;
-      status.textContent = remaining ? 'あと' + remaining + '項目' : '入力できました';
-      count.textContent = filled + ' / ' + values.length;
-      bar.max = values.length;
+      let filled = 0;
+      for (const [label, read] of fields) {
+        const present = Boolean(String(read() ?? '').trim());
+        const mark = label.querySelector('.document-missing');
+        if (present) {
+          filled++;
+          mark?.remove();
+        } else if (!mark) {
+          label.append(el('span', 'document-missing', '未入力'));
+        }
+      }
+      if (bar.max === fields.length && bar.value === filled) return;
+      status.textContent = '全' + fields.length + '項目中' + filled + '項目入力済み';
+      bar.max = fields.length;
       bar.value = filled;
     }
     screen.addEventListener('input', update);
@@ -1262,11 +1274,6 @@
     const description = document.createElement('p'); description.textContent = '物件情報シートに使う情報です。分かる分だけで大丈夫です';
     body.append(heading, description);
     const details = record.details;
-    const updateProgress = setupDocumentProgress(() => [
-      record.info[0], propertySheetUsage(record), propertyFieldValue(details, 'landArea'), details.structure,
-      details.floors, propertyFieldValue(details, 'year'), propertyFieldValue(details, 'area'),
-      details.layout, details.toilet, details.parking, details.repair, details.vacantSince
-    ]);
     const auto = document.createElement('dl'); auto.className = 'mypage-details property-auto';
     const addressRow = el('div', '');
     addressRow.append(el('dt', 'document-required', '所在地（物件登録より）'), el('dd', '', record.info[0]));
@@ -1332,6 +1339,12 @@
     const notes = field('特記事項（任意）', 'notes'); const textarea = document.createElement('textarea'); textarea.className = 'address-field'; textarea.name = 'notes'; textarea.setAttribute('aria-label', '特記事項');
     bindNote(record, textarea); notes.append(textarea);
     const hint = document.createElement('p'); hint.className = 'document-submission'; hint.textContent = '水道・下水・ガス・風呂・駐車場の台数・最寄りの駅やバス停・希望価格・特記事項は任意です。入力進捗には含みません。'; body.append(hint);
+    const required = [[addressRow.querySelector('dt'), () => record.info[0]]];
+    for (const legend of body.querySelectorAll('legend.document-required')) {
+      const key = legend.parentElement.dataset.field;
+      required.push([legend, () => key === 'usage' ? propertySheetUsage(record) : propertyFieldValue(details, key)]);
+    }
+    const updateProgress = setupDocumentProgress(required);
     const button = document.createElement('button'); button.className = 'primary-button'; button.textContent = 'プレビューを見る'; button.dataset.route = 'property-preview'; body.append(button);
     const back = document.createElement('a'); back.className = 'back-link'; back.href = '#documents'; back.textContent = 'チェックリストに戻る'; body.append(back);
   }
@@ -1900,9 +1913,12 @@
       bindNote(record, note);
       const save = () => { record.shared.availableFrom = availableFrom.value; };
       availableFrom.addEventListener('input', save);
-      setupDocumentProgress(() => [
-        applicant.name.trim() && applicant.address.trim() && applicant.phone.trim(),
-        record.info[0], record.info[1], availableFrom.value
+      app.querySelectorAll('.status-label.status-complete').forEach(badge => badge.remove());
+      setupDocumentProgress([
+        [summary.previousElementSibling, () => applicant.name.trim() && applicant.address.trim() && applicant.phone.trim()],
+        [locationLabel, () => record.info[0]],
+        [usageValue.previousElementSibling, () => record.info[1]],
+        [availableFrom.previousElementSibling, () => availableFrom.value]
       ]);
       controls().find(el => el.textContent === 'プレビューを見る').addEventListener('click', save);
     }
@@ -2050,11 +2066,17 @@
       message.after(back);
       return;
     }
-    const spinner = lineIcon('spinner', 32);
-    spinner.classList.add('button-spinner');
-    message.prepend(spinner);
+    const skeleton = el('div', 'property-skeleton');
+    skeleton.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < 2; i++) {
+      const card = el('div', 'property-card-body');
+      const top = el('div', 'property-card-top');
+      top.append(el('div', 'property-thumbnail'), el('div', 'skeleton-lines'));
+      card.append(top, el('div', 'skeleton-next'));
+      skeleton.append(card);
+    }
+    message.after(skeleton);
     motionLater(() => {
-      enteringHome = profileRegistered;
       location.replace(profileRegistered ? '#properties' : '#profile');
     }, 800);
   }
@@ -2080,7 +2102,7 @@
       case 'profile':
         routeControl('登録して始める', 'properties').addEventListener('click', event => {
           event.preventDefault(); event.stopPropagation();
-          submitWithFeedback(event.currentTarget, 600, '登録しています', () => { saveApplicant(); enteringHome = true; go('properties'); });
+          submitWithFeedback(event.currentTarget, 600, '登録しています', () => { saveApplicant(); go('properties'); });
         }); break;
       case 'property-edit':
         configurePropertyEdit(workingRecord());
@@ -2215,16 +2237,8 @@
     document.querySelectorAll('.site-sidebar nav a').forEach((link, index) => {
       link.querySelector('svg')?.remove(); link.prepend(lineIcon(['home', 'chat', 'person'][index]));
     });
-    document.querySelector('.sidebar-applicant-name').textContent = applicant.name;
-    document.querySelector('.sidebar-applicant-address').textContent = applicant.address;
-    const mobileTabSwitch = matchMedia('(width < 900px)').matches &&
-      ['properties', 'consultation', 'mypage'].includes(currentRoute) &&
-      app.querySelector('.property-navigation');
     app.replaceChildren(template.content.cloneNode(true));
     const screen = app.firstElementChild;
-    if (!mobileTabSwitch && !reducedMotion()) screen.classList.add('screen-enter');
-    if (base === 'properties' && enteringHome) screen.classList.add('is-auth-entry');
-    enteringHome = false;
     screen.classList.add('screen');
     screen.classList.add('screen--' + base);
     if (currentRoute === 'property-edit') screen.classList.add('screen--property-edit');

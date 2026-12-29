@@ -161,11 +161,13 @@ a.hearing-confirm-row { color: #1a1a1a; text-decoration: none; }
 .detail-actions { padding: 0 0 16px; }
 .document-input-progress {
   position: sticky; top: 0; z-index: 5; flex: none;
-  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px;
+  display: grid; gap: 8px;
   padding: 12px 16px; background: #e6f1fb; color: #1a1a1a;
 }
 .document-input-progress strong { font-size: 20px; font-weight: 700; line-height: 1.4; }
-.document-input-progress span { font-variant-numeric: tabular-nums; }
+.document-missing { margin-left: 8px; font-size: 14px; font-weight: 400; color: #c50000; }
+input[aria-invalid="true"] + .password-hint { display: none; }
+.password-hint { display: block; margin-top: 4px; color: #595959; font-size: 14px; line-height: 1.6; }
 .document-input-progress progress {
   grid-column: 1 / -1; appearance: none; width: 100%; height: 8px;
   border: 0; border-radius: 4px; overflow: hidden; background: #fff; pointer-events: none;
@@ -565,9 +567,6 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
   .site-sidebar nav a[aria-current="page"] { background: #e6f1fb; color: #0c447c; font-weight: 700; }
   .site-sidebar nav svg { width: 24px; height: 24px; }
   .sidebar-applicant { margin-top: auto; padding: 16px 16px 0; border-top: 1px solid #d9d9d9; overflow-wrap: anywhere; }
-  .sidebar-applicant p { margin: 0; }
-  .sidebar-applicant-label, .sidebar-applicant-address { font-size: 14px; color: #595959; line-height: 1.6; }
-  .sidebar-applicant .sidebar-applicant-name { margin-top: 8px; color: #1a1a1a; font-size: 16px; font-weight: 700; line-height: 1.6; }
   .sidebar-applicant a { display: flex; align-items: center; min-height: 44px; color: #0c447c; font-size: 14px; font-weight: 700; }
   .is-authenticated #app { width: 100%; max-width: 960px; min-width: 0; margin-inline: auto; padding: 32px; }
   .is-authenticated #app > .screen { min-height: calc(100svh - 64px) !important; }
@@ -988,18 +987,11 @@ a:is(.guide-official-link, .municipal-link), :is(.screen--login, .screen--regist
 
 /* Quiet progress feedback. Final states remain visible without animation. */
 @keyframes screen-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-@keyframes result-enter { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
 @keyframes surface-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes button-wait { to { transform: rotate(360deg); } }
 @keyframes completion-disc { from { stroke-dashoffset: 1; fill-opacity: 0; } to { stroke-dashoffset: 0; fill-opacity: 1; } }
 @keyframes completion-check { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes acquired-colour { from { color: #595959; } to { color: #3b6d11; } }
-.screen-enter > :not(.property-navigation) { animation: screen-enter 200ms ease-out both; }
-.screen--result.screen-enter > :not(.property-navigation) { animation-name: result-enter; }
-.screen-enter.is-auth-entry > :not(.property-navigation) { animation-name: surface-fade; }
-@media (width < 900px) {
-  #app > .screen-enter > :not(.property-navigation) { animation: surface-fade 150ms ease-out both; }
-}
 button, .button-like { transition: background-color 150ms ease-out, color 150ms ease-out, transform 150ms ease-out; }
 .site-sidebar nav a { transition-timing-function: ease-out; }
 .property-card:has(> .property-card-body) { transition: transform 180ms ease-out, box-shadow 180ms ease-out; }
@@ -1361,7 +1353,21 @@ body:has(#app > .screen--auth-callback) .site-header { display: none; }
   display: grid; gap: 24px; width: 100%; max-width: 400px; padding: 0 !important; text-align: center;
 }
 .screen--auth-callback p { margin: 0; }
-.screen--auth-callback .button-spinner { display: block; margin: 0 auto 16px; color: #0c447c; }
+#app .screen--auth-callback .screen-content:has(.property-skeleton) { max-width: 600px; }
+.property-skeleton { display: grid; gap: 16px 24px; }
+.property-skeleton .property-card-top { display: flex; gap: 16px; align-items: center; padding: 24px; }
+.skeleton-lines { flex: 1; }
+.skeleton-lines::before, .skeleton-lines::after, .skeleton-next::before {
+  content: ''; display: block; height: 14px; border-radius: 4px; background: #f2f2f2;
+}
+.skeleton-lines::before { width: 65%; height: 18px; margin-bottom: 12px; }
+.skeleton-next { padding: 18px 24px; border-top: 1px solid #d9d9d9; }
+.skeleton-next::before { width: 50%; }
+@media (min-width: 900px) {
+  .skeleton-next { padding-block: 17px; }
+  #app .screen--auth-callback .screen-content:has(.property-skeleton) { max-width: 1080px; }
+  .property-skeleton { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
 /* 提出のしかた */
 .detail-completed-actions { display: grid; gap: 12px; width: 100%; }
