@@ -358,7 +358,7 @@ svg { flex-shrink: 0; max-width: 100%; }
   background: #fff; border: 1px solid #d9d9d9;
 }
 .document-status.is-complete { background: #3b6d11; border-color: #3b6d11; color: #fff; }
-.document-check { font-size: 18px; font-weight: 700; line-height: 1; }
+.document-check { width: 26px; height: 26px; filter: brightness(0) invert(1); }
 .document-item .document-name { flex: 1; min-width: 0; font-size: 16px; font-weight: 700; overflow-wrap: anywhere; }
 .document-submission { margin: 6px 0 0; color: #595959; font-size: 14px; font-weight: 400; line-height: 1.7; }
 .mypage-details { margin: 24px 0 0; }

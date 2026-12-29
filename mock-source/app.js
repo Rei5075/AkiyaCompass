@@ -1633,7 +1633,12 @@
     const status = el('span', 'document-status' + (done ? ' is-complete' : ''));
     status.setAttribute('role', 'img');
     status.setAttribute('aria-label', createdDocument ? (done ? '作成済み' : '未作成') : (done ? '取得済み' : '未取得'));
-    if (done) status.append(el('span', 'document-check', '✓'));
+    if (done) {
+      const check = el('img', 'document-check');
+      check.src = 'assets/icons/check.svg';
+      check.alt = '';
+      status.append(check);
+    }
     if (!createdDocument && acquiredFeedback?.recordId === record.id && acquiredFeedback.index === index - 2 && !reducedMotion()) status.classList.add('is-newly-acquired');
     heading.append(status, name, explanation);
     row.append(heading);
