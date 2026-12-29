@@ -727,19 +727,20 @@
     } else {
       heading.className = 'detail-title'; heading.textContent = 'ヒアリングの回答を確認'; body.append(heading);
     }
-    const list = document.createElement('dl'); list.className = 'hearing-confirm-list'; body.append(list);
+    const list = document.createElement(readOnly ? 'dl' : 'div'); list.className = 'hearing-confirm-list'; body.append(list);
     const items = readOnly ? record.confirmedAnswers : hearingAnswerRows(record);
     items.forEach(item => {
-      const row = document.createElement('div'); row.className = 'hearing-confirm-row';
-      const name = document.createElement('dt'); name.textContent = item.label;
-      const value = document.createElement('dd'); value.textContent = item.value;
-      row.append(name, value); list.append(row);
+      const row = el(readOnly ? 'div' : 'a', 'hearing-confirm-row');
+      row.append(el(readOnly ? 'dt' : 'span', 'hearing-confirm-label', item.label),
+        el(readOnly ? 'dd' : 'span', 'hearing-confirm-value', item.value));
+      list.append(row);
       if (readOnly) return;
-      const edit = document.createElement('button'); edit.className = 'document-action'; edit.textContent = '直す'; edit.dataset.route = item.route; edit.setAttribute('aria-label', item.label + 'を直す');
-      edit.addEventListener('click', () => {
+      row.href = '#' + item.route;
+      row.setAttribute('aria-label', item.label + '：' + item.value + 'を直す');
+      row.append(lineIcon('chevron'));
+      row.addEventListener('click', () => {
         hearingEdit = { route: item.route, recordId: record.id, returnRoute: 'hearing/confirm' };
       });
-      row.append(edit);
     });
     if (readOnly) return;
     const proceed = document.createElement('button'); proceed.className = 'primary-button'; proceed.textContent = 'この内容で進める'; proceed.dataset.route = 'analyzing'; proceed.disabled = !hearingComplete(record); body.append(proceed);
@@ -929,7 +930,9 @@
     const missingAnswers = [];
     hearingAnswerRows(record).forEach((item, index) => {
       if (!record.answers[steps[index]]) return missingAnswers.push(item.label);
-      row(answerRows, item.label, item.value, done ? item.route : 'hearing/inheritance', '編集', item.label + 'を編集');
+      const answerRow = el('div', 'detail-data-row');
+      answerRow.append(el('dt', 'detail-data-label', item.label), el('dd', 'detail-data-value', item.value));
+      answerRows.append(answerRow);
     });
     const hearingHeading = hearing.querySelector('.detail-data-heading');
     if (!record.confirmedAnswers) {
@@ -954,7 +957,7 @@
     documents.append(metrics);
 
     const recent = section('作成した書類', 'detail-recent-documents');
-    const historyLink = el('a', 'document-history-link icon-link', 'すべて見る');
+    const historyLink = el('a', 'document-history-link icon-link', '書類をすべて見る');
     historyLink.href = '#document-history';
     historyLink.append(lineIcon('chevron'));
     recent.querySelector('.detail-data-heading').append(historyLink);
@@ -1196,7 +1199,7 @@
   function generatedDocumentCard(item) {
     const link = historyCard('a', item.route, item.createdAt);
     link.href = '#document-history/' + item.id;
-    link.append(el('span', 'status-label status-complete', '作成済み'));
+    link.append(lineIcon('chevron'));
     return link;
   }
 
@@ -2268,7 +2271,7 @@
   app.addEventListener('pointerdown', event => {
     if (event.pointerType !== 'touch') return;
     const tab = matchMedia('(width < 600px)').matches && event.target.closest('.property-navigation > a:not([aria-current])');
-    const action = tab || event.target.closest('.secondary-button:not(.draft-delete), .draft-resume, .draft-cancel, .landing-mobile-login, a.property-back, a.icon-link, a.history-card, .consultation-toggle, a.back-link:not(.municipal-link), .return-button, .document-action, .document-info-button, .submission-link, button.submission-document, .property-menu-toggle--completed, .property-card-body--completed .property-card-main');
+    const action = tab || event.target.closest('.secondary-button:not(.draft-delete), .draft-resume, .draft-cancel, .landing-mobile-login, a.property-back, a.icon-link, a.history-card, a.hearing-confirm-row, .consultation-toggle, a.back-link:not(.municipal-link), .return-button, .document-action, .document-info-button, .submission-link, button.submission-document, .property-menu-toggle--completed, .property-card-body--completed .property-card-main');
     if (!action) return;
     action.setPointerCapture(event.pointerId);
     action.classList.add('is-pressed');

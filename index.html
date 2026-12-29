@@ -60,14 +60,15 @@ button, input, select, textarea { line-break: inherit; }
 .document-explanation p { margin: 0 0 20px; font-size: 16px; line-height: 1.8; overflow-wrap: anywhere; }
 .hearing-confirm-list { margin: 0 0 24px; }
 .hearing-confirm-row { display: grid; grid-template-columns: 100px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 18px 0; border-bottom: 1px solid #d9d9d9; }
-.hearing-confirm-row dt { color: #595959; font-size: 14px; }
-.hearing-confirm-row dd { margin: 0; font-size: 16px; line-height: 1.8; overflow-wrap: anywhere; }
-.hearing-confirm-row .document-action { margin: 0; }
+.hearing-confirm-label { color: #595959; font-size: 14px; }
+.hearing-confirm-value { margin: 0; font-size: 16px; line-height: 1.8; overflow-wrap: anywhere; }
+a.hearing-confirm-row { color: #1a1a1a; text-decoration: none; }
+:is(a.hearing-confirm-row, a.history-card) > svg { flex-shrink: 0; color: #595959; }
 .login-heading { margin: 0 0 24px; color: #1a1a1a; font-size: 24px; }
 @media (width < 900px) {
   .screen--hearing-confirm .detail-title { margin-bottom: 8px; }
   .hearing-confirm-row { grid-template-columns: minmax(0, 1fr) auto; row-gap: 0; padding-block: 7px; }
-  .hearing-confirm-row .document-action { grid-column: 2; grid-row: 1 / 3; }
+  .hearing-confirm-row > svg { grid-column: 2; grid-row: 1 / 3; }
 }
 .guide-where, .guide-steps { font-size: 16px; line-height: 1.8; margin: 0 0 20px; }
 .document-readiness { margin: 24px 0 0; padding: 16px; border: 1px solid #d9d9d9; border-radius: 10px; background: #e6f1fb; color: #595959; font-size: 16px; line-height: 1.8; }
@@ -850,7 +851,7 @@ svg:not(.brand-icon), svg:not(.brand-icon) [stroke-width] { stroke-width: 2; }
 #app .standard-screen .common-surface { border-color: #d9d9d9 !important; border-radius: 10px !important; }
 .standard-screen :is(.question-note, .document-reason, .document-submission, .guide-freshness-note, .result-caution, .consultation-material) { font-size: 14px; line-height: 24px; }
 .standard-screen :is(.mypage-save-status, .guide-official-link, .application-form-number, .application-footnotes) { font-size: 14px; line-height: 24px; }
-.standard-screen :is(.consultation-empty, .document-readiness, .hearing-confirm-row dd) { font-size: 16px; line-height: 28px; }
+.standard-screen :is(.consultation-empty, .document-readiness, .hearing-confirm-value) { font-size: 16px; line-height: 28px; }
 .standard-screen :is(.result-summary, .guide-where, .guide-steps, .guide-methods, .guide-received-point) { font-size: 16px; line-height: 28px; }
 .standard-screen .property-back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: #0c447c; font-size: 16px; font-weight: 700; }
 #app .standard-screen :is(input:not([type="checkbox"]):not([type="hidden"]), textarea, select) { min-height: 48px; padding: 12px 16px !important; border: 1px solid #d9d9d9 !important; border-radius: 8px !important; background: #ffffff; color: #1a1a1a; font-size: 16px !important; line-height: 24px; }
@@ -1036,13 +1037,13 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
 @media (width < 900px) {
   #app > .screen, dialog { font-size: 16px; line-height: 1.6; }
   #app .screen :not(svg, svg *), dialog :not(svg, svg *) { line-height: 1.6 !important; }
-  #app .screen :is(button, input:not([type="checkbox"]), textarea, select, .common-body-copy, .preview-value, .result-summary, .guide-where, .guide-steps, .guide-methods, .guide-online-steps, .guide-received-point, .hearing-confirm-row dd, .document-readiness, .common-data-value, .detail-data-value, .application-date, .application-recipient, .application-statement, .application-consent),
+  #app .screen :is(button, input:not([type="checkbox"]), textarea, select, .common-body-copy, .preview-value, .result-summary, .guide-where, .guide-steps, .guide-methods, .guide-online-steps, .guide-received-point, .hearing-confirm-value, .document-readiness, .common-data-value, .detail-data-value, .application-date, .application-recipient, .application-statement, .application-consent),
   #app .screen .property-add-label, dialog :is(p, button, input, textarea, select) { font-size: 16px !important; line-height: 1.6 !important; }
   #app .screen :is(.common-screen-title, h1, .question-title, .login-heading, .detail-title, .properties-list-title, .properties-empty-title, .application-title),
   dialog h2 { font-size: 20px !important; font-weight: 700; line-height: 1.4 !important; }
   #app .screen :is(.common-section-title, .detail-heading, .property-info-section, .property-card-title, .detail-next-line, .detail-data-heading, .document-name, .document-group-heading, .application-section-title, .consultation-guidance h2),
   dialog h3 { font-size: 16px !important; font-weight: 700; line-height: 1.4 !important; }
-  #app .screen :is(.common-support-copy, .common-data-label, .detail-data-label, .detail-next-label, .detail-documents-note, .property-card-address, .property-card-progress-label, .property-updated, .properties-count, .document-reason, .document-submission, .question-note, .guide-freshness-note, .validation-error, .result-caution, .consultation-material, .preview-label, .property-unknown, .hearing-confirm-row dt) { font-size: 14px !important; line-height: 1.6 !important; }
+  #app .screen :is(.common-support-copy, .common-data-label, .detail-data-label, .detail-next-label, .detail-documents-note, .property-card-address, .property-card-progress-label, .property-updated, .properties-count, .document-reason, .document-submission, .question-note, .guide-freshness-note, .validation-error, .result-caution, .consultation-material, .preview-label, .property-unknown, .hearing-confirm-label) { font-size: 14px !important; line-height: 1.6 !important; }
   #app .screen :is(.status-label, .property-card-alert, .attention-text, .preview-completeness span, .application-form-number, .application-footnotes, .application-footnotes *, .property-navigation-label, .guide-online-figure, .guide-online-figure figcaption) { font-size: 12px !important; line-height: 1.6 !important; }
   #app .screen .document-item > .document-row { display: grid; grid-template-columns: 44px auto minmax(0, 1fr); gap: 8px; }
   #app .screen .document-name { grid-column: 1 / -1; min-width: 0; white-space: nowrap; overflow-wrap: normal; }
@@ -1269,7 +1270,7 @@ html:has(#app > :is(.screen--generating, .screen--analyzing)) {
 /* 物件登録・物件情報編集・確定済み回答 */
 :is(.screen--confirmed-answers, .screen--document-history, .screen--history-preview, .screen--submission) .registration-intro p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .screen--confirmed-answers .hearing-confirm-row { grid-template-columns: minmax(0, 1fr); row-gap: 4px; }
-.screen--confirmed-answers .hearing-confirm-row dd { font-weight: 700; }
+.screen--confirmed-answers .hearing-confirm-value { font-weight: 700; }
 #app :is(.screen--property-register, .screen--confirmed-answers, .screen--document-history, .screen--history-preview, .screen--submission) .property-header {
   display: flex; align-items: center; gap: 16px;
   height: 48px !important; min-height: 48px; padding-block: 0 !important;
@@ -1316,7 +1317,6 @@ html:has(#app > :is(.screen--generating, .screen--analyzing)) {
 article.history-card { flex-wrap: wrap; }
 .history-copy { min-width: 0; color: #1a1a1a; overflow-wrap: anywhere; }
 .history-copy time { display: block; margin-top: 4px; font-size: 14px; color: #595959; }
-.history-card .status-label { width: calc(4em + 32px); justify-content: center; }
 .draft-actions { display: flex; gap: 8px; }
 #app .draft-actions > *, .draft-delete-dialog button {
   display: inline-flex; align-items: center; justify-content: center; min-height: 48px; min-width: 44px;
@@ -1327,16 +1327,15 @@ article.history-card { flex-wrap: wrap; }
 .draft-delete-dialog button + button { margin-left: 8px; }
 @media (width < 900px) {
   .history-group h2 { font-size: 13px; }
-  .history-card .status-label { width: calc(4em + 20px); }
 }
 @media (hover: none) {
   #app .screen .draft-delete:hover:not(:active),
   #app .draft-delete-dialog .draft-delete:hover:not(:active) { background: #fff !important; }
 }
-#app .screen a.history-card:is(:active, .is-pressed) { background: #f2f2f2; }
+#app .screen :is(a.history-card, a.hearing-confirm-row):is(:active, .is-pressed) { background: #f2f2f2; }
 #app :is(.screen .draft-actions > .draft-delete, .draft-delete-dialog .draft-delete):active { background: #e6f1fb !important; }
 @media (hover: hover) {
-  #app .screen a.history-card:hover { background: #f2f2f2; }
+  #app .screen :is(a.history-card, a.hearing-confirm-row):hover { background: #f2f2f2; }
   #app :is(.screen .draft-actions > .draft-delete, .draft-delete-dialog .draft-delete):hover { background: #e6f1fb !important; }
 }
 
@@ -2385,19 +2384,20 @@ body:has(#app > .screen--auth-callback) .site-header { display: none; }
     } else {
       heading.className = 'detail-title'; heading.textContent = 'ヒアリングの回答を確認'; body.append(heading);
     }
-    const list = document.createElement('dl'); list.className = 'hearing-confirm-list'; body.append(list);
+    const list = document.createElement(readOnly ? 'dl' : 'div'); list.className = 'hearing-confirm-list'; body.append(list);
     const items = readOnly ? record.confirmedAnswers : hearingAnswerRows(record);
     items.forEach(item => {
-      const row = document.createElement('div'); row.className = 'hearing-confirm-row';
-      const name = document.createElement('dt'); name.textContent = item.label;
-      const value = document.createElement('dd'); value.textContent = item.value;
-      row.append(name, value); list.append(row);
+      const row = el(readOnly ? 'div' : 'a', 'hearing-confirm-row');
+      row.append(el(readOnly ? 'dt' : 'span', 'hearing-confirm-label', item.label),
+        el(readOnly ? 'dd' : 'span', 'hearing-confirm-value', item.value));
+      list.append(row);
       if (readOnly) return;
-      const edit = document.createElement('button'); edit.className = 'document-action'; edit.textContent = '直す'; edit.dataset.route = item.route; edit.setAttribute('aria-label', item.label + 'を直す');
-      edit.addEventListener('click', () => {
+      row.href = '#' + item.route;
+      row.setAttribute('aria-label', item.label + '：' + item.value + 'を直す');
+      row.append(lineIcon('chevron'));
+      row.addEventListener('click', () => {
         hearingEdit = { route: item.route, recordId: record.id, returnRoute: 'hearing/confirm' };
       });
-      row.append(edit);
     });
     if (readOnly) return;
     const proceed = document.createElement('button'); proceed.className = 'primary-button'; proceed.textContent = 'この内容で進める'; proceed.dataset.route = 'analyzing'; proceed.disabled = !hearingComplete(record); body.append(proceed);
@@ -2587,7 +2587,9 @@ body:has(#app > .screen--auth-callback) .site-header { display: none; }
     const missingAnswers = [];
     hearingAnswerRows(record).forEach((item, index) => {
       if (!record.answers[steps[index]]) return missingAnswers.push(item.label);
-      row(answerRows, item.label, item.value, done ? item.route : 'hearing/inheritance', '編集', item.label + 'を編集');
+      const answerRow = el('div', 'detail-data-row');
+      answerRow.append(el('dt', 'detail-data-label', item.label), el('dd', 'detail-data-value', item.value));
+      answerRows.append(answerRow);
     });
     const hearingHeading = hearing.querySelector('.detail-data-heading');
     if (!record.confirmedAnswers) {
@@ -2612,7 +2614,7 @@ body:has(#app > .screen--auth-callback) .site-header { display: none; }
     documents.append(metrics);
 
     const recent = section('作成した書類', 'detail-recent-documents');
-    const historyLink = el('a', 'document-history-link icon-link', 'すべて見る');
+    const historyLink = el('a', 'document-history-link icon-link', '書類をすべて見る');
     historyLink.href = '#document-history';
     historyLink.append(lineIcon('chevron'));
     recent.querySelector('.detail-data-heading').append(historyLink);
@@ -2854,7 +2856,7 @@ body:has(#app > .screen--auth-callback) .site-header { display: none; }
   function generatedDocumentCard(item) {
     const link = historyCard('a', item.route, item.createdAt);
     link.href = '#document-history/' + item.id;
-    link.append(el('span', 'status-label status-complete', '作成済み'));
+    link.append(lineIcon('chevron'));
     return link;
   }
 
@@ -3926,7 +3928,7 @@ body:has(#app > .screen--auth-callback) .site-header { display: none; }
   app.addEventListener('pointerdown', event => {
     if (event.pointerType !== 'touch') return;
     const tab = matchMedia('(width < 600px)').matches && event.target.closest('.property-navigation > a:not([aria-current])');
-    const action = tab || event.target.closest('.secondary-button:not(.draft-delete), .draft-resume, .draft-cancel, .landing-mobile-login, a.property-back, a.icon-link, a.history-card, .consultation-toggle, a.back-link:not(.municipal-link), .return-button, .document-action, .document-info-button, .submission-link, button.submission-document, .property-menu-toggle--completed, .property-card-body--completed .property-card-main');
+    const action = tab || event.target.closest('.secondary-button:not(.draft-delete), .draft-resume, .draft-cancel, .landing-mobile-login, a.property-back, a.icon-link, a.history-card, a.hearing-confirm-row, .consultation-toggle, a.back-link:not(.municipal-link), .return-button, .document-action, .document-info-button, .submission-link, button.submission-document, .property-menu-toggle--completed, .property-card-body--completed .property-card-main');
     if (!action) return;
     action.setPointerCapture(event.pointerId);
     action.classList.add('is-pressed');
