@@ -68,7 +68,6 @@ button, input, select, textarea { line-break: inherit; }
   font-weight: 700;
 }
 .document-readiness p { margin: 0; }
-.document-readiness-count { font-weight: inherit; }
 .document-group { display: contents; }
 .document-readiness .preparation-complete { max-width: 400px; margin-top: 12px; }
 .detail-completion { margin: 0 0 20px; padding: 14px 16px; line-height: 1.8; }
@@ -350,6 +349,8 @@ svg { flex-shrink: 0; max-width: 100%; }
 .document-item { min-width: 0; padding: 12px 0; border-top: 1px solid #d9d9d9; }
 .document-item > .document-row { display: flex; align-items: center; gap: 12px; min-height: 32px; font-size: 16px; }
 .document-row > .status-label { width: calc(4em + 32px); justify-content: center; }
+.document-row > .status-complete { background: transparent; }
+.document-check { font-size: 20px; line-height: 1; }
 .document-item input[type="checkbox"] { flex-shrink: 0; }
 .document-item .document-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .document-submission { margin: 6px 0 0; color: #595959; font-size: 14px; font-weight: 400; line-height: 1.7; }
@@ -453,7 +454,6 @@ dialog p { line-height: 1.8; }
   .screen--documents .document-group { display: block; border: 1px solid #d9d9d9; border-radius: 12px; background: #fff; }
   .screen--documents .document-group .document-item { padding: 16px 20px; border-top: 0; }
   .screen--documents .document-group .document-item + .document-item { border-top: 1px solid #d9d9d9; }
-  .screen--documents .document-readiness-count { color: #0c447c; font-weight: 700; }
 }
 @media (width < 900px) {
   body:has(#app > :is(.screen--properties, .screen--documents)) .site-header nav { display: none; }
@@ -992,7 +992,7 @@ a:is(.guide-official-link, .municipal-link), :is(.screen--login, .screen--regist
 @keyframes button-wait { to { transform: rotate(360deg); } }
 @keyframes completion-disc { from { stroke-dashoffset: 1; fill-opacity: 0; } to { stroke-dashoffset: 0; fill-opacity: 1; } }
 @keyframes completion-check { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes acquired-colour { from { background-color: #f2f2f2; color: #595959; } to { background-color: #eaf3de; color: #3b6d11; } }
+@keyframes acquired-colour { from { color: #595959; } to { color: #3b6d11; } }
 .screen-enter > :not(.property-navigation) { animation: screen-enter 200ms ease-out both; }
 .screen--result.screen-enter > :not(.property-navigation) { animation-name: result-enter; }
 .screen-enter.is-auth-entry > :not(.property-navigation) { animation-name: surface-fade; }
@@ -1050,7 +1050,6 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
 .document-progress::-webkit-progress-bar { background: #e6f1fb; }
 .document-progress::-webkit-progress-value { background: #0c447c; }
 .document-progress::-moz-progress-bar { background: #0c447c; }
-.document-progress-label { color: #595959; font-size: 12px; font-weight: 400; line-height: 1.6; }
 @media (width >= 900px) {
   #app .screen--documents :is(.common-screen-title, .document-group-heading) { color: #1a1a1a !important; }
   #app .document-readiness .preparation-complete { display: block; width: fit-content; margin-inline: auto; }

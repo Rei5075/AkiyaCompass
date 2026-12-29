@@ -1602,7 +1602,7 @@
     back.before(memo);
   }
 
-  function renderDocumentRow(info, index, record, remaining) {
+  function renderDocumentRow(info, index, record) {
     const createdDocument = index < 2;
     const done = createdDocument ? (index === 0 ? record.applicationCreated : record.propertyCreated) : checklist(record)[index - 2];
     const row = document.createElement('div'); row.className = 'document-item';
@@ -1616,11 +1616,16 @@
     explanation.setAttribute('aria-label', info.name + 'が必要な理由'); explanation.setAttribute('aria-haspopup', 'dialog');
     explanation.addEventListener('click', () => showDocumentExplanation(info, explanation));
     const status = document.createElement('span'); status.className = 'status-label ' + (done ? 'status-complete' : 'status-not-started');
-    status.textContent = createdDocument ? (done ? '作成済み' : '未作成') : (done ? '取得済み' : '未取得');
+    if (done) {
+      status.setAttribute('role', 'img');
+      status.setAttribute('aria-label', createdDocument ? '作成済み' : '取得済み');
+      status.append(el('span', 'document-check', '✓'));
+    } else {
+      status.textContent = createdDocument ? '未作成' : '未取得';
+    }
     if (!createdDocument && acquiredFeedback?.recordId === record.id && acquiredFeedback.index === index - 2 && !reducedMotion()) status.classList.add('is-newly-acquired');
     heading.append(name, explanation, status);
-    const reason = document.createElement('p'); reason.className = 'document-reason'; reason.textContent = info.reason;
-    row.append(heading, reason);
+    row.append(heading);
     if (!createdDocument) {
       const guide = document.createElement('a');
       guide.className = 'document-action secondary-button';
@@ -1630,7 +1635,6 @@
     }
     if (createdDocument) {
       const button = document.createElement('button'); button.className = 'document-action'; button.textContent = done ? '編集する' : '書類を作る'; button.dataset.route = route; row.append(button);
-      if (index === 0 && done && remaining) { const note = document.createElement('p'); note.className = 'document-submission'; note.textContent = '提出は、ほかの書類がそろってからです'; row.append(note); }
     }
     return row;
   }
@@ -1848,31 +1852,25 @@
     if (base === 'documents') {
       const progress = progressFor(record), remaining = progress.total - progress.count;
       const groups = app.querySelectorAll('.document-group');
-      groups[0].replaceChildren(...documentExplanations.slice(0, 2).map((info, index) => renderDocumentRow(info, index, record, remaining)));
-      groups[1].replaceChildren(...documentExplanations.slice(2, progress.total).map((info, index) => renderDocumentRow(info, index + 2, record, remaining)));
+      groups[0].replaceChildren(...documentExplanations.slice(0, 2).map((info, index) => renderDocumentRow(info, index, record)));
+      groups[1].replaceChildren(...documentExplanations.slice(2, progress.total).map((info, index) => renderDocumentRow(info, index + 2, record)));
       const banner = document.createElement('div');
       banner.className = 'document-readiness' + (remaining === 0 ? ' is-ready' : '');
-      const status = document.createElement('p');
-      status.setAttribute('role', 'status');
-      if (record.completed) {
-        showPreparationStatus(status, '準備は完了しています');
-      } else if (remaining) {
-        const count = document.createElement('strong');
-        count.className = 'document-readiness-count';
-        count.textContent = remaining;
-        status.append('提出に必要な書類：あと ', count, '件');
-      } else {
-        status.textContent = 'すべての書類がそろいました。市役所の窓口へ提出できます';
+      if (!remaining) {
+        const status = document.createElement('p');
+        status.setAttribute('role', 'status');
+        if (record.completed) showPreparationStatus(status, '準備は完了しています');
+        else status.textContent = 'すべての書類がそろいました。市役所の窓口へ提出できます';
+        banner.append(status);
       }
+      const count = document.createElement('p');
+      count.textContent = '全' + progress.total + '件中' + progress.count + '件そろっています';
       const bar = document.createElement('progress');
       bar.className = 'document-progress';
       bar.max = progress.total;
       bar.value = progress.count;
       bar.setAttribute('aria-label', '書類の準備状況');
-      const progressLabel = document.createElement('p');
-      progressLabel.className = 'document-progress-label';
-      progressLabel.textContent = progress.count + ' / ' + progress.total + '件 そろっています';
-      banner.append(status, bar, progressLabel);
+      banner.append(count, bar);
       if (!remaining && !record.completed) banner.append(preparationButton(record));
       app.querySelector('.screen-content').insertBefore(banner, app.querySelector('.screen-content').children[1]);
       acquiredFeedback = null;
