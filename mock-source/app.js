@@ -1627,20 +1627,15 @@
       : [...documentGuides].find(([, guide]) => guide.index === index - 2)[0];
     const heading = document.createElement('div'); heading.className = 'document-row';
     const name = document.createElement(createdDocument ? 'div' : 'span'); name.className = 'document-name'; appendDocumentText(name, info.name);
-    if (createdDocument) name.style.fontWeight = '700';
     const explanation = document.createElement('button'); explanation.type = 'button'; explanation.className = 'document-info-button'; explanation.append(lineIcon('info'));
     explanation.setAttribute('aria-label', info.name + 'が必要な理由'); explanation.setAttribute('aria-haspopup', 'dialog');
     explanation.addEventListener('click', () => showDocumentExplanation(info, explanation));
-    const status = document.createElement('span'); status.className = 'status-label ' + (done ? 'status-complete' : 'status-not-started');
-    if (done) {
-      status.setAttribute('role', 'img');
-      status.setAttribute('aria-label', createdDocument ? '作成済み' : '取得済み');
-      status.append(el('span', 'document-check', '✓'));
-    } else {
-      status.textContent = createdDocument ? '未作成' : '未取得';
-    }
+    const status = el('span', 'document-status' + (done ? ' is-complete' : ''));
+    status.setAttribute('role', 'img');
+    status.setAttribute('aria-label', createdDocument ? (done ? '作成済み' : '未作成') : (done ? '取得済み' : '未取得'));
+    if (done) status.append(el('span', 'document-check', '✓'));
     if (!createdDocument && acquiredFeedback?.recordId === record.id && acquiredFeedback.index === index - 2 && !reducedMotion()) status.classList.add('is-newly-acquired');
-    heading.append(name, explanation, status);
+    heading.append(status, name, explanation);
     row.append(heading);
     if (!createdDocument) {
       const guide = document.createElement('a');

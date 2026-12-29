@@ -361,12 +361,16 @@ svg { flex-shrink: 0; max-width: 100%; }
 .preview-completeness span { display: inline-block; padding: 4px 10px; border-radius: 4px; font-size: 14px; line-height: 20px; font-weight: 600; background: #eaf3de; color: #3b6d11; }
 .mypage-save-status { margin: 8px 0; color: #0c447c; font-size: 14px; font-weight: 400; line-height: 1.7; }
 .document-item { min-width: 0; padding: 12px 0; border-top: 1px solid #d9d9d9; }
-.document-item > .document-row { display: flex; align-items: center; gap: 12px; min-height: 32px; font-size: 16px; }
-.document-row > .status-label { width: calc(4em + 32px); justify-content: center; }
-.document-row > .status-complete { background: transparent; }
-.document-check { font-size: 20px; line-height: 1; }
-.document-item input[type="checkbox"] { flex-shrink: 0; }
-.document-item .document-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.document-item { --status-size: 28px; --status-gap: 12px; }
+.document-item > .document-row { display: flex; align-items: center; gap: var(--status-gap); }
+.document-status {
+  display: grid; place-items: center; flex: none; box-sizing: border-box;
+  width: var(--status-size); height: var(--status-size); border-radius: 50%;
+  background: #fff; border: 1px solid #d9d9d9;
+}
+.document-status.is-complete { background: #3b6d11; border-color: #3b6d11; color: #fff; }
+.document-check { font-size: 18px; font-weight: 700; line-height: 1; }
+.document-item .document-name { flex: 1; min-width: 0; font-size: 16px; font-weight: 700; overflow-wrap: anywhere; }
 .document-submission { margin: 6px 0 0; color: #595959; font-size: 14px; font-weight: 400; line-height: 1.7; }
 .mypage-details { margin: 24px 0 0; }
 .mypage-details > div { padding: 16px 0; border-bottom: 1px solid #d9d9d9; }
@@ -466,7 +470,7 @@ dialog p { line-height: 1.8; }
   .screen--documents .property-header { border-color: #d9d9d9 !important; }
   .screen--documents .document-group-heading { color: #595959; font-size: 13px !important; font-weight: 700; }
   .screen--documents .document-group { display: block; border: 1px solid #d9d9d9; border-radius: 12px; background: #fff; }
-  .screen--documents .document-group .document-item { padding: 16px 20px; border-top: 0; }
+  .screen--documents .document-group .document-item { padding: 8px 20px; border-top: 0; }
   .screen--documents .document-group .document-item + .document-item { border-top: 1px solid #d9d9d9; }
 }
 @media (width < 900px) {
@@ -1002,7 +1006,7 @@ a:is(.guide-official-link, .municipal-link), :is(.screen--login, .screen--regist
 @keyframes button-wait { to { transform: rotate(360deg); } }
 @keyframes completion-disc { from { stroke-dashoffset: 1; fill-opacity: 0; } to { stroke-dashoffset: 0; fill-opacity: 1; } }
 @keyframes completion-check { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes acquired-colour { from { color: #595959; } to { color: #3b6d11; } }
+@keyframes acquired-colour { from { background-color: #fff; border-color: #d9d9d9; } to { background-color: #3b6d11; border-color: #3b6d11; } }
 button, .button-like { transition: background-color 150ms ease-out, color 150ms ease-out, transform 150ms ease-out; }
 .site-sidebar nav a { transition-timing-function: ease-out; }
 .property-card:has(> .property-card-body) { transition: transform 180ms ease-out, box-shadow 180ms ease-out; }
@@ -1037,15 +1041,11 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
   dialog h3 { font-size: 16px !important; font-weight: 700; line-height: 1.4 !important; }
   #app .screen :is(.common-support-copy, .common-data-label, .detail-data-label, .detail-next-label, .detail-documents-note, .property-card-address, .property-card-progress-label, .property-updated, .properties-count, .document-reason, .document-submission, .question-note, .guide-freshness-note, .validation-error, .result-caution, .consultation-material, .preview-label, .property-unknown, .hearing-confirm-label) { font-size: 14px !important; line-height: 1.6 !important; }
   #app .screen :is(.status-label, .property-card-alert, .attention-text, .preview-completeness span, .application-form-number, .application-footnotes, .application-footnotes *, .property-navigation-label, .guide-online-figure, .guide-online-figure figcaption) { font-size: 12px !important; line-height: 1.6 !important; }
-  #app .screen .document-item > .document-row { display: grid; grid-template-columns: 44px auto minmax(0, 1fr); gap: 8px; }
-  #app .screen .document-name { grid-column: 1 / -1; min-width: 0; white-space: nowrap; overflow-wrap: normal; }
-  #app .screen .document-info-button { grid-column: 1; grid-row: 2; }
-  #app .screen .document-row > .status-label { grid-column: 2; grid-row: 2; justify-self: start; }
   #app .screen :is(.properties-empty-description, .consultation-empty),
   #app .screen--property-info .question-title + p { font-size: 14px !important; line-height: 1.6 !important; }
 }
 
-#app .screen--documents .document-item .document-action { display: inline-flex; justify-content: center; align-items: center; min-height: 44px; min-width: 136px; width: fit-content; padding: 8px 16px; border-radius: 8px; font-size: 16px; text-decoration: none; }
+#app .screen--documents .document-item .document-action { margin: 4px 0 0 calc(var(--status-size) + var(--status-gap)); display: inline-flex; justify-content: center; align-items: center; min-height: 44px; min-width: 136px; width: fit-content; padding: 8px 16px; border-radius: 8px; font-size: 16px; text-decoration: none; }
 .document-progress, .hearing-compact-progress progress { pointer-events: none; }
 .document-progress {
   display: block; appearance: none; width: 100%; height: 8px; margin-block: 4px;
@@ -1082,12 +1082,8 @@ dialog[open]::backdrop { animation: surface-fade 200ms ease-out both; }
   #app .property-navigation svg { width: 22px; height: 22px; }
   #app .screen--documents .document-group-heading { font-size: 13px !important; }
   .screen--documents .document-group { display: block; border: 1px solid #d9d9d9; overflow: hidden; }
-  .screen--documents .document-item { padding: 12px 16px; border-top: 0; }
+  .screen--documents .document-item { padding: 8px 16px; border-top: 0; }
   .screen--documents .document-item + .document-item { border-top: 1px solid #d9d9d9; }
-  #app .screen--documents .document-item > .document-row { grid-template-columns: minmax(0, 1fr) 44px; }
-  #app .screen--documents .document-name { grid-area: 1 / 1; white-space: normal; }
-  #app .screen--documents .document-info-button { grid-area: 1 / 2; }
-  #app .screen--documents .document-row > .status-label { grid-area: 2 / 1; width: calc(4em + 20px); }
   .screen--documents .document-readiness { margin-top: 12px; padding: 10px 14px; background: #fff; }
 }
 
@@ -3290,20 +3286,15 @@ body:has(#app > .screen--auth-callback) .site-header { display: none; }
       : [...documentGuides].find(([, guide]) => guide.index === index - 2)[0];
     const heading = document.createElement('div'); heading.className = 'document-row';
     const name = document.createElement(createdDocument ? 'div' : 'span'); name.className = 'document-name'; appendDocumentText(name, info.name);
-    if (createdDocument) name.style.fontWeight = '700';
     const explanation = document.createElement('button'); explanation.type = 'button'; explanation.className = 'document-info-button'; explanation.append(lineIcon('info'));
     explanation.setAttribute('aria-label', info.name + 'が必要な理由'); explanation.setAttribute('aria-haspopup', 'dialog');
     explanation.addEventListener('click', () => showDocumentExplanation(info, explanation));
-    const status = document.createElement('span'); status.className = 'status-label ' + (done ? 'status-complete' : 'status-not-started');
-    if (done) {
-      status.setAttribute('role', 'img');
-      status.setAttribute('aria-label', createdDocument ? '作成済み' : '取得済み');
-      status.append(el('span', 'document-check', '✓'));
-    } else {
-      status.textContent = createdDocument ? '未作成' : '未取得';
-    }
+    const status = el('span', 'document-status' + (done ? ' is-complete' : ''));
+    status.setAttribute('role', 'img');
+    status.setAttribute('aria-label', createdDocument ? (done ? '作成済み' : '未作成') : (done ? '取得済み' : '未取得'));
+    if (done) status.append(el('span', 'document-check', '✓'));
     if (!createdDocument && acquiredFeedback?.recordId === record.id && acquiredFeedback.index === index - 2 && !reducedMotion()) status.classList.add('is-newly-acquired');
-    heading.append(name, explanation, status);
+    heading.append(status, name, explanation);
     row.append(heading);
     if (!createdDocument) {
       const guide = document.createElement('a');
